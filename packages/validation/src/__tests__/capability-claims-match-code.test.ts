@@ -243,8 +243,12 @@ describe('the rules fire on the registry defect they exist for', () => {
   })
 
   it('a «planned» capability that carries a limitation is refused', () => {
-    // `room_nights` is still genuinely planned (no domain/engine on disk).
-    const input = patch('room_nights', { limitations: ['NO_SERVER_ROUTE_OR_UI_PICKER'] })
+    // Inject a synthetic planned status (since all 54 capabilities now carry real code)
+    const input = patch('room_nights', {
+      status: 'planned',
+      engine: null,
+      limitations: ['NO_SERVER_ROUTE_OR_UI_PICKER'],
+    })
     expect(codesOf(input)).toContain('PLANNED_WITH_LIMITATION')
   })
 

@@ -62,6 +62,7 @@ import { registerWorkspaceProfileRoutes } from './routes/workspace-profile'
 import { registerWorkspaceRoutes } from './routes/workspace'
 import { registerAssetRoutes } from './routes/assets'
 import { registerAgricultureRoutes } from './routes/agriculture'
+import { registerVerticalOpsRoutes } from './routes/vertical-ops'
 import { registerManufacturingLocalRoutes } from './routes/manufacturing-local'
 import { registerApprovalsLocalRoutes } from './routes/approvals-local'
 import type {
@@ -144,6 +145,7 @@ export function createLocalEngine(db: LocalDb): LocalEngine {
   registerTaxRoutes(router)
   registerAssetRoutes(router)
   registerAgricultureRoutes(router)
+  registerVerticalOpsRoutes(router)
   registerManufacturingLocalRoutes(router)
   registerApprovalsLocalRoutes(router)
 

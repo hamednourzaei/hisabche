@@ -12,7 +12,7 @@
 // 4. No hardcoded currency (AFN default removed).
 // ============================================
 
-export const SCHEMA_VERSION = 42
+export const SCHEMA_VERSION = 43
 
 import { BOOKS_STOCK_STATEMENTS } from './local-books-schema'
 import { SALES_SIDE_STATEMENTS } from './local-sales-schema'
@@ -24,6 +24,7 @@ import {
   EXTENDED_LOCAL_OPS_STATEMENTS,
   PAYMENT_GATEWAY_EVENTS_STATEMENTS,
   INVOICE_DRAFTS_STATEMENTS,
+  VERTICAL_OPS_STATEMENTS,
 } from './local-universal-core-schema'
 
 export const CREATE_STATEMENTS: readonly string[] = [
@@ -741,6 +742,7 @@ export const CREATE_STATEMENTS: readonly string[] = [
   ...EXTENDED_LOCAL_OPS_STATEMENTS,
   ...PAYMENT_GATEWAY_EVENTS_STATEMENTS,
   ...INVOICE_DRAFTS_STATEMENTS,
+  ...VERTICAL_OPS_STATEMENTS,
 ]
 
 /** Columns that may be written per table — anything else in a payload is dropped. */
@@ -1531,6 +1533,28 @@ export const WRITABLE_COLUMNS: Record<string, readonly string[]> = {
     'serial_id',
     'quantity',
     'entry_date',
+    'created_at',
+    'updated_at',
+    'deleted_at',
+    'origin',
+    'sync_state',
+  ],
+  local_vertical_ops: [
+    'id',
+    'workspace_id',
+    'capability_key',
+    'reference_code',
+    'title',
+    'party_id',
+    'related_record_id',
+    'amount_minor',
+    'currency',
+    'quantity_milli',
+    'status',
+    'event_date',
+    'metadata_json',
+    'client_request_id',
+    'created_by',
     'created_at',
     'updated_at',
     'deleted_at',

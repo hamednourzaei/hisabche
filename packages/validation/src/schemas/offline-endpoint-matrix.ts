@@ -487,6 +487,9 @@ export const OFFLINE_ENDPOINT_MATRIX: Readonly<Record<string, EndpointRow>> = {
   'POST /auth/mfa/recover': ['auth.cloud_session', 'not_supported'],
   'PUT /auth/mfa/policy': ['auth.cloud_session', 'not_supported'],
   'POST /auth/refresh': ['auth.cloud_session', 'not_supported'],
+  'GET /auth/sessions': ['auth.cloud_session', 'not_supported'],
+  'POST /auth/sessions/revoke-all': ['auth.cloud_session', 'not_supported'],
+  'DELETE /auth/account': ['auth.cloud_session', 'not_supported'],
   'POST /auth/signup': ['auth.cloud_session', 'not_supported'],
   'POST /auth/validate': ['auth.cloud_session', 'not_supported'],
   'POST /automations/:x/run': ['automation.rules', 'online_required'],
@@ -844,6 +847,9 @@ export const OFFLINE_ENDPOINT_MATRIX: Readonly<Record<string, EndpointRow>> = {
   'GET /marketplace/integrations/health': ['marketplace.apps', 'online_required'],
   'GET /agriculture/livestock': ['trade.agriculture', 'online_required'],
   'POST /agriculture/livestock': ['trade.agriculture', 'online_required'],
+  'GET /vertical-ops': ['invoice.create', 'available'],
+  'POST /vertical-ops': ['invoice.create', 'available'],
+  'PATCH /vertical-ops/:x': ['invoice.create', 'available'],
 }
 
 /**

@@ -111,7 +111,7 @@ const FEATURE_GROUPS: FeatureGroup[] = [
       {
         labelKey: 'invoices',
         fallback: 'فاکتور فروش',
-        values: [{ count: 50, perMonth: true }, 'unlimited', 'unlimited'],
+        values: [{ count: 50, lifetime: true }, 'unlimited', 'unlimited'],
       },
       { labelKey: 'pos', fallback: 'ثبت سریع فروش', values: ['check', 'check', 'check'] },
       { labelKey: 'debt', fallback: 'مدیریت بدهی', values: ['check', 'check', 'check'] },
@@ -152,10 +152,10 @@ const FEATURE_GROUPS: FeatureGroup[] = [
       {
         labelKey: 'users',
         fallback: 'تعداد کاربران',
-        values: [{ count: 5 }, { count: 5 }, 'unlimited'],
+        values: [{ count: 1 }, 'unlimited', 'unlimited'],
       },
       { labelKey: 'branches', fallback: 'چند شعبه', values: ['dash', 'dash', 'check'] },
-      { labelKey: 'api', fallback: 'دسترسی API', values: ['check', 'check', 'check'] },
+      { labelKey: 'api', fallback: 'دسترسی API', values: ['dash', 'check', 'check'] },
     ],
   },
   {
@@ -181,7 +181,8 @@ const FEATURE_GROUPS: FeatureGroup[] = [
  * A comparison value. Counts are numbers, not pre-formatted Persian strings —
  * «۵۰ در ماه» used to render on /en exactly as written.
  */
-type CellValue = 'check' | 'dash' | 'unlimited' | { count: number; perMonth?: true }
+type CellValue =
+  'check' | 'dash' | 'unlimited' | { count: number; perMonth?: true; lifetime?: true }
 
 function Cell({
   value,
@@ -218,9 +219,11 @@ function Cell({
   const text =
     value === 'unlimited'
       ? st('landing.pricing.unlimited', 'نامحدود')
-      : value.perMonth
-        ? `${formatNumber(value.count, locale)} ${st('landing.pricing.perMonthSuffix', 'در ماه')}`
-        : formatNumber(value.count, locale)
+      : value.lifetime
+        ? `${formatNumber(value.count, locale)} ${st('landing.pricing.lifetimeSuffix', 'در کل')}`
+        : value.perMonth
+          ? `${formatNumber(value.count, locale)} ${st('landing.pricing.perMonthSuffix', 'در ماه')}`
+          : formatNumber(value.count, locale)
   return <span className="text-sm tabular-nums text-[hsl(var(--fg-secondary))]">{text}</span>
 }
 

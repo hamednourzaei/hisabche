@@ -306,7 +306,8 @@
         "bestIf": "Working without internet",
         "cta": "Buy the offline edition",
         "who": "For a shop without a steady internet connection"
-      }
+      },
+      "lifetimeSuffix": "lifetime"
     },
     "dashboardLabel": "Product",
     "dashboardTitle": "This is what you'll see every day",
@@ -2995,7 +2996,8 @@
       "pagesAndTabs": "Pages and tabs",
       "expand": "Expand",
       "collapse": "Collapse",
-      "twoFactor": "Two-step verification"
+      "twoFactor": "Two-step verification",
+      "accountSecurity": "Sessions & Account"
     },
     "twoFactor": {
       "title": "Two-step verification",
@@ -3052,6 +3054,34 @@
         "notEnrolled": "This action needs two-step verification. Turn it on in Settings first.",
         "action": "Action"
       }
+    },
+    "accountSecurity": {
+      "title": "Sessions & Account Security",
+      "description": "Review your latest sign-in, sign out from every device at once, or permanently close your account.",
+      "loading": "Loading session details…",
+      "loadFailed": "Could not read account session details.",
+      "retry": "Retry",
+      "emailLabel": "Account Email",
+      "lastSignInLabel": "Last Sign-In",
+      "createdAtLabel": "Account Created",
+      "currentIpLabel": "Current IP Address",
+      "unknownValue": "Unavailable",
+      "revokeAllButton": "Sign out of all devices",
+      "revokeConfirmTitle": "Sign out everywhere?",
+      "revokeConfirmDesc": "All active web and mobile sessions will be revoked and you will need to sign in again.",
+      "revokeConfirmAction": "Revoke all sessions",
+      "revokeCancelAction": "Cancel",
+      "revokeSuccess": "All active sessions were revoked.",
+      "deleteZoneTitle": "Delete Account Permanently",
+      "deleteZoneDesc": "After confirming your email, your sign-in account is deleted. If a business has other active members, transfer ownership first.",
+      "blockingWorkspacesWarning": "You own {count} workspace(s) with other active members; transfer ownership or remove members before deleting your account.",
+      "confirmEmailLabel": "Type your account email to confirm",
+      "deleteButton": "Delete Account Permanently",
+      "deleteConfirmTitle": "Permanently delete your account?",
+      "deleteConfirmDesc": "This action cannot be undone and immediately closes access to your account.",
+      "deleteConfirmAction": "Delete Account",
+      "deleteSuccess": "Your account has been deleted.",
+      "emailMismatchError": "Entered email does not match your account email."
     }
   },
   "sync": {
@@ -4131,7 +4161,8 @@
     "leaveHint": "After leaving you no longer have access to this business unless you are invited again.",
     "leaveFailed": "Could not leave. Try again.",
     "ownerCannotLeave": "The owner cannot leave. Hand ownership to someone else first.",
-    "defaultName": "My business"
+    "defaultName": "My business",
+    "redirecting": "Redirecting to Hisabche…"
   },
   "permissions": {
     "title": "Roles & Permissions",
@@ -4417,7 +4448,7 @@
       "free": {
         "name": "Free",
         "features": {
-          "invoices_10": "Up to 10 invoices",
+          "invoices_10": "Up to 50 lifetime invoices",
           "user_1": "1 user",
           "business_1": "1 business",
           "basic_reports": "Basic reports"
@@ -4495,7 +4526,7 @@
       "price": "0",
       "period": "/month",
       "feature1": "1 Business",
-      "feature2": "Unlimited Invoices",
+      "feature2": "50 Lifetime Invoices",
       "feature3": "100 Products",
       "feature4": "Basic Accounting",
       "feature5": "Community Support",
@@ -5378,15 +5409,15 @@
     "start1Q": "How long does it take to get started?",
     "start1A": "Signing up takes a few minutes, and you can issue your first invoice straight after. No installation, no long training, no manual data migration.",
     "start2Q": "Do I have to pay to start?",
-    "start2A": "No. The free plan has every professional feature and its only limit is 50 invoices a month. No card required.",
+    "start2A": "Yes. Completing onboarding starts a free 7-day Pro trial with no card required, followed by the permanent Free plan (50 lifetime invoices and 1 user).",
     "offline1Q": "What happens when I have no internet?",
     "offline1A": "Not for the desktop and mobile apps. There you can record invoices, customers and stock changes offline, and they sync when you reconnect. The web version needs internet.",
     "offline2Q": "What if I record the same invoice on two devices?",
-    "offline2A": "Anything already synced is on the Hisabche server, so a broken device does not lose it. Changes not yet synced stay on that device — which is why it is best to sync whenever you are online.",
+    "offline2A": "Each device issues its own temporary offline number (such as OFF-...) and syncs with an idempotency key to prevent duplicate posting; if two devices edit the same record, it is surfaced in Conflicts for your review.",
     "offline3Q": "Is my data kept on the phone too?",
     "offline3A": "Yes. A local copy lives on the device so that recording an order never stops, even if the server is unreachable.",
     "acc1Q": "Do I need to know accounting?",
-    "acc1A": "When recording a sale, pick the customer and record the unpaid amount on credit. What they owe shows in accounts receivable and the customer balance report.",
+    "acc1A": "No. You record sales, purchases, and payments in simple forms; Hisabche automatically builds customer balances, stock updates, and double-entry journal entries.",
     "acc2Q": "Can I manage credit and debts?",
     "acc2A": "Yes. Every credit invoice sits in that party’s file and each partial payment reduces the balance, so you always know who owes what.",
     "acc3Q": "Can I record purchases as well?",
@@ -5396,15 +5427,15 @@
     "sec2Q": "Can my employees see everything?",
     "sec2A": "No. You set a role and permissions per member, and can widen, narrow or suspend them at any time.",
     "dev1Q": "Which devices does it work on?",
-    "dev1A": "Yes. The Hisabche mobile app is built for Android phones and designed to work offline.",
+    "dev1A": "Hisabche works on the web in modern browsers and as an offline-capable app on Windows desktop and Android devices.",
     "dev2Q": "How many people can work at once?",
     "dev2A": "Up to 5 users on the free and professional plans, and unlimited on the business plan.",
     "dev3Q": "Can I run several shops separately?",
     "dev3A": "Yes. Each business gets its own space and you switch between them without the data mixing.",
     "pay1Q": "How do I pay?",
-    "pay1A": "The free plan is enough to get started. Each plan’s price and limits are in the pricing table on this page, read directly from the billing system.",
+    "pay1A": "You get a 7-day free Pro trial once onboarding completes, plus a permanent Free tier with no card required. Live prices and plan limits are loaded directly from billing in the table above.",
     "pay2Q": "If I cancel, is my data deleted?",
-    "pay2A": "Yes — signing up starts a 7-day trial, no credit card needed.",
+    "pay2A": "No. Cancelling a subscription does not immediately delete your data. Whenever you want your account and data permanently deleted, email support@hisabche.com from your registered address.",
     "showMore": "See all questions",
     "supportText": "Did not find your answer?",
     "supportLink": "Contact support",
@@ -15624,6 +15655,38 @@
       "resolveBtn": "Resolve + Save RCA",
       "rcaPlaceholder": "Root-cause analysis summary (RCA)",
       "loadTicketsBtn": "Refresh SLA Tickets"
+    },
+    "verticalOps": {
+      "title": "Specialized Industry Operations",
+      "subtitle": "Record, track, and transition specialized workflows enabled for your business on the unified core.",
+      "selectCapability": "Select capability",
+      "createHeading": "New Entry",
+      "recordsHeading": "Recorded Items",
+      "referencePlaceholder": "Reference code (e.g. Rx / Room / Job #)",
+      "titlePlaceholder": "Short title or summary",
+      "amountPlaceholder": "Amount (minor units)",
+      "amountPlaceholderCurrency": "Amount ({currency} minor units)",
+      "quantityPlaceholder": "Quantity (milli-units)",
+      "accessReasonPlaceholder": "Health record access reason (required)",
+      "openingDipPlaceholder": "Opening tank dip (mL)",
+      "closingDipPlaceholder": "Closing tank dip (mL)",
+      "meteredSalesPlaceholder": "Metered sales (mL)",
+      "missingRequired": "Reference code and title are required.",
+      "invalidNumber": "Value must be a non-negative integer.",
+      "accessReasonRequired": "Access reason is required for health data access.",
+      "saveFailed": "Could not save. Please try again.",
+      "saveBtn": "Record Operation",
+      "loading": "Loading records…",
+      "loadFailed": "Could not load records.",
+      "empty": "No records saved yet.",
+      "statuses": {
+        "open": "Open",
+        "in_progress": "In Progress",
+        "completed": "Completed",
+        "verified": "Verified",
+        "settled": "Settled",
+        "cancelled": "Cancelled"
+      }
     }
   },
   "runtimeUpdate": {

@@ -248,7 +248,7 @@ BEGIN
   IF NOT FOUND THEN RETURN OLD; END IF;
 
   IF v_primary IS DISTINCT FROM
-     CASE WHEN OLD.participant_type = 'customer' THEN OLD.customer_id ELSE OLD.employee_id END THEN
+     (CASE WHEN OLD.participant_type = 'customer' THEN OLD.customer_id ELSE OLD.employee_id END) THEN
     RETURN OLD; -- not the primary: an ordinary removal
   END IF;
 
@@ -325,7 +325,6 @@ ON CONFLICT (session_id, customer_id) WHERE customer_id IS NOT NULL DO NOTHING;
 -- ============================================================================
 -- Rollback / recovery guidance (NOT executed here)
 -- ============================================================================
-/*
 -- The participant relation and the new columns are additive: an old backend
 -- simply ignores them. To reverse fully (only after the old backend is back):
 --
@@ -346,4 +345,3 @@ ON CONFLICT (session_id, customer_id) WHERE customer_id IS NOT NULL DO NOTHING;
 --    ALTER TABLE public.service_delivery_sessions DROP COLUMN IF EXISTS subject_type;
 --    (drop the four chk_service_delivery_subject* / session_type / employee_settlement
 --     constraints first; keep chk_service_delivery_settlement from -04)
-*/

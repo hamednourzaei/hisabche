@@ -38,11 +38,8 @@ function embeddedInitdb(): string | null {
 const PGLITE_DIR = process.env.PGLITE_DIR
 const PGLITE_PACKAGE = PGLITE_DIR ? join(PGLITE_DIR, 'node_modules', '@electric-sql', 'pglite') : ''
 
-export const engine: 'embedded' | 'pglite' | null = embeddedInitdb()
-  ? 'embedded'
-  : PGLITE_PACKAGE && existsSync(PGLITE_PACKAGE)
-    ? 'pglite'
-    : null
+export const engine: 'embedded' | 'pglite' | null =
+  PGLITE_PACKAGE && existsSync(PGLITE_PACKAGE) ? 'pglite' : embeddedInitdb() ? 'embedded' : null
 
 export const SKIP_REASON =
   'BLOCKED_EXTERNAL: no embedded-postgres binary on this machine and PGLITE_DIR is not set'

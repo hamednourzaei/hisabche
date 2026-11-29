@@ -205,6 +205,10 @@ async function firstDay(page: Page, trade: string, index: number) {
           await option.click()
         }
       }
+      const note = page.locator('#onboarding-business-note')
+      if ((await note.count()) && !(await note.inputValue())) {
+        await note.fill(`تست کسب‌وکار ${trade}`)
+      }
       const next = page.getByRole('button', { name: /^(بعدی|ورود به حسابچه)/ }).last()
       if ((await next.count()) && (await next.isEnabled())) await next.click()
       await page.waitForTimeout(1_500)

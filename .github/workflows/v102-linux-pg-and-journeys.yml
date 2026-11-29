@@ -2,14 +2,42 @@ name: V102 Linux PostgreSQL & 67-Industry Journeys
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - 'docs/*-migration.sql'
+      - 'packages/validation/**'
+      - 'packages/local-engine/**'
+      - 'packages/ui/**'
+      - 'packages/ui-contract/**'
+      - 'packages/api/**'
+      - 'packages/store/**'
+      - 'packages/i18n/**'
+      - 'packages/formatting/**'
+      - 'apps/web/app/**'
+      - 'apps/web/proxy.ts'
+      - 'apps/web/e2e/journey-industries.spec.ts'
+      - 'apps/web/playwright.journey.config.ts'
+      - '.github/workflows/v102-linux-pg-and-journeys.yml'
   pull_request:
     branches: [main]
     paths:
       - 'backend/**'
       - 'docs/*-migration.sql'
+      - 'packages/validation/**'
+      - 'packages/local-engine/**'
+      - 'packages/ui/**'
+      - 'packages/ui-contract/**'
+      - 'packages/api/**'
+      - 'packages/store/**'
+      - 'packages/i18n/**'
+      - 'packages/formatting/**'
+      - 'apps/web/app/**'
+      - 'apps/web/proxy.ts'
       - 'apps/web/e2e/journey-industries.spec.ts'
       - 'apps/web/playwright.journey.config.ts'
-      - 'packages/validation/**'
+      - '.github/workflows/v102-linux-pg-and-journeys.yml'
 
 concurrency:
   group: v102-pg-journeys-${{ github.ref }}

@@ -48,14 +48,14 @@
 | `multi_unit` | `EXISTING_AND_VERIFIED` | `sales_invoice` · available | `packages/ui/src/__tests__/product-unit-set.test.ts` |
 | `batch_expiry` | `EXISTING_BUT_INCOMPLETE` | `inventory_catalog` · partial | `EXPIRY_REPORT_AND_LOT_TRAIL_ONLINE_ONLY` |
 | `serialized_items` | `EXISTING_BUT_INCOMPLETE` | `inventory_catalog` · partial | `SERIAL_HOLDS_AND_RETURNS_ONLINE_ONLY` |
-
-**خواسته‌شده و ساخته‌نشده** (`NEW_CAPABILITY_REQUIRED`): `optical_prescription`، `lens_order`
+| `optical_prescription` | `EXISTING_AND_VERIFIED` | `vertical_ops` · available | `backend/src/__tests__/vertical-ops-routes.test.ts` |
+| `lens_order` | `EXISTING_AND_VERIFIED` | `vertical_ops` · available | `backend/src/__tests__/vertical-ops-routes.test.ts` |
 
 ## تفاوت با خانواده‌ی «سلامت»
 
 ### هویت و مدل کسب‌وکار
 
-پروفایل اختصاصی دارد (3 قابلیت روشن).
+پروفایل اختصاصی دارد (5 قابلیت روشن).
 
 ### گردش کار روزانه
 
@@ -83,4 +83,4 @@
 
 ### شکاف‌ها و نیازمندی‌ها
 
-ساخته‌نشده: `optical_prescription`، `lens_order`. نیمه‌کاره: `batch_expiry` (`EXPIRY_REPORT_AND_LOT_TRAIL_ONLINE_ONLY`)؛ `serialized_items` (`SERIAL_HOLDS_AND_RETURNS_ONLINE_ONLY`). سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)
+نیمه‌کاره: `batch_expiry` (`EXPIRY_REPORT_AND_LOT_TRAIL_ONLINE_ONLY`)؛ `serialized_items` (`SERIAL_HOLDS_AND_RETURNS_ONLINE_ONLY`). سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)

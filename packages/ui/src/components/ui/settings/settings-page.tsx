@@ -37,6 +37,7 @@ import { MetalUnitSection } from './metal-unit-section'
 import { LanguageSection } from './language-section'
 import { WorkplaceTimeZoneSection } from './workplace-time-zone-section'
 import { TwoFactorSection } from './two-factor-section'
+import { AccountSecuritySection } from './account-security-section'
 import { useToast } from '../toast-provider'
 import {
   Shield,
@@ -1415,6 +1416,12 @@ export const SettingsPage = memo(function SettingsPage({
             icon: ShieldCheck,
             titleKey: 'settings.quick.twoFactor',
             render: () => <TwoFactorSection />,
+          },
+          {
+            id: 'accountSecurity',
+            icon: Shield,
+            titleKey: 'settings.quick.accountSecurity',
+            render: () => <AccountSecuritySection />,
           },
           {
             id: 'backup',

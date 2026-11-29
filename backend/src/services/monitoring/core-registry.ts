@@ -487,7 +487,8 @@ export const CORES: readonly CoreDefinition[] = [
   {
     id: 'verticals',
     group: 'industry',
-    owner: 'services/contracts + quality + transport + agriculture + exchange (gold/metal)',
+    owner:
+      'services/contracts + quality + transport + agriculture + exchange (gold/metal) + vertical-ops',
     prefixes: [
       '/api/contracts',
       '/api/quality-events',
@@ -499,6 +500,7 @@ export const CORES: readonly CoreDefinition[] = [
       '/api/gold',
       '/api/metal-rates',
       '/api/vehicles',
+      '/api/vertical-ops',
     ],
     slo: WRITE_SLO,
   },

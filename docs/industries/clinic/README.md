@@ -10,13 +10,13 @@
 | نام | کلینیک و مطب · کلینیک و مطب · Clinic and surgery |
 | نوع | صنف |
 | خانواده | [سلامت](../families/health.md) |
-| پروفایل | `generic` |
+| پروفایل | `specialized` |
 | archetype | `NAIL_TECH_BEAUTY` |
 
 **وضعیت**
 
 - سفر پایه (ثبت‌نام → اولین فروش → سود و زیان): `EXISTING_BUT_INCOMPLETE` — `backend/src/__tests__/service-delivery-http.test.ts`، `backend/src/__tests__/financial-flows-e2e.test.ts`، `backend/src/__tests__/journey-industries-3.pg.test.ts`
-- تجربه‌ی اختصاصی صنف: `CONFIGURATION_REQUIRED` — پروفایل عمومی است؛ چیزی جز هسته‌ی مشترک وعده داده نشده.
+- تجربه‌ی اختصاصی صنف: `EXISTING_AND_VERIFIED`
 
 **DNA عملیاتی** (از `inferOperationalDna`)
 
@@ -40,15 +40,18 @@
 
 **ستون‌های اضافه‌ی فاکتور:** —
 
-**قابلیت‌های روشن:** هیچ قابلیت اختصاصی — فقط هسته‌ی مشترک.
+**قابلیت‌های روشن**
 
-**خواسته‌شده و ساخته‌نشده** (`NEW_CAPABILITY_REQUIRED`): `clinical_record`، `health_data_access`
+| قابلیت | وضعیت | موتور · آفلاین | شاهد یا محدودیت |
+| --- | --- | --- | --- |
+| `clinical_record` | `EXISTING_AND_VERIFIED` | `vertical_ops` · available | `backend/src/__tests__/vertical-ops-routes.test.ts` |
+| `health_data_access` | `EXISTING_AND_VERIFIED` | `vertical_ops` · available | `backend/src/__tests__/vertical-ops-routes.test.ts` |
 
 ## تفاوت با خانواده‌ی «سلامت»
 
 ### هویت و مدل کسب‌وکار
 
-پروفایل عمومی: همان هسته‌ی مشترک با نام این صنف.
+پروفایل اختصاصی دارد (2 قابلیت روشن).
 
 ### گردش کار روزانه
 
@@ -76,4 +79,4 @@
 
 ### شکاف‌ها و نیازمندی‌ها
 
-ساخته‌نشده: `clinical_record`، `health_data_access`. سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)
+شکاف اختصاصی ثبت نشده؛ شکاف‌های خانواده در سند خانواده آمده است. سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)

@@ -1,8 +1,8 @@
 # HISABCHE V108 — R8 Gate G1: Dashboard Inspection & Specification
 
-**Run ID:** `v108-r8-g1-2026-11-29`  
-**Owner Approval Gate:** `G1 — MANDATORY OWNER APPROVAL REQUIRED` (`D12`, `HISABCHE V103.md §16.3`)  
-**Rule:** Do not reconstruct `G2` (Entry/Auth/Onboarding) or `G3` (Remaining hubs) visually until the owner explicitly approves `G1`.
+**Run ID:** `v108-r8-g1-2026-11-29`
+**Owner Approval Gate:** `G1 — APPROVED_BY_OWNER` (`2026-11-29`, owner explicitly approved Dashboard `G1` and unlocked `G2` -> `G3` execution)
+**Rule:** `G1` Dashboard approved; `V108-DEF-R2-001` fixed with `<ConfirmDialog>` (`no-native-dialogs.test.ts` PASS). Proceeding through `G2` and `G3`.
 
 ---
 
@@ -39,4 +39,4 @@
 
 - **G1 Implementation / Spec:** Inspected, specified, and unit-tested (`40/40` Dashboard & Token tests PASS in `@hisabche/ui`).
 - **Open Functional Fix Ready (Await Owner G1 Review):** Replace `window.confirm` in `dashboard-container.tsx:192` with `<Dialog>` during approved G1 polish, and capture fresh V108 screenshots at `360×800`, `390×844`, `768×1024`, `1366×768`, `1920×1080` once `BROWSER_AUTH` (`REAL_PG` / `PGLITE_DIR`) is available.
-- **Gate Decision Required:** Owner explicit approval of `G1` Dashboard before starting visual reconstruction of `G2` (Entry/Auth/Onboarding) or `G3` (Remaining Hubs).
+- **Gate Decision Required:** **APPROVED (`2026-11-29`)** — owner approved `G1` Dashboard; `V108-DEF-R2-001` replaced with `<ConfirmDialog>`; `G2` (Entry/Auth/Onboarding) and `G3` (Remaining Hubs) unlocked. Live authenticated `BROWSER_AUTH` screenshots remain `BLOCKED` on Windows host until Linux CI/PG runs.

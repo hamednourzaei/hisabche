@@ -25,6 +25,7 @@ import {
   gateAllowsActivation,
 } from '../services/onboarding/activation-gate.service'
 import { WorkspaceService } from '../services/workspace.service'
+import { BillingService } from '../services/billing.service'
 import { AdminSecurityService } from '../services/admin/admin-security.service'
 import { LOGIN_FAILED_EVENT, accountFingerprint } from '../services/admin/admin-insights.domain'
 import { cacheMiddleware, clearCache } from '../middleware/cache.middleware'
@@ -974,6 +975,9 @@ export async function authRoutes(fastify: FastifyInstance) {
             'profiles onboarding columns are missing: apply docs/onboarding-server-state-migration.sql',
           )
         }
+        if (profileUpdate.onboarding_completed_at) {
+          await new BillingService().startTrialOnOnboardingComplete(userId)
+        }
         const [profile, role] = await Promise.all([getProfile(userId), resolveSoleRole(userId)])
 
         // ۴. پاک کردن کش
@@ -1106,6 +1110,223 @@ export async function authRoutes(fastify: FastifyInstance) {
         return reply.send({ data: await workspace2faService.savePolicy(request.tenancy, body) })
       } catch (err) {
         return sendFailure(reply, fastify.log, err, 'Failed to save the two-step policy')
+      }
+    },
+  )
+
+  // ═══════════════════════════════════════════════════════
+  // GET /api/auth/sessions — Self-service active session summary (W022)
+  // ═══════════════════════════════════════════════════════
+  fastify.get(
+    '/api/auth/sessions',
+    {
+      preHandler: [authenticate],
+      schema: {
+        response: {
+          200: toJsonSchema(
+            z.object({
+              session: z.object({
+                userId: z.string().uuid(),
+                email: z.string().nullable(),
+                createdAt: z.string().nullable(),
+                lastSignInAt: z.string().nullable(),
+                currentIp: z.string().nullable(),
+                currentUserAgent: z.string().nullable(),
+                blockingWorkspaceCount: z.number().int().min(0),
+              }),
+            }),
+          ),
+        },
+      },
+    },
+    async (request: FastifyRequest, reply: FastifyReply) => {
+      try {
+        const userId = request.userId
+        const { data: authData, error: authError } = await supabase.auth.admin.getUserById(userId)
+        if (authError || !authData?.user) {
+          return reply.code(404).send({ error: 'ACCOUNT_NOT_FOUND', message: 'User not found' })
+        }
+
+        // Count owned workspaces that have other active members
+        // (self-service account deletion blocks when others depend on the ledger).
+        let blockingWorkspaceCount = 0
+        const { data: ownedWorkspaces, error: wsError } = await supabase
+          .from('workspaces')
+          .select('id')
+          .eq('owner_id', userId)
+
+        if (!wsError && Array.isArray(ownedWorkspaces)) {
+          for (const ws of ownedWorkspaces as Array<{ id: string }>) {
+            const { count, error: countError } = await supabase
+              .from('workspace_members')
+              .select('id', { count: 'exact', head: true })
+              .eq('workspace_id', ws.id)
+            if (!countError && (count ?? 0) > 1) {
+              blockingWorkspaceCount += 1
+            }
+          }
+        }
+
+        return reply.send({
+          session: {
+            userId,
+            email: authData.user.email ?? null,
+            createdAt: authData.user.created_at ?? null,
+            lastSignInAt: authData.user.last_sign_in_at ?? null,
+            currentIp: request.ip ?? null,
+            currentUserAgent:
+              typeof request.headers['user-agent'] === 'string'
+                ? request.headers['user-agent']
+                : null,
+            blockingWorkspaceCount,
+          },
+        })
+      } catch (err) {
+        return sendFailure(reply, fastify.log, err, 'Failed to list account session')
+      }
+    },
+  )
+
+  // ═══════════════════════════════════════════════════════
+  // POST /api/auth/sessions/revoke-all — Self-service global sign-out (W022)
+  // ═══════════════════════════════════════════════════════
+  fastify.post(
+    '/api/auth/sessions/revoke-all',
+    {
+      onRequest: async (_request: FastifyRequest, reply: FastifyReply) => {
+        clearRefreshCookie(reply)
+      },
+      preHandler: [authenticate],
+      schema: {
+        response: {
+          200: toJsonSchema(z.object({ success: z.boolean(), revokedAt: z.string() })),
+        },
+      },
+    },
+    async (request: FastifyRequest, reply: FastifyReply) => {
+      try {
+        const token = request.accessToken
+        const userId = request.userId
+
+        if (token) {
+          const { error } = await supabase.auth.admin.signOut(token, 'global')
+          if (error) {
+            fastify.log.error({ err: error }, 'global signOut failed to revoke all sessions')
+          }
+          await invalidateAuthToken(token)
+        }
+
+        if (userId) {
+          await clearCache(`user:${userId}`)
+          await clearCache(`auth-me:${userId}:*`)
+          void AdminSecurityService.logSecurityEvent({
+            eventType: 'SELF_SESSIONS_REVOKED',
+            ipAddress: request.ip,
+            userAgent:
+              typeof request.headers['user-agent'] === 'string'
+                ? request.headers['user-agent']
+                : null,
+            details: { userId },
+          }).catch(() => undefined)
+        }
+
+        return reply.send({ success: true, revokedAt: new Date().toISOString() })
+      } catch (err) {
+        return sendFailure(reply, fastify.log, err, 'Failed to revoke sessions')
+      }
+    },
+  )
+
+  // ═══════════════════════════════════════════════════════
+  // DELETE /api/auth/account — Safe self-service account deletion (W025)
+  // ═══════════════════════════════════════════════════════
+  fastify.delete(
+    '/api/auth/account',
+    {
+      preHandler: [authenticate],
+      schema: {
+        body: toJsonSchema(z.object({ confirmEmail: z.string().email() })),
+        response: {
+          200: toJsonSchema(z.object({ deleted: z.boolean(), deletedAt: z.string() })),
+        },
+      },
+    },
+    async (request: FastifyRequest, reply: FastifyReply) => {
+      try {
+        const body = z.object({ confirmEmail: z.string().email() }).parse(request.body)
+        const userId = request.userId
+        const { data: authData, error: authError } = await supabase.auth.admin.getUserById(userId)
+        if (authError || !authData?.user) {
+          return reply.code(404).send({ error: 'ACCOUNT_NOT_FOUND', message: 'Account not found' })
+        }
+
+        const expectedEmail = (authData.user.email ?? '').trim().toLowerCase()
+        const providedEmail = body.confirmEmail.trim().toLowerCase()
+        if (!expectedEmail || providedEmail !== expectedEmail) {
+          return reply.code(400).send({
+            error: 'CONFIRMATION_MISMATCH',
+            code: 'CONFIRMATION_MISMATCH',
+            message: 'Confirmation email does not match your account',
+          })
+        }
+
+        // Protect businesses with active team members from accidental orphaning.
+        const { data: ownedWorkspaces, error: wsError } = await supabase
+          .from('workspaces')
+          .select('id')
+          .eq('owner_id', userId)
+
+        if (wsError) {
+          return reply.code(500).send({ error: 'FAILED_TO_VERIFY_WORKSPACES' })
+        }
+
+        for (const ws of (ownedWorkspaces ?? []) as Array<{ id: string }>) {
+          const { count, error: countError } = await supabase
+            .from('workspace_members')
+            .select('id', { count: 'exact', head: true })
+            .eq('workspace_id', ws.id)
+          if (countError) {
+            return reply.code(500).send({ error: 'FAILED_TO_VERIFY_WORKSPACE_MEMBERS' })
+          }
+          if ((count ?? 0) > 1) {
+            return reply.code(409).send({
+              error: 'WORKSPACE_HAS_OTHER_MEMBERS',
+              code: 'WORKSPACE_HAS_OTHER_MEMBERS',
+              message: 'Transfer ownership or remove team members before deleting your account',
+            })
+          }
+        }
+
+        const token = request.accessToken
+        if (token) {
+          await supabase.auth.admin.signOut(token, 'global').catch(() => undefined)
+          await invalidateAuthToken(token)
+        }
+
+        const { error: deleteError } = await supabase.auth.admin.deleteUser(userId)
+        if (deleteError) {
+          return reply.code(500).send({
+            error: 'ACCOUNT_DELETE_FAILED',
+            message: 'Failed to delete account',
+          })
+        }
+
+        clearRefreshCookie(reply)
+        await clearCache(`user:${userId}`)
+        await clearCache(`auth-me:${userId}:*`)
+        void AdminSecurityService.logSecurityEvent({
+          eventType: 'SELF_ACCOUNT_DELETED',
+          ipAddress: request.ip,
+          userAgent:
+            typeof request.headers['user-agent'] === 'string'
+              ? request.headers['user-agent']
+              : null,
+          details: { userId },
+        }).catch(() => undefined)
+
+        return reply.send({ deleted: true, deletedAt: new Date().toISOString() })
+      } catch (err) {
+        return sendFailure(reply, fastify.log, err, 'Failed to delete account')
       }
     },
   )

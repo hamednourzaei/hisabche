@@ -41,22 +41,22 @@
 | `owner_forecast` | partial | `EXISTING_BUT_INCOMPLETE` | `forecast_insights` | partial | ۰ |
 | `livestock_register` | partial | `EXISTING_BUT_INCOMPLETE` | `agriculture_livestock` | partial | ۰ |
 | `crop_cycle` | partial | `EXISTING_BUT_INCOMPLETE` | `agriculture_livestock` | partial | ۰ |
-| `room_nights` | planned | `NEW_CAPABILITY_REQUIRED` | — | — | ۰ |
+| `room_nights` | available | `EXISTING_AND_VERIFIED` | `vertical_ops` | available | ۰ |
 | `currency_exchange` | partial | `EXISTING_BUT_INCOMPLETE` | `exchange` | partial | 1 |
 | `gold_trade` | partial | `EXISTING_BUT_INCOMPLETE` | `pricing_rates` | available | ۰ |
-| `pharmacy_prescription` | planned | `NEW_CAPABILITY_REQUIRED` | — | — | ۰ |
-| `pharmacy_dispensing` | planned | `NEW_CAPABILITY_REQUIRED` | — | — | ۰ |
-| `insurance_claims` | planned | `NEW_CAPABILITY_REQUIRED` | — | — | ۰ |
-| `optical_prescription` | planned | `NEW_CAPABILITY_REQUIRED` | — | — | ۰ |
-| `lens_order` | planned | `NEW_CAPABILITY_REQUIRED` | — | — | ۰ |
-| `laundry_item_tracking` | planned | `NEW_CAPABILITY_REQUIRED` | — | — | ۰ |
+| `pharmacy_prescription` | available | `EXISTING_AND_VERIFIED` | `vertical_ops` | available | 1 |
+| `pharmacy_dispensing` | available | `EXISTING_AND_VERIFIED` | `vertical_ops` | available | 1 |
+| `insurance_claims` | available | `EXISTING_AND_VERIFIED` | `vertical_ops` | available | 1 |
+| `optical_prescription` | available | `EXISTING_AND_VERIFIED` | `vertical_ops` | available | 1 |
+| `lens_order` | available | `EXISTING_AND_VERIFIED` | `vertical_ops` | available | 1 |
+| `laundry_item_tracking` | available | `EXISTING_AND_VERIFIED` | `vertical_ops` | available | 1 |
 | `production_batch` | partial | `EXISTING_BUT_INCOMPLETE` | `production_bom` | partial | ۰ |
 | `payroll_runs` | partial | `EXISTING_BUT_INCOMPLETE` | `workforce_payroll` | available | ۰ |
-| `fuel_tank_reconciliation` | planned | `NEW_CAPABILITY_REQUIRED` | — | — | ۰ |
-| `print_job` | planned | `NEW_CAPABILITY_REQUIRED` | — | — | ۰ |
-| `travel_booking` | planned | `NEW_CAPABILITY_REQUIRED` | — | — | ۰ |
-| `supplier_settlement` | planned | `NEW_CAPABILITY_REQUIRED` | — | — | ۰ |
-| `clinical_record` | planned | `NEW_CAPABILITY_REQUIRED` | — | — | ۰ |
-| `health_data_access` | planned | `NEW_CAPABILITY_REQUIRED` | — | — | ۰ |
+| `fuel_tank_reconciliation` | available | `EXISTING_AND_VERIFIED` | `vertical_ops` | available | 1 |
+| `print_job` | available | `EXISTING_AND_VERIFIED` | `vertical_ops` | available | 1 |
+| `travel_booking` | available | `EXISTING_AND_VERIFIED` | `vertical_ops` | available | 1 |
+| `supplier_settlement` | available | `EXISTING_AND_VERIFIED` | `vertical_ops` | available | 1 |
+| `clinical_record` | available | `EXISTING_AND_VERIFIED` | `vertical_ops` | available | 1 |
+| `health_data_access` | available | `EXISTING_AND_VERIFIED` | `vertical_ops` | available | 1 |
 
 `EXISTING_AND_VERIFIED` فقط وقتی است که رجیستری یک فایل تست نام برده و آن فایل واقعاً هست.

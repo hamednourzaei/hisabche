@@ -45,14 +45,14 @@
 | قابلیت | وضعیت | موتور · آفلاین | شاهد یا محدودیت |
 | --- | --- | --- | --- |
 | `multi_unit` | `EXISTING_AND_VERIFIED` | `sales_invoice` · available | `packages/ui/src/__tests__/product-unit-set.test.ts` |
-
-**خواسته‌شده و ساخته‌نشده** (`NEW_CAPABILITY_REQUIRED`): `travel_booking`، `supplier_settlement`
+| `travel_booking` | `EXISTING_AND_VERIFIED` | `vertical_ops` · available | `backend/src/__tests__/vertical-ops-routes.test.ts` |
+| `supplier_settlement` | `EXISTING_AND_VERIFIED` | `vertical_ops` · available | `backend/src/__tests__/vertical-ops-routes.test.ts` |
 
 ## تفاوت با خانواده‌ی «اقامت و گردشگری»
 
 ### هویت و مدل کسب‌وکار
 
-پروفایل اختصاصی دارد (1 قابلیت روشن).
+پروفایل اختصاصی دارد (3 قابلیت روشن).
 
 ### گردش کار روزانه
 
@@ -80,4 +80,4 @@
 
 ### شکاف‌ها و نیازمندی‌ها
 
-ساخته‌نشده: `travel_booking`، `supplier_settlement`. سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)
+شکاف اختصاصی ثبت نشده؛ شکاف‌های خانواده در سند خانواده آمده است. سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)

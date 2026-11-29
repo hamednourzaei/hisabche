@@ -28,6 +28,7 @@ import { SelectField } from '../select-field'
 import { Switch } from '../switch'
 import { typedNumber } from '../../../lib/typed-number'
 import {
+  ConfirmDialog,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -103,6 +104,7 @@ export function AddWarehouseDialog({
   const [location, setLocation] = useState('')
   const [branchId, setBranchId] = useState(NO_BRANCH)
   const [error, setError] = useState<string | null>(null)
+  const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false)
 
   // «مدیریت قفسه‌ها» (owner, 17 Oct 2026): off by default and the warehouse works
   // fully without it. On, a few shelf codes are written right here; more can be
@@ -465,24 +467,7 @@ export function AddWarehouseDialog({
             <button
               type="button"
               disabled={isPending}
-              onClick={() => {
-                if (!window.confirm(t('warehouse.deleteWarehouseConfirm', 'این انبار حذف شود؟'))) {
-                  return
-                }
-                setError(null)
-                onDelete(initial.id as string).then(onClose, (cause: unknown) => {
-                  const status = (cause as { response?: { status?: number } } | null)?.response
-                    ?.status
-                  setError(
-                    status === 409
-                      ? t(
-                          'warehouse.deleteWarehouseHasStock',
-                          'این انبار هنوز موجودی دارد. اول موجودی را منتقل کنید.',
-                        )
-                      : errorText(t, cause),
-                  )
-                })
-              }}
+              onClick={() => setDeleteConfirmOpen(true)}
               className={quiet}
             >
               {t('warehouse.deleteWarehouse', 'حذف انبار')}
@@ -503,6 +488,33 @@ export function AddWarehouseDialog({
           </button>
         </DialogFooter>
       </DialogContent>
+      {initial?.id && onDelete ? (
+        <ConfirmDialog
+          open={deleteConfirmOpen}
+          onOpenChange={setDeleteConfirmOpen}
+          title={t('warehouse.deleteWarehouse', 'حذف انبار')}
+          description={t('warehouse.deleteWarehouseConfirm', 'این انبار حذف شود؟')}
+          confirmLabel={t('warehouse.deleteWarehouse', 'حذف انبار')}
+          cancelLabel={t('common.cancel', 'انصراف')}
+          isPending={isPending}
+          onConfirm={() => {
+            if (!initial?.id) return
+            setError(null)
+            setDeleteConfirmOpen(false)
+            onDelete(initial.id).then(onClose, (cause: unknown) => {
+              const status = (cause as { response?: { status?: number } } | null)?.response?.status
+              setError(
+                status === 409
+                  ? t(
+                      'warehouse.deleteWarehouseHasStock',
+                      'این انبار هنوز موجودی دارد. اول موجودی را منتقل کنید.',
+                    )
+                  : errorText(t, cause),
+              )
+            })
+          }}
+        />
+      ) : null}
     </Dialog>
   )
 }

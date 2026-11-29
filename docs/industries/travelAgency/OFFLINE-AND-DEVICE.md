@@ -9,6 +9,7 @@
 | موتور | قابلیت‌ها | آفلاین |
 | --- | --- | --- |
 | `sales_invoice` | `multi_unit` | روی دستگاه هم اجرا می‌شود · `available` |
+| `vertical_ops` | `travel_booking`، `supplier_settlement` | روی دستگاه هم اجرا می‌شود · `available` |
 
 ## مکان اجرای سه عمل قرارداد
 

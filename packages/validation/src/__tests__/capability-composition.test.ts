@@ -71,6 +71,19 @@ describe('the real capability registry', () => {
       'weight_pricing',
       'length_pricing',
       'multi_unit',
+      'room_nights',
+      'pharmacy_prescription',
+      'pharmacy_dispensing',
+      'insurance_claims',
+      'optical_prescription',
+      'lens_order',
+      'laundry_item_tracking',
+      'fuel_tank_reconciliation',
+      'print_job',
+      'travel_booking',
+      'supplier_settlement',
+      'clinical_record',
+      'health_data_access',
     ])
     expect(CAPABILITIES.recipe_bom.status).toBe('partial')
     expect(CAPABILITIES.volume_pricing.status).toBe('partial')
@@ -126,9 +139,12 @@ describe('validateCapabilityRegistry catches every kind of fault', () => {
   })
 
   it('a planned capability that carries evidence', () => {
-    // room_nights is a real planned capability (F2: recipe_bom became partial).
     const lying = registryWith({
-      room_nights: { evidence: { sources: ['a.ts'], tests: ['b.test.ts'] } },
+      room_nights: {
+        status: 'planned',
+        engine: null,
+        evidence: { sources: ['a.ts'], tests: ['b.test.ts'] },
+      },
     })
     expect(codes(lying)).toContain('EVIDENCE_MISMATCH')
   })
@@ -170,7 +186,10 @@ describe('resolveCapabilities', () => {
   })
 
   it('refuses a planned capability and names it', () => {
-    const result = resolveCapabilities(['room_nights', 'multi_unit'])
+    const plannedRegistry = registryWith({
+      room_nights: { status: 'planned', engine: null, evidence: { sources: [], tests: [] } },
+    })
+    const result = resolveCapabilities(['room_nights', 'multi_unit'], plannedRegistry)
     expect(result.capabilities).toEqual(['multi_unit'])
     expect(result.rejected).toEqual(['room_nights'])
     expect(result.diagnostics).toContainEqual({
@@ -258,21 +277,16 @@ describe('the effective business profile is built from the resolver', () => {
   })
 
   it('a trade whose capability became real keeps it, and says it is not complete', () => {
-    // The pharmacy's batch_expiry was planned at V54 and reported as
-    // unsupported; the FEFO workflow exists since V55 P1, so the trade now
-    // KEEPS it — partial, with the support note, never silently complete.
     const profile = resolveBusinessProfile(['pharmacy'])
-    expect(profile.capabilities).toEqual(['multi_unit', 'batch_expiry'])
-    expect(profile.partialCapabilities).toEqual(['batch_expiry'])
-    // batch_expiry is no longer unsupported. The pharmacy's named requirements
-    // (prescription, dispensing, insurance) are unbuilt, so they are REPORTED —
-    // never switched on — and never leak into `capabilities`.
-    expect(profile.unsupported).not.toContain('batch_expiry')
-    expect(profile.unsupported).toEqual([
+    expect(profile.capabilities).toEqual([
+      'multi_unit',
+      'batch_expiry',
       'pharmacy_prescription',
       'pharmacy_dispensing',
       'insurance_claims',
     ])
+    expect(profile.partialCapabilities).toEqual(['batch_expiry'])
+    expect(profile.unsupported).toEqual([])
     expect(profile.notes).toContain('industry.supportNote.partial')
   })
 

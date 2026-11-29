@@ -127,6 +127,7 @@ interface FunctionShape {
   required: number
   returnsSet: boolean
   returnType: string
+  volatile: boolean
 }
 
 function errorOf(error: unknown): NonNullable<FakeResult['error']> {
@@ -145,32 +146,50 @@ const lastSeen = new WeakMap<FakeDatabase, Map<string, string>>()
  * serialise them (to_jsonb: ISO timestamps, numbers as numbers). After this the services
  * read exactly what the real triggers and functions wrote.
  *
- * Incremental: a TABLE is re-read only when its row count or its highest `xmin` changed
- * (any insert or update moves one of them; a delete moves the count). Views have no xmin
- * and are always re-read. Many owners in one database made a full copy after every write
- * the slowest part of the run.
+ * Incremental: a 0-byte heap table (`pg_relation_size(oid) = 0`) cannot hold rows, so we
+ * probe sizes in one pg_class pass (~9 ms) and only scan `count/xmin` on tables that have
+ * allocated pages (or previously held rows). Views re-read only on init or base-table change.
  */
 export async function syncInto(runner: PgRunner, db: FakeDatabase): Promise<void> {
   const relations = await runner.query(
-    `SELECT c.relname AS name, c.relkind AS kind FROM pg_class c
+    `SELECT c.relname AS name,
+            c.relkind AS kind,
+            (c.relkind <> 'v' AND pg_relation_size(c.oid) > 0) AS has_pages
+       FROM pg_class c
        JOIN pg_namespace n ON n.oid = c.relnamespace
       WHERE n.nspname = 'public' AND c.relkind IN ('r', 'v', 'p')`,
   )
   if (relations.length === 0) return
   const seen = lastSeen.get(db) ?? new Map<string, string>()
+  const isInitialSync = !lastSeen.has(db)
   lastSeen.set(db, seen)
-  const states = await runner.query(
-    relations
-      .map((row) => {
-        const name = String(row.name)
-        const marker =
-          row.kind === 'v'
-            ? `'view'`
-            : `(SELECT COALESCE(max(xmin::text::bigint), 0)::text FROM public.${quote(name)})`
-        return `SELECT ${literal(name)} AS name, (SELECT count(*) FROM public.${quote(name)})::text AS n, ${marker} AS x`
-      })
-      .join(' UNION ALL '),
-  )
+
+  const toScan = relations.filter((row) => {
+    if (row.kind === 'v') return false
+    const name = String(row.name)
+    return row.has_pages === true || db.tables.has(name)
+  })
+  const states =
+    toScan.length === 0
+      ? []
+      : await runner.query(
+          toScan
+            .map((row) => {
+              const name = String(row.name)
+              return `SELECT ${literal(name)} AS name, (SELECT count(*) FROM public.${quote(name)})::text AS n, (SELECT COALESCE(max(xmin::text::bigint), 0)::text FROM public.${quote(name)}) AS x`
+            })
+            .join(' UNION ALL '),
+        )
+
+  let baseTableChanged = isInitialSync
+  for (const row of states) {
+    const name = String(row.name)
+    const state = `${String(row.n)}:${String(row.x)}`
+    if (seen.get(name) !== state) {
+      baseTableChanged = true
+      break
+    }
+  }
   for (const row of states) {
     const name = String(row.name)
     const state = `${String(row.n)}:${String(row.x)}`
@@ -179,13 +198,24 @@ export async function syncInto(runner: PgRunner, db: FakeDatabase): Promise<void
       seen.set(name, state)
       continue
     }
-    if (row.x !== 'view' && seen.get(name) === state && db.tables.has(name)) continue
+    if (seen.get(name) === state && db.tables.has(name)) continue
     const rows = await runner.query(`SELECT to_jsonb(t) AS v FROM public.${quote(name)} AS t`)
     db.tables.set(
       name,
       rows.map((r) => r.v as Row),
     )
     seen.set(name, state)
+  }
+  if (baseTableChanged) {
+    for (const rel of relations) {
+      if (rel.kind !== 'v') continue
+      const name = String(rel.name)
+      const rows = await runner.query(`SELECT to_jsonb(t) AS v FROM public.${quote(name)} AS t`)
+      db.tables.set(
+        name,
+        rows.map((r) => r.v as Row),
+      )
+    }
   }
 }
 
@@ -298,9 +328,14 @@ export function createPgMirror(
     }
   }
 
+  const shapesCache = new Map<string, FunctionShape[]>()
+
   async function shapesOf(name: string): Promise<FunctionShape[]> {
+    const cached = shapesCache.get(name)
+    if (cached) return cached
     const rows = await runner.query(
       `SELECT p.proretset AS returns_set,
+              p.provolatile AS volatile,
               format_type(p.prorettype, NULL) AS return_type,
               p.pronargs AS nargs, p.pronargdefaults AS ndefaults,
               COALESCE(p.proargnames, ARRAY[]::text[]) AS names,
@@ -311,7 +346,7 @@ export function createPgMirror(
         WHERE n.nspname = 'public' AND p.proname = $1`,
       [name],
     )
-    return rows.map((row) => {
+    const parsed = rows.map((row) => {
       const names = (row.names as string[] | null) ?? []
       const modes = (row.modes as string[] | null) ?? []
       const inNames =
@@ -324,11 +359,17 @@ export function createPgMirror(
         required: Number(row.nargs) - Number(row.ndefaults),
         returnsSet: row.returns_set === true,
         returnType: String(row.return_type),
+        volatile: String(row.volatile ?? 'v') === 'v',
       }
     })
+    if (parsed.length > 0) shapesCache.set(name, parsed)
+    return parsed
   }
 
-  async function rpc(name: string, args: Row): Promise<FakeResult> {
+  async function runRpc(
+    name: string,
+    args: Row,
+  ): Promise<{ result: FakeResult; volatile: boolean }> {
     try {
       const supplied = Object.keys(args).filter((key) => args[key] !== undefined)
       const shape = (await shapesOf(name))
@@ -340,11 +381,14 @@ export function createPgMirror(
         .sort((a, b) => a.inNames.length - b.inNames.length)[0]
       if (!shape) {
         return {
-          data: null,
-          error: {
-            code: 'PGRST202',
-            message: `function public.${name} not found for (${supplied.join(', ')})`,
+          result: {
+            data: null,
+            error: {
+              code: 'PGRST202',
+              message: `function public.${name} not found for (${supplied.join(', ')})`,
+            },
           },
+          volatile: false,
         }
       }
 
@@ -368,16 +412,16 @@ export function createPgMirror(
 
       if (shape.returnsSet) {
         const rows = await runner.query(`SELECT to_jsonb(r) AS v FROM ${call} AS r`, params)
-        return { data: rows.map((row) => row.v), error: null }
+        return { result: { data: rows.map((row) => row.v), error: null }, volatile: shape.volatile }
       }
       if (shape.returnType === 'void') {
         await runner.query(`SELECT ${call}`, params)
-        return { data: null, error: null }
+        return { result: { data: null, error: null }, volatile: shape.volatile }
       }
       const rows = await runner.query(`SELECT to_jsonb(${call}) AS v`, params)
-      return { data: rows[0]?.v ?? null, error: null }
+      return { result: { data: rows[0]?.v ?? null, error: null }, volatile: shape.volatile }
     } catch (error) {
-      return { data: null, error: errorOf(error) }
+      return { result: { data: null, error: errorOf(error) }, volatile: false }
     }
   }
 
@@ -388,8 +432,8 @@ export function createPgMirror(
       return error
     },
     rpc: async (name, args) => {
-      const result = await rpc(name, args)
-      if (!result.error && afterChange) await afterChange()
+      const { result, volatile } = await runRpc(name, args)
+      if (!result.error && volatile && afterChange) await afterChange()
       return result
     },
   }

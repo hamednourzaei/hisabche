@@ -32,6 +32,7 @@ import { useDateFormat } from '../../../hooks/use-date-format'
 import { useIntlLocale } from '../../../hooks/use-intl-locale'
 import { useActionAvailability } from '../../../lib/capability'
 import { CloudRequiredNotice } from '../cloud-required-notice'
+import { ConfirmDialog } from '../dialog'
 import { useAdjustOnChange } from '../../../hooks/use-adjust-on-change'
 
 const MAX_BYTES = 5 * 1024 * 1024
@@ -63,6 +64,7 @@ export function CustomerProfilePanel({
   className,
 }: CustomerProfilePanelProps) {
   const t = useTranslations('customerProfile')
+  const tCommon = useTranslations('common')
   const locale = useIntlLocale()
   const { date } = useDateFormat()
   const profile = useCustomerProfile(customerId)
@@ -76,6 +78,7 @@ export function CustomerProfilePanel({
   const [terms, setTerms] = useState('')
   const [search, setSearch] = useState('')
   const [message, setMessage] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null)
+  const [docToRemove, setDocToRemove] = useState<string | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
   const suppliers = useSupplierSearch(search)
 
@@ -465,10 +468,7 @@ export function CustomerProfilePanel({
                     <span>{date(doc.createdAt)}</span>
                     <button
                       type="button"
-                      onClick={() => {
-                        if (window.confirm(t('confirmRemove')))
-                          remove.mutate(doc.id, { onError: fail })
-                      }}
+                      onClick={() => setDocToRemove(doc.id)}
                       aria-label={t('remove')}
                       className="rounded-full p-1.5 text-[hsl(var(--color-destructive))] hover:bg-[hsl(var(--surface-muted))]"
                     >
@@ -481,6 +481,28 @@ export function CustomerProfilePanel({
           )}
         </div>
       )}
+      <ConfirmDialog
+        open={docToRemove !== null}
+        onOpenChange={(next) => {
+          if (!next) setDocToRemove(null)
+        }}
+        title={t('remove')}
+        description={t('confirmRemove')}
+        confirmLabel={t('remove')}
+        cancelLabel={tCommon('cancel')}
+        isPending={remove.isPending}
+        onConfirm={() => {
+          if (!docToRemove) return
+          const targetId = docToRemove
+          remove.mutate(targetId, {
+            onSuccess: () => setDocToRemove(null),
+            onError: (err) => {
+              setDocToRemove(null)
+              fail(err)
+            },
+          })
+        }}
+      />
     </section>
   )
 }

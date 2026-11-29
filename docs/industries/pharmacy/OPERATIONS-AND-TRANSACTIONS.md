@@ -17,6 +17,7 @@
 | --- | --- | --- |
 | `sales_invoice` | `multi_unit` | روی دستگاه هم اجرا می‌شود · `available` |
 | `inventory_catalog` | `batch_expiry` | روی دستگاه هم اجرا می‌شود · `partial` |
+| `vertical_ops` | `pharmacy_prescription`، `pharmacy_dispensing`، `insurance_claims` | روی دستگاه هم اجرا می‌شود · `available` |
 
 ## DNA عملیاتی
 

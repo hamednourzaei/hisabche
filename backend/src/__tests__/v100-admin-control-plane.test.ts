@@ -321,7 +321,7 @@ describe('V100 Admin Control Plane across 8 Hubs', () => {
     expect(capRes.statusCode).toBe(200)
     const capBody = capRes.json() as { industryCount: number; engineCount: number }
     expect(capBody.industryCount).toBe(67)
-    expect(capBody.engineCount).toBe(21)
+    expect(capBody.engineCount).toBe(22)
 
     const metricsRes = await app.inject({
       method: 'GET',

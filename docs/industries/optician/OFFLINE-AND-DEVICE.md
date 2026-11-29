@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | `sales_invoice` | `multi_unit` | روی دستگاه هم اجرا می‌شود · `available` |
 | `inventory_catalog` | `batch_expiry`، `serialized_items` | روی دستگاه هم اجرا می‌شود · `partial` |
+| `vertical_ops` | `optical_prescription`، `lens_order` | روی دستگاه هم اجرا می‌شود · `available` |
 
 ## مکان اجرای سه عمل قرارداد
 

@@ -1,4 +1,5 @@
 export { SettingsPage } from './settings-page'
+export { AccountSecuritySection } from './account-security-section'
 
 // Exported separately so the app-shell (Windows / Android) settings page mounts
 // the real sections instead of growing second copies. Both depend only on

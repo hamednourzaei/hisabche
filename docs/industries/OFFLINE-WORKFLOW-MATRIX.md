@@ -2,7 +2,7 @@
 
 <!-- GENERATED from code by packages/ui/src/__tests__/industry-docs — do not edit by hand. Update: `node scripts/industry/generate-industry-docs.mjs` -->
 
-750 endpoint: 230 آفلاین در دسترس · 500 فقط آنلاین · 20 در نسخه‌ی آفلاین نیست.
+756 endpoint: 233 آفلاین در دسترس · 500 فقط آنلاین · 23 در نسخه‌ی آفلاین نیست.
 
 | قابلیت | در دسترس | فقط آنلاین | نیست |
 | --- | ---: | ---: | ---: |
@@ -30,7 +30,7 @@
 | `approvals.workflows` | 0 | 17 | 0 |
 | `asset.fixed` | 0 | 5 | 0 |
 | `audit.trail` | 0 | 5 | 0 |
-| `auth.cloud_session` | 0 | 0 | 10 |
+| `auth.cloud_session` | 0 | 0 | 13 |
 | `automation.rules` | 0 | 7 | 0 |
 | `bank.import` | 0 | 8 | 0 |
 | `billing.portal` | 0 | 18 | 0 |
@@ -94,7 +94,7 @@
 | `inventory.transfer_requests` | 0 | 4 | 0 |
 | `inventory.variant_stock` | 0 | 3 | 0 |
 | `inventory.waste` | 0 | 1 | 0 |
-| `invoice.create` | 4 | 0 | 0 |
+| `invoice.create` | 7 | 0 | 0 |
 | `invoice.delete` | 1 | 0 | 0 |
 | `invoice.detail` | 1 | 0 | 0 |
 | `invoice.edit` | 0 | 1 | 0 |

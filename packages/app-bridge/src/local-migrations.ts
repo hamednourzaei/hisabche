@@ -39,6 +39,7 @@ import {
   EXTENDED_LOCAL_OPS_STATEMENTS,
   PAYMENT_GATEWAY_EVENTS_STATEMENTS,
   INVOICE_DRAFTS_STATEMENTS,
+  VERTICAL_OPS_STATEMENTS,
   SERVICE_CANCELLATION_REASON_ALTERS,
   SERVICE_DELIVERY_AUDIT_ALTERS,
   SERVICE_DELIVERY_STATEMENTS,
@@ -1010,6 +1011,14 @@ const V42_INVOICE_DRAFTS: LocalMigration = {
   statements: [...INVOICE_DRAFTS_STATEMENTS],
 }
 
+/**
+ * v43 — single-core vertical operations table for the 13 industry workflows.
+ */
+const V43_VERTICAL_OPS: LocalMigration = {
+  to: 43,
+  statements: [...VERTICAL_OPS_STATEMENTS],
+}
+
 export const LOCAL_MIGRATIONS: readonly LocalMigration[] = [
   ADD_VERSION,
   V3_OFFLINE_SCHEMA,
@@ -1052,6 +1061,7 @@ export const LOCAL_MIGRATIONS: readonly LocalMigration[] = [
   V40_EXTENDED_LOCAL_OPS,
   V41_PAYMENT_GATEWAY_EVENTS,
   V42_INVOICE_DRAFTS,
+  V43_VERTICAL_OPS,
 ]
 
 /**

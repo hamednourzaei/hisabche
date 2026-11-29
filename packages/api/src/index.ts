@@ -83,7 +83,16 @@ export {
 export { createWebStorage } from './storage/web'
 
 // ─── Auth Hooks ───────────────────────────────────────────
-export { useLogin, useSignUp, useLogout, useCurrentUser } from './hooks/auth'
+export {
+  useLogin,
+  useSignUp,
+  useLogout,
+  useCurrentUser,
+  useAuthSessions,
+  useRevokeAllSessions,
+  useDeleteAccount,
+  type AuthSessionSummary,
+} from './hooks/auth'
 
 // ─── Invoices ─────────────────────────────────────────────
 export {
@@ -1552,6 +1561,7 @@ export * from './hooks/guide-progress'
 export * from './hooks/dashboard-kpis'
 export * from './hooks/user-state'
 export * from './hooks/business-packs'
+export * from './hooks/vertical-ops'
 
 export * from './hooks/two-factor'
 

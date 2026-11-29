@@ -9,6 +9,7 @@
 | موتور | قابلیت‌ها | آفلاین |
 | --- | --- | --- |
 | `sales_invoice` | `measurement`، `multi_unit` | روی دستگاه هم اجرا می‌شود · `available` |
+| `vertical_ops` | `print_job` | روی دستگاه هم اجرا می‌شود · `available` |
 
 ## مکان اجرای سه عمل قرارداد
 

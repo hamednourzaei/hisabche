@@ -2,11 +2,21 @@
 // Auth Hooks — TanStack Query
 // ============================================
 
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import apiClient from '../lib/client'
 import { useAuthReady } from './useAuthReady'
 import { removeStorage, writeStorage, STORAGE_KEYS } from '../storage'
 import type { LoginInput, SignUpInput } from '@hisabche/validation'
+
+export interface AuthSessionSummary {
+  userId: string
+  email: string | null
+  createdAt: string | null
+  lastSignInAt: string | null
+  currentIp: string | null
+  currentUserAgent: string | null
+  blockingWorkspaceCount: number
+}
 
 interface AuthResponse {
   data: {
@@ -65,5 +75,54 @@ export function useCurrentUser() {
     enabled: authReady,
     staleTime: 1000 * 60 * 10,
     retry: false,
+  })
+}
+
+export function useAuthSessions() {
+  const authReady = useAuthReady()
+
+  return useQuery({
+    queryKey: ['auth', 'sessions'],
+    queryFn: async (): Promise<AuthSessionSummary> => {
+      const response = await apiClient.get<{ session: AuthSessionSummary }>('/auth/sessions')
+      return response.data.session
+    },
+    enabled: authReady,
+    staleTime: 0,
+    retry: false,
+  })
+}
+
+export function useRevokeAllSessions() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async () => {
+      const response = await apiClient.post<{ success: boolean; revokedAt: string }>(
+        '/auth/sessions/revoke-all',
+        {},
+      )
+      removeStorage(STORAGE_KEYS.token)
+      return response.data
+    },
+    onSuccess: () => {
+      queryClient.clear()
+    },
+  })
+}
+
+export function useDeleteAccount() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (input: { confirmEmail: string }) => {
+      const response = await apiClient.delete<{ deleted: boolean; deletedAt: string }>(
+        '/auth/account',
+        { data: input },
+      )
+      removeStorage(STORAGE_KEYS.token)
+      return response.data
+    },
+    onSuccess: () => {
+      queryClient.clear()
+    },
   })
 }

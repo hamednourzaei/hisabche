@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "totalMigrations": 325,
-  "withVerifyScript": 196,
+  "totalMigrations": 326,
+  "withVerifyScript": 197,
   "withoutVerifyScript": 129,
-  "withPgTest": 211,
+  "withPgTest": 212,
   "withoutPgTest": 114,
   "migrations": [
     {
@@ -6406,6 +6406,28 @@
       "minBackendVersion": "0.0.1",
       "minClientVersion": "0.0.1",
       "destructiveClassification": "ADDITIVE_OR_IDEMPOTENT"
+    },
+    {
+      "id": "specialized-vertical-ops-01",
+      "filename": "docs/specialized-vertical-ops-01-migration.sql",
+      "dependencies": ["base-schema-migration.sql"],
+      "tablesChanged": ["vertical_operation_records"],
+      "columnsAdded": [],
+      "functionsChanged": ["record_vertical_operation"],
+      "triggersChanged": [],
+      "rlsChanges": ["vertical_ops_select_member"],
+      "constraintsAndIndexes": [
+        "idx_vertical_ops_idemp",
+        "idx_vertical_ops_related",
+        "idx_vertical_ops_ws_cap"
+      ],
+      "backfillBehavior": "CONTAINS_DML_BACKFILL",
+      "verificationScript": "docs/VERIFY-specialized-vertical-ops-01.sql",
+      "pgTest": "backend/src/__tests__/specialized-vertical-ops-01.pg.test.ts",
+      "rollbackPolicy": "EXPLICIT_ROLLBACK_BLOCK",
+      "minBackendVersion": "0.0.1",
+      "minClientVersion": "0.0.1",
+      "destructiveClassification": "DESTRUCTIVE_DROP_TABLE"
     },
     {
       "id": "stock-reservations-01",

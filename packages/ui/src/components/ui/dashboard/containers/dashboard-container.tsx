@@ -32,6 +32,7 @@ import { openAdvancesText as advancesTextOf } from '../../../../lib/dashboard/op
 import { useDisplayBasis } from '../../../../hooks/dashboard/use-display-basis'
 import { DisplayBasisPicker } from '../display-basis-picker'
 import { ExchangeRateDialog, useLatestCustomUnits } from '../exchange-rate-dialog'
+import { ConfirmDialog } from '../../dialog'
 import { AiAssistantLauncher } from '../../ai/ai-assistant-launcher'
 import { localizePath } from '@hisabche/ui-contract'
 import { useLocalePush, useRouteLang } from '../../../../hooks/use-locale-push'
@@ -187,17 +188,20 @@ export function DashboardContainer() {
   // the online-only actions (the same rule the customer delete follows).
   const canRemoveUnit = !useActionAvailability('settings.custom_units').requiresOnline
   const [unitError, setUnitError] = useState<string | null>(null)
+  const [unitToRemove, setUnitToRemove] = useState<string | null>(null)
   const handleRemoveUnit = (name: string) => {
-    if (
-      !window.confirm(
-        t('display.removeUnitConfirm', 'این واحد حذف شود؟ فاکتورها و دفترها تغییر نمی‌کنند.'),
-      )
-    )
-      return
+    setUnitToRemove(name)
+  }
+  const confirmRemoveUnit = () => {
+    if (!unitToRemove) return
+    const target = unitToRemove
     setUnitError(null)
-    removeUnit.mutate(name, {
-      onError: (cause) =>
-        setUnitError(apiErrorMessage(cause, t('display.removeUnitFailed', 'حذف واحد انجام نشد'))),
+    removeUnit.mutate(target, {
+      onSuccess: () => setUnitToRemove(null),
+      onError: (cause) => {
+        setUnitToRemove(null)
+        setUnitError(apiErrorMessage(cause, t('display.removeUnitFailed', 'حذف واحد انجام نشد')))
+      },
     })
   }
   const [rateOpen, setRateOpen] = useState<'new' | 'edit' | null>(null)
@@ -535,6 +539,22 @@ export function DashboardContainer() {
         hiddenFigureGroups={kpis?.hidden ?? []}
         blockedModules={access?.blockedModules ?? []}
         onNavigate={(href) => push(href)}
+      />
+
+      <ConfirmDialog
+        open={unitToRemove !== null}
+        onOpenChange={(next) => {
+          if (!next) setUnitToRemove(null)
+        }}
+        title={t('common.delete', 'حذف')}
+        description={t(
+          'display.removeUnitConfirm',
+          'این واحد حذف شود؟ فاکتورها و دفترها تغییر نمی‌کنند.',
+        )}
+        confirmLabel={t('common.delete', 'حذف')}
+        cancelLabel={t('common.cancel', 'انصراف')}
+        isPending={removeUnit.isPending}
+        onConfirm={confirmRemoveUnit}
       />
     </div>
   )

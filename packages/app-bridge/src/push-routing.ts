@@ -56,6 +56,7 @@ export const FINANCIAL_ENTITIES: readonly LocalTable[] = [
   'local_livestock_groups',
   'local_manufacturing_defs',
   'local_approval_queue',
+  'local_vertical_ops',
 ]
 
 /**

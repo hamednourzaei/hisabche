@@ -60,7 +60,7 @@ const FAQ_CATEGORIES: FaqCategory[] = [
         answerKey: 'faq.start2A',
         fallbackQuestion: 'چطور حسابچه را شروع کنم؟',
         fallbackAnswer:
-          'کافی است روی دکمه «شروع رایگان» کلیک کنید و شماره موبایل خود را وارد کنید. هیچ کارت بانکی لازم ندارید. بعد از تأیید شماره، حسابچه بلافاصله آماده است.',
+          'کافی است روی دکمه «شروع رایگان» کلیک کنید و با ایمیل خود ثبت‌نام کنید. هیچ کارت بانکی لازم ندارید.',
         relatedLink: '#hero',
         relatedLabelKey: 'landing.faq.related.signup',
         relatedFallback: 'شروع رایگان',
@@ -246,7 +246,7 @@ const FAQ_CATEGORIES: FaqCategory[] = [
         answerKey: 'faq.dev2A',
         fallbackQuestion: 'آیا نسخه ویندوز هم دارد؟',
         fallbackAnswer:
-          'حسابچه تحت وب روی هر مرورگری قابل استفاده است (ویندوز، مک، لینوکس). همچنین اپلیکیشن اندروید اختصاصی دارد.',
+          'حسابچه در مرورگر وب روی هر دستگاهی قابل استفاده است و اپ آفلاین اختصاصی برای ویندوز و اندروید دارد.',
       },
       {
         id: 'dev3',
@@ -274,7 +274,7 @@ const FAQ_CATEGORIES: FaqCategory[] = [
         // was also fed verbatim into the FAQPage structured data, so the schema
         // contradicted the visible pricing table on the same page.
         fallbackAnswer:
-          'پلن رایگان برای شروع کاملاً رایگان است. پلن حرفه‌ای ۴۹۹ افغانی در ماه است و برای کسب‌وکارهایی مناسب است که فروش روزانه دارند. پلن تجاری برای چند شعبه به‌صورت اختصاصی قیمت‌گذاری می‌شود — با تیم فروش تماس بگیرید.',
+          'پس از تکمیل آنبوردینگ، دوره‌ی آزمایشی ۷روزه حرفه‌ای بدون کارت بانکی فعال می‌شود و سپس پلن رایگان دائمی (تا ۵۰ فاکتور و ۱ کاربر) در دسترس است. تعرفه‌ی سایر پلن‌ها مستقیم در بخش تعرفه‌ها نمایش داده می‌شود.',
         relatedLink: '#pricing',
         relatedLabelKey: 'landing.faq.related.pricing',
         relatedFallback: 'مشاهده تعرفه‌ها',
@@ -283,9 +283,9 @@ const FAQ_CATEGORIES: FaqCategory[] = [
         id: 'pay2',
         questionKey: 'faq.pay2Q',
         answerKey: 'faq.pay2A',
-        fallbackQuestion: 'آیا دوره آزمایشی دارد؟',
+        fallbackQuestion: 'اگر اشتراکم را لغو کنم، اطلاعاتم پاک می‌شود؟',
         fallbackAnswer:
-          'بله، شما می‌توانید ۳۰ روز از نسخه حرفه‌ای به‌صورت رایگان استفاده کنید. بدون نیاز به کارت بانکی.',
+          'خیر. با لغو اشتراک داده‌های شما بلافاصله حذف نمی‌شود و برای مدتی در وضعیت فقط‌خواندنی و امکان دریافت خروجی باقی می‌ماند. برای حذف دائمی می‌توانید از بخش تنظیمات حساب یا ایمیل support@hisabche.com اقدام کنید.',
       },
     ],
   },

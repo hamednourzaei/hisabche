@@ -1088,3 +1088,33 @@ export const INVOICE_DRAFTS_STATEMENTS: readonly string[] = [
   `CREATE INDEX IF NOT EXISTS idx_local_invoice_drafts_ws_user
     ON local_invoice_drafts(workspace_id, user_id, updated_at DESC)`,
 ]
+
+// ─── 11. Single-Core Vertical Operation Records (v43, 13 capabilities) ──
+export const VERTICAL_OPS_STATEMENTS: readonly string[] = [
+  `CREATE TABLE IF NOT EXISTS local_vertical_ops (
+    id TEXT PRIMARY KEY,
+    workspace_id TEXT NOT NULL DEFAULT '',
+    capability_key TEXT NOT NULL,
+    reference_code TEXT NOT NULL,
+    title TEXT NOT NULL,
+    party_id TEXT,
+    related_record_id TEXT,
+    amount_minor INTEGER,
+    currency TEXT,
+    quantity_milli INTEGER,
+    status TEXT NOT NULL DEFAULT 'open',
+    event_date TEXT NOT NULL DEFAULT '',
+    metadata_json TEXT NOT NULL DEFAULT '{}',
+    client_request_id TEXT,
+    created_by TEXT,
+    created_at TEXT NOT NULL DEFAULT '',
+    updated_at TEXT NOT NULL DEFAULT '',
+    deleted_at TEXT,
+    origin TEXT NOT NULL DEFAULT 'local',
+    sync_state TEXT NOT NULL DEFAULT 'local_only'
+  )`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS uq_local_vertical_ops_idemp
+    ON local_vertical_ops(workspace_id, client_request_id) WHERE client_request_id IS NOT NULL`,
+  `CREATE INDEX IF NOT EXISTS idx_local_vertical_ops_ws_cap
+    ON local_vertical_ops(workspace_id, capability_key, event_date DESC)`,
+]

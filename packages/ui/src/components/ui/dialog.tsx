@@ -70,8 +70,8 @@ const DialogContent = React.forwardRef<
         'fixed z-50',
         DIALOG_SIZES[size],
         'left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2',
-        'grid gap-4 p-5 sm:p-6',
-        'max-h-[88dvh] overflow-y-auto',
+        'grid min-w-0 gap-4 p-5 sm:p-6',
+        'max-h-[88dvh] overflow-y-auto overflow-x-hidden',
         // Colors — brand emerald accent ring + gradient wash
         'rounded-2xl',
         'border border-[hsl(var(--color-primary)/0.25)]',
@@ -125,7 +125,10 @@ DialogContent.displayName = 'DialogContent'
 // ─── Header ────────────────────────────────────────────────────────────────
 
 const DialogHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn('flex flex-col space-y-1.5', 'text-start', className)} {...props} />
+  <div
+    className={cn('flex min-w-0 flex-col space-y-1.5 pe-10 sm:pe-12', 'text-start', className)}
+    {...props}
+  />
 )
 DialogHeader.displayName = 'DialogHeader'
 
@@ -147,7 +150,11 @@ const DialogTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Title
     ref={ref}
-    className={cn('text-lg font-bold leading-tight', 'text-[hsl(var(--fg-primary))]', className)}
+    className={cn(
+      'min-w-0 break-words text-lg font-bold leading-snug',
+      'text-[hsl(var(--fg-primary))]',
+      className,
+    )}
     {...props}
   />
 ))
@@ -167,9 +174,74 @@ const DialogDescription = React.forwardRef<
 ))
 DialogDescription.displayName = 'DialogDescription'
 
+// ─── Confirm Dialog ────────────────────────────────────────────────────────
+
+export interface ConfirmDialogProps {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  title: string
+  description: string
+  confirmLabel: string
+  cancelLabel: string
+  onConfirm: () => void
+  isPending?: boolean | undefined
+  destructive?: boolean | undefined
+}
+
+/**
+ * In-app confirmation modal replacing browser-blocking `window.confirm()`,
+ * ensuring consistent RTL layout, design tokens, focus trapping, and Electron/WebView parity.
+ */
+function ConfirmDialog({
+  open,
+  onOpenChange,
+  title,
+  description,
+  confirmLabel,
+  cancelLabel,
+  onConfirm,
+  isPending = false,
+  destructive = true,
+}: ConfirmDialogProps) {
+  return (
+    <Dialog open={open} onOpenChange={(next) => !isPending && onOpenChange(next)}>
+      <DialogContent size="sm">
+        <DialogHeader>
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription>{description}</DialogDescription>
+        </DialogHeader>
+        <DialogFooter className="gap-2">
+          <button
+            type="button"
+            disabled={isPending}
+            onClick={() => onOpenChange(false)}
+            className="inline-flex min-h-10 items-center justify-center rounded-full border border-[hsl(var(--border-default))] px-4 text-sm font-medium text-[hsl(var(--fg-secondary))] hover:bg-[hsl(var(--surface-muted))] disabled:opacity-50"
+          >
+            {cancelLabel}
+          </button>
+          <button
+            type="button"
+            disabled={isPending}
+            onClick={onConfirm}
+            className={cn(
+              'inline-flex min-h-10 items-center justify-center rounded-full px-5 text-sm font-bold text-white shadow-sm transition-all disabled:opacity-50',
+              destructive
+                ? 'bg-[hsl(var(--color-destructive))] hover:brightness-110'
+                : 'bg-[image:var(--gradient-brand)] hover:brightness-110',
+            )}
+          >
+            {confirmLabel}
+          </button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
 // ═══════════════════════════════════════════════════════════════════════════
 
 export {
+  ConfirmDialog,
   Dialog,
   DialogPortal,
   DialogOverlay,

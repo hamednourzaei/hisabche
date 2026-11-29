@@ -42,6 +42,7 @@ import { getStatementTotals } from '../../../../lib/customers/statement-totals'
 import { useDateFormat } from '../../../../hooks/use-date-format'
 import { useIntlLocale } from '../../../../hooks/use-intl-locale'
 import { CustomerDetailView } from '../customer-detail-view'
+import { ConfirmDialog } from '../../dialog'
 import { useLocalePush } from '../../../../hooks/use-locale-push'
 import { useActionAvailability } from '../../../../lib/capability'
 
@@ -57,6 +58,7 @@ export function CustomerDetailContainer({ customerId }: { customerId: string }) 
   const deleteCustomer = useDeleteCustomer()
   const canDelete = !useActionAvailability('customer.delete').requiresOnline
   const [deleteError, setDeleteError] = useState<string | null>(null)
+  const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false)
 
   // Back restores the list the person came from — its filters and scroll —
   // through real history; a profile opened from a link has nothing to go back
@@ -238,56 +240,68 @@ export function CustomerDetailContainer({ customerId }: { customerId: string }) 
     void paymentsQuery.refetch()
   }, [summaryQuery, ledgerQuery, openInvoicesQuery, invoicesQuery, paymentsQuery])
 
+  const confirmDeleteCustomer = useCallback(() => {
+    setDeleteError(null)
+    deleteCustomer.mutate(customerId, {
+      onSuccess: () => {
+        setDeleteConfirmOpen(false)
+        push('/customers')
+      },
+      onError: (cause) => {
+        setDeleteConfirmOpen(false)
+        // The server refuses (409) a customer with invoices or payments: say that,
+        // not a generic failure.
+        const status = (cause as { response?: { status?: number } } | null)?.response?.status
+        setDeleteError(
+          status === 409
+            ? t('customer360.deleteBlocked')
+            : apiErrorMessage(cause, t('customer360.deleteFailed')),
+        )
+      },
+    })
+  }, [customerId, deleteCustomer, push, t])
+
   return (
-    <CustomerDetailView
-      locale={locale}
-      formatDate={(value) => (value ? formatDate(value) : t('customer360.never'))}
-      customer={customer}
-      customerLoading={customerQuery.isLoading}
-      summary={summaryQuery.data ?? null}
-      summaryError={summaryQuery.isError}
-      ledger={ledgerQuery.data ?? null}
-      ledgerLoading={ledgerQuery.isLoading}
-      invoices={invoiceList.rows}
-      invoicesTotal={invoiceList.total}
-      invoicePage={invoicePage}
-      invoicePageSize={INVOICE_PAGE_SIZE}
-      onInvoicePage={setInvoicePage}
-      payments={paymentsQuery.data ?? []}
-      openInvoices={openInvoices}
-      payOpen={payOpen}
-      onBack={onBack}
-      onRetry={refetchMoney}
-      onOpenPayment={() => setPayOpen(true)}
-      onClosePayment={() => setPayOpen(false)}
-      onPaymentSuccess={refetchMoney}
-      onNewInvoice={() => push('/invoices/new')}
-      onDelete={
-        !canDelete
-          ? undefined
-          : () => {
-              if (!window.confirm(t('customer360.deleteConfirm'))) return
-              setDeleteError(null)
-              deleteCustomer.mutate(customerId, {
-                onSuccess: () => push('/customers'),
-                onError: (cause) => {
-                  // The server refuses (409) a customer with invoices or payments: say that,
-                  // not a generic failure.
-                  const status = (cause as { response?: { status?: number } } | null)?.response
-                    ?.status
-                  setDeleteError(
-                    status === 409
-                      ? t('customer360.deleteBlocked')
-                      : apiErrorMessage(cause, t('customer360.deleteFailed')),
-                  )
-                },
-              })
-            }
-      }
-      deleting={deleteCustomer.isPending}
-      deleteError={deleteError}
-      onOpenInvoice={(id) => push(`/invoices/${id}`)}
-      onExport={handleExport}
-    />
+    <>
+      <CustomerDetailView
+        locale={locale}
+        formatDate={(value) => (value ? formatDate(value) : t('customer360.never'))}
+        customer={customer}
+        customerLoading={customerQuery.isLoading}
+        summary={summaryQuery.data ?? null}
+        summaryError={summaryQuery.isError}
+        ledger={ledgerQuery.data ?? null}
+        ledgerLoading={ledgerQuery.isLoading}
+        invoices={invoiceList.rows}
+        invoicesTotal={invoiceList.total}
+        invoicePage={invoicePage}
+        invoicePageSize={INVOICE_PAGE_SIZE}
+        onInvoicePage={setInvoicePage}
+        payments={paymentsQuery.data ?? []}
+        openInvoices={openInvoices}
+        payOpen={payOpen}
+        onBack={onBack}
+        onRetry={refetchMoney}
+        onOpenPayment={() => setPayOpen(true)}
+        onClosePayment={() => setPayOpen(false)}
+        onPaymentSuccess={refetchMoney}
+        onNewInvoice={() => push('/invoices/new')}
+        onDelete={!canDelete ? undefined : () => setDeleteConfirmOpen(true)}
+        deleting={deleteCustomer.isPending}
+        deleteError={deleteError}
+        onOpenInvoice={(id) => push(`/invoices/${id}`)}
+        onExport={handleExport}
+      />
+      <ConfirmDialog
+        open={deleteConfirmOpen}
+        onOpenChange={setDeleteConfirmOpen}
+        title={t('common.delete')}
+        description={t('customer360.deleteConfirm')}
+        confirmLabel={t('common.delete')}
+        cancelLabel={t('common.cancel')}
+        isPending={deleteCustomer.isPending}
+        onConfirm={confirmDeleteCustomer}
+      />
+    </>
   )
 }

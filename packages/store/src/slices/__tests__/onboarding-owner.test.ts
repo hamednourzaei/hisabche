@@ -66,3 +66,33 @@ describe('the persisted wizard belongs to one account', () => {
     expect(store.getState().defaultCurrency).toBe('XAU')
   })
 })
+
+describe('setStoreSize wizard step transition', () => {
+  it('stays on step 2 when businessType includes "other" and businessNote is empty', async () => {
+    const store = await freshStore()
+    store.getState().claimForUser('account-other')
+    store.getState().setBusinessType('other')
+    store.getState().setStep(2)
+    expect(store.getState().step).toBe(2)
+
+    store.getState().setStoreSize('small')
+    expect(store.getState().storeSize).toBe('small')
+    expect(store.getState().step).toBe(2)
+  })
+
+  it('advances to step 3 when businessType is not "other" or businessNote is already provided', async () => {
+    const store = await freshStore()
+    store.getState().claimForUser('account-retail')
+    store.getState().setBusinessType('retail')
+    store.getState().setStep(2)
+    store.getState().setStoreSize('small')
+    expect(store.getState().step).toBe(3)
+
+    store.getState().claimForUser('account-other-noted')
+    store.getState().setBusinessType('other')
+    store.getState().setStep(2)
+    store.getState().setBusinessNote('Custom trade details')
+    store.getState().setStoreSize('medium')
+    expect(store.getState().step).toBe(3)
+  })
+})

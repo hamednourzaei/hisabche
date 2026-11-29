@@ -65,13 +65,13 @@ export function RoleOnboardingPanel({ compactTrigger = false }: { compactTrigger
   return (
     <section
       data-extended-panel="role-onboarding"
-      className="mx-auto mt-4 w-full max-w-6xl space-y-3 rounded-2xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] p-4 text-start sm:p-5"
+      className="mx-auto mt-2 w-full min-w-0 max-w-6xl space-y-3 overflow-hidden rounded-2xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] p-3.5 text-start sm:p-5"
     >
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h3 className="text-base font-bold text-[hsl(var(--fg-primary))]">
+      <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <h3 className="min-w-0 break-words text-base font-bold text-[hsl(var(--fg-primary))]">
           {t('ops.onboardingTitle')}
         </h3>
-        <div className="w-full sm:w-56">
+        <div className="w-full min-w-0 sm:w-56">
           <SelectField
             value={role}
             onChange={(val) => setRole(val as OnboardingRole)}
@@ -86,7 +86,7 @@ export function RoleOnboardingPanel({ compactTrigger = false }: { compactTrigger
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid min-w-0 grid-cols-1 gap-2.5 sm:grid-cols-2">
         {roleSteps.map((stepKey) => {
           const stepId = `role_onboarding:${role}:${stepKey}`
           const done = seenSet.has(stepId)
@@ -95,11 +95,13 @@ export function RoleOnboardingPanel({ compactTrigger = false }: { compactTrigger
               key={stepId}
               type="button"
               variant={done ? 'secondary' : 'outline'}
-              className="flex min-h-[44px] w-full items-center justify-between gap-2 px-3 py-2 text-start"
+              className="flex h-auto min-h-[44px] w-full min-w-0 items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-start whitespace-normal"
               disabled={markSeen.isPending}
               onClick={() => markSeen.mutate([{ stepId, routeId: '/settings' }])}
             >
-              <span className="text-xs sm:text-sm">{t(`ops.steps.${stepKey}`)}</span>
+              <span className="min-w-0 flex-1 break-words text-xs leading-relaxed sm:text-sm">
+                {t(`ops.steps.${stepKey}`)}
+              </span>
               {done ? (
                 <Check className="h-4 w-4 shrink-0 text-[hsl(var(--color-primary))]" />
               ) : null}

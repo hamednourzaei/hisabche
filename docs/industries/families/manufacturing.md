@@ -22,7 +22,7 @@
 | [تولیدی و کارگاه](../manufacturing/README.md) (`manufacturing`) | `specialized` | `GENERIC_BUSINESS` | `multi_unit` | — |
 | [زراعت و کشاورزی](../agriculture/README.md) (`agriculture`) | `specialized` | `GENERIC_BUSINESS` | `measurement`، `multi_unit`، `batch_expiry` | — |
 | [مالداری و دامداری](../livestock/README.md) (`livestock`) | `specialized` | `GENERIC_BUSINESS` | `measurement`، `multi_unit`، `serialized_items` | — |
-| [چاپ و تبلیغات](../printing/README.md) (`printing`) | `specialized` | `GENERIC_BUSINESS` | `measurement`، `multi_unit` | `print_job` |
+| [چاپ و تبلیغات](../printing/README.md) (`printing`) | `specialized` | `GENERIC_BUSINESS` | `measurement`، `multi_unit`، `print_job` | — |
 
 ## پنج گردش کار
 
@@ -92,7 +92,7 @@
 
 ## شکاف‌های خانواده
 
-قابلیت‌هایی که صنف‌های این خانواده خواسته‌اند و ساخته نشده (`NEW_CAPABILITY_REQUIRED`): `print_job`.
+هیچ قابلیت ساخته‌نشده‌ای در رجیستری برای این خانواده ثبت نیست.
 
 ## بر اساس اندازه
 

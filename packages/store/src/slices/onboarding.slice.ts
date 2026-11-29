@@ -222,7 +222,16 @@ export const useOnboardingStore = create<OnboardingState>()(
         if (!canonical || !selection?.split(',').includes(canonical)) return
         set({ primaryTradeKey: canonical })
       },
-      setStoreSize: (storeSize) => set({ storeSize, step: 3, savedAt: Date.now() }),
+      setStoreSize: (storeSize) => {
+        const needsNote =
+          canonicalIndustryTypes(get().businessType ?? '').known.includes('other') &&
+          !get().businessNote.trim()
+        set(
+          needsNote
+            ? { storeSize, savedAt: Date.now() }
+            : { storeSize, step: 3, savedAt: Date.now() },
+        )
+      },
       setOperationalDna: (operationalDna) => set({ operationalDna }),
       setOperatingAnswer: (question, answer) => {
         // The shared schema decides what an answer may be; anything else is

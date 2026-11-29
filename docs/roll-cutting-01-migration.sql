@@ -17,7 +17,7 @@
 -- report; no length is invented by a return beyond what was consumed.
 -- ============================================================================
 
-CREATE EXTENSION IF NOT EXISTS pgcrypto;
+-- gen_random_uuid() is built into PostgreSQL 13+ core (no pgcrypto extension needed).
 
 CREATE TABLE IF NOT EXISTS public.rolls (
   id                       uuid PRIMARY KEY DEFAULT gen_random_uuid(),

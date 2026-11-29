@@ -125,3 +125,11 @@ docker rm -f hisabche-test-pg
   - `real-postgres.ts` (`embedded-postgres` or `PGLITE_DIR`): `5` (note: overlaps count if a file imports both or one)
   - `disposable-pg.ts`: `1` (`m5-real-postgres.pg.test.ts`)
 - **R0 Execution Result on Windows Host:** `BLOCKED` (`initdb.exe` exit `3221225794` / `0xC0000142`; `0` PG tests passed, `0` false greens).
+
+---
+
+## 7. V109 Windows Recovery & Forensic Addendum (2026-11-29)
+
+- **Binary Integrity Finding (`PE Magic 0x10b`):** Read-only PE header inspection established that `embedded-postgres` binaries (`initdb.exe`, `postgres.exe`, `pg_ctl.exe`) and `Android\Sdk\platform-tools\adb.exe` on this workstation share an anomalous `0x10b` / `entry 0x80e4` (`CODE,DATA,BSS,.idata,.tls`) signature (preventing safe local PG/ADB execution under `AGENTS.md §0 #6`).
+- **Clean Playwright Chrome (`BROWSER_PUBLIC`):** `C:\Program Files\Google\Chrome\Application\chrome.exe` (`Valid` signature, `0x20b`) and Playwright `1.62.1` executed `98` E2E specs against `http://127.0.0.1:3039`: **`91/98` PASS**, with the remaining `7` (`sitemap.xml` + `/fa/market` × 6 viewports) strictly throwing fail-closed `MarketUnavailableError` because local Fastify `:4100` (`REAL_PG`) is absent.
+- **Cross-Platform Headless Coverage:** Desktop Jest (`48/48` suites, `397/397`), Mobile Jest (`21/21` suites, `222/222`), Backend `unit` (`519/519` files, `6,220/6,220`), `local-engine` (`111/111`, `764/764`), `validation` (`106/106`, `1,277/1,277`), and `ui` (`247/248`, `2,957/2,959` + `2` gated skips) all verified cleanly. See [V109-WINDOWS-EXECUTION-REPORT.md](./V109-WINDOWS-EXECUTION-REPORT.md) and [V109-REMAINING-BLOCKERS.md](./V109-REMAINING-BLOCKERS.md).

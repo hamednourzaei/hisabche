@@ -373,7 +373,7 @@ const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
     emphasizedFields: ['unit', 'quantity'],
   },
   fuel: {
-    capabilities: ['measurement', 'multi_unit'],
+    capabilities: ['measurement', 'multi_unit', 'fuel_tank_reconciliation'],
     requested: ['fuel_tank_reconciliation', 'volume_pricing'],
     unit: 'liter',
     emphasizedFields: ['unit', 'quantity'],
@@ -394,7 +394,13 @@ const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
     emphasizedFields: ['unit', 'quantity'],
   },
   pharmacy: {
-    capabilities: ['batch_expiry', 'multi_unit'],
+    capabilities: [
+      'batch_expiry',
+      'multi_unit',
+      'pharmacy_prescription',
+      'pharmacy_dispensing',
+      'insurance_claims',
+    ],
     requested: ['pharmacy_prescription', 'pharmacy_dispensing', 'insurance_claims'],
     unit: 'piece',
     emphasizedFields: ['unit', 'sellPrice', 'quantity'],
@@ -699,7 +705,13 @@ const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
     emphasizedFields: ['name', 'sellPrice'],
   },
   optician: {
-    capabilities: ['batch_expiry', 'serialized_items', 'multi_unit'],
+    capabilities: [
+      'batch_expiry',
+      'serialized_items',
+      'multi_unit',
+      'optical_prescription',
+      'lens_order',
+    ],
     requested: ['optical_prescription', 'lens_order'],
     unit: 'piece',
     emphasizedFields: ['name', 'sellPrice'],
@@ -748,9 +760,7 @@ const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
     emphasizedFields: ['name', 'sellPrice'],
   },
   travelAgency: {
-    capabilities: ['multi_unit'],
-    // A booking is not an instalment: the agency reserves from a supplier and
-    // settles with that supplier. Neither domain exists yet.
+    capabilities: ['multi_unit', 'travel_booking', 'supplier_settlement'],
     requested: ['deposits_liability', 'installments', 'travel_booking', 'supplier_settlement'],
     unit: 'piece',
     emphasizedFields: ['name', 'sellPrice'],
@@ -762,7 +772,7 @@ const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
     emphasizedFields: ['name', 'sellPrice'],
   },
   printing: {
-    capabilities: ['measurement', 'multi_unit'],
+    capabilities: ['measurement', 'multi_unit', 'print_job'],
     requested: ['print_job', 'production_batch'],
     unit: 'piece',
     emphasizedFields: ['unit', 'sellPrice', 'quantity'],
@@ -774,7 +784,7 @@ const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
     emphasizedFields: ['name', 'sellPrice'],
   },
   laundry: {
-    capabilities: ['multi_unit'],
+    capabilities: ['multi_unit', 'laundry_item_tracking'],
     requested: ['laundry_item_tracking', 'work_queue_sla'],
     unit: 'piece',
     emphasizedFields: ['name', 'sellPrice'],
@@ -797,9 +807,7 @@ const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
     emphasizedFields: ['name', 'sellPrice'],
   },
   clinic: {
-    capabilities: [],
-    // A calendar is not a medical record. The clinical file and the access
-    // rules around health data are their own domains, never a slot feature.
+    capabilities: ['clinical_record', 'health_data_access'],
     requested: ['resource_capacity', 'clinical_record', 'health_data_access'],
   },
   courier: {

@@ -123,7 +123,7 @@ export const PLANS: Record<
   },
 }
 
-const TRIAL_DAYS = 7
+export const TRIAL_DAYS = 7
 export const GRACE_PERIOD_DAYS = 7
 
 /** Stripe status → our enum. Anything unmapped is REFUSED, never guessed. */
@@ -302,6 +302,63 @@ export class BillingService {
 
     const result = this.mapSubscription(subscription)
     return result
+  }
+
+  /**
+   * Starts (or re-anchors if never completed before) the 7-day Pro trial when
+   * workspace onboarding completes (Owner Decision D5). Idempotent and never
+   * resets an already used trial or paid subscription.
+   */
+  async startTrialOnOnboardingComplete(
+    userId: string,
+    workspaceId?: string,
+    now: Date = new Date(),
+  ): Promise<Subscription> {
+    let targetWorkspaceId = workspaceId
+    if (!targetWorkspaceId) {
+      const { data: ws } = await supabase
+        .from('workspaces')
+        .select('id')
+        .eq('owner_id', userId)
+        .order('created_at', { ascending: true })
+        .limit(1)
+        .maybeSingle()
+      targetWorkspaceId = (ws as { id?: string } | null)?.id
+    }
+
+    const existing = await this.findSubscriptionRow(userId, targetWorkspaceId)
+    if (!existing) {
+      return this.getOrCreateSubscription(userId, targetWorkspaceId)
+    }
+
+    const mapped = this.mapSubscription(existing)
+    if (!mapped.isTrial || mapped.trialUsed || !mapped.id) {
+      return mapped
+    }
+
+    const trialEndsAt = new Date(now)
+    trialEndsAt.setDate(trialEndsAt.getDate() + TRIAL_DAYS)
+
+    const { data: updatedRows, error: updateError } = await supabase
+      .from('subscriptions')
+      .update({
+        trial_started_at: now.toISOString(),
+        trial_ends_at: trialEndsAt.toISOString(),
+        period_start: now.toISOString(),
+        period_end: trialEndsAt.toISOString(),
+        updated_at: now.toISOString(),
+      })
+      .eq('id', mapped.id)
+      .eq('is_trial', true)
+      .select('*')
+
+    if (updateError) {
+      throw new DatabaseError('Failed to start onboarding trial', updateError)
+    }
+
+    const updated = updatedRows?.[0] ?? existing
+    await this.invalidateFor(updated)
+    return this.mapSubscription(updated)
   }
 
   // ─── Get Current Subscription ────────────────────────────────

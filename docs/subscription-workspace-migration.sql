@@ -224,7 +224,7 @@ SELECT
   i.indisunique          AS is_unique
 FROM pg_index i
 WHERE i.indexrelid IN (
-  'subscriptions_workspace_idx'::regclass,
+  'subscriptions_workspace_id_idx'::regclass,
   'subscriptions_one_per_workspace_idx'::regclass
 );
 

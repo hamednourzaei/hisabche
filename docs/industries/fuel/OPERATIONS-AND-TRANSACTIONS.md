@@ -17,6 +17,7 @@
 | موتور | قابلیت‌ها | آفلاین |
 | --- | --- | --- |
 | `sales_invoice` | `measurement`، `multi_unit` | روی دستگاه هم اجرا می‌شود · `available` |
+| `vertical_ops` | `fuel_tank_reconciliation` | روی دستگاه هم اجرا می‌شود · `available` |
 
 ## DNA عملیاتی
 

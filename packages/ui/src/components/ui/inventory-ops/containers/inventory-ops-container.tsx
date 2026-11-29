@@ -21,6 +21,7 @@ import {
   type OpsSection,
 } from '../inventory-ops-view'
 import { useDateFormat } from '../../../../hooks/use-date-format'
+import { VerticalOpsPanel } from '../../extended-ops'
 
 /** What every part needs: the fallback translator and the two formatters. */
 function useOpsProps(): InventoryOpsViewProps {
@@ -50,7 +51,14 @@ function useOpsProps(): InventoryOpsViewProps {
 }
 
 export function InventoryOpsContainer() {
-  return <InventoryOpsView {...useOpsProps()} />
+  return (
+    <>
+      <InventoryOpsView {...useOpsProps()} />
+      <div className="mx-auto mt-3 w-full max-w-6xl px-3 pb-20 sm:px-4 lg:px-6 lg:pb-0">
+        <VerticalOpsPanel compactTrigger />
+      </div>
+    </>
+  )
 }
 
 const SECTION = {

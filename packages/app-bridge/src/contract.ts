@@ -173,6 +173,7 @@ export const localTableSchema = z.enum([
   'local_livestock_groups',
   'local_manufacturing_defs',
   'local_approval_queue',
+  'local_vertical_ops',
 ])
 
 export type LocalTable = z.infer<typeof localTableSchema>

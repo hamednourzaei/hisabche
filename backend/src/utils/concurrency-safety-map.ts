@@ -2414,6 +2414,26 @@ export const CONCURRENCY_SAFETY_MAP: readonly RouteSafety[] = [
     mechanisms: ['state-idempotent'],
     evidence: [{ file: `${RT}/accounting.routes.ts`, text: "'/reconcile-cross-core'" }],
   },
+  {
+    routeFile: 'vertical-ops.routes.ts',
+    route: 'POST /api/vertical-ops',
+    mechanisms: ['db-function', 'idempotency-key'],
+    evidence: [
+      { file: `${SVC}/vertical-ops.service.ts`, text: "rpc('record_vertical_operation'" },
+      {
+        file: 'docs/specialized-vertical-ops-01-migration.sql',
+        text: 'CREATE UNIQUE INDEX IF NOT EXISTS idx_vertical_ops_idemp',
+      },
+    ],
+  },
+  {
+    routeFile: 'vertical-ops.routes.ts',
+    route: 'PATCH /api/vertical-ops/:id',
+    mechanisms: ['conditional-update', 'state-idempotent'],
+    evidence: [
+      { file: `${SVC}/vertical-ops.service.ts`, text: ".eq('workspace_id', tenancy.workspaceId)" },
+    ],
+  },
 ]
 
 /** Route files whose every mutating handler must appear above. */

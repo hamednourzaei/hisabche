@@ -107,18 +107,17 @@ describe('industry registry', () => {
 
     expect(PROFILES.bakery.capabilities).toEqual([])
     expect(PROFILES.bakery.requestedCapabilities).toContain('production_batch')
-    // WP-09 promoted `production_batch` to `partial` — a run now records scrap,
-    // rework and yield — so «needs it, not switched on» is no longer the same
-    // as «unusable». The trade that still asks for something nobody built is
-    // printing: `print_job` is planned, so it must stay unsupported.
     expect(unsupportedOf('bakery')).not.toContain('production_batch')
-    expect(PROFILES.printing.requestedCapabilities).toContain('print_job')
-    expect(unsupportedOf('printing')).toContain('print_job')
+    // All 13 vertical capabilities are now wired via the unified `vertical_ops` engine:
+    expect(PROFILES.printing.capabilities).toContain('print_job')
+    expect(unsupportedOf('printing')).not.toContain('print_job')
 
-    expect(PROFILES.pharmacy.capabilities).not.toContain('pharmacy_prescription')
-    expect(unsupportedOf('pharmacy')).toEqual(
+    expect(PROFILES.pharmacy.capabilities).toEqual(
       expect.arrayContaining(['pharmacy_prescription', 'pharmacy_dispensing', 'insurance_claims']),
     )
+    expect(unsupportedOf('pharmacy')).not.toContain('pharmacy_prescription')
+    expect(unsupportedOf('pharmacy')).not.toContain('pharmacy_dispensing')
+    expect(unsupportedOf('pharmacy')).not.toContain('insurance_claims')
   })
 
   it('names the specialty requirement the review listed for each trade', () => {

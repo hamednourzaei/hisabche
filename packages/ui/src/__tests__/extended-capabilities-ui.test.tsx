@@ -19,12 +19,14 @@ import {
   OrdersExpressPanel,
   RoleOnboardingPanel,
   TillLoyaltyPanel,
+  VerticalOpsPanel,
   WarehouseDiagnosticsPanel,
   WorkspaceOpsPanel,
 } from '../components/ui/extended-ops'
 
 vi.mock('next-intl', () => ({
   useTranslations: () => (key: string) => key,
+  useLocale: () => 'fa',
 }))
 
 vi.mock('@hisabche/api', async (orig) => {
@@ -73,6 +75,20 @@ describe('Extended Single-Core Responsive UI & Role Onboarding', () => {
 
     const agriHtml = renderWithQuery(<AgriculturePanel />)
     expect(agriHtml).toContain('data-extended-panel="agriculture-ops"')
+
+    const verticalHtml = renderWithQuery(<VerticalOpsPanel />)
+    expect(verticalHtml).toContain('data-extended-panel="vertical-ops"')
+
+    const roleDialogSrc = readFileSync(
+      join(__dirname, '..', 'components', 'ui', 'extended-ops', 'role-onboarding-panel.tsx'),
+      'utf8',
+    )
+    expect(roleDialogSrc).toContain('whitespace-normal')
+    expect(roleDialogSrc).toContain('break-words')
+
+    const dialogSrc = readFileSync(join(__dirname, '..', 'components', 'ui', 'dialog.tsx'), 'utf8')
+    expect(dialogSrc).toContain('overflow-x-hidden')
+    expect(dialogSrc).toContain('pe-10 sm:pe-12')
   })
 
   it('obeys UI discipline: zero raw <select>, zero hardcoded hex colors, zero physical left/right utilities', () => {

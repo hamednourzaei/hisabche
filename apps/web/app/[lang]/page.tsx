@@ -55,7 +55,7 @@ const pageConfig = {
     schemaAlternateName: 'Hisabche',
     schemaDescription:
       'سیستم مدیریت کسب‌وکار با حسابداری دوطرفه، فروش، انبار و گزارش مالی برای کسب‌وکارهای کوچک و متوسط',
-    schemaOperatingSystem: 'Web, iOS, Android',
+    schemaOperatingSystem: 'Web, Windows, Android',
   },
   af: {
     title: 'نرم‌افزار حسابداری آنلاین و آفلاین برای افغانستان — حسابچه',
@@ -81,7 +81,7 @@ const pageConfig = {
     schemaAlternateName: 'Hisabche AF',
     schemaDescription:
       'سیستم مدیریت تجارت با حسابداری دوطرفه، فروش، گدام و راپور مالی برای تجارت‌های کوچک و متوسط',
-    schemaOperatingSystem: 'Web, iOS, Android',
+    schemaOperatingSystem: 'Web, Windows, Android',
   },
   en: {
     title: 'Offline-First Accounting & Business OS — Hisabche',
@@ -107,7 +107,7 @@ const pageConfig = {
     schemaAlternateName: 'Hisabche',
     schemaDescription:
       'Offline-first business operating system with double-entry accounting, sales, inventory, and financial reporting for SMBs.',
-    schemaOperatingSystem: 'Web, iOS, Android',
+    schemaOperatingSystem: 'Web, Windows, Android',
   },
 } as const satisfies Record<string, PageConfigEntry>
 
