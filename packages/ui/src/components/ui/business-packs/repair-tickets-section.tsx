@@ -29,6 +29,7 @@ import {
 import { Button } from '../button'
 import { Input } from '../input'
 import { DataTable, type TableColumn } from '../data-table'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../dialog'
 import { TableFilterSelect } from '../data-table/table-filter-select'
 import { useToast } from '../toast-provider'
 import { refusalText } from '../../../lib/refusal-text'
@@ -38,7 +39,6 @@ import { RepairTicketWorkPanel } from './repair-ticket-work-panel'
 import {
   labelOf,
   NotReady,
-  packCard,
   typedMinor,
   useCustomerOptions,
   useEmployeeOptions,
@@ -315,101 +315,142 @@ export function RepairTicketsSection() {
 
   return (
     <section className="space-y-3" data-guide="repair-tickets">
-      {open ? (
-        <div className={`${packCard} grid gap-3 sm:grid-cols-2`}>
-          <LabeledSelect
-            name="customerId"
-            label={t('repairs.customer', 'مشتری')}
-            value={form.customerId}
-            onChange={set('customerId')}
-            options={customers}
-          />
-          <Input
-            name="deviceLabel"
-            value={form.deviceLabel}
-            placeholder={t('repairs.devicePlaceholder', 'مثلاً سامسونگ A54 آبی')}
-            onChange={(e) => set('deviceLabel')(e.target.value)}
-          />
-          <Input
-            className="sm:col-span-2"
-            name="problem"
-            value={form.problem}
-            placeholder={t('repairs.problemPlaceholder', 'ایراد به گفته‌ی مشتری')}
-            onChange={(e) => set('problem')(e.target.value)}
-          />
-          <LabeledSelect
-            name="productId"
-            label={t('repairs.registeredModel', 'مدل ثبت‌شده در فروشگاه (اختیاری)')}
-            value={form.productId}
-            onChange={(v) => setForm((f) => ({ ...f, productId: v, serialId: '' }))}
-            options={goods}
-          />
-          <LabeledSelect
-            name="serialId"
-            label={t('repairs.serial', 'شماره سریال / IMEI')}
-            value={form.serialId}
-            onChange={set('serialId')}
-            options={serialOptions}
-            disabled={!form.productId}
-          />
-          <Input
-            name="estimate"
-            inputMode="decimal"
-            value={form.estimate}
-            placeholder={`${t('repairs.estimate', 'برآورد')} (${bookCurrency ?? ''})`}
-            onChange={(e) => set('estimate')(e.target.value)}
-          />
-          <LabeledSelect
-            name="technicianEmployeeId"
-            label={t('repairs.technician', 'تعمیرکار')}
-            value={form.technicianEmployeeId}
-            onChange={set('technicianEmployeeId')}
-            options={staff}
-          />
-          <label className="space-y-1 text-sm">
-            <span className="text-[hsl(var(--fg-secondary))]">
-              {t('repairs.promisedOn', 'قول تحویل')}
-            </span>
-            <Input
-              type="date"
-              name="promisedOn"
-              value={form.promisedOn}
-              onChange={(e) => set('promisedOn')(e.target.value)}
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent size="lg">
+          <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
+            <DialogTitle>{t('repairs.new', 'رسید تعمیر تازه')}</DialogTitle>
+          </DialogHeader>
+          <div className="relative z-10 grid gap-3 pt-1 sm:grid-cols-2">
+            <LabeledSelect
+              name="customerId"
+              label={t('repairs.customer', 'مشتری')}
+              value={form.customerId}
+              onChange={set('customerId')}
+              options={customers}
             />
-          </label>
-          <div className="flex items-end gap-2">
-            <Button size="sm" onClick={submit} disabled={!ready || create.isPending}>
-              {t('repairs.submit', 'ثبت رسید تعمیر')}
-            </Button>
-            <Button size="sm" variant="ghost" onClick={() => setOpen(false)}>
-              {t('repairs.close', 'انصراف')}
-            </Button>
+            <Input
+              name="deviceLabel"
+              value={form.deviceLabel}
+              placeholder={t('repairs.devicePlaceholder', 'مثلاً سامسونگ A54 آبی')}
+              onChange={(e) => set('deviceLabel')(e.target.value)}
+            />
+            <Input
+              className="sm:col-span-2"
+              name="problem"
+              value={form.problem}
+              placeholder={t('repairs.problemPlaceholder', 'ایراد به گفته‌ی مشتری')}
+              onChange={(e) => set('problem')(e.target.value)}
+            />
+            <LabeledSelect
+              name="productId"
+              label={t('repairs.registeredModel', 'مدل ثبت‌شده در فروشگاه (اختیاری)')}
+              value={form.productId}
+              onChange={(v) => setForm((f) => ({ ...f, productId: v, serialId: '' }))}
+              options={goods}
+            />
+            <LabeledSelect
+              name="serialId"
+              label={t('repairs.serial', 'شماره سریال / IMEI')}
+              value={form.serialId}
+              onChange={set('serialId')}
+              options={serialOptions}
+              disabled={!form.productId}
+            />
+            <Input
+              name="estimate"
+              inputMode="decimal"
+              value={form.estimate}
+              placeholder={`${t('repairs.estimate', 'برآورد')} (${bookCurrency ?? ''})`}
+              onChange={(e) => set('estimate')(e.target.value)}
+            />
+            <LabeledSelect
+              name="technicianEmployeeId"
+              label={t('repairs.technician', 'تعمیرکار')}
+              value={form.technicianEmployeeId}
+              onChange={set('technicianEmployeeId')}
+              options={staff}
+            />
+            <label className="space-y-1 text-sm">
+              <span className="text-[hsl(var(--fg-secondary))]">
+                {t('repairs.promisedOn', 'قول تحویل')}
+              </span>
+              <Input
+                type="date"
+                name="promisedOn"
+                value={form.promisedOn}
+                onChange={(e) => set('promisedOn')(e.target.value)}
+              />
+            </label>
+            <div className="sm:col-span-2 flex flex-wrap items-center justify-end gap-2 pt-2">
+              <Button
+                size="sm"
+                variant="outline"
+                className="min-h-[44px] sm:min-h-[38px] rounded-xl"
+                onClick={() => setOpen(false)}
+              >
+                {t('repairs.close', 'انصراف')}
+              </Button>
+              <Button
+                size="sm"
+                onClick={submit}
+                disabled={!ready || create.isPending}
+                className="bg-[image:var(--gradient-brand)] text-white shadow-sm hover:opacity-95 min-h-[44px] sm:min-h-[38px] rounded-xl px-5"
+              >
+                {t('repairs.submit', 'ثبت رسید تعمیر')}
+              </Button>
+            </div>
           </div>
-        </div>
-      ) : null}
+        </DialogContent>
+      </Dialog>
 
-      {noteFor ? (
-        <div className={`${packCard} flex flex-wrap items-center gap-2`}>
-          <Input
-            className="flex-1"
-            name="note"
-            value={note}
-            placeholder={t('repairs.cancelNote', 'چرا لغو می‌شود؟')}
-            onChange={(e) => setNote(e.target.value)}
-          />
-          <Button
-            size="sm"
-            variant="destructive"
-            disabled={!note.trim() || move.isPending}
-            onClick={() => go(noteFor.id, noteFor.status, { note: note.trim() })}
-          >
-            {t('repairs.status.cancelled', 'لغو')}
-          </Button>
-          <Button size="sm" variant="ghost" onClick={() => setNoteFor(null)}>
-            {t('repairs.close', 'انصراف')}
-          </Button>
-        </div>
-      ) : null}
+      <Dialog
+        open={Boolean(noteFor)}
+        onOpenChange={(isOpen) => {
+          if (!isOpen) {
+            setNoteFor(null)
+            setNote('')
+          }
+        }}
+      >
+        <DialogContent size="sm">
+          <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
+            <DialogTitle>{t('repairs.cancelNote', 'چرا لغو می‌شود؟')}</DialogTitle>
+          </DialogHeader>
+          <div className="relative z-10 space-y-3 pt-1">
+            <Input
+              name="note"
+              value={note}
+              placeholder={t('repairs.cancelNote', 'چرا لغو می‌شود؟')}
+              onChange={(e) => setNote(e.target.value)}
+            />
+            <div className="flex flex-wrap items-center justify-end gap-2">
+              <Button
+                size="sm"
+                variant="outline"
+                className="min-h-[44px] sm:min-h-[38px] rounded-xl"
+                onClick={() => {
+                  setNoteFor(null)
+                  setNote('')
+                }}
+              >
+                {t('repairs.close', 'انصراف')}
+              </Button>
+              <Button
+                size="sm"
+                variant="destructive"
+                className="min-h-[44px] sm:min-h-[38px] rounded-xl"
+                disabled={!note.trim() || move.isPending || !noteFor}
+                onClick={() => {
+                  if (!noteFor) return
+                  go(noteFor.id, noteFor.status, { note: note.trim() })
+                }}
+              >
+                {t('repairs.status.cancelled', 'لغو')}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {selectedTicketId ? (
         <RepairTicketWorkPanel
@@ -471,12 +512,14 @@ export function RepairTicketsSection() {
                     })),
                   ]}
                 />
-                {open ? null : (
-                  <Button size="sm" onClick={() => setOpen(true)}>
-                    <Plus className="h-4 w-4" aria-hidden />
-                    {t('repairs.new', 'رسید تعمیر تازه')}
-                  </Button>
-                )}
+                <Button
+                  size="sm"
+                  onClick={() => setOpen(true)}
+                  className="bg-[image:var(--gradient-brand)] text-white shadow-sm hover:opacity-95 min-h-[44px] sm:min-h-[36px] gap-1.5 rounded-xl"
+                >
+                  <Plus className="h-4 w-4" aria-hidden />
+                  {t('repairs.new', 'رسید تعمیر تازه')}
+                </Button>
               </div>
             }
             emptyState={

@@ -73,7 +73,6 @@ import {
   MinorInput,
   Money,
   SelectField,
-  Stat,
 } from '../capability/capability-kit'
 import { nameOfCurrency } from '../../../lib/currency-name'
 
@@ -743,133 +742,179 @@ export const TillView = memo(function TillView({
         />
       ) : null}
 
-      {/* ─── KPIs — rendered directly under header/error, frame renders immediately without layout jump ─── */}
+      {/* ─── KPIs — unified sleek 4-cell horizontal summary strip ─── */}
       <section
         aria-label={t('till.kpis', 'خلاصه‌ی امروز صندوق')}
-        className="grid grid-cols-2 gap-3 lg:grid-cols-4"
+        className="overflow-hidden rounded-2xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))]"
       >
-        <Stat
-          icon={ArrowDownLeft}
-          label={t('till.today_in', 'کل دریافتی امروز')}
-          value={
-            isCashFlowLoading ? (
-              <Skeleton className="h-7 w-20" />
-            ) : cashFlowError ? (
-              '—'
-            ) : (
-              <Money minor={today.inMinor} currency={selectedCurrency} bare />
-            )
-          }
-          hint={
-            cashFlowKnown ? (
-              <DeltaHint t={t} now={today.inMinor} before={yesterday.inMinor} goodWhenUp />
-            ) : undefined
-          }
-        />
-        <Stat
-          icon={ArrowUpRight}
-          label={t('till.today_out', 'کل پرداختی امروز')}
-          value={
-            isCashFlowLoading ? (
-              <Skeleton className="h-7 w-20" />
-            ) : cashFlowError ? (
-              '—'
-            ) : (
-              <Money minor={today.outMinor} currency={selectedCurrency} bare />
-            )
-          }
-          hint={
-            cashFlowKnown ? (
-              <DeltaHint
-                t={t}
-                now={today.outMinor}
-                before={yesterday.outMinor}
-                goodWhenUp={false}
+        <div className="grid grid-cols-2 divide-y divide-[hsl(var(--border-default)/0.6)] lg:grid-cols-4 lg:divide-y-0">
+          <div className="min-w-0 px-3.5 py-2.5 sm:px-4 sm:py-3">
+            <div className="flex items-center justify-between gap-2 text-xs text-[hsl(var(--fg-secondary))]">
+              <span className="truncate">{t('till.today_in', 'کل دریافتی امروز')}</span>
+              <ArrowDownLeft
+                className="size-4 shrink-0 text-[hsl(var(--color-success))]"
+                aria-hidden="true"
               />
-            ) : undefined
-          }
-        />
-        {selectedTillId ? (
-          <>
-            <Stat
-              icon={Wallet}
-              label={t('till.expected_cash', 'موجودی ثبت‌شده در سیستم')}
-              value={
-                isSessionLoading ? (
-                  <Skeleton className="h-7 w-20" />
-                ) : session && totals ? (
-                  <Money
-                    minor={totals.expectedCashMinor}
-                    currency={session.currency ?? selectedCurrency}
-                    bare
+            </div>
+            <div className="mt-1 text-base font-bold tabular-nums text-[hsl(var(--fg-primary))] sm:text-lg">
+              {isCashFlowLoading ? (
+                <Skeleton className="h-7 w-20" />
+              ) : cashFlowError ? (
+                '—'
+              ) : (
+                <Money minor={today.inMinor} currency={selectedCurrency} bare />
+              )}
+            </div>
+            <p className="mt-0.5 min-h-[1rem] text-[11px] text-[hsl(var(--fg-tertiary))]">
+              {cashFlowKnown ? (
+                <DeltaHint t={t} now={today.inMinor} before={yesterday.inMinor} goodWhenUp />
+              ) : null}
+            </p>
+          </div>
+
+          <div className="min-w-0 px-3.5 py-2.5 sm:border-s sm:border-[hsl(var(--border-default)/0.6)] sm:px-4 sm:py-3">
+            <div className="flex items-center justify-between gap-2 text-xs text-[hsl(var(--fg-secondary))]">
+              <span className="truncate">{t('till.today_out', 'کل پرداختی امروز')}</span>
+              <ArrowUpRight
+                className="size-4 shrink-0 text-[hsl(var(--color-destructive))]"
+                aria-hidden="true"
+              />
+            </div>
+            <div className="mt-1 text-base font-bold tabular-nums text-[hsl(var(--fg-primary))] sm:text-lg">
+              {isCashFlowLoading ? (
+                <Skeleton className="h-7 w-20" />
+              ) : cashFlowError ? (
+                '—'
+              ) : (
+                <Money minor={today.outMinor} currency={selectedCurrency} bare />
+              )}
+            </div>
+            <p className="mt-0.5 min-h-[1rem] text-[11px] text-[hsl(var(--fg-tertiary))]">
+              {cashFlowKnown ? (
+                <DeltaHint
+                  t={t}
+                  now={today.outMinor}
+                  before={yesterday.outMinor}
+                  goodWhenUp={false}
+                />
+              ) : null}
+            </p>
+          </div>
+
+          {selectedTillId ? (
+            <>
+              <div className="min-w-0 px-3.5 py-2.5 lg:border-s lg:border-[hsl(var(--border-default)/0.6)] sm:px-4 sm:py-3">
+                <div className="flex items-center justify-between gap-2 text-xs text-[hsl(var(--fg-secondary))]">
+                  <span className="truncate">
+                    {t('till.expected_cash', 'موجودی ثبت‌شده در سیستم')}
+                  </span>
+                  <Wallet
+                    className="size-4 shrink-0 text-[hsl(var(--color-primary))]"
+                    aria-hidden="true"
                   />
-                ) : (
-                  '—'
-                )
-              }
-              hint={
-                session && totals
-                  ? t('till.expected_hint', 'محاسبه‌ی سرور — قابل ویرایش نیست')
-                  : undefined
-              }
-            />
-            <Stat
-              icon={ShoppingCart}
-              label={t('till.session_transactions', 'تعداد تراکنش‌های این نوبت')}
-              value={
-                isSessionLoading ? (
-                  <Skeleton className="h-7 w-20" />
-                ) : session ? (
-                  isLedgerLoading || ledgerError ? (
-                    '—'
+                </div>
+                <div className="mt-1 text-base font-bold tabular-nums text-[hsl(var(--fg-primary))] sm:text-lg">
+                  {isSessionLoading ? (
+                    <Skeleton className="h-7 w-20" />
+                  ) : session && totals ? (
+                    <Money
+                      minor={totals.expectedCashMinor}
+                      currency={session.currency ?? selectedCurrency}
+                      bare
+                    />
                   ) : (
-                    eventCount
-                  )
-                ) : (
-                  '—'
-                )
-              }
-              hint={
-                session && totals && totals.voidedCount > 0
-                  ? `${t('till.transactions_hint', 'نقد اولیه شمرده نشده')} · ${t('till.voided', 'ابطال‌شده')}: ${totals.voidedCount}`
-                  : t('till.transactions_hint', 'نقد اولیه شمرده نشده')
-              }
-            />
-          </>
-        ) : (
-          <>
-            <Stat
-              icon={Wallet}
-              label={t('till.open_tills_cash', 'موجودی ثبت‌شده‌ی صندوق‌های باز')}
-              value={
-                isTillsLoading ? (
-                  <Skeleton className="h-7 w-20" />
-                ) : tillsKnown && listCurrency ? (
-                  <Money minor={recordedInListCurrency} currency={listCurrency} bare />
-                ) : (
-                  '—'
-                )
-              }
-              hint={
-                tillsKnown && listCurrency
-                  ? `${t('till.only_currency', 'فقط صندوق‌های این ارز')}: ${listCurrency}`
-                  : undefined
-              }
-            />
-            <Stat
-              icon={ShoppingCart}
-              label={t('till.open_tills', 'صندوق‌های باز')}
-              value={
-                isTillsLoading ? <Skeleton className="h-7 w-20" /> : tillsKnown ? tills.length : '—'
-              }
-              hint={
-                tillsKnown && tills.length === 0
-                  ? t('till.no_open_session', 'صندوقی باز نیست')
-                  : undefined
-              }
-            />
-          </>
-        )}
+                    '—'
+                  )}
+                </div>
+                <p className="mt-0.5 truncate text-[11px] text-[hsl(var(--fg-tertiary))]">
+                  {session && totals
+                    ? t('till.expected_hint', 'محاسبه‌ی سرور — قابل ویرایش نیست')
+                    : ''}
+                </p>
+              </div>
+              <div className="min-w-0 px-3.5 py-2.5 sm:border-s sm:border-[hsl(var(--border-default)/0.6)] sm:px-4 sm:py-3">
+                <div className="flex items-center justify-between gap-2 text-xs text-[hsl(var(--fg-secondary))]">
+                  <span className="truncate">
+                    {t('till.session_transactions', 'تعداد تراکنش‌های این نوبت')}
+                  </span>
+                  <ShoppingCart
+                    className="size-4 shrink-0 text-[hsl(var(--color-primary))]"
+                    aria-hidden="true"
+                  />
+                </div>
+                <div className="mt-1 text-base font-bold tabular-nums text-[hsl(var(--fg-primary))] sm:text-lg">
+                  {isSessionLoading ? (
+                    <Skeleton className="h-7 w-20" />
+                  ) : session ? (
+                    isLedgerLoading || ledgerError ? (
+                      '—'
+                    ) : (
+                      eventCount
+                    )
+                  ) : (
+                    '—'
+                  )}
+                </div>
+                <p className="mt-0.5 truncate text-[11px] text-[hsl(var(--fg-tertiary))]">
+                  {session && totals && totals.voidedCount > 0
+                    ? `${t('till.transactions_hint', 'نقد اولیه شمرده نشده')} · ${t('till.voided', 'ابطال‌شده')}: ${totals.voidedCount}`
+                    : t('till.transactions_hint', 'نقد اولیه شمرده نشده')}
+                </p>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="min-w-0 px-3.5 py-2.5 lg:border-s lg:border-[hsl(var(--border-default)/0.6)] sm:px-4 sm:py-3">
+                <div className="flex items-center justify-between gap-2 text-xs text-[hsl(var(--fg-secondary))]">
+                  <span className="truncate">
+                    {t('till.open_tills_cash', 'موجودی ثبت‌شده‌ی صندوق‌های باز')}
+                  </span>
+                  <Wallet
+                    className="size-4 shrink-0 text-[hsl(var(--color-primary))]"
+                    aria-hidden="true"
+                  />
+                </div>
+                <div className="mt-1 text-base font-bold tabular-nums text-[hsl(var(--fg-primary))] sm:text-lg">
+                  {isTillsLoading ? (
+                    <Skeleton className="h-7 w-20" />
+                  ) : tillsKnown && listCurrency ? (
+                    <Money minor={recordedInListCurrency} currency={listCurrency} bare />
+                  ) : (
+                    '—'
+                  )}
+                </div>
+                <p className="mt-0.5 truncate text-[11px] text-[hsl(var(--fg-tertiary))]">
+                  {tillsKnown && listCurrency
+                    ? `${t('till.only_currency', 'فقط صندوق‌های این ارز')}: ${listCurrency}`
+                    : ''}
+                </p>
+              </div>
+              <div className="min-w-0 px-3.5 py-2.5 sm:border-s sm:border-[hsl(var(--border-default)/0.6)] sm:px-4 sm:py-3">
+                <div className="flex items-center justify-between gap-2 text-xs text-[hsl(var(--fg-secondary))]">
+                  <span className="truncate">{t('till.open_tills', 'صندوق‌های باز')}</span>
+                  <ShoppingCart
+                    className="size-4 shrink-0 text-[hsl(var(--color-primary))]"
+                    aria-hidden="true"
+                  />
+                </div>
+                <div className="mt-1 text-base font-bold tabular-nums text-[hsl(var(--fg-primary))] sm:text-lg">
+                  {isTillsLoading ? (
+                    <Skeleton className="h-7 w-20" />
+                  ) : tillsKnown ? (
+                    tills.length
+                  ) : (
+                    '—'
+                  )}
+                </div>
+                <p className="mt-0.5 truncate text-[11px] text-[hsl(var(--fg-tertiary))]">
+                  {tillsKnown && tills.length === 0
+                    ? t('till.no_open_session', 'صندوقی باز نیست')
+                    : undefined}
+                </p>
+              </div>
+            </>
+          )}
+        </div>
       </section>
 
       {/* ─── Detail State (?till=<id>) vs List State ─── */}
@@ -950,15 +995,15 @@ export const TillView = memo(function TillView({
               {/* What the drawer started with and sold. The recorded balance
                   is the figure at the top — it is not repeated here. */}
               <div
-                className="mb-4 space-y-3 rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-muted)/0.3)] p-4"
+                className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-muted)/0.3)] px-4 py-3"
                 data-till-money
               >
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="flex flex-wrap items-center gap-5">
                   <div>
                     <span className="text-xs text-[hsl(var(--fg-secondary))]">
                       {t('till.opening_float', 'نقد اولیه')}
                     </span>
-                    <div className="mt-1">
+                    <div className="mt-0.5">
                       <Money
                         minor={session.openingFloatMinor}
                         currency={session.currency ?? undefined}
@@ -966,11 +1011,11 @@ export const TillView = memo(function TillView({
                       />
                     </div>
                   </div>
-                  <div>
+                  <div className="border-s border-[hsl(var(--border-default)/0.6)] ps-5">
                     <span className="text-xs text-[hsl(var(--fg-secondary))]">
                       {t('till.gross_sales', 'فروش ناخالص')}
                     </span>
-                    <div className="mt-1">
+                    <div className="mt-0.5">
                       <Money
                         minor={totals.grossSalesMinor}
                         currency={session.currency ?? undefined}
@@ -979,7 +1024,7 @@ export const TillView = memo(function TillView({
                     </div>
                   </div>
                 </div>
-                <p className="text-xs text-[hsl(var(--fg-secondary))]">
+                <p className="max-w-xl text-xs text-[hsl(var(--fg-secondary))]">
                   {t(
                     'till.recorded_cash_hint',
                     'موجودی ثبت‌شده = نقد اولیه + ورودهای نقدی − خروج‌های نقدی، طبق ثبت‌های سیستم. مبلغ واقعی داخل صندوق تا وقتی آن را نشمارید معلوم نیست.',
@@ -1140,7 +1185,7 @@ export const TillView = memo(function TillView({
 
       {removing ? (
         <Dialog open onOpenChange={(open) => !open && setRemoving(null)}>
-          <DialogContent className="sm:max-w-sm" data-remove-till="">
+          <DialogContent size="sm" data-remove-till="">
             <DialogHeader>
               <DialogTitle>{t('till.remove_title', 'حذف صندوق')}</DialogTitle>
             </DialogHeader>
@@ -1177,7 +1222,7 @@ export const TillView = memo(function TillView({
 
       {renaming ? (
         <Dialog open onOpenChange={(open) => !open && setRenaming(null)}>
-          <DialogContent className="sm:max-w-sm" data-rename-till="">
+          <DialogContent size="sm" data-rename-till="">
             <DialogHeader>
               <DialogTitle>{t('till.rename', 'ویرایش نام صندوق')}</DialogTitle>
             </DialogHeader>
@@ -1208,7 +1253,7 @@ export const TillView = memo(function TillView({
 
       {addTillOpen ? (
         <Dialog open onOpenChange={(open) => !open && setAddTillOpen(false)}>
-          <DialogContent className="sm:max-w-sm" data-add-till="">
+          <DialogContent size="sm" data-add-till="">
             <DialogHeader>
               <DialogTitle>{t('till.add_till', 'افزودن صندوق')}</DialogTitle>
             </DialogHeader>
@@ -1267,7 +1312,7 @@ export const TillView = memo(function TillView({
 
       {movementOpen && session && session.status === 'open' ? (
         <Dialog open onOpenChange={(open) => !open && !isBusy && setMovementOpen(false)}>
-          <DialogContent className="sm:max-w-sm" data-movement-till="">
+          <DialogContent size="sm" data-movement-till="">
             <DialogHeader>
               <DialogTitle>
                 {movementKind === 'opening_capital'
@@ -1352,7 +1397,7 @@ export const TillView = memo(function TillView({
 
       {closing ? (
         <Dialog open onOpenChange={(open) => !open && !isBusy && setClosing(null)}>
-          <DialogContent className="sm:max-w-sm" data-close-till="">
+          <DialogContent size="sm" data-close-till="">
             <DialogHeader>
               <DialogTitle>
                 {t('till.close_title', 'شمارش و بستن')} — {nameOfTill(closing.sessionId)}

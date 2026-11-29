@@ -382,10 +382,10 @@ describe('Rule 3 — client totalPrice is ignored, server computes stored line a
     )
     expect(source).toContain('const lines = this.withDerivedLineTotals(items, currency)')
     expect(source).toContain(
-      'const items = this.withDerivedLineTotals(rawItems, String(invoice?.currency ??',
+      'const booksCurrency = String(invoice?.currency || (await baseCurrencyOf(ctx.workspaceId)))',
     )
     expect(source).toContain(
-      'const items = this.withDerivedLineTotals(rawItems, String(raw.currency ??',
+      'const fallbackCurrency = String(raw.currency || (await baseCurrencyOf(ctx.workspaceId)))',
     )
   })
 

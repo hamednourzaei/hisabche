@@ -66,7 +66,7 @@ export const TableSettingsDialog = memo(function TableSettingsDialog({
 }: TableSettingsDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-lg">
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle>{t('invoiceBuilder.settings.title', 'تنظیمات جدول')}</DialogTitle>
           <DialogDescription>

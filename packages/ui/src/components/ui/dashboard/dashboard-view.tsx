@@ -497,7 +497,7 @@ const RecentActivities = memo(function RecentActivities({
                     onClick={() => a.entitySummary.route && onNavigate(a.entitySummary.route)}
                     className="w-full flex flex-col gap-1.5 sm:grid sm:grid-cols-[1fr_5rem_6rem] sm:items-center sm:gap-3 py-2.5 text-start hover:bg-[hsl(var(--surface-muted)/0.5)] rounded-lg px-2 -mx-2 transition-colors duration-150 min-h-[44px]"
                   >
-                    <div className="min-w-0 w-full">
+                    <div className="min-w-0">
                       <p className="text-sm text-[hsl(var(--fg-primary))] truncate">{a.title}</p>
                       <p className="text-[11px] text-[hsl(var(--fg-tertiary))] truncate">
                         {a.entitySummary.label}
@@ -761,7 +761,7 @@ export const DashboardView = memo(function DashboardView(props: DashboardViewPro
       {/* Level 3: Main Trend Chart (7 cols, compact 175px) + Urgency-Differentiated Insights (5 cols) */}
       {showChart || show?.insights !== false ? (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-3.5 items-start">
-          {showChart ? (
+          {show?.chart === false ? null : (
             <section
               style={{ order: orderOf('chart') }}
               data-guide="dashboard-chart"
@@ -855,7 +855,7 @@ export const DashboardView = memo(function DashboardView(props: DashboardViewPro
                 )}
               </div>
             </section>
-          ) : null}
+          )}
 
           {show?.insights === false ? null : (
             <div

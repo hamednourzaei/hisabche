@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "v108.1",
+  "run": "R6",
+  "runId": "v108-r6-2026-11-29",
+  "updatedAt": "2026-11-29T14:10:00Z",
+  "items": [
+    {
+      "id": "V108-R6-001",
+      "run": "R6",
+      "requirement": "Verify local-first SQLite engine, outbox atomicity, HSB wire codec, dirty=0 overwrite protection, and crash recovery across sync/app-bridge/desktop/mobile (W083-W086, W090)",
+      "sourceFiles": [
+        "packages/sync/",
+        "packages/app-bridge/src/local-sql.ts",
+        "apps/desktop/electron/main/db/database.ts",
+        "packages/local-engine/src/"
+      ],
+      "status": "PASS",
+      "severity": "P0",
+      "ownerDecisionId": null,
+      "implementationFiles": ["docs/qa/OFFLINE-SYNC-VERIFICATION.md"],
+      "tests": [
+        "packages/sync/src/__tests__/*",
+        "packages/app-bridge/src/__tests__/*",
+        "apps/desktop Jest (48 suites)",
+        "apps/mobile Jest (21 suites)"
+      ],
+      "evidence": [
+        "@hisabche/sync: 3/3 files, 42/42 PASS",
+        "@hisabche/app-bridge: 8/8 files, 65/65 PASS",
+        "@hisabche/desktop Jest: 48/48 suites, 397/397 PASS",
+        "@hisabche/mobile Jest: 21/21 suites, 222/222 PASS"
+      ],
+      "environment": "JEST_ONLY",
+      "runId": "v108-r6-2026-11-29",
+      "blocker": null,
+      "updatedAt": "2026-11-29T14:10:00Z"
+    },
+    {
+      "id": "V108-R6-002",
+      "run": "R6",
+      "requirement": "Verify offline licensing, clock-tamper, device revocation, and lost-device recovery (W087, W088, W024)",
+      "sourceFiles": [
+        "packages/validation/src/__tests__/offline-license.test.ts",
+        "backend/src/__tests__/offline-licence-keys.test.ts"
+      ],
+      "status": "NEEDS_OWNER_DECISION",
+      "severity": "P1",
+      "ownerDecisionId": "D15",
+      "implementationFiles": ["docs/architecture/V108-OWNER-DECISIONS.md"],
+      "tests": ["packages/validation/src/__tests__/offline-license.test.ts"],
+      "evidence": [
+        "offline-license.test.ts (16/16 PASS inside @hisabche/validation)",
+        "D15 open for max offline duration and lost-device unsynced recovery policy"
+      ],
+      "environment": "JEST_ONLY",
+      "runId": "v108-r6-2026-11-29",
+      "blocker": null,
+      "updatedAt": "2026-11-29T14:10:00Z"
+    },
+    {
+      "id": "V108-R6-003",
+      "run": "R6",
+      "requirement": "Verify application workspace guards, RBAC, and backup/restore vs PostgreSQL RLS (W094, W096-W098)",
+      "sourceFiles": [
+        "backend/src/db.ts",
+        "backend/src/middleware/auth.middleware.ts",
+        "backend/src/middleware/workspace.middleware.ts",
+        "backend/src/middleware/authorize.middleware.ts",
+        "backend/src/routes/workspace.routes.ts"
+      ],
+      "status": "BLOCKED",
+      "severity": "P0",
+      "ownerDecisionId": null,
+      "implementationFiles": ["docs/qa/SECURITY-VERIFICATION.md"],
+      "tests": [
+        "backend/src/__tests__/tenancy-isolation.test.ts",
+        "backend/src/__tests__/authorization-explain.test.ts",
+        "backend/src/__tests__/p0-remediation-sync-reconcile.test.ts"
+      ],
+      "evidence": [
+        "Application-layer tenancy & RBAC tests PASS (FAKE_DB)",
+        "backend/src/db.ts uses service_role (bypasses RLS) while Fastify enforces TenancyContext; REAL_PG RLS tests (*.pg.test.ts) & live Electron GUI / Android device runtime are BLOCKED on Windows host"
+      ],
+      "environment": "REAL_PG",
+      "runId": "v108-r6-2026-11-29",
+      "blocker": "REAL_PG, ELECTRON_GUI, NATIVE_EMULATOR, and NATIVE_DEVICE are BLOCKED on this Windows host",
+      "updatedAt": "2026-11-29T14:10:00Z"
+    }
+  ]
+}

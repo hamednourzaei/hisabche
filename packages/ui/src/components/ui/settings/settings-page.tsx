@@ -249,7 +249,7 @@ const AccountSection = memo(function AccountSection({
                 type="button"
                 onClick={saveProfile}
                 disabled={isSavingProfile}
-                className="rounded-full bg-[hsl(var(--color-primary))] px-4 py-2 text-sm font-bold text-white disabled:opacity-50"
+                className="rounded-full bg-[image:var(--gradient-brand)] px-4 py-2 text-sm font-bold text-white shadow-sm hover:brightness-110 transition-all disabled:opacity-50"
               >
                 {isSavingProfile ? t('common.saving') : t('common.save')}
               </button>

@@ -277,7 +277,16 @@ export function ActionButton({
   variant?: keyof typeof BUTTON_VARIANT
 }) {
   return (
-    <Button variant={BUTTON_VARIANT[variant]} className={className} {...props}>
+    <Button
+      variant={BUTTON_VARIANT[variant]}
+      className={cn(
+        'min-h-[44px] sm:min-h-[36px] rounded-xl',
+        variant === 'primary' &&
+          'bg-[image:var(--gradient-brand)] text-white shadow-sm hover:opacity-95',
+        className,
+      )}
+      {...props}
+    >
       {children}
     </Button>
   )
@@ -480,7 +489,7 @@ export function CapabilityHeader({
     // instead of pushing the content down.
     <header className="flex flex-row items-start justify-between gap-3">
       <div className="min-w-0 space-y-1">
-        <h1 className="flex items-center gap-1.5 text-xl font-bold text-[hsl(var(--fg-primary))] sm:text-2xl lg:text-3xl">
+        <h1 className="flex items-center gap-1.5 text-lg font-bold text-[hsl(var(--fg-primary))] sm:text-xl lg:text-2xl">
           <span className="truncate">{title}</span>
           {/* Reads the route itself — see DocsHelpLink. A route with no
               documentation article renders nothing. */}
@@ -519,7 +528,7 @@ export function CapabilityHeader({
  * and the page owns its rhythm.
  */
 export function CapabilityPage({ children }: { children: React.ReactNode }) {
-  return <div className="space-y-5 sm:space-y-6">{children}</div>
+  return <div className="space-y-3 sm:space-y-4 pb-20 lg:pb-0">{children}</div>
 }
 
 /**

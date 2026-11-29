@@ -356,7 +356,7 @@ const EXCHANGE_LABEL: Record<ExchangeView, string> = {
 export function TillContainer() {
   const t = useTranslations()
   return (
-    <>
+    <div data-guide="till-page" className="space-y-3 pb-20 lg:pb-0">
       <PageHub
         label={t('tillHub.label')}
         sectionsLabel={t('tillHub.sectionsLabel')}
@@ -381,7 +381,9 @@ export function TillContainer() {
           },
         ]}
       />
-      <TillLoyaltyPanel />
-    </>
+      <div className="mx-auto w-full max-w-6xl px-3 sm:px-4 lg:px-6">
+        <TillLoyaltyPanel compactTrigger />
+      </div>
+    </div>
   )
 }

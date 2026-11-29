@@ -78,7 +78,7 @@ export function StartCountForm({
       <button
         type="submit"
         disabled={!ready || create.isPending}
-        className="h-9 shrink-0 rounded-full bg-[hsl(var(--color-primary))] px-4 text-xs font-bold text-[hsl(var(--color-primary-fg))] disabled:opacity-40"
+        className="min-h-[44px] sm:min-h-[36px] shrink-0 rounded-xl bg-[image:var(--gradient-brand)] px-4 text-xs font-bold text-white shadow-sm transition-all hover:brightness-110 disabled:opacity-40"
       >
         {create.isPending ? t('common.saving', 'در حال ثبت…') : t('cycleCount.start', 'شروع شمارش')}
       </button>

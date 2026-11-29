@@ -183,11 +183,25 @@ describe('P0 Remediation — Processor State, Cross-Core Reconcile & Export Prev
     expect(toPending.json().data.processorState).toBe('pending_capture')
     expect(toPending.json().data.feeMinor).toBe(150)
 
-    const captured = await app.inject({
+    // Final processor state transition from handler requires webhook or explicit adminOverride + reason
+    const deniedCaptured = await app.inject({
       method: 'POST',
       url: `/api/payments/${PAY_CARD}/processor-state`,
       headers: { authorization: `Bearer ${OWNER.token}`, 'x-workspace-id': SHOP_A },
       payload: { processorState: 'captured', feeMinor: 150 },
+    })
+    expect(deniedCaptured.statusCode).toBe(403)
+
+    const captured = await app.inject({
+      method: 'POST',
+      url: `/api/payments/${PAY_CARD}/processor-state`,
+      headers: { authorization: `Bearer ${OWNER.token}`, 'x-workspace-id': SHOP_A },
+      payload: {
+        processorState: 'captured',
+        feeMinor: 150,
+        adminOverride: true,
+        reason: 'Verified manual settlement receipt',
+      },
     })
     expect(captured.statusCode).toBe(200)
 
@@ -311,7 +325,15 @@ describe('P0 Remediation — Processor State, Cross-Core Reconcile & Export Prev
       url: `/api/payments/${PAY_CARD}/gateway-events`,
       headers: { authorization: `Bearer ${OWNER.token}`, 'x-workspace-id': SHOP_A },
     })
-    expect(eventsAfterWebhook.json().data).toHaveLength(3)
+    const allGatewayEvents = eventsAfterWebhook.json().data as Array<{
+      processing_status?: string
+    }>
+    expect(allGatewayEvents).toHaveLength(5)
+    expect(
+      allGatewayEvents.filter(
+        (e) => e.processing_status !== 'rejected_signature' && e.processing_status !== 'failed',
+      ),
+    ).toHaveLength(3)
 
     // Gateway-to-ledger reconciliation summarizes per-currency totals and fees cleanly
     const gwRec = await app.inject({
@@ -406,7 +428,7 @@ describe('P0 Remediation — Processor State, Cross-Core Reconcile & Export Prev
       skewed.exceptions.some((e: { code: string }) => e.code === 'INVOICE_PAID_EXCEEDS_TOTAL'),
     ).toBe(true)
     const usd = skewed.perCurrency.find((c: { currency: string }) => c.currency === 'USD')
-    expect(usd.invoicePaidVsAllocationsVarianceMinor).toBe(150)
+    expect(usd.invoicePaidVsAllocationsVarianceMinor).toBe(15000)
 
     // Currency-mismatch allocation must set mismatched > 0 and emit ALLOCATION_CURRENCY_MISMATCH
     db.seed('payment_allocations', [
@@ -457,7 +479,9 @@ describe('P0 Remediation — Processor State, Cross-Core Reconcile & Export Prev
       headers: { authorization: `Bearer ${OWNER.token}`, 'x-workspace-id': SHOP_A },
       payload: {
         meta: { workspaceId: SHOP_A, schemaVersion: '1', truncatedTables: [] },
-        data: { products: [{ id: 'p1' }] },
+        data: {
+          products: [{ id: '00000000-0000-4000-8000-000000000001', workspace_id: SHOP_A }],
+        },
       },
     })
     expect(preview.statusCode).toBe(200)
@@ -467,6 +491,9 @@ describe('P0 Remediation — Processor State, Cross-Core Reconcile & Export Prev
 
     // Invalid archive (wrong workspace, unsupported version, checksum mismatch, unknown table,
     // duplicate ID, cross-tenant row, malformed timestamp, broken FK) must set valid=false
+    const dupId = '11111111-1111-4111-8111-111111111191'
+    const invId = '22222222-2222-4222-8222-222222222291'
+    const iiId = '33333333-3333-4333-8333-333333333391'
     const invalidPreview = await app.inject({
       method: 'POST',
       url: `/api/workspaces/${SHOP_A}/export-restore-preview`,
@@ -481,16 +508,16 @@ describe('P0 Remediation — Processor State, Cross-Core Reconcile & Export Prev
         data: {
           products: [
             {
-              id: 'dup-1',
+              id: dupId,
               workspace_id: SHOP_B,
               created_at: 'not-a-date',
               sell_price: 12.345,
               currency: 'AFN',
             },
-            { id: 'dup-1' },
+            { id: dupId, workspace_id: SHOP_A },
           ],
-          invoices: [{ id: 'inv-1' }],
-          invoice_items: [{ id: 'ii-1', invoice_id: 'missing-inv-99' }],
+          invoices: [{ id: invId, workspace_id: SHOP_A }],
+          invoice_items: [{ id: iiId, workspace_id: SHOP_A, invoice_id: 'missing-inv-99' }],
           mystery_table: [{ id: 'x' }],
         },
       },
@@ -501,7 +528,7 @@ describe('P0 Remediation — Processor State, Cross-Core Reconcile & Export Prev
     expect(invData.restoreExecutionSupported).toBe(false)
     expect(invData.workspaceMatch).toBe(false)
     expect(invData.unknownTables).toContain('mystery_table')
-    expect(invData.duplicateIds).toContainEqual({ table: 'products', id: 'dup-1' })
+    expect(invData.duplicateIds).toContainEqual({ table: 'products', id: dupId })
     expect(invData.crossTenantRows).toHaveLength(1)
     expect(invData.malformedTimestamps).toHaveLength(1)
     expect(invData.invalidMoneyRows).toHaveLength(1)

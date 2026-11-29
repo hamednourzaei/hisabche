@@ -187,11 +187,13 @@ export function buildUpserts(
       .filter((c) => c !== 'id')
       .map((c) => `${ident(c)} = excluded.${ident(c)}`)
 
+    const dirtyGuard = allowed.includes('dirty') ? ` WHERE ${ident(table)}.dirty = 0` : ''
+
     statements.push({
       sql:
         `INSERT INTO ${ident(table)} (${columns.map(ident).join(', ')}) ` +
         `VALUES (${columns.map(() => '?').join(', ')}) ` +
-        `ON CONFLICT(id) DO UPDATE SET ${assignments.join(', ')}`,
+        `ON CONFLICT(id) DO UPDATE SET ${assignments.join(', ')}${dirtyGuard}`,
       params: columns.map((c) => normalizeValue(row[c])),
     })
   }

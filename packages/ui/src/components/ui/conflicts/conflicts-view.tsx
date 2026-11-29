@@ -418,7 +418,7 @@ export const ConflictsView = memo(function ConflictsView({
         }}
       >
         {selected ? (
-          <DialogContent className="max-w-2xl">
+          <DialogContent size="lg">
             <DialogHeader>
               <DialogTitle>
                 {t(`conflicts.entity_${selected.entityType}`)} —{' '}

@@ -38,7 +38,7 @@ export function NoAccessNotice({ onHome }: { onHome: () => void }) {
       <button
         type="button"
         onClick={onHome}
-        className="mt-2 inline-flex min-h-10 items-center whitespace-nowrap rounded-full bg-[hsl(var(--color-primary))] px-5 text-sm font-bold text-[hsl(var(--color-primary-fg))]"
+        className="mt-2 inline-flex min-h-10 items-center whitespace-nowrap rounded-full bg-[image:var(--gradient-brand)] px-5 text-sm font-bold text-white shadow-sm hover:brightness-110 transition-all"
       >
         {t('goHome')}
       </button>

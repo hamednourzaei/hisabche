@@ -55,6 +55,7 @@ import { Badge } from '../badge'
 import { SelectField } from '../select-field'
 import { Button } from '../button'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../card'
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../dialog'
 import { cn } from '../../../lib/utils'
 import { WalletPayOption } from '../wallet/wallet-pay-option'
 
@@ -250,8 +251,8 @@ export function PricingPage({
 
               <CardFooter>
                 <Button
-                  className="w-full"
-                  variant={isPopular ? 'default' : 'outline'}
+                  className="w-full min-h-[44px] sm:min-h-[38px]"
+                  variant={isPopular || isRenewal ? 'default' : 'outline'}
                   // The free plan is where you already are if you have not
                   // paid; there is nothing to buy.
                   disabled={isCurrent || isLower || plan.plan === 'free' || Boolean(pendingRequest)}
@@ -279,101 +280,110 @@ export function PricingPage({
       {/* ─── The request ─────────────────────────────────────────────
           ⚠️ Not «buy now»: this records a request, and support activates the
           plan after the payment arrives. The form says so before it is sent. */}
-      {chosen && !upgrade.isSuccess ? (
-        <Card data-upgrade-form="">
-          <CardHeader>
-            <CardTitle className="text-base">
-              {chosenRenewal
-                ? t('billing.renewTitle', { plan: t(`billing.plans.${chosen.plan}.name`) })
-                : t('billing.request.confirmTitle', {
-                    plan: t(`billing.plans.${chosen.plan}.name`),
-                  })}
-            </CardTitle>
-            <CardDescription>
-              {chosenRenewal ? t('billing.renewHowItWorks') : t('billing.request.howItWorks')}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {/* Paid from the wallet: activated at once, in one server
-                transaction. Only for a plan the product prices — a
-                negotiated plan has no amount to debit. */}
-            {chosen.plan !== 'free' && priceFor(chosen, interval) !== null ? (
-              <WalletPayOption
-                plan={chosen.plan}
-                interval={interval}
-                planCurrency={chosen.currency}
-              />
-            ) : null}
-            <form
-              className="space-y-3"
-              onSubmit={(event) => {
-                event.preventDefault()
-                upgrade.mutate({
-                  plan: chosen.plan,
-                  interval,
-                  paymentMethod: method,
-                  paymentReference: reference.trim() || undefined,
-                  note: note.trim() || undefined,
-                })
-              }}
-            >
-              <div className="grid gap-3 sm:grid-cols-2">
-                <label className="space-y-1 text-sm">
+      <Dialog
+        open={Boolean(chosen && !upgrade.isSuccess)}
+        onOpenChange={(nextOpen) => {
+          if (!nextOpen) setChosen(null)
+        }}
+      >
+        {chosen && !upgrade.isSuccess ? (
+          <DialogContent size="lg" data-upgrade-form="">
+            <DialogHeader>
+              <DialogTitle className="text-base">
+                {chosenRenewal
+                  ? t('billing.renewTitle', { plan: t(`billing.plans.${chosen.plan}.name`) })
+                  : t('billing.request.confirmTitle', {
+                      plan: t(`billing.plans.${chosen.plan}.name`),
+                    })}
+              </DialogTitle>
+              <DialogDescription>
+                {chosenRenewal ? t('billing.renewHowItWorks') : t('billing.request.howItWorks')}
+              </DialogDescription>
+            </DialogHeader>
+            <div className="space-y-4">
+              {/* Paid from the wallet: activated at once, in one server
+                  transaction. Only for a plan the product prices — a
+                  negotiated plan has no amount to debit. */}
+              {chosen.plan !== 'free' && priceFor(chosen, interval) !== null ? (
+                <WalletPayOption
+                  plan={chosen.plan}
+                  interval={interval}
+                  planCurrency={chosen.currency}
+                />
+              ) : null}
+              <form
+                className="space-y-3"
+                onSubmit={(event) => {
+                  event.preventDefault()
+                  upgrade.mutate({
+                    plan: chosen.plan,
+                    interval,
+                    paymentMethod: method,
+                    paymentReference: reference.trim() || undefined,
+                    note: note.trim() || undefined,
+                  })
+                }}
+              >
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <label className="space-y-1 text-sm">
+                    <span className="text-[hsl(var(--fg-secondary))]">
+                      {t('billing.request.paymentMethod')}
+                    </span>
+                    <SelectField
+                      name="paymentMethod"
+                      data-field="paymentMethod"
+                      value={method}
+                      onChange={(value) => setMethod(value as PaymentMethod)}
+                      options={[
+                        { value: 'card_to_card', label: t('billing.request.methods.card_to_card') },
+                        { value: 'manual', label: t('billing.request.methods.manual') },
+                      ]}
+                      className="rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-base))] px-3 py-2"
+                    />
+                  </label>
+                  <label className="space-y-1 text-sm">
+                    <span className="text-[hsl(var(--fg-secondary))]">
+                      {t('billing.request.reference')}
+                    </span>
+                    <input
+                      name="paymentReference"
+                      value={reference}
+                      maxLength={120}
+                      onChange={(event) => setReference(event.target.value)}
+                      className="w-full rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-base))] px-3 py-2"
+                    />
+                  </label>
+                </div>
+                <label className="block space-y-1 text-sm">
                   <span className="text-[hsl(var(--fg-secondary))]">
-                    {t('billing.request.paymentMethod')}
+                    {t('billing.request.note')}
                   </span>
-                  <SelectField
-                    name="paymentMethod"
-                    data-field="paymentMethod"
-                    value={method}
-                    onChange={(value) => setMethod(value as PaymentMethod)}
-                    options={[
-                      { value: 'card_to_card', label: t('billing.request.methods.card_to_card') },
-                      { value: 'manual', label: t('billing.request.methods.manual') },
-                    ]}
-                    className="rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-base))] px-3 py-2"
-                  />
-                </label>
-                <label className="space-y-1 text-sm">
-                  <span className="text-[hsl(var(--fg-secondary))]">
-                    {t('billing.request.reference')}
-                  </span>
-                  <input
-                    name="paymentReference"
-                    value={reference}
-                    maxLength={120}
-                    onChange={(event) => setReference(event.target.value)}
+                  <textarea
+                    name="note"
+                    value={note}
+                    maxLength={500}
+                    rows={2}
+                    onChange={(event) => setNote(event.target.value)}
                     className="w-full rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-base))] px-3 py-2"
                   />
                 </label>
-              </div>
-              <label className="block space-y-1 text-sm">
-                <span className="text-[hsl(var(--fg-secondary))]">{t('billing.request.note')}</span>
-                <textarea
-                  name="note"
-                  value={note}
-                  maxLength={500}
-                  rows={2}
-                  onChange={(event) => setNote(event.target.value)}
-                  className="w-full rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-base))] px-3 py-2"
-                />
-              </label>
-              <div className="flex flex-wrap gap-2">
-                <Button type="submit" disabled={upgrade.isPending}>
-                  {upgrade.isPending ? (
-                    <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-                  ) : (
-                    t('billing.request.submit')
-                  )}
-                </Button>
-                <Button type="button" variant="outline" onClick={() => setChosen(null)}>
-                  {t('billing.request.dismiss')}
-                </Button>
-              </div>
-            </form>
-          </CardContent>
-        </Card>
-      ) : null}
+                <div className="flex flex-wrap justify-end gap-2">
+                  <Button type="button" variant="outline" onClick={() => setChosen(null)}>
+                    {t('billing.request.dismiss')}
+                  </Button>
+                  <Button type="submit" disabled={upgrade.isPending}>
+                    {upgrade.isPending ? (
+                      <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                    ) : (
+                      t('billing.request.submit')
+                    )}
+                  </Button>
+                </div>
+              </form>
+            </div>
+          </DialogContent>
+        ) : null}
+      </Dialog>
 
       {upgrade.isSuccess ? (
         <p role="status" className="text-center text-sm text-[hsl(var(--color-success))]">

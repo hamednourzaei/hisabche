@@ -205,7 +205,7 @@ function AccountingHub() {
   return (
     <BranchScopeProvider>
       <div
-        className="mx-auto flex h-full w-full max-w-3xl flex-col gap-3 px-3 md:max-w-4xl md:gap-4 md:px-4 lg:max-w-6xl lg:px-6"
+        className="flex h-full w-full flex-col gap-2.5 pb-20 lg:pb-0"
         data-guide="accounting-page"
       >
         <div>
@@ -244,7 +244,7 @@ function AccountingHub() {
             },
           ]}
         />
-        <FinanceCompliancePanel />
+        <FinanceCompliancePanel compactTrigger />
       </div>
     </BranchScopeProvider>
   )

@@ -8,6 +8,8 @@ import {
   windowControlSchema,
 } from '../contract'
 
+import { buildUpserts } from '../local-sql'
+
 describe('IPC payload validation', () => {
   it('rejects an unknown table', () => {
     expect(dbQuerySchema.safeParse({ table: 'secrets' }).success).toBe(false)
@@ -42,5 +44,13 @@ describe('IPC payload validation', () => {
   it('defaults export encoding to utf8', () => {
     const parsed = exportFileSchema.parse({ suggestedName: 'a.csv', content: 'x' })
     expect(parsed.encoding).toBe('utf8')
+  })
+
+  it('guards dirty=1 mutable tables against blind pull overwrite in buildUpserts', () => {
+    const [invStmt] = buildUpserts('invoice', [{ id: 'inv-1', total: 1000, dirty: 0 }])
+    expect(invStmt?.sql).toContain('WHERE "invoice".dirty = 0')
+
+    const [whStmt] = buildUpserts('warehouse', [{ id: 'wh-1', name: 'Main' }])
+    expect(whStmt?.sql).not.toContain('dirty = 0')
   })
 })

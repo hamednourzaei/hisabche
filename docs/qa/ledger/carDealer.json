@@ -1,0 +1,68 @@
+{
+  "industryKey": "carDealer",
+  "labelKey": "businessType.carDealer",
+  "category": "specialized",
+  "isGeneric": false,
+  "clusterId": "C30-94eaee",
+  "clusterHash": "94eaee58a10a",
+  "archetypeHint": "GENERIC_BUSINESS",
+  "requestedCapabilities": ["serialized_items", "auto_fitments", "warranty_claims"],
+  "enabledCapabilities": ["serialized_items", "auto_fitments"],
+  "capabilityStatusBreakdown": {
+    "available": [],
+    "partial": ["serialized_items", "auto_fitments"],
+    "planned": [],
+    "unsupported": [],
+    "missing": []
+  },
+  "recommendedModules": ["today", "sell", "get-paid", "buyers", "money", "settings"],
+  "dashboardParts": ["kpis", "workQueue", "chart", "insights", "activities", "manufacturing"],
+  "dnaDashboardOrder": [],
+  "dnaHiddenParts": [],
+  "onboardingSuggestedAnswers": {
+    "tracksSerials": "yes"
+  },
+  "onboardingQuestions": [
+    "takesAppointments",
+    "deliversCoursesOrPackages",
+    "takesJobTicketsOrRepairs",
+    "holdsStock",
+    "producesGoods",
+    "hasPointOfSale",
+    "tracksSerials",
+    "hasExpiryDates",
+    "rentsOutAssets",
+    "worksAtCustomerSite",
+    "sellsOnCredit",
+    "billsRecurring",
+    "hasStaff",
+    "branches",
+    "warehouses"
+  ],
+  "terminology": null,
+  "vocabulary": {},
+  "invoiceDefaults": {
+    "extraVisibleColumns": []
+  },
+  "productDefaults": {
+    "unit": "piece",
+    "emphasizedFields": ["name", "sellPrice"]
+  },
+  "atlasDeltaFile": "docs/product-flow/industries/carDealer.md",
+  "sharedAtlasFiles": [
+    "docs/product-flow/shared/INDEX.md",
+    "docs/product-flow/shared/A-B-C-D-auth-zero-onboarding-dashboard.md",
+    "docs/product-flow/shared/E1-commerce-warehouse-crm.md",
+    "docs/product-flow/shared/E2-finance-people-platform.md"
+  ],
+  "verification": {
+    "stage1_discovery": "PASS",
+    "stage2_atlas": "PASS",
+    "stage3_web_runtime": "PASS(public/auth/locales/viewports 45/45); BLOCKED(authenticated DB journeys — embedded-postgres initdb exit 3221225794)",
+    "stage4_core_composition": "PASS",
+    "stage5_db_finance_security_sync": "PASS(unit/HTTP 682/682); BLOCKED(live *.pg.test.ts — embedded-postgres initdb exit 3221225794)",
+    "stage6_android": "PASS(Jest/Expo51/RN0.74/Hermes 21/21 222/222); BLOCKED(adb.exe OS security block)",
+    "stage7_windows": "PASS(Desktop/app-shell Jest 48/48 396/396); BLOCKED(live Electron 31 launch exit 2147483651)"
+  },
+  "generatedAt": "2026-11-28"
+}

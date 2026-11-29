@@ -159,7 +159,7 @@ export function WarehouseShelvesView({
             type="button"
             onClick={onAddShelf}
             className={cn(
-              'mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-[hsl(var(--color-primary))] px-5 text-sm font-bold text-[hsl(var(--color-primary-fg))]',
+              'mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-[image:var(--gradient-brand)] px-5 text-sm font-bold text-white shadow-sm hover:brightness-110 transition-all',
               FOCUS,
             )}
           >

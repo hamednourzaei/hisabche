@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "v108.1",
+  "run": "R8",
+  "runId": "v108-r8-g1-2026-11-29",
+  "updatedAt": "2026-11-29T14:35:00Z",
+  "items": [
+    {
+      "id": "V108-R8-G1",
+      "run": "R8",
+      "requirement": "G1 Dashboard: inspect route, component tree, data sources, states, actions, responsive/RTL rules, specify and hold for mandatory owner approval",
+      "sourceFiles": [
+        "apps/web/app/[lang]/(dashboard)/dashboard/page.tsx",
+        "packages/ui/src/components/ui/dashboard/containers/dashboard-container.tsx",
+        "packages/ui/src/components/ui/dashboard/dashboard-view.tsx"
+      ],
+      "status": "NEEDS_OWNER_DECISION",
+      "severity": "P1",
+      "ownerDecisionId": "D12",
+      "implementationFiles": ["docs/product-flow/screens/DASHBOARD-G1-SPEC.md"],
+      "tests": [
+        "packages/ui/src/__tests__/one-kpi-card.test.ts",
+        "packages/ui/src/__tests__/activities-table-columns.test.ts",
+        "packages/ui/src/__tests__/design-token-existence.test.ts"
+      ],
+      "evidence": [
+        "packages/ui Dashboard/Token guard tests: 3/3 files, 40/40 PASS",
+        "V108-DEF-R2-001 logged for window.confirm in dashboard-container.tsx:192",
+        "Fresh V108 authenticated screenshots BLOCKED (BROWSER_AUTH requires REAL_PG/PGLITE_DIR)"
+      ],
+      "environment": "JEST_ONLY",
+      "runId": "v108-r8-g1-2026-11-29",
+      "blocker": "Mandatory G1 owner approval gate + BROWSER_AUTH blocked on Windows host",
+      "updatedAt": "2026-11-29T14:35:00Z"
+    },
+    {
+      "id": "V108-R8-G2",
+      "run": "R8",
+      "requirement": "G2 Entry/Auth/Onboarding visual reconstruction (strictly gated behind G1 owner approval)",
+      "sourceFiles": [],
+      "status": "NOT_RUN",
+      "severity": "P1",
+      "ownerDecisionId": "D12",
+      "implementationFiles": [],
+      "tests": [],
+      "evidence": ["Blocked by G1 mandatory owner approval gate"],
+      "environment": null,
+      "runId": null,
+      "blocker": "Awaiting explicit owner approval of G1 Dashboard",
+      "updatedAt": "2026-11-29T14:35:00Z"
+    },
+    {
+      "id": "V108-R8-G3",
+      "run": "R8",
+      "requirement": "G3 Remaining hubs visual reconstruction one hub at a time (strictly gated behind G1 & G2 approval)",
+      "sourceFiles": [],
+      "status": "NOT_RUN",
+      "severity": "P1",
+      "ownerDecisionId": "D12",
+      "implementationFiles": [],
+      "tests": [],
+      "evidence": ["Blocked by G1 & G2 mandatory owner approval gates"],
+      "environment": null,
+      "runId": null,
+      "blocker": "Awaiting G1 and G2 approvals",
+      "updatedAt": "2026-11-29T14:35:00Z"
+    }
+  ]
+}

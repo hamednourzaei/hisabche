@@ -1,0 +1,748 @@
+{
+  "schemaVersion": "v102.1",
+  "generatedAt": "2026-11-28T15:45:00.000Z",
+  "industryCount": 67,
+  "clusterCount": 60,
+  "allClustersEquivalenceProven": true,
+  "sharedModules": [
+    {
+      "file": "docs/product-flow/shared/public-auth.md",
+      "title": "Public Landing, Auth, Recovery, MFA & Session Lifecycle",
+      "rowCount": 5,
+      "controlIds": [
+        "LAND-SIGNUP-CTA",
+        "AUTH-FLIP-BACK-FORGOT",
+        "AUTH-SIGNUP-SUBMIT",
+        "AUTH-MFA-VERIFY",
+        "AUTH-LOGOUT-GUARD"
+      ]
+    },
+    {
+      "file": "docs/product-flow/shared/onboarding.md",
+      "title": "Zero-Workspace Routing, 6-Step Wizard & 15-Axis Operational DNA",
+      "rowCount": 3,
+      "controlIds": ["GATE-ZERO-WS", "OB-STEP1-TRADE-GRID", "OB-STEP5-ACTIVATE"]
+    },
+    {
+      "file": "docs/product-flow/shared/navigation-shell.md",
+      "title": "Navigation Contract, Shell Chrome, Command Palette & Route Parity",
+      "rowCount": 2,
+      "controlIds": ["NAV-SIDEBAR-ITEMS", "HUB-TABS-SHARED"]
+    },
+    {
+      "file": "docs/product-flow/shared/dashboard.md",
+      "title": "Dashboard Overview, KPIs, Display FX Basis, Insights & DNA Cards",
+      "rowCount": 3,
+      "controlIds": ["DASH-KPI-GRID", "DASH-DISPLAY-BASIS", "DASH-DNA-CARDS"]
+    },
+    {
+      "file": "docs/product-flow/shared/sales-invoices.md",
+      "title": "Sales & Purchases Hub, Invoice Builder, Pricing & Invoice Detail",
+      "rowCount": 4,
+      "controlIds": ["SALES-UNIFIED-TABLE", "SALES-PROMO-MODAL", "INVB-SUBMIT", "INVD-ACTIONS-HUB"]
+    },
+    {
+      "file": "docs/product-flow/shared/warehouse-inventory.md",
+      "title": "Warehouse Hub, Product Catalogue, Stock Transfers, Cycle Counts & Manufacturing",
+      "rowCount": 3,
+      "controlIds": ["WH-HUB-SWITCH", "WH-DETAIL-FORM", "WH-COUNT-MFG"]
+    },
+    {
+      "file": "docs/product-flow/shared/customers-suppliers.md",
+      "title": "Customers, Suppliers, Service Sessions, Repair Tickets, Salon, Contracts & Outreach",
+      "rowCount": 2,
+      "controlIds": ["CUST-HUB-TABS", "CUST-DETAIL-360"]
+    },
+    {
+      "file": "docs/product-flow/shared/accounting-till.md",
+      "title": "Accounting Hub (Books, Treasury, Reports), Double-Entry Ledger & POS Till / Exchange",
+      "rowCount": 2,
+      "controlIds": ["ACC-HUB-POST-UNPOSTED", "TILL-SESSION-ACTIONS"]
+    },
+    {
+      "file": "docs/product-flow/shared/team-payroll.md",
+      "title": "Team, Branches Hierarchy, Sellers, Attendance Links, Timesheets & Payroll",
+      "rowCount": 2,
+      "controlIds": ["TEAM-HUB-MAIN", "HR-SELF-ATTEND"]
+    },
+    {
+      "file": "docs/product-flow/shared/offline-sync.md",
+      "title": "Offline-First SQLite Engine, Outbox Sync, Conflict Resolution & Cloud Migration",
+      "rowCount": 2,
+      "controlIds": ["DATA-SYNC-HUB", "SQLITE-DIRTY-GUARD"]
+    },
+    {
+      "file": "docs/product-flow/shared/billing-settings.md",
+      "title": "Billing, 7-Day Pro Trial, Wallet, Referrals, Offline Licenses & Settings",
+      "rowCount": 2,
+      "controlIds": ["BILL-UPGRADE-WALLET", "SETTINGS-GENERAL-HUB"]
+    },
+    {
+      "file": "docs/product-flow/shared/admin-governance.md",
+      "title": "Approvals, Workspace Governance, Audit Trail, AI Assistant & Platform Admin (`apps/admin`)",
+      "rowCount": 2,
+      "controlIds": ["GOV-APPROVALS-AUDIT", "ADMIN-CONTROL-PLANE"]
+    }
+  ],
+  "totalSharedControlRows": 32,
+  "backend67Summary": {
+    "success": true,
+    "numPassedTests": 68,
+    "numFailedTests": 0,
+    "startTime": 1795879339582
+  },
+  "localEngine67Summary": {
+    "success": true,
+    "numPassedTests": 68,
+    "numFailedTests": 0,
+    "startTime": 1795879546623
+  },
+  "pgBlockedFilesCount": 193,
+  "clusterEquivalence": [
+    {
+      "clusterId": "C01-1f3b24",
+      "members": ["retail"],
+      "memberCount": 1,
+      "clusterHash": "1f3b244782bd",
+      "profileFingerprint": "ab768d1f7992",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-retail-20261128"]
+    },
+    {
+      "clusterId": "C02-73fda4",
+      "members": ["wholesale"],
+      "memberCount": 1,
+      "clusterHash": "73fda45139ea",
+      "profileFingerprint": "9565b2986ba9",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-wholesale-20261128"]
+    },
+    {
+      "clusterId": "C03-f81b84",
+      "members": ["grocery"],
+      "memberCount": 1,
+      "clusterHash": "f81b84b7d4e1",
+      "profileFingerprint": "154e2602a0f0",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-grocery-20261128"]
+    },
+    {
+      "clusterId": "C04-9126e8",
+      "members": ["bakery"],
+      "memberCount": 1,
+      "clusterHash": "9126e8f97517",
+      "profileFingerprint": "a7780282c211",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-bakery-20261128"]
+    },
+    {
+      "clusterId": "C05-c1e444",
+      "members": ["butcher", "seedsFertilizer"],
+      "memberCount": 2,
+      "clusterHash": "c1e4443532e7",
+      "profileFingerprint": "7de794c27a70",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-butcher-20261128", "v102-seedsFertilizer-20261128"]
+    },
+    {
+      "clusterId": "C06-27d98f",
+      "members": ["restaurant"],
+      "memberCount": 1,
+      "clusterHash": "27d98f8cd534",
+      "profileFingerprint": "24a7b3e01f2e",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-restaurant-20261128"]
+    },
+    {
+      "clusterId": "C07-2d59ef",
+      "members": ["cafe"],
+      "memberCount": 1,
+      "clusterHash": "2d59ef937911",
+      "profileFingerprint": "24a7b3e01f2e",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-cafe-20261128"]
+    },
+    {
+      "clusterId": "C08-5d0bc8",
+      "members": ["fruitVegetable"],
+      "memberCount": 1,
+      "clusterHash": "5d0bc842ca7c",
+      "profileFingerprint": "13bd97dc80fe",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-fruitVegetable-20261128"]
+    },
+    {
+      "clusterId": "C09-a35fde",
+      "members": ["dairy"],
+      "memberCount": 1,
+      "clusterHash": "a35fde401ba8",
+      "profileFingerprint": "ba7ec62e5028",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-dairy-20261128"]
+    },
+    {
+      "clusterId": "C10-547614",
+      "members": ["nuts"],
+      "memberCount": 1,
+      "clusterHash": "547614a2cdff",
+      "profileFingerprint": "1b0add43a7ce",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-nuts-20261128"]
+    },
+    {
+      "clusterId": "C11-19a7a8",
+      "members": ["spices"],
+      "memberCount": 1,
+      "clusterHash": "19a7a811d3eb",
+      "profileFingerprint": "3d47bc9d513a",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-spices-20261128"]
+    },
+    {
+      "clusterId": "C12-32ed90",
+      "members": ["jewellery"],
+      "memberCount": 1,
+      "clusterHash": "32ed9053a9db",
+      "profileFingerprint": "bf5b91421f76",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-jewellery-20261128"]
+    },
+    {
+      "clusterId": "C13-52c8aa",
+      "members": ["watches"],
+      "memberCount": 1,
+      "clusterHash": "52c8aaefa29c",
+      "profileFingerprint": "c3c81a76d872",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-watches-20261128"]
+    },
+    {
+      "clusterId": "C14-71af49",
+      "members": ["currencyExchange"],
+      "memberCount": 1,
+      "clusterHash": "71af49f4067b",
+      "profileFingerprint": "eb902cf5426a",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-currencyExchange-20261128"]
+    },
+    {
+      "clusterId": "C15-a1a422",
+      "members": ["clothing", "shoes"],
+      "memberCount": 2,
+      "clusterHash": "a1a42227cdcc",
+      "profileFingerprint": "bc2a597d1931",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-clothing-20261128", "v102-shoes-20261128"]
+    },
+    {
+      "clusterId": "C16-80686a",
+      "members": ["fabric", "fabricRoll"],
+      "memberCount": 2,
+      "clusterHash": "80686a927b80",
+      "profileFingerprint": "c33707dc092b",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-fabric-20261128", "v102-fabricRoll-20261128"]
+    },
+    {
+      "clusterId": "C17-1d83ac",
+      "members": ["carpet"],
+      "memberCount": 1,
+      "clusterHash": "1d83ac5edaf4",
+      "profileFingerprint": "a4cdbe53f9ba",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-carpet-20261128"]
+    },
+    {
+      "clusterId": "C18-49677e",
+      "members": ["tailoring"],
+      "memberCount": 1,
+      "clusterHash": "49677e84b79e",
+      "profileFingerprint": "8e3a2b8943d2",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-tailoring-20261128"]
+    },
+    {
+      "clusterId": "C19-405590",
+      "members": ["mobilePhones"],
+      "memberCount": 1,
+      "clusterHash": "4055902f63ae",
+      "profileFingerprint": "e2375cbf9a23",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-mobilePhones-20261128"]
+    },
+    {
+      "clusterId": "C20-b68110",
+      "members": ["computers", "computerComponents", "electronics"],
+      "memberCount": 3,
+      "clusterHash": "b68110c56b1e",
+      "profileFingerprint": "763e0f899335",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": [
+        "v102-computers-20261128",
+        "v102-computerComponents-20261128",
+        "v102-electronics-20261128"
+      ]
+    },
+    {
+      "clusterId": "C21-16a630",
+      "members": ["itServices"],
+      "memberCount": 1,
+      "clusterHash": "16a6307adb9e",
+      "profileFingerprint": "fa960852557b",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-itServices-20261128"]
+    },
+    {
+      "clusterId": "C22-f69cae",
+      "members": ["hardware"],
+      "memberCount": 1,
+      "clusterHash": "f69cae051a42",
+      "profileFingerprint": "8727407ce748",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-hardware-20261128"]
+    },
+    {
+      "clusterId": "C23-2ca33d",
+      "members": ["buildingMaterials"],
+      "memberCount": 1,
+      "clusterHash": "2ca33db9ae15",
+      "profileFingerprint": "91d451493cc2",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-buildingMaterials-20261128"]
+    },
+    {
+      "clusterId": "C24-161b0d",
+      "members": ["paint"],
+      "memberCount": 1,
+      "clusterHash": "161b0d57243d",
+      "profileFingerprint": "cf9a920bf082",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-paint-20261128"]
+    },
+    {
+      "clusterId": "C25-59a0c3",
+      "members": ["timber"],
+      "memberCount": 1,
+      "clusterHash": "59a0c32292e3",
+      "profileFingerprint": "c33707dc092b",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-timber-20261128"]
+    },
+    {
+      "clusterId": "C26-86a82e",
+      "members": ["glass"],
+      "memberCount": 1,
+      "clusterHash": "86a82ea05a96",
+      "profileFingerprint": "962c55e629dc",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-glass-20261128"]
+    },
+    {
+      "clusterId": "C27-369447",
+      "members": ["construction"],
+      "memberCount": 1,
+      "clusterHash": "3694473d626b",
+      "profileFingerprint": "1dd3658f13d6",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-construction-20261128"]
+    },
+    {
+      "clusterId": "C28-9ab6b5",
+      "members": ["manufacturing"],
+      "memberCount": 1,
+      "clusterHash": "9ab6b5290bb9",
+      "profileFingerprint": "503856697e12",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-manufacturing-20261128"]
+    },
+    {
+      "clusterId": "C29-568818",
+      "members": ["autoParts"],
+      "memberCount": 1,
+      "clusterHash": "56881859ddba",
+      "profileFingerprint": "5cca8f3d373d",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-autoParts-20261128"]
+    },
+    {
+      "clusterId": "C30-94eaee",
+      "members": ["carDealer"],
+      "memberCount": 1,
+      "clusterHash": "94eaee58a10a",
+      "profileFingerprint": "c6bb7765a69e",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-carDealer-20261128"]
+    },
+    {
+      "clusterId": "C31-679b47",
+      "members": ["mechanic"],
+      "memberCount": 1,
+      "clusterHash": "679b47a0d96d",
+      "profileFingerprint": "eac3e188645d",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-mechanic-20261128"]
+    },
+    {
+      "clusterId": "C32-e20ef5",
+      "members": ["fuel"],
+      "memberCount": 1,
+      "clusterHash": "e20ef5a3b31f",
+      "profileFingerprint": "c42a17f93b32",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-fuel-20261128"]
+    },
+    {
+      "clusterId": "C33-4449b7",
+      "members": ["furniture", "toys"],
+      "memberCount": 2,
+      "clusterHash": "4449b7615436",
+      "profileFingerprint": "7a6b2382b049",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-furniture-20261128", "v102-toys-20261128"]
+    },
+    {
+      "clusterId": "C34-f86442",
+      "members": ["kitchenware"],
+      "memberCount": 1,
+      "clusterHash": "f86442137996",
+      "profileFingerprint": "ab768d1f7992",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-kitchenware-20261128"]
+    },
+    {
+      "clusterId": "C35-03cea4",
+      "members": ["homeAppliances"],
+      "memberCount": 1,
+      "clusterHash": "03cea4fdb0f3",
+      "profileFingerprint": "b2d8213c27a2",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-homeAppliances-20261128"]
+    },
+    {
+      "clusterId": "C36-68d26a",
+      "members": ["stationery"],
+      "memberCount": 1,
+      "clusterHash": "68d26ab72a96",
+      "profileFingerprint": "52cfd49adf63",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-stationery-20261128"]
+    },
+    {
+      "clusterId": "C37-ab6731",
+      "members": ["giftShop"],
+      "memberCount": 1,
+      "clusterHash": "ab6731b0b62d",
+      "profileFingerprint": "52cfd49adf63",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-giftShop-20261128"]
+    },
+    {
+      "clusterId": "C38-514d17",
+      "members": ["pharmacy"],
+      "memberCount": 1,
+      "clusterHash": "514d177c5040",
+      "profileFingerprint": "a20171abe999",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-pharmacy-20261128"]
+    },
+    {
+      "clusterId": "C39-7d6562",
+      "members": ["cosmetics"],
+      "memberCount": 1,
+      "clusterHash": "7d6562add649",
+      "profileFingerprint": "6e1bc3f6b3be",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-cosmetics-20261128"]
+    },
+    {
+      "clusterId": "C40-1128e0",
+      "members": ["clinic"],
+      "memberCount": 1,
+      "clusterHash": "1128e0d2ddd5",
+      "profileFingerprint": "e9a5105fe204",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-clinic-20261128"]
+    },
+    {
+      "clusterId": "C41-8b38a1",
+      "members": ["barber", "beautySalon"],
+      "memberCount": 2,
+      "clusterHash": "8b38a1364feb",
+      "profileFingerprint": "b760d96c3722",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-barber-20261128", "v102-beautySalon-20261128"]
+    },
+    {
+      "clusterId": "C42-353e35",
+      "members": ["optician"],
+      "memberCount": 1,
+      "clusterHash": "353e35299eb6",
+      "profileFingerprint": "d2c3afa96ee1",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-optician-20261128"]
+    },
+    {
+      "clusterId": "C43-aa54e5",
+      "members": ["agriculture"],
+      "memberCount": 1,
+      "clusterHash": "aa54e5ba4f6a",
+      "profileFingerprint": "6cbfe7dbb13d",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-agriculture-20261128"]
+    },
+    {
+      "clusterId": "C44-061779",
+      "members": ["livestock"],
+      "memberCount": 1,
+      "clusterHash": "061779085e09",
+      "profileFingerprint": "483c14ed0e9d",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-livestock-20261128"]
+    },
+    {
+      "clusterId": "C45-a1729a",
+      "members": ["flowers"],
+      "memberCount": 1,
+      "clusterHash": "a1729a63753a",
+      "profileFingerprint": "95232a2fa376",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-flowers-20261128"]
+    },
+    {
+      "clusterId": "C46-334627",
+      "members": ["transport"],
+      "memberCount": 1,
+      "clusterHash": "33462715d35a",
+      "profileFingerprint": "877e63ea8b46",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-transport-20261128"]
+    },
+    {
+      "clusterId": "C47-763194",
+      "members": ["freightTransport"],
+      "memberCount": 1,
+      "clusterHash": "7631947c13eb",
+      "profileFingerprint": "ee9f112fe783",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-freightTransport-20261128"]
+    },
+    {
+      "clusterId": "C48-521930",
+      "members": ["passengerTransport"],
+      "memberCount": 1,
+      "clusterHash": "5219304348a0",
+      "profileFingerprint": "59b4d1b8c4d9",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-passengerTransport-20261128"]
+    },
+    {
+      "clusterId": "C49-9cefd9",
+      "members": ["courier"],
+      "memberCount": 1,
+      "clusterHash": "9cefd9014478",
+      "profileFingerprint": "8a7215106e6d",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-courier-20261128"]
+    },
+    {
+      "clusterId": "C50-d0cf25",
+      "members": ["travelAgency"],
+      "memberCount": 1,
+      "clusterHash": "d0cf25b8da6d",
+      "profileFingerprint": "4dd9afa2d73d",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-travelAgency-20261128"]
+    },
+    {
+      "clusterId": "C51-6dc6a0",
+      "members": ["realEstate"],
+      "memberCount": 1,
+      "clusterHash": "6dc6a03f31e4",
+      "profileFingerprint": "3c461dc544a4",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-realEstate-20261128"]
+    },
+    {
+      "clusterId": "C52-282d2b",
+      "members": ["printing"],
+      "memberCount": 1,
+      "clusterHash": "282d2bd2c72b",
+      "profileFingerprint": "5070f6c2f5b7",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-printing-20261128"]
+    },
+    {
+      "clusterId": "C53-803b57",
+      "members": ["photography"],
+      "memberCount": 1,
+      "clusterHash": "803b57e45967",
+      "profileFingerprint": "5da404b2c80a",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-photography-20261128"]
+    },
+    {
+      "clusterId": "C54-09daa3",
+      "members": ["education"],
+      "memberCount": 1,
+      "clusterHash": "09daa3152df9",
+      "profileFingerprint": "06bf1ad82526",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-education-20261128"]
+    },
+    {
+      "clusterId": "C55-fce065",
+      "members": ["laundry"],
+      "memberCount": 1,
+      "clusterHash": "fce06554e4ed",
+      "profileFingerprint": "e08de1cc3cb0",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-laundry-20261128"]
+    },
+    {
+      "clusterId": "C56-e66882",
+      "members": ["repairs"],
+      "memberCount": 1,
+      "clusterHash": "e66882acbf3d",
+      "profileFingerprint": "d651ac5c088b",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-repairs-20261128"]
+    },
+    {
+      "clusterId": "C57-c748fb",
+      "members": ["wedding"],
+      "memberCount": 1,
+      "clusterHash": "c748fbadef49",
+      "profileFingerprint": "25ce0a86cae9",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-wedding-20261128"]
+    },
+    {
+      "clusterId": "C58-57c69c",
+      "members": ["security"],
+      "memberCount": 1,
+      "clusterHash": "57c69cec04a3",
+      "profileFingerprint": "c1b61f276db8",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-security-20261128"]
+    },
+    {
+      "clusterId": "C59-f673d4",
+      "members": ["consulting"],
+      "memberCount": 1,
+      "clusterHash": "f673d4b67cbb",
+      "profileFingerprint": "62d83b149ec3",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-consulting-20261128"]
+    },
+    {
+      "clusterId": "C60-8717f9",
+      "members": ["other"],
+      "memberCount": 1,
+      "clusterHash": "8717f9b9977a",
+      "profileFingerprint": "2ec95356c3ec",
+      "equivalenceProven": true,
+      "individualRunsRequired": true,
+      "runIds": ["v102-other-20261128"]
+    }
+  ],
+  "repairsAppliedInV102": [
+    {
+      "id": "V101-002",
+      "file": "apps/web/e2e/i18n-paths.spec.ts",
+      "status": "FIXED"
+    },
+    {
+      "id": "V101-003",
+      "file": "packages/local-engine/src/__tests__/test-db.ts",
+      "status": "FIXED"
+    },
+    {
+      "id": "V101-004",
+      "file": "apps/desktop/playwright.config.ts",
+      "status": "FIXED"
+    },
+    {
+      "id": "V102-001",
+      "file": "backend/src/routes/auth.routes.ts:1048",
+      "summary": "Repaired broken regex /^d{6}$/ -> /^\\d{6}$/ on POST /api/auth/mfa/verify",
+      "status": "FIXED"
+    },
+    {
+      "id": "V102-002",
+      "file": "packages/ui/src/components/ui/auth/AuthShell.tsx & auth-container.tsx",
+      "summary": "Preserved /af and /en prefixes across BackButton, ForgotPassword link, switch, and open-redirect-guarded redirect target",
+      "status": "FIXED"
+    },
+    {
+      "id": "V102-003",
+      "file": "apps/desktop/electron/main/db/database.ts & packages/app-bridge/src/local-sql.ts",
+      "summary": "Added WHERE <table>.dirty = 0 conflict guard to prevent pull overwrite of unsent local edits",
+      "status": "FIXED"
+    },
+    {
+      "id": "V102-004",
+      "file": "apps/web/app/[lang]/{forgot-password/ForgotPasswordClient.tsx,reset-password/ResetPasswordClient.tsx,accept-invite/page.tsx}",
+      "summary": "Replaced bare router.push(\"/login\"|\"/workspace\") with useLocalePush & useRouteLang preserving /af and /en",
+      "status": "FIXED"
+    }
+  ]
+}

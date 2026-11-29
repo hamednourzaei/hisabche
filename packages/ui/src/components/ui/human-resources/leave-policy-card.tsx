@@ -55,11 +55,7 @@ function methodLabel(
   return found ? t(found.labelKey, found.fallback) : method
 }
 
-export function LeavePolicyCard({
-  t,
-}: {
-  t: (key: string, fallback?: string) => string
-}) {
+export function LeavePolicyCard({ t }: { t: (key: string, fallback?: string) => string }) {
   const policies = useLeavePolicies()
   const create = useCreateLeavePolicy()
   const update = useUpdateLeavePolicy()
@@ -160,7 +156,7 @@ export function LeavePolicyCard({
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex items-center gap-1 rounded-full bg-[hsl(var(--color-primary))] px-3 py-1.5 text-xs font-bold text-[hsl(var(--color-primary-fg))]"
+            className="inline-flex items-center gap-1 rounded-full bg-[image:var(--gradient-brand)] px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:brightness-110 transition-all"
           >
             {open ? <X className="size-3.5" /> : <Plus className="size-3.5" />}
             {t('hr.addLeavePolicy', 'سیاست تازه')}
@@ -231,7 +227,7 @@ export function LeavePolicyCard({
                 type="button"
                 onClick={submitPolicy}
                 disabled={create.isPending}
-                className="rounded-full bg-[hsl(var(--color-primary))] px-5 py-2 text-sm font-bold text-[hsl(var(--color-primary-fg))] disabled:opacity-50"
+                className="rounded-full bg-[image:var(--gradient-brand)] px-5 py-2 text-sm font-bold text-white shadow-sm hover:brightness-110 transition-all disabled:opacity-50"
               >
                 {create.isPending ? '...' : t('action.save', 'ذخیره')}
               </button>

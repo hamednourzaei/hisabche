@@ -906,7 +906,7 @@ export const InvoicePreviewContainer = memo(function InvoicePreviewContainer() {
             <span className="sr-only">{t('invoiceBuilder.backToEdit', 'بازگشت به ویرایش')}</span>
           </Button>
           <Button
-            variant="success"
+            variant="default"
             onClick={onConfirm}
             loading={busy}
             disabled={issues.length > 0 || paymentBlocked || rateMissing}

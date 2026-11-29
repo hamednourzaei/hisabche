@@ -337,6 +337,7 @@ describe('everything under /api/public/ is public by design', () => {
     'PATCH /api/public/tasks/:token/status',
     'PATCH /api/public/tasks/:token/customer-outcome',
     'GET /api/public/v1/catalog',
+    'GET /api/public/v1/catalog/qr-whatsapp',
     'GET /api/public/v1/products/:id',
     'POST /api/public/v1/orders',
     'GET /api/public/v1/orders/:token',

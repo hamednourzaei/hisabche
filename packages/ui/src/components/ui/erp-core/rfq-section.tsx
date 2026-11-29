@@ -13,6 +13,7 @@
 // ============================================
 import { useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
+import { Plus } from 'lucide-react'
 import {
   useAddQuotation,
   useChooseQuotation,
@@ -32,6 +33,7 @@ import { useBookCurrency } from '../../../hooks/use-book-currency'
 import { useDateFormat } from '../../../hooks/use-date-format'
 import { Button } from '../button'
 import { DataTable, type TableColumn } from '../data-table'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../dialog'
 import { EmptyState } from '../empty-state'
 import { Input } from '../input'
 import { JalaliDatePicker } from '../jalali-datepicker'
@@ -113,6 +115,7 @@ function RfqRequests() {
   const addQuotation = useAddQuotation()
   const choose = useChooseQuotation()
 
+  const [creating, setCreating] = useState(false)
   const [title, setTitle] = useState('')
   const [openId, setOpenId] = useState<string | null>(null)
   const [search, setSearch] = useState('')
@@ -255,6 +258,7 @@ function RfqRequests() {
       {
         onSuccess: (row) => {
           setTitle('')
+          setCreating(false)
           setOpenId(row.id)
           toast.success(tr('created'))
         },
@@ -310,15 +314,53 @@ function RfqRequests() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-end gap-2 rounded-2xl border border-[hsl(var(--border-default))] p-4">
-        <label className={`${fieldLabel} min-w-[16rem] flex-1`}>
-          {tr('form.title')}
-          <Input name="title" value={title} onChange={(e) => setTitle(e.target.value)} />
-        </label>
-        <Button size="sm" disabled={createRfq.isPending} onClick={submitRfq}>
+      <div className="flex flex-wrap items-center justify-end gap-2">
+        <Button
+          size="sm"
+          className="min-h-[44px] sm:min-h-[36px] gap-1.5 rounded-xl"
+          onClick={() => setCreating(true)}
+        >
+          <Plus className="size-4" aria-hidden="true" />
           {tr('form.create')}
         </Button>
       </div>
+
+      <Dialog open={creating} onOpenChange={(next) => !next && setCreating(false)}>
+        <DialogContent size="sm">
+          <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
+            <DialogTitle>{tr('form.create')}</DialogTitle>
+          </DialogHeader>
+          <div className="relative z-10 space-y-4">
+            <label className={`${fieldLabel} block`}>
+              {tr('form.title')}
+              <Input
+                name="title"
+                className="min-h-[44px] sm:min-h-[38px]"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+              />
+            </label>
+            <div className="flex flex-wrap justify-end gap-2 border-t border-[hsl(var(--border-default)/0.6)] pt-3">
+              <Button
+                size="sm"
+                variant="ghost"
+                className="min-h-[44px] sm:min-h-[36px] rounded-xl"
+                onClick={() => setCreating(false)}
+              >
+                {tr('close')}
+              </Button>
+              <Button
+                size="sm"
+                className="min-h-[44px] sm:min-h-[36px] rounded-xl"
+                disabled={createRfq.isPending}
+                onClick={submitRfq}
+              >
+                {tr('form.create')}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       <QueryState
         isLoading={rfqs.isLoading}
@@ -340,112 +382,123 @@ function RfqRequests() {
         />
       </QueryState>
 
-      {open ? (
-        <section className="space-y-3 rounded-2xl border border-[hsl(var(--border-default))] p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm font-semibold">{open.title}</h3>
-            <Button size="sm" variant="outline" onClick={() => setOpenId(null)}>
-              {tr('close')}
-            </Button>
-          </div>
-          <p className="text-xs text-[hsl(var(--fg-secondary))]">{tr('chooseHint')}</p>
-          <DataTable
-            tableId="warehouse-rfq-quotations"
-            t={label}
-            rows={open.supplier_quotations}
-            columns={quotationColumns}
-            rowKey={(q) => q.id}
-            paginate={false}
-            emptyState={<EmptyState title={tr('noQuotations')} />}
-          />
+      <Dialog open={open !== null} onOpenChange={(next) => !next && setOpenId(null)}>
+        <DialogContent size="xl">
+          <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
+            <DialogTitle>{open?.title ?? ''}</DialogTitle>
+          </DialogHeader>
+          {open ? (
+            <div className="relative z-10 space-y-4">
+              <p className="text-xs text-[hsl(var(--fg-secondary))]">{tr('chooseHint')}</p>
+              <DataTable
+                tableId="warehouse-rfq-quotations"
+                t={label}
+                rows={open.supplier_quotations}
+                columns={quotationColumns}
+                rowKey={(q) => q.id}
+                paginate={false}
+                emptyState={<EmptyState title={tr('noQuotations')} />}
+              />
 
-          {open.status === 'open' ? (
-            <div className={erpCard}>
-              <LabeledSelect
-                name="supplier_id"
-                label={tr('form.supplier')}
-                value={supplier}
-                onChange={setSupplier}
-                options={suppliers}
-              />
-              <LabeledSelect
-                name="currency"
-                label={tr('form.currency')}
-                value={chosenCurrency}
-                onChange={setCurrency}
-                options={CURRENCY_CODES.map((code) => ({ value: code, label: code }))}
-              />
-              <div className={fieldLabel} data-field="valid_until">
-                {tr('form.validUntil')}
-                <JalaliDatePicker value={validUntil} onChange={setValidUntil} />
-              </div>
-              <label className={fieldLabel}>
-                {tr('form.leadTime')}
-                <Input
-                  name="lead_time_days"
-                  inputMode="numeric"
-                  value={leadTime}
-                  onChange={(e) => setLeadTime(e.target.value)}
-                />
-              </label>
-              {lines.map((line, index) => (
-                <div key={index} className="grid gap-2 sm:col-span-3 sm:grid-cols-4">
+              {open.status === 'open' ? (
+                <div className={`${erpCard} border-[hsl(var(--border-default)/0.7)]`}>
                   <LabeledSelect
-                    name={`lines.${index}.product_id`}
-                    label={tr('form.product')}
-                    value={line.productId}
-                    onChange={(v) => setLine(index, { productId: v })}
-                    options={products}
+                    name="supplier_id"
+                    label={tr('form.supplier')}
+                    value={supplier}
+                    onChange={setSupplier}
+                    options={suppliers}
                   />
+                  <LabeledSelect
+                    name="currency"
+                    label={tr('form.currency')}
+                    value={chosenCurrency}
+                    onChange={setCurrency}
+                    options={CURRENCY_CODES.map((code) => ({ value: code, label: code }))}
+                  />
+                  <div className={fieldLabel} data-field="valid_until">
+                    {tr('form.validUntil')}
+                    <JalaliDatePicker value={validUntil} onChange={setValidUntil} />
+                  </div>
                   <label className={fieldLabel}>
-                    {tr('form.quantity')}
+                    {tr('form.leadTime')}
                     <Input
-                      name={`lines.${index}.quantity`}
-                      inputMode="decimal"
-                      value={line.quantity}
-                      onChange={(e) => setLine(index, { quantity: e.target.value })}
+                      name="lead_time_days"
+                      inputMode="numeric"
+                      className="min-h-[44px] sm:min-h-[38px]"
+                      value={leadTime}
+                      onChange={(e) => setLeadTime(e.target.value)}
                     />
                   </label>
-                  <label className={fieldLabel}>
-                    {tr('form.unitPrice')}
-                    <Input
-                      name={`lines.${index}.unit_price_minor`}
-                      inputMode="decimal"
-                      value={line.price}
-                      onChange={(e) => setLine(index, { price: e.target.value })}
-                    />
-                  </label>
-                  <div className="flex items-end">
-                    {lines.length > 1 ? (
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={() => setLines((all) => all.filter((_, i) => i !== index))}
-                      >
-                        {tr('form.removeLine')}
-                      </Button>
-                    ) : null}
+                  {lines.map((line, index) => (
+                    <div key={index} className="grid gap-2 sm:col-span-3 sm:grid-cols-4">
+                      <LabeledSelect
+                        name={`lines.${index}.product_id`}
+                        label={tr('form.product')}
+                        value={line.productId}
+                        onChange={(v) => setLine(index, { productId: v })}
+                        options={products}
+                      />
+                      <label className={fieldLabel}>
+                        {tr('form.quantity')}
+                        <Input
+                          name={`lines.${index}.quantity`}
+                          inputMode="decimal"
+                          className="min-h-[44px] sm:min-h-[38px]"
+                          value={line.quantity}
+                          onChange={(e) => setLine(index, { quantity: e.target.value })}
+                        />
+                      </label>
+                      <label className={fieldLabel}>
+                        {tr('form.unitPrice')}
+                        <Input
+                          name={`lines.${index}.unit_price_minor`}
+                          inputMode="decimal"
+                          className="min-h-[44px] sm:min-h-[38px]"
+                          value={line.price}
+                          onChange={(e) => setLine(index, { price: e.target.value })}
+                        />
+                      </label>
+                      <div className="flex items-end">
+                        {lines.length > 1 ? (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="min-h-[44px] sm:min-h-[36px] rounded-xl"
+                            onClick={() => setLines((all) => all.filter((_, i) => i !== index))}
+                          >
+                            {tr('form.removeLine')}
+                          </Button>
+                        ) : null}
+                      </div>
+                    </div>
+                  ))}
+                  <div className="flex flex-wrap gap-2 sm:col-span-3">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="min-h-[44px] sm:min-h-[36px] rounded-xl"
+                      onClick={() =>
+                        setLines((all) => [...all, { productId: '', quantity: '1', price: '' }])
+                      }
+                    >
+                      {tr('form.addLine')}
+                    </Button>
+                    <Button
+                      size="sm"
+                      className="min-h-[44px] sm:min-h-[36px] rounded-xl"
+                      disabled={addQuotation.isPending}
+                      onClick={submitQuotation}
+                    >
+                      {tr('form.saveQuotation')}
+                    </Button>
                   </div>
                 </div>
-              ))}
-              <div className="flex flex-wrap gap-2 sm:col-span-3">
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() =>
-                    setLines((all) => [...all, { productId: '', quantity: '1', price: '' }])
-                  }
-                >
-                  {tr('form.addLine')}
-                </Button>
-                <Button size="sm" disabled={addQuotation.isPending} onClick={submitQuotation}>
-                  {tr('form.saveQuotation')}
-                </Button>
-              </div>
+              ) : null}
             </div>
           ) : null}
-        </section>
-      ) : null}
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }
@@ -463,6 +516,7 @@ function ContractPrices() {
   const prices = usePurchaseContractPrices()
   const save = useSavePurchaseContractPrice()
 
+  const [addingPrice, setAddingPrice] = useState(false)
   const [contractId, setContractId] = useState('')
   const [productId, setProductId] = useState('')
   const [price, setPrice] = useState('')
@@ -528,6 +582,7 @@ function ContractPrices() {
       {
         onSuccess: () => {
           setPrice('')
+          setAddingPrice(false)
           toast.success(tr('priceSaved'))
         },
         onError: (e) => toast.error(refusalText(e, RFQ_ERROR_CODES, tr)),
@@ -537,49 +592,81 @@ function ContractPrices() {
 
   return (
     <div className="space-y-4">
-      <p className="text-xs text-[hsl(var(--fg-secondary))]">{tr('contractHint')}</p>
-      <div className={erpCard}>
-        <LabeledSelect
-          name="contract_id"
-          label={tr('form.contract')}
-          value={contractId}
-          onChange={setContractId}
-          options={contractRows.map((c) => ({
-            value: c.id,
-            label: `${c.title} — ${partyName(c.partyId)}`,
-          }))}
-        />
-        <LabeledSelect
-          name="product_id"
-          label={tr('form.product')}
-          value={productId}
-          onChange={setProductId}
-          options={products}
-        />
-        <label className={fieldLabel}>
-          {tr('form.agreedPrice')}
-          {contract?.currency ? ` (${contract.currency})` : ''}
-          <Input
-            name="agreed_unit_price_minor"
-            inputMode="decimal"
-            value={price}
-            onChange={(e) => setPrice(e.target.value)}
-          />
-        </label>
-        <div className={fieldLabel} data-field="valid_from">
-          {tr('form.validFrom')}
-          <JalaliDatePicker value={validFrom} onChange={setValidFrom} />
-        </div>
-        <div className={fieldLabel} data-field="valid_to">
-          {tr('form.validTo')}
-          <JalaliDatePicker value={validTo} onChange={setValidTo} />
-        </div>
-        <div className="flex items-end">
-          <Button size="sm" disabled={save.isPending} onClick={submit}>
-            {tr('form.savePrice')}
-          </Button>
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs text-[hsl(var(--fg-secondary))]">{tr('contractHint')}</p>
+        <Button
+          size="sm"
+          className="min-h-[44px] sm:min-h-[36px] shrink-0 gap-1.5 rounded-xl"
+          onClick={() => setAddingPrice(true)}
+        >
+          <Plus className="size-4" aria-hidden="true" />
+          {tr('form.savePrice')}
+        </Button>
       </div>
+
+      <Dialog open={addingPrice} onOpenChange={(next) => !next && setAddingPrice(false)}>
+        <DialogContent size="md">
+          <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
+            <DialogTitle>{tr('form.savePrice')}</DialogTitle>
+          </DialogHeader>
+          <div className={`${erpCard} relative z-10 border-0 bg-transparent p-0`}>
+            <LabeledSelect
+              name="contract_id"
+              label={tr('form.contract')}
+              value={contractId}
+              onChange={setContractId}
+              options={contractRows.map((c) => ({
+                value: c.id,
+                label: `${c.title} — ${partyName(c.partyId)}`,
+              }))}
+            />
+            <LabeledSelect
+              name="product_id"
+              label={tr('form.product')}
+              value={productId}
+              onChange={setProductId}
+              options={products}
+            />
+            <label className={fieldLabel}>
+              {tr('form.agreedPrice')}
+              {contract?.currency ? ` (${contract.currency})` : ''}
+              <Input
+                name="agreed_unit_price_minor"
+                inputMode="decimal"
+                className="min-h-[44px] sm:min-h-[38px]"
+                value={price}
+                onChange={(e) => setPrice(e.target.value)}
+              />
+            </label>
+            <div className={fieldLabel} data-field="valid_from">
+              {tr('form.validFrom')}
+              <JalaliDatePicker value={validFrom} onChange={setValidFrom} />
+            </div>
+            <div className={fieldLabel} data-field="valid_to">
+              {tr('form.validTo')}
+              <JalaliDatePicker value={validTo} onChange={setValidTo} />
+            </div>
+            <div className="flex items-end justify-end gap-2 sm:col-span-2 pt-2">
+              <Button
+                size="sm"
+                variant="ghost"
+                className="min-h-[44px] sm:min-h-[36px] rounded-xl"
+                onClick={() => setAddingPrice(false)}
+              >
+                {tr('close')}
+              </Button>
+              <Button
+                size="sm"
+                className="min-h-[44px] sm:min-h-[36px] rounded-xl"
+                disabled={save.isPending}
+                onClick={submit}
+              >
+                {tr('form.savePrice')}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       <QueryState
         isLoading={prices.isLoading}

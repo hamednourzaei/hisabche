@@ -11,11 +11,14 @@ import {
 } from '@hisabche/api'
 import { useBookCurrency } from '../../../hooks/use-book-currency'
 import { Button } from '../button'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../dialog'
 import { Input } from '../input'
 import { ExpressCard, ExpressResultBox } from './express-card'
 
-export function OrdersExpressPanel() {
+export function OrdersExpressPanel({ compactTrigger = false }: { compactTrigger?: boolean } = {}) {
   const t = useTranslations('extendedOps')
+  const tCommon = useTranslations('common')
+  const [open, setOpen] = useState(false)
   const bookCurrency = useBookCurrency()
   const currency = bookCurrency || ''
 
@@ -38,6 +41,37 @@ export function OrdersExpressPanel() {
   const [tableNumber, setTableNumber] = useState('T1')
   const [whatsappPhone, setWhatsappPhone] = useState('')
   const [pubKey, setPubKey] = useState('')
+
+  if (compactTrigger) {
+    return (
+      <>
+        <section
+          data-extended-panel="orders-express"
+          className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[hsl(var(--color-primary)/0.2)] bg-[hsl(var(--surface-elevated))] px-4 py-3 text-start"
+        >
+          <p className="text-sm font-semibold text-[hsl(var(--fg-primary))]">
+            {t('orders.sectionTitle')}
+          </p>
+          <Button
+            type="button"
+            size="sm"
+            onClick={() => setOpen(true)}
+            className="min-h-[44px] sm:min-h-[36px] rounded-xl bg-[image:var(--gradient-brand)] px-4 text-white shadow-sm hover:brightness-110"
+          >
+            {tCommon('open')}
+          </Button>
+        </section>
+        <Dialog open={open} onOpenChange={setOpen}>
+          <DialogContent size="xl">
+            <DialogHeader>
+              <DialogTitle>{t('orders.sectionTitle')}</DialogTitle>
+            </DialogHeader>
+            <OrdersExpressPanel />
+          </DialogContent>
+        </Dialog>
+      </>
+    )
+  }
 
   return (
     <section data-extended-panel="orders-express" className="mt-6 space-y-3">

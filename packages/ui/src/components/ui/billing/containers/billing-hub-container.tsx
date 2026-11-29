@@ -59,7 +59,7 @@ export function BillingHubContainer() {
 function BillingHub() {
   const t = useTranslations()
   return (
-    <div data-guide="billing-page">
+    <div data-guide="billing-page" className="pb-20 lg:pb-0">
       <PageHub
         lookId="billing"
         label={t('nav.billing')}
@@ -93,7 +93,9 @@ function BillingHub() {
           },
         ]}
       />
-      <WorkspaceOpsPanel />
+      <div className="mx-auto mt-3 w-full max-w-6xl px-3 sm:px-4 lg:px-6">
+        <WorkspaceOpsPanel compactTrigger />
+      </div>
     </div>
   )
 }

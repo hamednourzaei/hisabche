@@ -13,7 +13,6 @@ import { useDateFormat } from '../../../hooks/use-date-format'
 import {
   Handshake,
   Plus,
-  X,
   ClipboardList,
   Users,
   Clock,
@@ -23,6 +22,7 @@ import {
 import { CustomerMultiPicker, type CustomerOption } from './customer-multi-picker'
 import { TaskDetailModal } from './task-detail-modal'
 import { TaskStatsChart, type EmployeeTaskStat } from './task-stats-chart'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../dialog'
 import type { Interaction, TaskStatus } from '@hisabche/api'
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -335,13 +335,25 @@ export const CrmView = memo(function CrmView({
   )
 
   return (
-    <div className="space-y-6 max-w-6xl mx-auto px-4">
+    <div className="space-y-3">
       {/* Header */}
-      <div className="flex items-center gap-2">
-        <Handshake className="size-6 text-[hsl(var(--color-primary))]" />
-        <h1 className="text-2xl font-bold text-[hsl(var(--fg-primary))]">
-          {t('nav.followUp', 'پیگیری فروش')}
-        </h1>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <Handshake className="size-5 text-[hsl(var(--color-primary))]" />
+          <h1 className="text-lg sm:text-xl font-bold text-[hsl(var(--fg-primary))]">
+            {t('nav.followUp', 'پیگیری فروش')}
+          </h1>
+        </div>
+        {activeTab === 'interactions' && (
+          <button
+            type="button"
+            onClick={() => setIsFormOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-xl min-h-[44px] sm:min-h-[36px] px-4 text-sm font-bold text-white bg-[image:var(--gradient-brand)] shadow-sm hover:opacity-95 transition-all"
+          >
+            <Plus className="size-4" />
+            {t('crm.interactions.new', 'وظیفه جدید')}
+          </button>
+        )}
       </div>
 
       {/* One part on screen at a time — the shared switch, not a second tab bar. */}
@@ -355,50 +367,20 @@ export const CrmView = memo(function CrmView({
             { value: 'opportunities', label: t('crm.tabs.stats', 'آمار تعاملات') },
           ]}
         />
-        {activeTab === 'interactions' && (
-          <button
-            type="button"
-            onClick={() => setIsFormOpen((v) => !v)}
-            className="ms-auto inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-white bg-[hsl(var(--color-primary))] hover:brightness-110 transition-all"
-          >
-            {isFormOpen ? <X className="size-4" /> : <Plus className="size-4" />}
-            {t('crm.interactions.new', 'وظیفه جدید')}
-          </button>
-        )}
       </div>
 
       {/* ─── «وظیفه جدید» ─────────────────────────────────────────────────
-        A MODAL (request #98-ب). As an inline panel it pushed the task list
-        down the page on every open, and the customer picker's dropdown had to
-        fight the rows underneath it for space. Same shell as
-        `TaskDetailModal`, so both dialogs behave the same.
+        A MODAL (request #98-ب). Centered, blurred, responsive with emerald CTA.
       */}
-      {activeTab === 'interactions' && isFormOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label={t('crm.interactions.new', 'وظیفه جدید')}
-        >
-          <div
-            className="absolute inset-0 bg-[hsl(var(--surface-base)/0.8)] backdrop-blur-sm"
-            onClick={() => setIsFormOpen(false)}
-          />
-          <div className="relative w-full max-w-lg max-h-[85vh] overflow-y-auto rounded-2xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] p-6 shadow-2xl space-y-4">
-            <div className="flex items-start justify-between gap-3">
-              <h3 className="text-lg font-bold text-[hsl(var(--fg-primary))]">
-                {t('crm.interactions.new', 'وظیفه جدید')}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setIsFormOpen(false)}
-                aria-label={t('action.close', 'بستن')}
-                className="text-[hsl(var(--fg-tertiary))] hover:text-[hsl(var(--fg-primary))]"
-              >
-                <X className="size-5" />
-              </button>
-            </div>
-
+      <Dialog
+        open={activeTab === 'interactions' && isFormOpen}
+        onOpenChange={(open) => setIsFormOpen(open)}
+      >
+        <DialogContent size="lg" aria-label={t('crm.interactions.new', 'وظیفه جدید')}>
+          <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
+            <DialogTitle>{t('crm.interactions.new', 'وظیفه جدید')}</DialogTitle>
+          </DialogHeader>
+          <div className="relative z-10 space-y-3 pt-1">
             <Select value={employeeId} onValueChange={setEmployeeId}>
               <SelectTrigger>
                 <SelectValue placeholder={t('crm.pickEmployeePlaceholder', 'انتخاب پرسنل...')} />
@@ -423,7 +405,7 @@ export const CrmView = memo(function CrmView({
               placeholder={t('crm.pickCustomersPlaceholder', 'انتخاب مشتری‌ها...')}
             />
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Select value={type} onValueChange={setType}>
                 <SelectTrigger>
                   <SelectValue />
@@ -463,19 +445,28 @@ export const CrmView = memo(function CrmView({
               rows={2}
               className="w-full rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-base))] px-3 py-2.5 text-sm text-[hsl(var(--fg-primary))] resize-none"
             />
-            <button
-              type="button"
-              disabled={
-                customers.length === 0 || !subject.trim() || !employeeId || isCreatingInteraction
-              }
-              onClick={handleSubmit}
-              className="w-full rounded-full px-5 py-2.5 text-sm font-bold text-white bg-[hsl(var(--color-primary))] hover:brightness-110 disabled:opacity-40 transition-all"
-            >
-              {t('crm.interactions.create', 'ثبت وظیفه')}
-            </button>
+            <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => setIsFormOpen(false)}
+                className="min-h-[44px] sm:min-h-[38px] rounded-xl border border-[hsl(var(--border-default))] px-4 text-sm font-medium text-[hsl(var(--fg-secondary))] hover:bg-[hsl(var(--surface-muted))] transition-colors"
+              >
+                {t('action.cancel', 'لغو')}
+              </button>
+              <button
+                type="button"
+                disabled={
+                  customers.length === 0 || !subject.trim() || !employeeId || isCreatingInteraction
+                }
+                onClick={handleSubmit}
+                className="min-h-[44px] sm:min-h-[38px] rounded-xl px-5 text-sm font-bold text-white bg-[image:var(--gradient-brand)] shadow-sm hover:opacity-95 disabled:opacity-40 transition-all"
+              >
+                {t('crm.interactions.create', 'ثبت وظیفه')}
+              </button>
+            </div>
           </div>
-        </div>
-      )}
+        </DialogContent>
+      </Dialog>
 
       {/* Error */}
       {error && (

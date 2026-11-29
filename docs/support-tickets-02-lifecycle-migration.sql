@@ -42,29 +42,7 @@ ALTER TABLE public.support_ticket_events ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE public.support_ticket_events FROM PUBLIC, anon, authenticated;
 GRANT SELECT, INSERT ON TABLE public.support_ticket_events TO service_role;
 
-DO $$
-BEGIN
-  IF NOT EXISTS (
-    SELECT 1 FROM pg_policies
-    WHERE schemaname = 'public' AND tablename = 'support_ticket_events'
-      AND policyname = 'support_ticket_events_workspace_isolation'
-  ) THEN
-    CREATE POLICY support_ticket_events_workspace_isolation ON public.support_ticket_events
-      FOR ALL TO authenticated
-      USING (
-        workspace_id IN (
-          SELECT wm.workspace_id FROM public.workspace_members wm
-          WHERE wm.user_id = auth.uid() AND wm.has_access = true AND wm.suspended_at IS NULL
-        )
-      )
-      WITH CHECK (
-        workspace_id IN (
-          SELECT wm.workspace_id FROM public.workspace_members wm
-          WHERE wm.user_id = auth.uid() AND wm.has_access = true AND wm.suspended_at IS NULL
-        )
-      );
-  END IF;
-END $$;
+DROP POLICY IF EXISTS support_ticket_events_workspace_isolation ON public.support_ticket_events;
 
 CREATE TABLE IF NOT EXISTS public.support_ticket_comments (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -83,29 +61,19 @@ ALTER TABLE public.support_ticket_comments ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE public.support_ticket_comments FROM PUBLIC, anon, authenticated;
 GRANT SELECT, INSERT ON TABLE public.support_ticket_comments TO service_role;
 
-DO $$
+DO $lockdown$
+DECLARE
+  r record;
 BEGIN
-  IF NOT EXISTS (
-    SELECT 1 FROM pg_policies
-    WHERE schemaname = 'public' AND tablename = 'support_ticket_comments'
-      AND policyname = 'support_ticket_comments_workspace_isolation'
-  ) THEN
-    CREATE POLICY support_ticket_comments_workspace_isolation ON public.support_ticket_comments
-      FOR ALL TO authenticated
-      USING (
-        workspace_id IN (
-          SELECT wm.workspace_id FROM public.workspace_members wm
-          WHERE wm.user_id = auth.uid() AND wm.has_access = true AND wm.suspended_at IS NULL
-        )
-      )
-      WITH CHECK (
-        workspace_id IN (
-          SELECT wm.workspace_id FROM public.workspace_members wm
-          WHERE wm.user_id = auth.uid() AND wm.has_access = true AND wm.suspended_at IS NULL
-        )
-      );
-  END IF;
-END $$;
+  FOR r IN
+    SELECT policyname, tablename FROM pg_policies
+    WHERE schemaname = 'public'
+      AND tablename = ANY (ARRAY['support_ticket_events', 'support_ticket_comments'])
+  LOOP
+    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', r.policyname, r.tablename);
+  END LOOP;
+END $lockdown$;
+REVOKE ALL ON TABLE public.support_ticket_events, public.support_ticket_comments FROM PUBLIC, anon, authenticated;
 
 COMMIT;
 

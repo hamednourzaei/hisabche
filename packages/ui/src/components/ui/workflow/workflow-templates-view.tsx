@@ -5,7 +5,8 @@ import { memo, useState, useCallback, type ReactNode } from 'react'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../select'
 import { cn } from '../../../lib/utils'
 import { DataTable, TableFilterSelect, matchesSearch, type TableColumn } from '../data-table'
-import { ListChecks, Plus, X } from 'lucide-react'
+import { ListChecks, Plus } from 'lucide-react'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../dialog'
 import type { Workflow, WorkflowEntityType, ApproverRole, WorkflowStep } from '@hisabche/api'
 import { formatNumber } from '@hisabche/formatting'
 import { typedNumber } from '../../../lib/typed-number'
@@ -81,7 +82,7 @@ function ConditionSetter({
         type="button"
         disabled={disabled || !parsed.ok}
         onClick={() => (parsed.ok ? onSave(parsed.value, invoiceType) : undefined)}
-        className="h-9 shrink-0 rounded-full bg-[hsl(var(--color-primary))] px-3 text-xs font-bold text-[hsl(var(--color-primary-fg))] disabled:opacity-40"
+        className="h-9 shrink-0 rounded-xl bg-[image:var(--gradient-brand)] px-3 text-xs font-bold text-white shadow-sm hover:opacity-95 disabled:opacity-40"
       >
         {t('workflow.condition.set', 'شرط بگذار')}
       </button>
@@ -301,147 +302,152 @@ export const WorkflowTemplatesView = memo(function WorkflowTemplatesView({
   ]
 
   return (
-    <div className="space-y-6 max-w-3xl mx-auto px-4">
-      <div className="flex items-center justify-between gap-2">
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <ListChecks className="size-6 text-[hsl(var(--color-primary))]" />
-          <h1 className="text-2xl font-bold text-[hsl(var(--fg-primary))]">
+          <ListChecks className="size-5 text-[hsl(var(--color-primary))]" />
+          <h1 className="text-lg sm:text-xl font-bold text-[hsl(var(--fg-primary))]">
             {t('workflow.templates.title', 'الگوهای تأیید')}
           </h1>
         </div>
         <button
           type="button"
-          onClick={() => setIsFormOpen((v) => !v)}
+          onClick={() => setIsFormOpen(true)}
           className={cn(
-            'inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold text-white',
-            'bg-[hsl(var(--color-primary))] hover:brightness-110 transition-all',
+            'inline-flex items-center gap-1.5 rounded-xl min-h-[44px] sm:min-h-[36px] px-4 text-sm font-bold text-white shadow-sm',
+            'bg-[image:var(--gradient-brand)] hover:opacity-95 transition-all',
           )}
         >
-          {isFormOpen ? <X className="size-4" /> : <Plus className="size-4" />}
+          <Plus className="size-4" />
           {t('workflow.templates.new', 'الگوی تازه')}
         </button>
       </div>
 
-      <p className="text-sm text-[hsl(var(--fg-secondary))]">
+      <p className="text-xs sm:text-sm text-[hsl(var(--fg-secondary))]">
         {t(
           'workflow.templates.description',
           'بدون حداقل یک الگوی فعال، هیچ فاکتور/سفارش خریدی وارد چرخه‌ی تأیید نمی‌شود.',
         )}
       </p>
 
-      {isFormOpen && (
-        <div className="rounded-2xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] p-5 space-y-4">
-          <div className="space-y-1.5">
-            <label className="text-sm font-medium text-[hsl(var(--fg-primary))]">
-              {t('workflow.templates.name', 'نام الگو')}
-            </label>
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder={t(
-                'workflow.templates.namePlaceholder',
-                'مثلاً: تأیید فاکتورهای بالای ۵۰۰۰۰',
-              )}
-              className="w-full rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-base))] px-3 py-2.5 text-sm text-[hsl(var(--fg-primary))]"
-            />
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
+      <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
+        <DialogContent size="lg">
+          <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
+            <DialogTitle>{t('workflow.templates.new', 'الگوی تازه')}</DialogTitle>
+          </DialogHeader>
+          <div className="relative z-10 space-y-3 pt-1">
             <div className="space-y-1.5">
               <label className="text-sm font-medium text-[hsl(var(--fg-primary))]">
-                {t('workflow.templates.entityType', 'روی چه چیزی اعمال شود')}
-              </label>
-              {/* The project's Select, not the native element: `<select>`
-                  cannot be styled consistently across browsers, ignores the
-                  app's focus ring, and in RTL puts its arrow on the wrong
-                  side. */}
-              <Select
-                value={entityType}
-                onValueChange={(value) => setEntityType(value as WorkflowEntityType)}
-              >
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {ENTITY_TYPES.map((et) => (
-                    <SelectItem key={et} value={et}>
-                      {t(`workflow.entityType.${et}`, et)}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="text-sm font-medium text-[hsl(var(--fg-primary))]">
-                {t('workflow.templates.approver', 'تأییدکننده')}
-              </label>
-              <Select
-                value={approverRole}
-                onValueChange={(value) => setApproverRole(value as ApproverRole)}
-              >
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {APPROVER_ROLES.map((r) => (
-                    <SelectItem key={r} value={r}>
-                      {t(`roles.${r}`, r)}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-
-          {entityType === 'invoice' ? (
-            <div className="space-y-1.5">
-              <label className="text-sm font-medium text-[hsl(var(--fg-primary))]">
-                {t('workflow.condition.typeLabel', 'کدام فاکتورها')}
-              </label>
-              <InvoiceTypeSelect t={t} value={invoiceType} onChange={setInvoiceType} />
-              <label className="text-sm font-medium text-[hsl(var(--fg-primary))]">
-                {t('workflow.condition.above', 'فاکتورهای با مبلغ بیشتر از')}
+                {t('workflow.templates.name', 'نام الگو')}
               </label>
               <input
                 type="text"
-                inputMode="decimal"
-                dir="ltr"
-                value={minTotalText}
-                onChange={(event) => setMinTotalText(event.target.value)}
-                placeholder={t('workflow.condition.amountPlaceholder', 'مثلاً ۵۰۰۰')}
-                data-min-total=""
-                className="w-full rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-base))] px-3 py-2.5 text-sm tabular-nums text-[hsl(var(--fg-primary))]"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder={t(
+                  'workflow.templates.namePlaceholder',
+                  'مثلاً: تأیید فاکتورهای بالای ۵۰۰۰۰',
+                )}
+                className="w-full rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-base))] px-3 py-2.5 text-sm text-[hsl(var(--fg-primary))]"
               />
-              <p className="text-xs text-[hsl(var(--fg-tertiary))]">
-                {minTotal.ok
-                  ? t(
-                      'workflow.condition.hint',
-                      'خالی بگذارید تا همه‌ی فاکتورها منتظر تأیید بمانند. مبلغ به ارز خودِ فاکتور است.',
-                    )
-                  : t('workflow.condition.badAmount', 'مبلغ باید عددی بزرگ‌تر از صفر باشد.')}
-              </p>
             </div>
-          ) : (
-            <p className="text-xs text-[hsl(var(--fg-tertiary))]">
-              {t('workflow.condition.notWired', 'برای این نوع سند هنوز تأیید اعمال نمی‌شود')}
-            </p>
-          )}
 
-          <button
-            type="button"
-            disabled={!name.trim() || !minTotal.ok || isCreating}
-            onClick={handleSubmit}
-            className={cn(
-              'w-full rounded-full px-5 py-2.5 text-sm font-bold text-white',
-              'bg-[hsl(var(--color-primary))] hover:brightness-110 disabled:opacity-40 transition-all',
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium text-[hsl(var(--fg-primary))]">
+                  {t('workflow.templates.entityType', 'روی چه چیزی اعمال شود')}
+                </label>
+                {/* The project's Select, not the native element: `<select>`
+                    cannot be styled consistently across browsers, ignores the
+                    app's focus ring, and in RTL puts its arrow on the wrong
+                    side. */}
+                <Select
+                  value={entityType}
+                  onValueChange={(value) => setEntityType(value as WorkflowEntityType)}
+                >
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {ENTITY_TYPES.map((et) => (
+                      <SelectItem key={et} value={et}>
+                        {t(`workflow.entityType.${et}`, et)}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium text-[hsl(var(--fg-primary))]">
+                  {t('workflow.templates.approver', 'تأییدکننده')}
+                </label>
+                <Select
+                  value={approverRole}
+                  onValueChange={(value) => setApproverRole(value as ApproverRole)}
+                >
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {APPROVER_ROLES.map((r) => (
+                      <SelectItem key={r} value={r}>
+                        {t(`roles.${r}`, r)}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+
+            {entityType === 'invoice' ? (
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium text-[hsl(var(--fg-primary))]">
+                  {t('workflow.condition.typeLabel', 'کدام فاکتورها')}
+                </label>
+                <InvoiceTypeSelect t={t} value={invoiceType} onChange={setInvoiceType} />
+                <label className="text-sm font-medium text-[hsl(var(--fg-primary))]">
+                  {t('workflow.condition.above', 'فاکتورهای با مبلغ بیشتر از')}
+                </label>
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  dir="ltr"
+                  value={minTotalText}
+                  onChange={(event) => setMinTotalText(event.target.value)}
+                  placeholder={t('workflow.condition.amountPlaceholder', 'مثلاً ۵۰۰۰')}
+                  data-min-total=""
+                  className="w-full rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-base))] px-3 py-2.5 text-sm tabular-nums text-[hsl(var(--fg-primary))]"
+                />
+                <p className="text-xs text-[hsl(var(--fg-tertiary))]">
+                  {minTotal.ok
+                    ? t(
+                        'workflow.condition.hint',
+                        'خالی بگذارید تا همه‌ی فاکتورها منتظر تأیید بمانند. مبلغ به ارز خودِ فاکتور است.',
+                      )
+                    : t('workflow.condition.badAmount', 'مبلغ باید عددی بزرگ‌تر از صفر باشد.')}
+                </p>
+              </div>
+            ) : (
+              <p className="text-xs text-[hsl(var(--fg-tertiary))]">
+                {t('workflow.condition.notWired', 'برای این نوع سند هنوز تأیید اعمال نمی‌شود')}
+              </p>
             )}
-          >
-            {t('workflow.templates.create', 'ساخت الگو')}
-          </button>
-        </div>
-      )}
+
+            <button
+              type="button"
+              disabled={!name.trim() || !minTotal.ok || isCreating}
+              onClick={handleSubmit}
+              className={cn(
+                'w-full min-h-[44px] sm:min-h-[38px] rounded-xl px-5 text-sm font-bold text-white shadow-sm',
+                'bg-[image:var(--gradient-brand)] hover:opacity-95 disabled:opacity-40 transition-all',
+              )}
+            >
+              {t('workflow.templates.create', 'ساخت الگو')}
+            </button>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       <div className="rounded-2xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] overflow-hidden">
         {isLoading ? (

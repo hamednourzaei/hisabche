@@ -297,17 +297,12 @@ export default async function adminOpsRoutes(fastify: FastifyInstance) {
     '/api/admin/ops/support-tickets/evaluate-sla',
     { preHandler: adminRoute('customers.support_sessions.open', { stepUp: true }) },
     async (req: FastifyRequest, reply: FastifyReply) => {
-      const body = z
-        .object({
-          workspaceId: z.string().uuid().optional(),
-        })
-        .optional()
-        .parse(req.body)
+      const targetWorkspaceId = AdminControlPlaneService.parseOptionalTargetWorkspaceInput(req.body)
       const actorId = req.userId ?? req.user?.id ?? '00000000-0000-0000-0000-000000000000'
       const actorEmail = req.user?.email ?? 'admin'
       return handle(reply, async () => {
         return AdminControlPlaneService.runSupportSlaSweep({
-          workspaceId: body?.workspaceId,
+          workspaceId: targetWorkspaceId,
           actorId,
           actorEmail,
         })
@@ -340,11 +335,11 @@ export default async function adminOpsRoutes(fastify: FastifyInstance) {
     '/api/admin/ops/reconcile-workspace',
     { preHandler: adminRoute('billing.ledger.read', { stepUp: true }) },
     async (req: FastifyRequest, reply: FastifyReply) => {
-      const body = z.object({ workspaceId: z.string().uuid() }).parse(req.body)
+      const targetWorkspaceId = AdminControlPlaneService.parseTargetWorkspaceInput(req.body)
       const actorEmail = req.user?.email ?? 'admin'
       return handle(reply, async () => {
         const data = await AdminControlPlaneService.reconcileWorkspace({
-          workspaceId: body.workspaceId,
+          workspaceId: targetWorkspaceId,
           actorEmail,
         })
         return { data }

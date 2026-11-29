@@ -2,7 +2,7 @@
 
 <!-- GENERATED from code by packages/ui/src/__tests__/industry-docs — do not edit by hand. Update: `node scripts/industry/generate-industry-docs.mjs` -->
 
-742 endpoint: 225 آفلاین در دسترس · 497 فقط آنلاین · 20 در نسخه‌ی آفلاین نیست.
+750 endpoint: 230 آفلاین در دسترس · 500 فقط آنلاین · 20 در نسخه‌ی آفلاین نیست.
 
 | قابلیت | در دسترس | فقط آنلاین | نیست |
 | --- | ---: | ---: | ---: |
@@ -27,7 +27,7 @@
 | `ai.cashflow_forecast` | 0 | 1 | 0 |
 | `analysis.benchmark` | 0 | 1 | 0 |
 | `analysis.reports` | 5 | 0 | 0 |
-| `approvals.workflows` | 0 | 12 | 0 |
+| `approvals.workflows` | 0 | 17 | 0 |
 | `asset.fixed` | 0 | 5 | 0 |
 | `audit.trail` | 0 | 5 | 0 |
 | `auth.cloud_session` | 0 | 0 | 10 |
@@ -94,7 +94,7 @@
 | `inventory.transfer_requests` | 0 | 4 | 0 |
 | `inventory.variant_stock` | 0 | 3 | 0 |
 | `inventory.waste` | 0 | 1 | 0 |
-| `invoice.create` | 1 | 0 | 0 |
+| `invoice.create` | 4 | 0 | 0 |
 | `invoice.delete` | 1 | 0 | 0 |
 | `invoice.detail` | 1 | 0 | 0 |
 | `invoice.edit` | 0 | 1 | 0 |
@@ -128,8 +128,9 @@
 | `order.advances` | 0 | 3 | 0 |
 | `order.deposits` | 6 | 0 | 0 |
 | `payment.cancel` | 1 | 0 | 0 |
-| `payment.record` | 4 | 0 | 0 |
+| `payment.record` | 6 | 0 | 0 |
 | `payments.cheques` | 0 | 3 | 0 |
+| `payments.gateway_settlement` | 0 | 1 | 0 |
 | `pos.gift_cards` | 0 | 3 | 0 |
 | `pos.store_credit` | 0 | 2 | 0 |
 | `pricing.price_lists` | 7 | 0 | 0 |
@@ -196,7 +197,7 @@
 | `trade.warranties` | 2 | 0 | 0 |
 | `ui.dashboard_kpis` | 0 | 2 | 0 |
 | `ui.guide_progress` | 0 | 2 | 0 |
-| `ui.personal_state` | 0 | 5 | 0 |
+| `ui.personal_state` | 0 | 2 | 0 |
 | `unit.conversion` | 0 | 3 | 0 |
 | `unit.manage` | 1 | 0 | 0 |
 | `warehouse.detail` | 1 | 0 | 0 |

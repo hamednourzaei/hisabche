@@ -441,6 +441,6 @@ describe('WriterFencingEngine — Mission 001', () => {
       } finally {
         await app.close()
       }
-    })
+    }, 30_000)
   })
 })

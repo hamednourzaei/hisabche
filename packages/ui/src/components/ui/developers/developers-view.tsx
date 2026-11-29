@@ -24,10 +24,10 @@ import {
   Send,
   Trash2,
   Webhook,
-  X,
 } from 'lucide-react'
 
 import { Badge } from '../badge'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../dialog'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -186,9 +186,9 @@ export const DevelopersView = memo(function DevelopersView(props: DevelopersView
     url.trim().startsWith('https://') && events.length > 0 && !props.creatingEndpoint
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 px-4 py-8">
+    <div className="mx-auto max-w-5xl space-y-4 px-3 py-4 pb-20 sm:px-4 sm:py-6 lg:pb-6">
       <header>
-        <h1 className="mb-2 text-2xl font-bold text-[hsl(var(--fg-primary))]">
+        <h1 className="mb-1 text-xl font-bold text-[hsl(var(--fg-primary))] sm:text-2xl">
           {t('developer.title')}
         </h1>
         <p className="text-sm text-[hsl(var(--fg-secondary))]">{t('developer.description')}</p>
@@ -233,17 +233,14 @@ export const DevelopersView = memo(function DevelopersView(props: DevelopersView
             {props.keysState === 'ready' ? (
               <Button
                 size="sm"
-                variant={keyFormOpen ? 'outline' : 'default'}
+                variant="default"
                 aria-expanded={keyFormOpen}
                 aria-controls="developer-new-key"
-                onClick={() => setKeyFormOpen((value) => !value)}
+                onClick={() => setKeyFormOpen(true)}
+                className="min-h-[44px] sm:min-h-[36px] rounded-xl"
               >
-                {keyFormOpen ? (
-                  <X className="size-4" aria-hidden="true" />
-                ) : (
-                  <Plus className="size-4" aria-hidden="true" />
-                )}
-                {keyFormOpen ? t('common.cancel') : t('developer.newKey')}
+                <Plus className="size-4" aria-hidden="true" />
+                {t('developer.newKey')}
               </Button>
             ) : null}
           </div>
@@ -346,62 +343,69 @@ export const DevelopersView = memo(function DevelopersView(props: DevelopersView
                 />
               ) : null}
 
-              {keyFormOpen ? (
-                <form
-                  id="developer-new-key"
-                  className="space-y-3 rounded-xl border border-[hsl(var(--border-default))] p-4"
-                  onSubmit={(e) => {
-                    e.preventDefault()
-                    if (!canCreateKey) return
-                    props.onCreateKey({
-                      name: keyName.trim(),
-                      scopes: keyScopes,
-                      expiresInDays: Number.isInteger(days) && days > 0 ? days : undefined,
-                    })
-                    setKeyName('')
-                    setKeyScopes([])
-                    setKeyDays('')
-                    setKeyFormOpen(false)
-                  }}
-                >
-                  <h3 className="font-medium text-[hsl(var(--fg-primary))]">
-                    {t('developer.newKey')}
-                  </h3>
-                  <Input
-                    name="name"
-                    value={keyName}
-                    maxLength={80}
-                    placeholder={t('developer.keyNamePlaceholder')}
-                    aria-label={t('developer.keyName')}
-                    onChange={(e) => setKeyName(e.target.value)}
-                  />
-                  <CheckList
-                    name="scopes"
-                    values={props.scopes}
-                    selected={keyScopes}
-                    onChange={setKeyScopes}
-                    label={(s) => t(scopeKey(s))}
-                    allLabel={t('developer.allScopes')}
-                    noneLabel={t('developer.noScopes')}
-                  />
-                  <p className="text-xs text-[hsl(var(--fg-tertiary))]">
-                    {t('developer.allScopesHint')}
-                  </p>
-                  <Input
-                    name="expiresInDays"
-                    type="number"
-                    min={1}
-                    max={3650}
-                    value={keyDays}
-                    placeholder={t('developer.expiresInDays')}
-                    aria-label={t('developer.expiresInDays')}
-                    onChange={(e) => setKeyDays(e.target.value)}
-                  />
-                  <Button type="submit" disabled={!canCreateKey} loading={props.creatingKey}>
-                    {t('developer.createKey')}
-                  </Button>
-                </form>
-              ) : null}
+              <Dialog open={keyFormOpen} onOpenChange={setKeyFormOpen}>
+                <DialogContent size="md">
+                  <DialogHeader>
+                    <DialogTitle>{t('developer.newKey')}</DialogTitle>
+                  </DialogHeader>
+                  <form
+                    id="developer-new-key"
+                    className="space-y-3"
+                    onSubmit={(e) => {
+                      e.preventDefault()
+                      if (!canCreateKey) return
+                      props.onCreateKey({
+                        name: keyName.trim(),
+                        scopes: keyScopes,
+                        expiresInDays: Number.isInteger(days) && days > 0 ? days : undefined,
+                      })
+                      setKeyName('')
+                      setKeyScopes([])
+                      setKeyDays('')
+                      setKeyFormOpen(false)
+                    }}
+                  >
+                    <Input
+                      name="name"
+                      value={keyName}
+                      maxLength={80}
+                      placeholder={t('developer.keyNamePlaceholder')}
+                      aria-label={t('developer.keyName')}
+                      onChange={(e) => setKeyName(e.target.value)}
+                    />
+                    <CheckList
+                      name="scopes"
+                      values={props.scopes}
+                      selected={keyScopes}
+                      onChange={setKeyScopes}
+                      label={(s) => t(scopeKey(s))}
+                      allLabel={t('developer.allScopes')}
+                      noneLabel={t('developer.noScopes')}
+                    />
+                    <p className="text-xs text-[hsl(var(--fg-tertiary))]">
+                      {t('developer.allScopesHint')}
+                    </p>
+                    <Input
+                      name="expiresInDays"
+                      type="number"
+                      min={1}
+                      max={3650}
+                      value={keyDays}
+                      placeholder={t('developer.expiresInDays')}
+                      aria-label={t('developer.expiresInDays')}
+                      onChange={(e) => setKeyDays(e.target.value)}
+                    />
+                    <div className="flex justify-end gap-2 pt-2">
+                      <Button type="button" variant="outline" onClick={() => setKeyFormOpen(false)}>
+                        {t('common.cancel')}
+                      </Button>
+                      <Button type="submit" disabled={!canCreateKey} loading={props.creatingKey}>
+                        {t('developer.createKey')}
+                      </Button>
+                    </div>
+                  </form>
+                </DialogContent>
+              </Dialog>
             </>
           )}
         </CardContent>
@@ -418,17 +422,14 @@ export const DevelopersView = memo(function DevelopersView(props: DevelopersView
             {props.endpointsState === 'ready' ? (
               <Button
                 size="sm"
-                variant={endpointFormOpen ? 'outline' : 'default'}
+                variant="default"
                 aria-expanded={endpointFormOpen}
                 aria-controls="developer-new-endpoint"
-                onClick={() => setEndpointFormOpen((value) => !value)}
+                onClick={() => setEndpointFormOpen(true)}
+                className="min-h-[44px] sm:min-h-[36px] rounded-xl"
               >
-                {endpointFormOpen ? (
-                  <X className="size-4" aria-hidden="true" />
-                ) : (
-                  <Plus className="size-4" aria-hidden="true" />
-                )}
-                {endpointFormOpen ? t('common.cancel') : t('developer.newEndpoint')}
+                <Plus className="size-4" aria-hidden="true" />
+                {t('developer.newEndpoint')}
               </Button>
             ) : null}
           </div>
@@ -611,63 +612,74 @@ export const DevelopersView = memo(function DevelopersView(props: DevelopersView
                 </div>
               ) : null}
 
-              {endpointFormOpen ? (
-                <form
-                  id="developer-new-endpoint"
-                  className="space-y-3 rounded-xl border border-[hsl(var(--border-default))] p-4"
-                  onSubmit={(e) => {
-                    e.preventDefault()
-                    if (!canCreateEndpoint) return
-                    props.onCreateEndpoint({
-                      url: url.trim(),
-                      description: description.trim() || undefined,
-                      events,
-                    })
-                    setUrl('')
-                    setDescription('')
-                    setEvents([])
-                    setEndpointFormOpen(false)
-                  }}
-                >
-                  <h3 className="font-medium text-[hsl(var(--fg-primary))]">
-                    {t('developer.newEndpoint')}
-                  </h3>
-                  <Input
-                    name="url"
-                    type="url"
-                    dir="ltr"
-                    value={url}
-                    placeholder="https://"
-                    aria-label={t('developer.endpointUrl')}
-                    onChange={(e) => setUrl(e.target.value)}
-                  />
-                  <p className="text-xs text-[hsl(var(--fg-tertiary))]">
-                    {t('developer.httpsOnly')}
-                  </p>
-                  <Input
-                    name="description"
-                    value={description}
-                    maxLength={200}
-                    placeholder={t('developer.endpointDescription')}
-                    aria-label={t('developer.endpointDescription')}
-                    onChange={(e) => setDescription(e.target.value)}
-                  />
-                  <CheckList
-                    name="events"
-                    values={props.events}
-                    selected={events}
-                    onChange={setEvents}
-                    label={(e) => t(eventKey(e))}
-                  />
-                  <Button
-                    type="submit"
-                    disabled={!canCreateEndpoint}
-                    loading={props.creatingEndpoint}
+              <Dialog open={endpointFormOpen} onOpenChange={setEndpointFormOpen}>
+                <DialogContent size="md">
+                  <DialogHeader>
+                    <DialogTitle>{t('developer.newEndpoint')}</DialogTitle>
+                  </DialogHeader>
+                  <form
+                    id="developer-new-endpoint"
+                    className="space-y-3"
+                    onSubmit={(e) => {
+                      e.preventDefault()
+                      if (!canCreateEndpoint) return
+                      props.onCreateEndpoint({
+                        url: url.trim(),
+                        description: description.trim() || undefined,
+                        events,
+                      })
+                      setUrl('')
+                      setDescription('')
+                      setEvents([])
+                      setEndpointFormOpen(false)
+                    }}
                   >
-                    {t('developer.createEndpoint')}
-                  </Button>
-                </form>
-              ) : null}
+                    <Input
+                      name="url"
+                      type="url"
+                      dir="ltr"
+                      value={url}
+                      placeholder="https://"
+                      aria-label={t('developer.endpointUrl')}
+                      onChange={(e) => setUrl(e.target.value)}
+                    />
+                    <p className="text-xs text-[hsl(var(--fg-tertiary))]">
+                      {t('developer.httpsOnly')}
+                    </p>
+                    <Input
+                      name="description"
+                      value={description}
+                      maxLength={200}
+                      placeholder={t('developer.endpointDescription')}
+                      aria-label={t('developer.endpointDescription')}
+                      onChange={(e) => setDescription(e.target.value)}
+                    />
+                    <CheckList
+                      name="events"
+                      values={props.events}
+                      selected={events}
+                      onChange={setEvents}
+                      label={(e) => t(eventKey(e))}
+                    />
+                    <div className="flex justify-end gap-2 pt-2">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => setEndpointFormOpen(false)}
+                      >
+                        {t('common.cancel')}
+                      </Button>
+                      <Button
+                        type="submit"
+                        disabled={!canCreateEndpoint}
+                        loading={props.creatingEndpoint}
+                      >
+                        {t('developer.createEndpoint')}
+                      </Button>
+                    </div>
+                  </form>
+                </DialogContent>
+              </Dialog>
             </>
           )}
         </CardContent>

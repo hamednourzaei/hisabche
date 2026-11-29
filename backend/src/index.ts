@@ -74,6 +74,7 @@ import { invoiceRoutes } from './routes/invoice.routes'
 import { invoicePdfRoutes } from './routes/invoice-pdf.routes'
 import { invoicePublicRoutes } from './routes/invoice-public.routes'
 import { updatesRoutes } from './routes/updates.routes'
+import { updatesV2Routes } from './routes/updates-v2.routes'
 import { productRoutes } from './routes/product.routes'
 import { customerRoutes } from './routes/customer.routes'
 import { customerProfileRoutes } from './routes/customer-profile.routes'
@@ -832,6 +833,7 @@ export async function buildServer(options: { testRuntime?: boolean } = {}): Prom
       // The only credential of the TV wall (the wall page of the admin app). Missing,
       // the browser preflight refused every wall request (V63 audit, 12 Nov 2026).
       'x-wall-token',
+      'hisabche-publishable-key',
     ],
     // ✅ FIX (کندی): بدون maxAge مرورگر برای هر درخواست یک OPTIONS جداگانه
     // می‌فرستد (در لاگ‌ها به‌وضوح دیده می‌شود). خود OPTIONS سریع است، اما
@@ -1000,6 +1002,7 @@ export async function buildServer(options: { testRuntime?: boolean } = {}): Prom
   await server.register(invoicePublicRoutes)
   // The desktop update feed. Unauthenticated on purpose — see the module.
   await server.register(updatesRoutes)
+  await server.register(updatesV2Routes)
   await server.register(productRoutes)
   await server.register(productImagesRoutes)
   await server.register(customerRoutes)

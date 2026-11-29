@@ -359,7 +359,7 @@ export const TopNav = memo(function TopNav({
                 setMenuRequested(true)
                 setMenuOpen(true)
               }}
-              className="flex size-10 items-center justify-center rounded-md text-[hsl(var(--fg-primary))] hover:bg-[hsl(var(--surface-muted))] md:hidden"
+              className="flex size-11 items-center justify-center rounded-md text-[hsl(var(--fg-primary))] hover:bg-[hsl(var(--surface-muted))] md:hidden"
             >
               <Menu className="size-5" aria-hidden="true" />
             </button>

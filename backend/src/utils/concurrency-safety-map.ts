@@ -507,6 +507,30 @@ export const CONCURRENCY_SAFETY_MAP: readonly RouteSafety[] = [
   },
   {
     routeFile: 'admin.routes.ts',
+    route: 'PATCH /api/admin/memberships/:membershipId',
+    mechanisms: ['last-write-wins'],
+    evidence: [{ file: `${SVC}/admin.service.ts`, text: 'updateMemberRole' }],
+  },
+  {
+    routeFile: 'admin.routes.ts',
+    route: 'DELETE /api/admin/memberships/:membershipId',
+    mechanisms: ['check-then-write'],
+    evidence: [{ file: `${SVC}/admin/admin-billing.service.ts`, text: 'proposeActionRequest' }],
+  },
+  {
+    routeFile: 'admin.routes.ts',
+    route: 'PATCH /api/admin/subscriptions/:id/plan',
+    mechanisms: ['last-write-wins'],
+    evidence: [{ file: `${SVC}/admin.service.ts`, text: 'updateSubscriptionPlan' }],
+  },
+  {
+    routeFile: 'admin.routes.ts',
+    route: 'PATCH /api/admin/subscriptions/:id/status',
+    mechanisms: ['last-write-wins'],
+    evidence: [{ file: `${SVC}/admin.service.ts`, text: 'updateSubscriptionStatus' }],
+  },
+  {
+    routeFile: 'admin.routes.ts',
     route: 'PUT /api/admin/workspaces/:id/subscription',
     mechanisms: ['last-write-wins'],
     evidence: [{ file: `${SVC}/admin.service.ts`, text: 'ensureWorkspaceSubscription' }],

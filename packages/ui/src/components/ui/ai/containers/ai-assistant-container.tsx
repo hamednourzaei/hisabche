@@ -288,7 +288,7 @@ function Shell({
     // ⚠️ A FIXED HEIGHT, NOT `min-h`. The transcript scrolls inside itself and
     // the composer stays at the bottom; with `min-h` the page grows instead and
     // the input walks off the end of a long conversation.
-    <div className="flex h-[calc(100vh-9rem)] flex-col gap-4">
+    <div className="flex h-[calc(100dvh-11rem)] lg:h-[calc(100dvh-8rem)] flex-col gap-3">
       <header className="flex shrink-0 flex-wrap items-center justify-between gap-2">
         <h1 className="flex items-center gap-2 text-lg font-bold text-[hsl(var(--fg-primary))]">
           <Sparkles

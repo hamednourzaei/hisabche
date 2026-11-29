@@ -52,6 +52,7 @@ import {
 } from '@hisabche/validation'
 
 import { Button } from '../button'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../dialog'
 import { Input } from '../input'
 import { SelectField } from '../select-field'
 import { SegmentedControl } from '../segmented-control'
@@ -147,6 +148,7 @@ function TradesView({ book, threshold }: { book: string; threshold: number | nul
   const [customerId, setCustomerId] = useState('')
   const [identity, setIdentity] = useState({ fullName: '', idType: 'national_id', idNumber: '' })
   const [requestId, setRequestId] = useState(newKey)
+  const [createOpen, setCreateOpen] = useState(false)
   const [voiding, setVoiding] = useState<FxTrade | null>(null)
   const [reason, setReason] = useState('')
 
@@ -182,6 +184,7 @@ function TradesView({ book, threshold }: { book: string; threshold: number | nul
           setAmount('')
           setRate('')
           setRequestId(newKey())
+          setCreateOpen(false)
         },
         onError: (e) =>
           toast.error(refusalText(e, t, 'exchange', ERRORS, t('exchange.failed', 'انجام نشد'))),
@@ -305,101 +308,138 @@ function TradesView({ book, threshold }: { book: string; threshold: number | nul
 
   return (
     <div className="space-y-3">
-      <div className={`${packCard} grid gap-3 sm:grid-cols-2`}>
-        <SegmentedControl
-          label={t('exchange.side', 'نوع')}
-          options={(['buy', 'sell', 'opening'] as const).map((value) => ({
-            value,
-            label: t(`exchange.sides.${value}`, value),
-          }))}
-          value={side}
-          onChange={(v) => setSide(v as FxSide)}
-        />
-        <SelectField
-          name="currency"
-          value={currency}
-          onChange={setCurrency}
-          options={currencyCodeSchema.options
-            .filter((c) => c !== book)
-            .map((c) => ({ value: c, label: c }))}
-        />
-        <Input
-          name="amountMinor"
-          inputMode="decimal"
-          value={amount}
-          placeholder={`${t('exchange.amount', 'مبلغ ارز')} (${currency})`}
-          onChange={(e) => setAmount(e.target.value)}
-        />
-        <Input
-          name="rate"
-          inputMode="decimal"
-          value={rate}
-          placeholder={
-            suggested ? `${t('exchange.rate', 'نرخ')}: ${suggested}` : t('exchange.rate', 'نرخ')
-          }
-          onChange={(e) => setRate(e.target.value)}
-        />
-        {side !== 'opening' ? (
-          <SelectField
-            name="customerId"
-            value={customerId}
-            placeholder={t('exchange.customerOptional', 'مشتری (اختیاری)')}
-            onChange={setCustomerId}
-            options={customers}
-          />
-        ) : null}
-        <p className="self-center text-sm">
-          {bookMinor !== null
-            ? `${t('exchange.equals', 'معادل')}: ${money(bookMinor, book)}`
-            : t('exchange.typeAmount', 'مبلغ و نرخ را وارد کنید')}
-        </p>
-        {needsId ? <IdentityFields value={identity} onChange={setIdentity} /> : null}
-        <div className="sm:col-span-2">
-          <Button
-            onClick={submit}
-            disabled={amountMinor === null || micro === null || create.isPending}
-          >
-            {t('exchange.record', 'ثبت معامله')}
-          </Button>
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-xs text-[hsl(var(--fg-secondary))]">
+          {t('exchange.sides.buy', 'خرید')} / {t('exchange.sides.sell', 'فروش')}
+        </span>
+        <Button
+          onClick={() => setCreateOpen(true)}
+          className="min-h-[44px] sm:min-h-[36px] rounded-xl"
+        >
+          <Plus className="size-4" aria-hidden="true" />
+          {t('exchange.record', 'ثبت معامله')}
+        </Button>
       </div>
 
-      {voiding ? (
-        <div className={`${packCard} flex flex-wrap items-center gap-2`}>
-          <Input
-            className="flex-1"
-            name="reason"
-            value={reason}
-            placeholder={t('exchange.voidReason', 'چرا باطل می‌شود؟')}
-            onChange={(e) => setReason(e.target.value)}
-          />
-          <Button
-            size="sm"
-            variant="destructive"
-            disabled={reason.trim().length < 3 || voidTrade.isPending}
-            onClick={() =>
-              voidTrade.mutate(
-                { id: voiding.id, reason: reason.trim() },
-                {
-                  onSuccess: () => {
-                    setVoiding(null)
-                    setReason('')
-                  },
-                  onError: (e) =>
-                    toast.error(
-                      refusalText(e, t, 'exchange', ERRORS, t('exchange.failed', 'انجام نشد')),
-                    ),
-                },
-              )
-            }
-          >
-            {t('exchange.void', 'ابطال')}
-          </Button>
-          <Button size="sm" variant="ghost" onClick={() => setVoiding(null)}>
-            {t('exchange.close', 'انصراف')}
-          </Button>
-        </div>
-      ) : null}
+      <Dialog open={createOpen} onOpenChange={setCreateOpen}>
+        <DialogContent size="lg">
+          <DialogHeader>
+            <DialogTitle>{t('exchange.record', 'ثبت معامله')}</DialogTitle>
+          </DialogHeader>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <SegmentedControl
+              label={t('exchange.side', 'نوع')}
+              options={(['buy', 'sell', 'opening'] as const).map((value) => ({
+                value,
+                label: t(`exchange.sides.${value}`, value),
+              }))}
+              value={side}
+              onChange={(v) => setSide(v as FxSide)}
+            />
+            <SelectField
+              name="currency"
+              value={currency}
+              onChange={setCurrency}
+              options={currencyCodeSchema.options
+                .filter((c) => c !== book)
+                .map((c) => ({ value: c, label: c }))}
+            />
+            <Input
+              name="amountMinor"
+              inputMode="decimal"
+              value={amount}
+              placeholder={`${t('exchange.amount', 'مبلغ ارز')} (${currency})`}
+              onChange={(e) => setAmount(e.target.value)}
+            />
+            <Input
+              name="rate"
+              inputMode="decimal"
+              value={rate}
+              placeholder={
+                suggested ? `${t('exchange.rate', 'نرخ')}: ${suggested}` : t('exchange.rate', 'نرخ')
+              }
+              onChange={(e) => setRate(e.target.value)}
+            />
+            {side !== 'opening' ? (
+              <SelectField
+                name="customerId"
+                value={customerId}
+                placeholder={t('exchange.customerOptional', 'مشتری (اختیاری)')}
+                onChange={setCustomerId}
+                options={customers}
+              />
+            ) : null}
+            <p className="self-center text-sm">
+              {bookMinor !== null
+                ? `${t('exchange.equals', 'معادل')}: ${money(bookMinor, book)}`
+                : t('exchange.typeAmount', 'مبلغ و نرخ را وارد کنید')}
+            </p>
+            {needsId ? <IdentityFields value={identity} onChange={setIdentity} /> : null}
+            <div className="flex justify-end gap-2 pt-2 sm:col-span-2">
+              <Button type="button" variant="outline" onClick={() => setCreateOpen(false)}>
+                {t('exchange.close', 'انصراف')}
+              </Button>
+              <Button
+                onClick={submit}
+                disabled={amountMinor === null || micro === null || create.isPending}
+              >
+                {t('exchange.record', 'ثبت معامله')}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={voiding !== null} onOpenChange={(next) => !next && setVoiding(null)}>
+        {voiding ? (
+          <DialogContent size="sm">
+            <DialogHeader>
+              <DialogTitle>{t('exchange.void', 'ابطال')}</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <Input
+                name="reason"
+                value={reason}
+                placeholder={t('exchange.voidReason', 'چرا باطل می‌شود؟')}
+                onChange={(e) => setReason(e.target.value)}
+              />
+              <div className="flex justify-end gap-2">
+                <Button size="sm" variant="outline" onClick={() => setVoiding(null)}>
+                  {t('exchange.close', 'انصراف')}
+                </Button>
+                <Button
+                  size="sm"
+                  variant="destructive"
+                  disabled={reason.trim().length < 3 || voidTrade.isPending}
+                  onClick={() =>
+                    voidTrade.mutate(
+                      { id: voiding.id, reason: reason.trim() },
+                      {
+                        onSuccess: () => {
+                          setVoiding(null)
+                          setReason('')
+                        },
+                        onError: (e) =>
+                          toast.error(
+                            refusalText(
+                              e,
+                              t,
+                              'exchange',
+                              ERRORS,
+                              t('exchange.failed', 'انجام نشد'),
+                            ),
+                          ),
+                      },
+                    )
+                  }
+                >
+                  {t('exchange.void', 'ابطال')}
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        ) : null}
+      </Dialog>
 
       <DataTable
         tableId="fx-trades"
@@ -427,56 +467,83 @@ function RatesView({ book, threshold }: { book: string; threshold: number | null
   const [buy, setBuy] = useState('')
   const [sell, setSell] = useState('')
   const [limit, setLimit] = useState(threshold === null ? '' : String(threshold))
+  const [rateOpen, setRateOpen] = useState(false)
 
   const fail = (e: unknown) =>
     toast.error(refusalText(e, t, 'exchange', ERRORS, t('exchange.failed', 'انجام نشد')))
 
   return (
     <div className="space-y-3">
-      <div className={`${packCard} flex flex-wrap items-end gap-2`}>
-        <SelectField
-          name="currency"
-          value={currency}
-          onChange={setCurrency}
-          options={currencyCodeSchema.options
-            .filter((c) => c !== book)
-            .map((c) => ({ value: c, label: c }))}
-        />
-        <Input
-          name="buyRate"
-          className="w-32"
-          inputMode="decimal"
-          value={buy}
-          placeholder={t('exchange.buyRate', 'خرید')}
-          onChange={(e) => setBuy(e.target.value)}
-        />
-        <Input
-          name="sellRate"
-          className="w-32"
-          inputMode="decimal"
-          value={sell}
-          placeholder={t('exchange.sellRate', 'فروش')}
-          onChange={(e) => setSell(e.target.value)}
-        />
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-xs text-[hsl(var(--fg-secondary))]">
+          {t('exchange.buyRate', 'خرید')} / {t('exchange.sellRate', 'فروش')}
+        </span>
         <Button
           size="sm"
-          disabled={!buy || !sell || setRate.isPending}
-          onClick={() =>
-            setRate.mutate(
-              { currency, buyRate: buy, sellRate: sell },
-              {
-                onSuccess: () => {
-                  setBuy('')
-                  setSell('')
-                },
-                onError: fail,
-              },
-            )
-          }
+          onClick={() => setRateOpen(true)}
+          className="min-h-[44px] sm:min-h-[36px] rounded-xl"
         >
+          <Plus className="size-4" aria-hidden="true" />
           {t('exchange.setRate', 'ثبت نرخ')}
         </Button>
       </div>
+
+      <Dialog open={rateOpen} onOpenChange={setRateOpen}>
+        <DialogContent size="md">
+          <DialogHeader>
+            <DialogTitle>{t('exchange.setRate', 'ثبت نرخ')}</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-3">
+            <SelectField
+              name="currency"
+              value={currency}
+              onChange={setCurrency}
+              options={currencyCodeSchema.options
+                .filter((c) => c !== book)
+                .map((c) => ({ value: c, label: c }))}
+            />
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Input
+                name="buyRate"
+                inputMode="decimal"
+                value={buy}
+                placeholder={t('exchange.buyRate', 'خرید')}
+                onChange={(e) => setBuy(e.target.value)}
+              />
+              <Input
+                name="sellRate"
+                inputMode="decimal"
+                value={sell}
+                placeholder={t('exchange.sellRate', 'فروش')}
+                onChange={(e) => setSell(e.target.value)}
+              />
+            </div>
+            <div className="flex justify-end gap-2 pt-2">
+              <Button type="button" variant="outline" onClick={() => setRateOpen(false)}>
+                {t('exchange.close', 'انصراف')}
+              </Button>
+              <Button
+                disabled={!buy || !sell || setRate.isPending}
+                onClick={() =>
+                  setRate.mutate(
+                    { currency, buyRate: buy, sellRate: sell },
+                    {
+                      onSuccess: () => {
+                        setBuy('')
+                        setSell('')
+                        setRateOpen(false)
+                      },
+                      onError: fail,
+                    },
+                  )
+                }
+              >
+                {t('exchange.setRate', 'ثبت نرخ')}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
       <DataTable
         tableId="fx-rates"
         t={t}
@@ -570,6 +637,7 @@ function PositionsView() {
   const [counted, setCounted] = useState('')
   const [countNote, setCountNote] = useState('')
   const [recRequestId, setRecRequestId] = useState(newKey)
+  const [reconcileOpen, setReconcileOpen] = useState(false)
 
   const positionRows = positions.data?.positions ?? []
   const effectiveCurrency =
@@ -599,6 +667,7 @@ function PositionsView() {
           setCounted('')
           setCountNote('')
           setRecRequestId(newKey())
+          setReconcileOpen(false)
         },
         onError: (e) =>
           toast.error(refusalText(e, t, 'exchange', ERRORS, t('exchange.failed', 'انجام نشد'))),
@@ -709,55 +778,72 @@ function PositionsView() {
           <p className="p-4 text-sm">{t('exchange.noPositions', 'هنوز ارزی نگه داشته نمی‌شود.')}</p>
         }
       />
-      {book ? (
-        <p className="text-sm">
-          {t('exchange.bookCash', 'اثر معاملات روی نقد به ارز دفاتر')}:{' '}
-          <b>{money(positions.data?.bookCashMinor ?? 0, book)}</b>
-        </p>
-      ) : null}
-
-      <div className={`${packCard} space-y-2`}>
-        <h4 className="text-sm font-semibold">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] px-4 py-3">
+        {book ? (
+          <p className="text-sm">
+            {t('exchange.bookCash', 'اثر معاملات روی نقد به ارز دفاتر')}:{' '}
+            <b>{money(positions.data?.bookCashMinor ?? 0, book)}</b>
+          </p>
+        ) : (
+          <span />
+        )}
+        <Button
+          size="sm"
+          onClick={() => setReconcileOpen(true)}
+          className="min-h-[44px] sm:min-h-[36px] rounded-xl"
+        >
           {t('exchange.reconcileTitle', 'بستن و مطابقت صندوق ارزی')}
-        </h4>
-        <div className="flex flex-wrap items-end gap-2">
-          <SelectField
-            name="reconcileCurrency"
-            value={effectiveCurrency}
-            onChange={setCountCurrency}
-            options={(positionRows.length > 0
-              ? positionRows.map((p) => p.currency)
-              : currencyCodeSchema.options.filter((c) => c !== book)
-            ).map((c) => ({ value: c, label: c }))}
-          />
-          <Input
-            name="countedMinor"
-            inputMode="decimal"
-            value={counted}
-            placeholder={`${t('exchange.countedAmount', 'شمارش‌شده')} (${effectiveCurrency})`}
-            onChange={(e) => setCounted(e.target.value)}
-          />
-          <Input
-            name="reconcileNote"
-            value={countNote}
-            placeholder={t('exchange.note', 'توضیح')}
-            onChange={(e) => setCountNote(e.target.value)}
-          />
-          <Button
-            size="sm"
-            disabled={countedMinor === null || countedMinor < 0 || reconcile.isPending}
-            onClick={submitReconcile}
-          >
-            {t('exchange.reconcileAction', 'ثبت شمارش')}
-          </Button>
-        </div>
-        <p className="text-xs text-[hsl(var(--fg-secondary))]">
-          {t('exchange.variance', 'اختلاف')}:{' '}
-          {preview.varianceMinor === null
-            ? t(`exchange.reconcileStatus.${preview.status}`, 'نامشخص')
-            : `${money(preview.varianceMinor, preview.currency)} (${t(`exchange.reconcileStatus.${preview.status}`, preview.status)})`}
-        </p>
+        </Button>
       </div>
+
+      <Dialog open={reconcileOpen} onOpenChange={setReconcileOpen}>
+        <DialogContent size="md">
+          <DialogHeader>
+            <DialogTitle>{t('exchange.reconcileTitle', 'بستن و مطابقت صندوق ارزی')}</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-3">
+            <SelectField
+              name="reconcileCurrency"
+              value={effectiveCurrency}
+              onChange={setCountCurrency}
+              options={(positionRows.length > 0
+                ? positionRows.map((p) => p.currency)
+                : currencyCodeSchema.options.filter((c) => c !== book)
+              ).map((c) => ({ value: c, label: c }))}
+            />
+            <Input
+              name="countedMinor"
+              inputMode="decimal"
+              value={counted}
+              placeholder={`${t('exchange.countedAmount', 'شمارش‌شده')} (${effectiveCurrency})`}
+              onChange={(e) => setCounted(e.target.value)}
+            />
+            <Input
+              name="reconcileNote"
+              value={countNote}
+              placeholder={t('exchange.note', 'توضیح')}
+              onChange={(e) => setCountNote(e.target.value)}
+            />
+            <p className="text-xs text-[hsl(var(--fg-secondary))]">
+              {t('exchange.variance', 'اختلاف')}:{' '}
+              {preview.varianceMinor === null
+                ? t(`exchange.reconcileStatus.${preview.status}`, 'نامشخص')
+                : `${money(preview.varianceMinor, preview.currency)} (${t(`exchange.reconcileStatus.${preview.status}`, preview.status)})`}
+            </p>
+            <div className="flex justify-end gap-2 pt-2">
+              <Button type="button" variant="outline" onClick={() => setReconcileOpen(false)}>
+                {t('exchange.close', 'انصراف')}
+              </Button>
+              <Button
+                disabled={countedMinor === null || countedMinor < 0 || reconcile.isPending}
+                onClick={submitReconcile}
+              >
+                {t('exchange.reconcileAction', 'ثبت شمارش')}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {reconciliations.data?.ready ? (
         <DataTable
@@ -814,6 +900,8 @@ function RemittancesView({ book, threshold }: { book: string; threshold: number 
   const [withId, setWithId] = useState(false)
   const [shownCode, setShownCode] = useState<string | null>(null)
   const [requestId, setRequestId] = useState(newKey)
+  const [createOpen, setCreateOpen] = useState(false)
+  const [settleOpen, setSettleOpen] = useState(false)
   const [acting, setActing] = useState<{ row: Remittance; to: 'paid' | 'cancelled' } | null>(null)
   const [actText, setActText] = useState('')
   const set = (k: keyof typeof form) => (v: string) => setForm((f) => ({ ...f, [k]: v }))
@@ -859,6 +947,7 @@ function RemittancesView({ book, threshold }: { book: string; threshold: number 
             receiverPhone: '',
           }))
           toast.success(t('exchange.remittanceSaved', 'حواله ثبت شد'))
+          setCreateOpen(false)
         },
         onError: fail,
       },
@@ -946,104 +1035,139 @@ function RemittancesView({ book, threshold }: { book: string; threshold: number 
 
   return (
     <div className="space-y-3">
-      <div className={`${packCard} grid gap-3 sm:grid-cols-2`}>
-        <SegmentedControl
-          label={t('exchange.direction', 'نوع')}
-          options={(['outgoing', 'incoming'] as const).map((value) => ({
-            value,
-            label: t(`exchange.directions.${value}`, value),
-          }))}
-          value={direction}
-          onChange={(v) => setDirection(v as RemittanceDirection)}
-        />
-        <Input
-          name="counterparty"
-          value={form.counterparty}
-          placeholder={t('exchange.counterparty', 'طرف (دفتر/نماینده)')}
-          onChange={(e) => set('counterparty')(e.target.value)}
-        />
-        <Input
-          name="senderName"
-          value={form.senderName}
-          placeholder={t('exchange.sender', 'فرستنده')}
-          onChange={(e) => set('senderName')(e.target.value)}
-        />
-        <Input
-          name="receiverName"
-          value={form.receiverName}
-          placeholder={t('exchange.receiver', 'گیرنده')}
-          onChange={(e) => set('receiverName')(e.target.value)}
-        />
-        <Input
-          name="receiverPhone"
-          value={form.receiverPhone}
-          placeholder={t('exchange.receiverPhone', 'تلفن گیرنده')}
-          onChange={(e) => set('receiverPhone')(e.target.value)}
-        />
-        <Input
-          name="destination"
-          value={form.destination}
-          placeholder={t('exchange.destination', 'شهر / مقصد')}
-          onChange={(e) => set('destination')(e.target.value)}
-        />
-        <SelectField
-          name="currency"
-          value={form.currency}
-          onChange={set('currency')}
-          options={currencyCodeSchema.options.map((c) => ({ value: c, label: c }))}
-        />
-        <div className="flex gap-2">
-          <Input
-            name="amountMinor"
-            inputMode="decimal"
-            value={form.amount}
-            placeholder={t('exchange.amount', 'مبلغ')}
-            onChange={(e) => set('amount')(e.target.value)}
-          />
-          <Input
-            name="feeMinor"
-            inputMode="decimal"
-            value={form.fee}
-            placeholder={t('exchange.fee', 'کارمزد')}
-            onChange={(e) => set('fee')(e.target.value)}
-          />
-        </div>
-        {direction === 'incoming' ? (
-          <Input
-            name="payoutCode"
-            value={form.payoutCode}
-            placeholder={t('exchange.partnerCode', 'رمز حواله که طرف داده')}
-            onChange={(e) => set('payoutCode')(e.target.value)}
-          />
-        ) : null}
-        <label className="flex items-center gap-2 text-sm">
-          <input
-            type="checkbox"
-            checked={withId || mustId}
-            disabled={mustId}
-            onChange={(e) => setWithId(e.target.checked)}
-          />
-          {t('exchange.recordIdentity', 'ثبت مشخصات شناسایی')}
-        </label>
-        {mustId || withId ? <IdentityFields value={identity} onChange={setIdentity} /> : null}
-        <div className="sm:col-span-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-xs text-[hsl(var(--fg-secondary))]">
+          {t('exchange.directions.outgoing', 'صادره')} /{' '}
+          {t('exchange.directions.incoming', 'وارده')}
+        </span>
+        <div className="flex flex-wrap gap-2">
           <Button
-            onClick={submit}
-            disabled={
-              amountMinor === null ||
-              feeMinor === null ||
-              !form.counterparty.trim() ||
-              form.senderName.trim().length < 2 ||
-              form.receiverName.trim().length < 2 ||
-              (direction === 'incoming' && form.payoutCode.trim().length < 4) ||
-              create.isPending
-            }
+            size="sm"
+            variant="outline"
+            onClick={() => setSettleOpen(true)}
+            className="min-h-[44px] sm:min-h-[36px] rounded-xl"
           >
-            <Plus className="h-4 w-4" aria-hidden />
+            {t('exchange.agentSettlement', 'تسویه حساب با نماینده')}
+          </Button>
+          <Button
+            size="sm"
+            onClick={() => setCreateOpen(true)}
+            className="min-h-[44px] sm:min-h-[36px] rounded-xl"
+          >
+            <Plus className="size-4" aria-hidden="true" />
             {t('exchange.recordRemittance', 'ثبت حواله')}
           </Button>
         </div>
       </div>
+
+      <Dialog open={createOpen} onOpenChange={setCreateOpen}>
+        <DialogContent size="lg">
+          <DialogHeader>
+            <DialogTitle>{t('exchange.recordRemittance', 'ثبت حواله')}</DialogTitle>
+          </DialogHeader>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <SegmentedControl
+              label={t('exchange.direction', 'نوع')}
+              options={(['outgoing', 'incoming'] as const).map((value) => ({
+                value,
+                label: t(`exchange.directions.${value}`, value),
+              }))}
+              value={direction}
+              onChange={(v) => setDirection(v as RemittanceDirection)}
+            />
+            <Input
+              name="counterparty"
+              value={form.counterparty}
+              placeholder={t('exchange.counterparty', 'طرف (دفتر/نماینده)')}
+              onChange={(e) => set('counterparty')(e.target.value)}
+            />
+            <Input
+              name="senderName"
+              value={form.senderName}
+              placeholder={t('exchange.sender', 'فرستنده')}
+              onChange={(e) => set('senderName')(e.target.value)}
+            />
+            <Input
+              name="receiverName"
+              value={form.receiverName}
+              placeholder={t('exchange.receiver', 'گیرنده')}
+              onChange={(e) => set('receiverName')(e.target.value)}
+            />
+            <Input
+              name="receiverPhone"
+              value={form.receiverPhone}
+              placeholder={t('exchange.receiverPhone', 'تلفن گیرنده')}
+              onChange={(e) => set('receiverPhone')(e.target.value)}
+            />
+            <Input
+              name="destination"
+              value={form.destination}
+              placeholder={t('exchange.destination', 'شهر / مقصد')}
+              onChange={(e) => set('destination')(e.target.value)}
+            />
+            <SelectField
+              name="currency"
+              value={form.currency}
+              onChange={set('currency')}
+              options={currencyCodeSchema.options.map((c) => ({ value: c, label: c }))}
+            />
+            <div className="flex gap-2">
+              <Input
+                name="amountMinor"
+                inputMode="decimal"
+                value={form.amount}
+                placeholder={t('exchange.amount', 'مبلغ')}
+                onChange={(e) => set('amount')(e.target.value)}
+              />
+              <Input
+                name="feeMinor"
+                inputMode="decimal"
+                value={form.fee}
+                placeholder={t('exchange.fee', 'کارمزد')}
+                onChange={(e) => set('fee')(e.target.value)}
+              />
+            </div>
+            {direction === 'incoming' ? (
+              <Input
+                name="payoutCode"
+                value={form.payoutCode}
+                placeholder={t('exchange.partnerCode', 'رمز حواله که طرف داده')}
+                onChange={(e) => set('payoutCode')(e.target.value)}
+              />
+            ) : null}
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                checked={withId || mustId}
+                disabled={mustId}
+                onChange={(e) => setWithId(e.target.checked)}
+              />
+              {t('exchange.recordIdentity', 'ثبت مشخصات شناسایی')}
+            </label>
+            {mustId || withId ? <IdentityFields value={identity} onChange={setIdentity} /> : null}
+            <div className="flex justify-end gap-2 pt-2 sm:col-span-2">
+              <Button type="button" variant="outline" onClick={() => setCreateOpen(false)}>
+                {t('exchange.close', 'انصراف')}
+              </Button>
+              <Button
+                onClick={submit}
+                disabled={
+                  amountMinor === null ||
+                  feeMinor === null ||
+                  !form.counterparty.trim() ||
+                  form.senderName.trim().length < 2 ||
+                  form.receiverName.trim().length < 2 ||
+                  (direction === 'incoming' && form.payoutCode.trim().length < 4) ||
+                  create.isPending
+                }
+              >
+                <Plus className="h-4 w-4" aria-hidden />
+                {t('exchange.recordRemittance', 'ثبت حواله')}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {shownCode ? (
         <div role="status" className={`${packCard} border-[hsl(var(--color-success))]`}>
@@ -1060,48 +1184,56 @@ function RemittancesView({ book, threshold }: { book: string; threshold: number 
         </div>
       ) : null}
 
-      {acting ? (
-        <div className={`${packCard} flex flex-wrap items-center gap-2`}>
-          <Input
-            className="flex-1"
-            name={acting.to === 'paid' ? 'payoutCode' : 'reason'}
-            value={actText}
-            placeholder={
-              acting.to === 'paid'
-                ? t('exchange.receiverCode', 'رمزی که گیرنده نشان می‌دهد')
-                : t('exchange.cancelReason', 'دلیل لغو')
-            }
-            onChange={(e) => setActText(e.target.value)}
-          />
-          <Button
-            size="sm"
-            disabled={!actText.trim() || move.isPending}
-            onClick={() =>
-              move.mutate(
-                {
-                  id: acting.row.id,
-                  status: acting.to,
-                  ...(acting.to === 'paid'
-                    ? { payoutCode: actText.trim() }
-                    : { reason: actText.trim() }),
-                },
-                {
-                  onSuccess: () => {
-                    setActing(null)
-                    setActText('')
-                  },
-                  onError: fail,
-                },
-              )
-            }
-          >
-            {t(`exchange.remittanceMove.${acting.to}`, acting.to)}
-          </Button>
-          <Button size="sm" variant="ghost" onClick={() => setActing(null)}>
-            {t('exchange.close', 'انصراف')}
-          </Button>
-        </div>
-      ) : null}
+      <Dialog open={acting !== null} onOpenChange={(next) => !next && setActing(null)}>
+        {acting ? (
+          <DialogContent size="sm">
+            <DialogHeader>
+              <DialogTitle>{t(`exchange.remittanceMove.${acting.to}`, acting.to)}</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <Input
+                name={acting.to === 'paid' ? 'payoutCode' : 'reason'}
+                value={actText}
+                placeholder={
+                  acting.to === 'paid'
+                    ? t('exchange.receiverCode', 'رمزی که گیرنده نشان می‌دهد')
+                    : t('exchange.cancelReason', 'دلیل لغو')
+                }
+                onChange={(e) => setActText(e.target.value)}
+              />
+              <div className="flex justify-end gap-2">
+                <Button size="sm" variant="outline" onClick={() => setActing(null)}>
+                  {t('exchange.close', 'انصراف')}
+                </Button>
+                <Button
+                  size="sm"
+                  disabled={!actText.trim() || move.isPending}
+                  onClick={() =>
+                    move.mutate(
+                      {
+                        id: acting.row.id,
+                        status: acting.to,
+                        ...(acting.to === 'paid'
+                          ? { payoutCode: actText.trim() }
+                          : { reason: actText.trim() }),
+                      },
+                      {
+                        onSuccess: () => {
+                          setActing(null)
+                          setActText('')
+                        },
+                        onError: fail,
+                      },
+                    )
+                  }
+                >
+                  {t(`exchange.remittanceMove.${acting.to}`, acting.to)}
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        ) : null}
+      </Dialog>
 
       <DataTable
         tableId="fx-remittances"
@@ -1132,74 +1264,93 @@ function RemittancesView({ book, threshold }: { book: string; threshold: number 
         </div>
       ) : null}
 
-      <div className={`${packCard} space-y-2`}>
-        <h4 className="text-sm font-semibold">
-          {t('exchange.agentSettlement', 'تسویه حساب با نماینده')}
-        </h4>
-        <div className="grid gap-2 sm:grid-cols-5">
-          <Input
-            name="settleCounterparty"
-            value={settleForm.counterparty}
-            placeholder={t('exchange.counterparty', 'طرف (دفتر/نماینده)')}
-            onChange={(e) => setSettleForm((s) => ({ ...s, counterparty: e.target.value }))}
-          />
-          <SelectField
-            name="settleDirection"
-            value={settleForm.direction}
-            onChange={(v) => setSettleForm((s) => ({ ...s, direction: v as 'collect' | 'pay' }))}
-            options={[
-              { value: 'collect', label: t('exchange.settleCollect', 'دریافت از نماینده') },
-              { value: 'pay', label: t('exchange.settlePay', 'پرداخت به نماینده') },
-            ]}
-          />
-          <SelectField
-            name="settleCurrency"
-            value={settleForm.currency}
-            onChange={(v) => setSettleForm((s) => ({ ...s, currency: v }))}
-            options={currencyCodeSchema.options.map((c) => ({ value: c, label: c }))}
-          />
-          <Input
-            name="settleAmount"
-            inputMode="decimal"
-            value={settleForm.amount}
-            placeholder={t('exchange.amount', 'مبلغ')}
-            onChange={(e) => setSettleForm((s) => ({ ...s, amount: e.target.value }))}
-          />
-          <Button
-            size="sm"
-            disabled={
-              !settleForm.counterparty.trim() ||
-              typedMinor(settleForm.amount, settleForm.currency) === null ||
-              settleAgent.isPending
-            }
-            onClick={() => {
-              const minor = typedMinor(settleForm.amount, settleForm.currency)
-              if (minor === null) return
-              settleAgent.mutate(
-                {
-                  requestId: settleReqId,
-                  counterparty: settleForm.counterparty.trim(),
-                  direction: settleForm.direction,
-                  currency: settleForm.currency,
-                  amountMinor: minor,
-                  ...(settleForm.rate.trim() ? { rate: settleForm.rate.trim() } : {}),
-                  ...(settleForm.note.trim() ? { note: settleForm.note.trim() } : {}),
-                },
-                {
-                  onSuccess: () => {
-                    toast.success(t('exchange.settlementSaved', 'تسویه ثبت شد و به دفتر کل رفت'))
-                    setSettleReqId(newKey())
-                    setSettleForm((s) => ({ ...s, amount: '', rate: '', note: '' }))
-                  },
-                  onError: fail,
-                },
-              )
-            }}
-          >
-            {t('exchange.settleAction', 'ثبت تسویه')}
-          </Button>
-        </div>
-        {(settlements.data?.settlements.length ?? 0) > 0 ? (
+      <Dialog open={settleOpen} onOpenChange={setSettleOpen}>
+        <DialogContent size="md">
+          <DialogHeader>
+            <DialogTitle>{t('exchange.agentSettlement', 'تسویه حساب با نماینده')}</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-3">
+            <Input
+              name="settleCounterparty"
+              value={settleForm.counterparty}
+              placeholder={t('exchange.counterparty', 'طرف (دفتر/نماینده)')}
+              onChange={(e) => setSettleForm((s) => ({ ...s, counterparty: e.target.value }))}
+            />
+            <div className="grid gap-3 sm:grid-cols-2">
+              <SelectField
+                name="settleDirection"
+                value={settleForm.direction}
+                onChange={(v) =>
+                  setSettleForm((s) => ({ ...s, direction: v as 'collect' | 'pay' }))
+                }
+                options={[
+                  { value: 'collect', label: t('exchange.settleCollect', 'دریافت از نماینده') },
+                  { value: 'pay', label: t('exchange.settlePay', 'پرداخت به نماینده') },
+                ]}
+              />
+              <SelectField
+                name="settleCurrency"
+                value={settleForm.currency}
+                onChange={(v) => setSettleForm((s) => ({ ...s, currency: v }))}
+                options={currencyCodeSchema.options.map((c) => ({ value: c, label: c }))}
+              />
+            </div>
+            <Input
+              name="settleAmount"
+              inputMode="decimal"
+              value={settleForm.amount}
+              placeholder={t('exchange.amount', 'مبلغ')}
+              onChange={(e) => setSettleForm((s) => ({ ...s, amount: e.target.value }))}
+            />
+            <div className="flex justify-end gap-2 pt-2">
+              <Button type="button" variant="outline" onClick={() => setSettleOpen(false)}>
+                {t('exchange.close', 'انصراف')}
+              </Button>
+              <Button
+                disabled={
+                  !settleForm.counterparty.trim() ||
+                  typedMinor(settleForm.amount, settleForm.currency) === null ||
+                  settleAgent.isPending
+                }
+                onClick={() => {
+                  const minor = typedMinor(settleForm.amount, settleForm.currency)
+                  if (minor === null) return
+                  settleAgent.mutate(
+                    {
+                      requestId: settleReqId,
+                      counterparty: settleForm.counterparty.trim(),
+                      direction: settleForm.direction,
+                      currency: settleForm.currency,
+                      amountMinor: minor,
+                      ...(settleForm.rate.trim() ? { rate: settleForm.rate.trim() } : {}),
+                      ...(settleForm.note.trim() ? { note: settleForm.note.trim() } : {}),
+                    },
+                    {
+                      onSuccess: () => {
+                        toast.success(
+                          t('exchange.settlementSaved', 'تسویه ثبت شد و به دفتر کل رفت'),
+                        )
+                        setSettleReqId(newKey())
+                        setSettleForm((s) => ({ ...s, amount: '', rate: '', note: '' }))
+                        setSettleOpen(false)
+                      },
+                      onError: fail,
+                    },
+                  )
+                }}
+              >
+                {t('exchange.settleAction', 'ثبت تسویه')}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {(settlements.data?.settlements.length ?? 0) > 0 ? (
+        <div className={packCard}>
+          <h4 className="mb-2 text-sm font-semibold">
+            {t('exchange.agentSettlement', 'تسویه حساب با نماینده')}
+          </h4>
           <ul className="space-y-1 text-xs text-[hsl(var(--fg-secondary))]">
             {settlements.data?.settlements.slice(0, 5).map((s) => (
               <li key={s.id}>
@@ -1208,8 +1359,8 @@ function RemittancesView({ book, threshold }: { book: string; threshold: number 
               </li>
             ))}
           </ul>
-        ) : null}
-      </div>
+        </div>
+      ) : null}
     </div>
   )
 }

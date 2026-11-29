@@ -27,6 +27,7 @@ import { AddCustomerModal } from './AddCustomerModal'
 import { PaymentModal } from './PaymentModal'
 import { CustomerWorkspaceContainer } from './containers/customer-workspace-container'
 import { toIsoDay } from '@hisabche/formatting'
+import { useIntlLocale } from '../../../hooks/use-intl-locale'
 
 // ============================================================
 // 🧰 Utilities
@@ -111,7 +112,7 @@ function CustomersHeader({
         <h1
           className={cn(
             'font-bold text-[hsl(var(--fg-primary))] text-balance',
-            isMobile ? 'text-lg' : 'text-2xl sm:text-3xl',
+            isMobile ? 'text-lg' : 'text-xl sm:text-2xl',
           )}
         >
           {t('nav.buyers', 'خریدارها')}
@@ -123,7 +124,12 @@ function CustomersHeader({
       </div>
       {/* The same primary treatment as «صورت‌حساب جدید»: this is the create
           action of the page, not a neutral toolbar button. */}
-      <Button size="sm" onClick={onOpenAddModal} aria-label={buttonLabel}>
+      <Button
+        size="sm"
+        onClick={onOpenAddModal}
+        aria-label={buttonLabel}
+        className="bg-[image:var(--gradient-brand)] text-white shadow-sm hover:opacity-95 min-h-[44px] sm:min-h-[36px] rounded-xl gap-1.5"
+      >
         <Plus className="size-4" aria-hidden="true" />
         <span className={cn(isMobile && 'hidden sm:inline')}>{buttonLabel}</span>
       </Button>
@@ -197,7 +203,7 @@ function ErrorState({
       <p className="text-sm text-[hsl(var(--fg-secondary))] mb-4">{message}</p>
       <button
         onClick={onRetry}
-        className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium bg-[hsl(var(--color-primary))] text-white hover:opacity-80 transition-opacity"
+        className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium bg-[image:var(--gradient-brand)] text-white shadow-sm hover:brightness-110 transition-all"
       >
         {t('common.retry', 'تلاش مجدد')}
       </button>
@@ -210,6 +216,7 @@ function useCustomerColumns(
   t: (key: string, fallback?: string) => string,
   fmt: (v: number) => string,
   currency: string,
+  locale: string,
 ): TableColumn<CustomerWithDebt>[] {
   return useMemo(
     () => [
@@ -308,7 +315,10 @@ function useCustomerColumns(
           (c as CustomerWithDebt & { lastInvoiceDate?: string }).lastInvoiceDate ?? null,
         render: (c) => (
           <span className="text-[hsl(var(--fg-secondary))]">
-            {formatDate((c as CustomerWithDebt & { lastInvoiceDate?: string }).lastInvoiceDate)}
+            {formatDate(
+              (c as CustomerWithDebt & { lastInvoiceDate?: string }).lastInvoiceDate,
+              locale,
+            )}
           </span>
         ),
       },
@@ -349,7 +359,7 @@ function useCustomerColumns(
         },
       },
     ],
-    [currency, fmt, t],
+    [currency, fmt, locale, t],
   )
 }
 
@@ -357,6 +367,7 @@ function useCustomerColumns(
 function CustomersContent({
   t,
   fmt,
+  locale,
   isLoading,
   isError,
   errorMessage,
@@ -372,6 +383,7 @@ function CustomersContent({
 }: {
   t: (key: string, fallback?: string) => string
   fmt: (v: number) => string
+  locale: string
   isLoading: boolean
   isError: boolean
   errorMessage: string
@@ -386,7 +398,7 @@ function CustomersContent({
   search: string
   onSearchChange: (value: string) => void
 }) {
-  const columns = useCustomerColumns(t, fmt, currency)
+  const columns = useCustomerColumns(t, fmt, currency, locale)
 
   // Customers have no client-side delete mutation and the backend refuses to
   // remove anyone with transactions, so the supported bulk action here is
@@ -498,6 +510,7 @@ export function CustomersView(props: CustomersViewProps) {
   } = props
 
   const isMobile = useIsMobile()
+  const locale = useIntlLocale()
 
   // فیلتر کردن با useMemo
   const filtered = useMemo(
@@ -518,13 +531,14 @@ export function CustomersView(props: CustomersViewProps) {
         openInvoices: c.openCount || 0,
         lastPurchase: formatDate(
           (c as CustomerWithDebt & { lastInvoiceDate?: string }).lastInvoiceDate,
+          locale,
         ),
         status:
           (c.totalDebt || 0) > 0
             ? t('customers.export.statusDebtor', 'بدهکار')
             : t('customers.export.statusSettled', 'تسویه'),
       })),
-    [t],
+    [locale, t],
   )
 
   // Columns come from the shared contract so the mobile export cannot drift
@@ -566,7 +580,7 @@ export function CustomersView(props: CustomersViewProps) {
   // 🎨 رندر اصلی
   // ============================================================
   return (
-    <div className="space-y-3 sm:space-y-4">
+    <div className="space-y-2.5 sm:space-y-3">
       {/* مودال‌ها با Lazy Load */}
       <Suspense fallback={null}>
         <AddCustomerModal
@@ -614,6 +628,8 @@ export function CustomersView(props: CustomersViewProps) {
       {/* محتوای اصلی */}
       <CustomersContent
         t={t}
+        fmt={fmt}
+        locale={locale}
         isLoading={isLoading}
         isError={isError}
         errorMessage={errorMessage}
@@ -621,7 +637,6 @@ export function CustomersView(props: CustomersViewProps) {
         filtered={filtered}
         isMobile={isMobile}
         currency={currency}
-        fmt={fmt}
         onSelectCustomer={onSelectCustomer}
         onExport={handleExportCSV}
         onExportSelected={exportCustomers}

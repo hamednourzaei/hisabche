@@ -173,13 +173,6 @@ export const GUIDE_CATALOG: Record<string, GuideStepDefinition[]> = {
       docs: { slug: 'returns-and-advances', section: 'returns' },
     },
     {
-      id: 'invoices-orders',
-      tab: 'orders',
-      sectionId: guidePageAnchor('invoices'),
-      titleKey: 'guide.invoices.orders.title',
-      descriptionKey: 'guide.invoices.orders.desc',
-    },
-    {
       id: 'invoices-pricing',
       tab: 'pricing',
       sectionId: guidePageAnchor('invoices'),

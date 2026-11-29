@@ -58,7 +58,7 @@ export function SecretRevealDialog({
   return (
     <Dialog open={value !== null}>
       <DialogContent
-        className="max-w-lg"
+        size="md"
         showCloseButton={false}
         data-secret-reveal=""
         // Shown once: not dismissed by accident.

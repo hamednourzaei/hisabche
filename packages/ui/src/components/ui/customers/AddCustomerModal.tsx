@@ -49,9 +49,9 @@ interface AddCustomerModalProps {
 const inputBase =
   'w-full rounded-xl ps-9 pe-3 py-2.5 text-sm border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-base))] text-[hsl(var(--fg-primary))] placeholder:text-[hsl(var(--fg-tertiary))] focus:outline-none focus:border-[hsl(var(--color-primary)/0.5)] focus:ring-1 focus:ring-[hsl(var(--color-primary)/0.3)] transition-colors duration-200 motion-reduce:transition-none'
 const outlineBtn =
-  'inline-flex items-center justify-center rounded-full px-4 py-2.5 text-sm font-medium border border-[hsl(var(--border-default))] text-[hsl(var(--fg-secondary))] hover:bg-[hsl(var(--surface-muted))] hover:text-[hsl(var(--fg-primary))] transition-colors duration-150 motion-reduce:transition-none disabled:opacity-40 disabled:cursor-not-allowed'
+  'inline-flex min-h-[44px] sm:min-h-[38px] items-center justify-center rounded-xl px-4 py-2 text-sm font-medium border border-[hsl(var(--border-default))] text-[hsl(var(--fg-secondary))] hover:bg-[hsl(var(--surface-muted))] hover:text-[hsl(var(--fg-primary))] transition-colors duration-150 motion-reduce:transition-none disabled:opacity-40 disabled:cursor-not-allowed'
 const primaryBtn =
-  'inline-flex items-center justify-center rounded-full px-4 py-2.5 text-sm font-bold text-white bg-[hsl(var(--color-primary))] shadow-sm shadow-[hsl(var(--color-primary)/0.15)] transition-all duration-200 hover:brightness-110 active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed motion-reduce:transition-none'
+  'inline-flex min-h-[44px] sm:min-h-[38px] items-center justify-center rounded-xl px-4 py-2 text-sm font-bold text-white bg-[image:var(--gradient-brand)] shadow-sm transition-all duration-200 hover:opacity-95 active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed motion-reduce:transition-none'
 
 export function AddCustomerModal({
   open,
@@ -188,25 +188,25 @@ export function AddCustomerModal({
 
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && close()}>
-      <DialogContent className="max-w-md">
+      <DialogContent size="md">
         {showSaved && (
           <div
             role="status"
             aria-live="polite"
-            className="absolute top-3 end-3 flex items-center gap-2 text-sm text-[hsl(var(--color-success))]"
+            className="absolute top-3 end-10 z-20 flex items-center gap-2 text-sm text-[hsl(var(--color-success))]"
           >
             <Check className="size-4" aria-hidden="true" />
             <span>{t('common.saved')}</span>
           </div>
         )}
 
-        <DialogHeader>
+        <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
           <DialogTitle>
             {role === 'seller' ? t('customers.addSupplier') : t('customers.addCustomer')}
           </DialogTitle>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        <form onSubmit={handleSubmit(onSubmit)} className="relative z-10 space-y-3 pt-1">
           <SegmentedControl
             label={t('customers.role.label')}
             options={[
@@ -253,8 +253,8 @@ export function AddCustomerModal({
               type="button"
               onClick={() => setWithDebt(false)}
               className={cn(
-                'flex-1 rounded-full px-4 py-2.5 text-sm font-bold transition-all duration-200 motion-reduce:transition-none',
-                !withDebt ? 'bg-[hsl(var(--color-primary))] text-white shadow-sm' : outlineBtn,
+                'flex-1 rounded-xl min-h-[44px] sm:min-h-[38px] px-4 py-2 text-sm font-bold transition-all duration-200 motion-reduce:transition-none',
+                !withDebt ? 'bg-[image:var(--gradient-brand)] text-white shadow-sm' : outlineBtn,
               )}
             >
               {t('customers.form.newCustomer')}
@@ -263,7 +263,7 @@ export function AddCustomerModal({
               type="button"
               onClick={() => setWithDebt(true)}
               className={cn(
-                'flex-1 rounded-full px-4 py-2.5 text-sm font-bold transition-all duration-200 motion-reduce:transition-none',
+                'flex-1 rounded-xl min-h-[44px] sm:min-h-[38px] px-4 py-2 text-sm font-bold transition-all duration-200 motion-reduce:transition-none',
                 withDebt ? 'bg-[hsl(var(--color-destructive))] text-white shadow-sm' : outlineBtn,
               )}
             >
@@ -280,7 +280,7 @@ export function AddCustomerModal({
                 placeholder={t('customers.form.whichProduct')}
               />
 
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <div className="relative">
                   <DollarSign
                     className="absolute start-3 top-1/2 -translate-y-1/2 size-4 text-[hsl(var(--fg-tertiary))] pointer-events-none"

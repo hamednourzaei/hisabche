@@ -280,9 +280,13 @@ export interface SignupFields {
 
 // ─── Helpers ───────────────────────────────────────────────────────────────
 
-function getLocaleFromPathname(pathname: string): string {
-  const match = pathname.match(/^\/(fa-IR|fa-AF|en)/)
-  return match?.[1] ?? 'fa-IR'
+function getLocaleFromPathname(pathname: string): { prefix: string | null; isRTL: boolean } {
+  const match = pathname.match(/^\/(fa-IR|fa-AF|fa|af|en)(?:\/|$)/)
+  const prefix = match?.[1] ?? null
+  return {
+    prefix,
+    isRTL: prefix === null ? true : prefix !== 'en',
+  }
 }
 
 // ─── Sub-components ───────────────────────────────────────────────────────
@@ -290,9 +294,8 @@ function getLocaleFromPathname(pathname: string): string {
 function BackButton() {
   const router = useRouter()
   const pathname = usePathname()
-  const locale = getLocaleFromPathname(pathname)
-  const isRTL = locale === 'fa-IR' || locale === 'fa-AF'
-  const homePath = locale === 'fa-IR' ? '/' : `/${locale}`
+  const { prefix, isRTL } = getLocaleFromPathname(pathname)
+  const homePath = prefix ? `/${prefix}` : '/'
   return (
     <button
       type="button"
@@ -355,7 +358,7 @@ const PasswordToggle = ({
       aria-label={
         show ? st('auth.hidePassword', 'مخفی کردن رمز') : st('auth.showPassword', 'نمایش رمز')
       }
-      className="flex items-center gap-1 px-2 py-1 rounded-lg text-[hsl(var(--fg-tertiary))] hover:text-[hsl(var(--fg-primary))] hover:bg-[hsl(var(--surface-muted))] transition-colors text-[11px] font-medium"
+      className="flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 px-2 py-1 rounded-lg text-[hsl(var(--fg-tertiary))] hover:text-[hsl(var(--fg-primary))] hover:bg-[hsl(var(--surface-muted))] transition-colors text-[11px] font-medium lg:min-h-0 lg:min-w-0"
     >
       {show ? <IconEyeOff /> : <IconEye />}
     </button>
@@ -722,6 +725,7 @@ interface LoginFormProps {
   onSwitchMode: () => void
   onSubmit: (e: React.FormEvent) => void
   onDemoLogin: () => void
+  forgotPasswordHref?: string | undefined
 }
 
 function LoginForm({
@@ -735,7 +739,12 @@ function LoginForm({
   onSwitchMode,
   onSubmit,
   onDemoLogin,
+  forgotPasswordHref,
 }: LoginFormProps) {
+  const pathname = usePathname()
+  const { prefix } = getLocaleFromPathname(pathname)
+  const resolvedForgotHref =
+    forgotPasswordHref ?? (prefix ? `/${prefix}/forgot-password` : '/forgot-password')
   return (
     <div className="relative bg-[hsl(var(--surface-elevated)/0.95)] border border-[hsl(var(--border-default))] rounded-3xl p-6 sm:p-8 shadow-2xl">
       <BackButton />
@@ -806,7 +815,7 @@ function LoginForm({
 
         <div className="text-end">
           <a
-            href="/forgot-password"
+            href={resolvedForgotHref}
             className="text-xs text-[hsl(var(--color-primary))] hover:underline"
           >
             {st('auth.forgotPassword', 'رمز عبور را فراموش کردید؟')}
@@ -831,7 +840,7 @@ function LoginForm({
         <button
           type="button"
           onClick={onSwitchMode}
-          className="text-[hsl(var(--color-primary))] hover:underline font-semibold"
+          className="inline-flex min-h-[36px] items-center px-1 text-[hsl(var(--color-primary))] hover:underline font-semibold lg:min-h-0"
         >
           {st('auth.signUp', 'ثبت‌نام کنید')}
         </button>
@@ -998,7 +1007,7 @@ function SignupForm({
         <button
           type="button"
           onClick={onSwitchMode}
-          className="text-[hsl(var(--color-primary))] hover:underline font-semibold mt-1"
+          className="mt-1 inline-flex min-h-[36px] items-center px-1 text-[hsl(var(--color-primary))] hover:underline font-semibold lg:min-h-0"
         >
           {st('auth.signIn', 'ورود')}
         </button>

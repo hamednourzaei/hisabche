@@ -1,0 +1,36 @@
+{
+  "runId": "v102-photography-20261128",
+  "generatedAt": "2026-11-28T15:45:00.000Z",
+  "industryId": "photography",
+  "names": {
+    "fa": "عکاسی و فیلم‌برداری",
+    "af": "عکاسی و فیلم‌برداری",
+    "en": "Photography and video"
+  },
+  "clusterId": "C53-803b57",
+  "archetypeHint": "GENERIC_BUSINESS",
+  "holdsStock": true,
+  "backendHttpExecution": {
+    "status": "PASS",
+    "durationMs": 2.84,
+    "testTitle": "industry=photography verifies HTTP RBAC, DNA state machine, composition plan, and dual-currency balanced ledger",
+    "suiteFile": "backend/src/__tests__/v102-67-industry-http-composition.test.ts"
+  },
+  "sqliteLocalEngineExecution": {
+    "status": "PASS",
+    "durationMs": 11.29,
+    "testTitle": "industry=photography completes DNA -> catalog -> multi-currency invoice -> balanced ledger -> outbox isolation",
+    "suiteFile": "packages/local-engine/src/__tests__/v102-67-industry-journey.test.ts"
+  },
+  "sharedPlatformEvidence": {
+    "webPublicAuthRun": "docs/qa/evidence/v102/web-public-auth-run/runtime-evidence.json",
+    "webPublicChecksCount": 12,
+    "desktopSqliteIpc": "apps/desktop Jest (node:sqlite + safeStorage + IPC)",
+    "mobileAppBridgeHermes": "apps/mobile Jest (Hermes + WebView bridge + AppBridge SQLite)"
+  },
+  "externalHostBlockers": [
+    "PostgreSQL *.pg.test.ts (193 files) + journey-industries.spec.ts: embedded-postgres initdb exit -1073741502 on Windows",
+    "Electron live GUI: electron.exe exits 2147483651 under Windows session sandbox",
+    "Android adb: adb.exe blocked by Windows Defender SmartScreen"
+  ]
+}

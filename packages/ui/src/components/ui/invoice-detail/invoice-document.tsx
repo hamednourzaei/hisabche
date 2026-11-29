@@ -414,13 +414,11 @@ export const InvoiceDocument = forwardRef<HTMLDivElement, InvoiceDocumentProps>(
 
           {/* Items table
               overflow-x-auto lets wide tables scroll horizontally on narrow
-              screens without clipping. touch-pan-y keeps vertical swipes
-              (page/section scroll) working even when the gesture starts over
-              this table — otherwise a touch that begins here can get
-              captured by the horizontal scroller and the rest of the
-              invoice becomes hard to reach on mobile. */}
+              screens without clipping. [touch-action:pan-x_pan-y] allows both
+              horizontal scrolling inside the invoice table and vertical swipes
+              through the rest of the page on touch screens. */}
           {itemsSlot ?? (
-            <div className="overflow-x-auto touch-pan-y rounded-lg border border-[hsl(var(--border-default))]">
+            <div className="overflow-x-auto [touch-action:pan-x_pan-y] [-webkit-overflow-scrolling:touch] rounded-lg border border-[hsl(var(--border-default))]">
               <table className="w-full min-w-[520px] border-collapse text-[11px] sm:min-w-0 sm:text-sm">
                 <thead>
                   <tr className="border-b border-[hsl(var(--border-default))] bg-[hsl(var(--surface-muted))]">

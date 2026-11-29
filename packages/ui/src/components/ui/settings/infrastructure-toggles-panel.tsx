@@ -345,7 +345,7 @@ export function InfrastructureTogglesPanel({
             type="submit"
             disabled={isSaving}
             data-testid="btn-save-infrastructure"
-            className="inline-flex items-center justify-center rounded-lg bg-[hsl(var(--color-primary))] px-4 py-2 text-sm font-medium text-[hsl(var(--color-primary-fg))] transition-colors hover:bg-[hsl(var(--color-primary)/0.9)] disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-[44px] sm:min-h-[38px] items-center justify-center rounded-xl bg-[image:var(--gradient-brand)] px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isSaving ? '...' : t('saveChanges')}
           </button>

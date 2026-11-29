@@ -193,7 +193,7 @@ const LanguageSelect = memo(function LanguageSelect({
         onClick={() => setIsOpen(!isOpen)}
         aria-label={t('settings.changeLanguage')}
         className={cn(
-          'inline-flex items-center gap-2 rounded-lg px-2.5 py-1.5',
+          'inline-flex min-h-[44px] items-center gap-2 rounded-lg px-2.5 py-1.5 lg:min-h-0',
           'text-[11px] font-medium',
           'bg-[hsl(var(--surface-muted)/0.5)]',
           'text-[hsl(var(--fg-secondary))]',
@@ -429,7 +429,7 @@ const IdentityMenu = memo(function IdentityMenu({
         aria-label={t('nav.account')}
         className={cn(
           // A third smaller than it was (owner, 8 Nov 2026): 28px → 19px tall.
-          'inline-flex h-[19px] shrink-0 items-center gap-1 rounded-md px-1.5 text-[9px] font-medium leading-none',
+          'inline-flex h-[19px] max-w-[140px] sm:max-w-[185px] lg:max-w-[240px] shrink-0 items-center gap-1 rounded-md px-1.5 text-[9px] font-medium leading-none',
           'transition-colors hover:brightness-95 motion-reduce:transition-none',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--color-primary))]',
           tone,
@@ -797,7 +797,7 @@ export const DashboardHeader = memo(function DashboardHeader({
             onClick={onToggleTheme}
             aria-label={isDark ? t('settings.lightMode') : t('settings.darkMode')}
             className={cn(
-              'inline-flex items-center rounded-lg p-1.5',
+              'inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-1.5 lg:min-h-0 lg:min-w-0',
               // ⚠️ یک رنگ برای هر دو تم کار نمی‌کند. کهربایی روی زمینه‌ی تیره
               // خوانا است (خورشید)، ولی روی زمینه‌ی روشن تقریباً محو می‌شد
               // (گزارش کاربر). در تم روشن ماه با رنگ متن اصلی و یک زمینه‌ی
@@ -822,7 +822,7 @@ export const DashboardHeader = memo(function DashboardHeader({
               type="button"
               onClick={onNavigateLogin}
               className={cn(
-                'rounded-full px-4 py-2',
+                'inline-flex min-h-[44px] items-center justify-center rounded-full px-4 py-2 lg:min-h-0',
                 'text-xs font-bold text-white',
                 'bg-[image:var(--gradient-brand)]',
                 'transition-all duration-200',

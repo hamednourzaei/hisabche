@@ -330,7 +330,7 @@ function Detail({ props, d }: { props: MarketplaceViewProps; d: MarketplaceAppDe
                 href={d.installUrl}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="inline-flex items-center gap-1 rounded-xl bg-[hsl(var(--color-primary))] px-3 py-1.5 text-sm font-medium text-[hsl(var(--color-primary-fg))]"
+                className="inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-1 rounded-xl bg-[image:var(--gradient-brand)] px-3.5 py-1.5 text-sm font-semibold text-white shadow-sm hover:brightness-110 transition-all"
               >
                 <ExternalLink className="size-4" aria-hidden="true" />
                 {t('marketplace.install')}

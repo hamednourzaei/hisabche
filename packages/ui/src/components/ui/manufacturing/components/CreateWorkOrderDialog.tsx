@@ -4,8 +4,8 @@
 import { JalaliDatePicker } from '../../jalali-datepicker'
 import { SelectField } from '../../select-field'
 import { memo, useState, useCallback, useEffect, useMemo } from 'react'
-import { X, Loader2 } from 'lucide-react'
-import { cn } from '../../../../lib/utils'
+import { Loader2 } from 'lucide-react'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../../dialog'
 
 export interface CreateWorkOrderInput {
   productId: string
@@ -90,44 +90,21 @@ export const CreateWorkOrderDialog = memo(function CreateWorkOrderDialog({
     [canSubmit, productId, bomId, quantity, startDate, endDate, onSubmit],
   )
 
-  if (!isOpen) return null
-
   return (
-    <div
-      className="fixed inset-0 z-modal flex items-center justify-center p-3 md:p-4 bg-black/40"
-      role="presentation"
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose()
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) onClose()
       }}
     >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="create-work-order-title"
-        className={cn(
-          'w-full max-w-sm md:max-w-md rounded-xl md:rounded-2xl',
-          'bg-[hsl(var(--surface-elevated))] border border-[hsl(var(--border-default))]',
-          'shadow-2xl shadow-black/20 max-h-[90vh] overflow-y-auto',
-        )}
-      >
-        <div className="flex items-center justify-between px-4 md:px-5 py-3 md:py-4 border-b border-[hsl(var(--border-default))]">
-          <h2
-            id="create-work-order-title"
-            className="text-sm md:text-base font-semibold text-[hsl(var(--fg-primary))]"
-          >
+      <DialogContent size="sm" aria-labelledby="create-work-order-title">
+        <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
+          <DialogTitle id="create-work-order-title">
             {t('manufacturing.workOrders.dialogTitle', 'دستور تولید جدید')}
-          </h2>
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-1 rounded-lg text-[hsl(var(--fg-tertiary))] hover:bg-[hsl(var(--surface-muted))] hover:text-[hsl(var(--fg-primary))] transition-colors"
-            aria-label={t('action.close', 'بستن')}
-          >
-            <X className="size-4 md:size-5" aria-hidden="true" />
-          </button>
-        </div>
+          </DialogTitle>
+        </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="p-4 md:p-5 space-y-3 md:space-y-4">
+        <form onSubmit={handleSubmit} className="relative z-10 space-y-3 pt-1 md:space-y-4">
           <div className="space-y-1 md:space-y-1.5">
             <label
               htmlFor="wo-product"
@@ -232,14 +209,14 @@ export const CreateWorkOrderDialog = memo(function CreateWorkOrderDialog({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 h-9 md:h-10 rounded-lg text-xs md:text-sm font-medium border border-[hsl(var(--border-default))] text-[hsl(var(--fg-secondary))] hover:bg-[hsl(var(--surface-muted))] transition-colors"
+              className="flex-1 min-h-[44px] sm:min-h-[38px] rounded-xl text-xs md:text-sm font-medium border border-[hsl(var(--border-default))] text-[hsl(var(--fg-secondary))] hover:bg-[hsl(var(--surface-muted))] transition-colors"
             >
               {t('action.cancel', 'انصراف')}
             </button>
             <button
               type="submit"
               disabled={isSubmitting || !canSubmit}
-              className="flex-1 h-9 md:h-10 rounded-lg text-xs md:text-sm font-medium bg-[hsl(var(--color-primary))] text-white hover:opacity-90 disabled:opacity-40 transition-opacity flex items-center justify-center gap-2"
+              className="flex-1 min-h-[44px] sm:min-h-[38px] rounded-xl text-xs md:text-sm font-medium bg-[image:var(--gradient-brand)] text-white shadow-sm hover:opacity-95 disabled:opacity-40 transition-all flex items-center justify-center gap-2"
             >
               {isSubmitting && (
                 <Loader2 className="size-3.5 md:size-4 animate-spin" aria-hidden="true" />
@@ -248,7 +225,7 @@ export const CreateWorkOrderDialog = memo(function CreateWorkOrderDialog({
             </button>
           </div>
         </form>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   )
 })

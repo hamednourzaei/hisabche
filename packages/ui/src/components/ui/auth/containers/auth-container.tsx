@@ -2,6 +2,8 @@
 
 import { useState, useCallback } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
+import { localizePath } from '@hisabche/ui-contract'
+import { useRouteLang } from '../../../../hooks/use-locale-push'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslations } from 'next-intl'
@@ -50,6 +52,7 @@ function useSafeT() {
 
 export function AuthContainer({ initialMode = 'login' }: { initialMode?: 'login' | 'signup' }) {
   const router = useRouter()
+  const lang = useRouteLang()
   const searchParams = useSearchParams()
   const t = useTranslations()
   const st = useSafeT()
@@ -59,7 +62,10 @@ export function AuthContainer({ initialMode = 'login' }: { initialMode?: 'login'
   // پارامتر redirect (مثلاً /accept-invite?token=...) نادیده گرفته
   // می‌شد — یعنی کاربری که از لینک دعوت وارد ثبت‌نام می‌شد هرگز به
   // مرحله‌ی پذیرش دعوت برنمی‌گشت و در workspace خودش owner می‌ماند.
-  const redirectTarget = searchParams.get('redirect') || '/dashboard'
+  const rawRedirect = searchParams.get('redirect') || '/dashboard'
+  const safeRedirect =
+    rawRedirect.startsWith('/') && !rawRedirect.startsWith('//') ? rawRedirect : '/dashboard'
+  const redirectTarget = localizePath(safeRedirect, lang)
 
   // ─── Switch mode ──────────────────────────────
   const handleSwitch = useCallback(() => {
@@ -67,12 +73,12 @@ export function AuthContainer({ initialMode = 'login' }: { initialMode?: 'login'
     setTimeout(() => {
       const currentFlipped = !flipped
       if (currentFlipped) {
-        router.replace('/signup', { scroll: false })
+        router.replace(localizePath('/signup', lang), { scroll: false })
       } else {
-        router.replace('/login', { scroll: false })
+        router.replace(localizePath('/login', lang), { scroll: false })
       }
     }, 650)
-  }, [flipped, router])
+  }, [flipped, lang, router])
 
   // ─── Login form ────────────────────────────────
   const loginForm = useForm<LoginInput>({

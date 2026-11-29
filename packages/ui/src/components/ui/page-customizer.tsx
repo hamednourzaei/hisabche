@@ -94,7 +94,7 @@ export function PageCustomizer({
           aria-label={t('pageLook.open', 'شخصی‌سازی این صفحه')}
           title={t('pageLook.open', 'شخصی‌سازی این صفحه')}
           className={cn(
-            'relative inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-[hsl(var(--border-default))] text-[hsl(var(--fg-secondary))] transition-colors hover:bg-[hsl(var(--surface-muted))] hover:text-[hsl(var(--fg-primary))]',
+            'relative inline-flex size-11 lg:size-9 shrink-0 items-center justify-center rounded-full border border-[hsl(var(--border-default))] text-[hsl(var(--fg-secondary))] transition-colors hover:bg-[hsl(var(--surface-muted))] hover:text-[hsl(var(--fg-primary))]',
             className,
           )}
         >
@@ -173,7 +173,7 @@ export function PageCustomizer({
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="inline-flex min-h-9 items-center whitespace-nowrap rounded-full bg-[hsl(var(--color-primary))] px-5 text-sm font-bold text-[hsl(var(--color-primary-fg))]"
+              className="inline-flex min-h-9 items-center whitespace-nowrap rounded-full bg-[image:var(--gradient-brand)] px-5 text-sm font-bold text-white shadow-sm hover:brightness-110 transition-all"
             >
               {t('pageLook.done', 'تمام')}
             </button>

@@ -132,7 +132,7 @@ export const WorkplaceTimeZoneSection = memo(function WorkplaceTimeZoneSection()
                   type="button"
                   onClick={save}
                   disabled={!chosen || chosen === current || saveBusiness.isPending}
-                  className="h-9 rounded-lg bg-[hsl(var(--color-primary))] px-4 text-sm font-medium text-[hsl(var(--color-primary-fg))] disabled:opacity-50"
+                  className="h-9 rounded-lg bg-[image:var(--gradient-brand)] px-4 text-sm font-medium text-white shadow-sm hover:brightness-110 transition-all disabled:opacity-50"
                 >
                   {t('save')}
                 </button>

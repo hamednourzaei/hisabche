@@ -7,6 +7,7 @@
 // `sweepSupportTicketSlas`, `reconcileWorkspaceCrossCore`, `decide_project_change_order_v2`).
 // ============================================
 
+import { z } from 'zod'
 import { supabase } from '../../db'
 import { ConflictError, DatabaseError, NotFoundError } from '../../errors/database.error'
 import { AdminSecurityService } from './admin-security.service'
@@ -71,6 +72,14 @@ export interface AdminChangeOrderItem {
   created_at: string
 }
 
+function requireRowWorkspaceId(row: Record<string, unknown>, entity: string): string {
+  const wsId = row.workspace_id
+  if (typeof wsId !== 'string' || wsId.trim().length === 0) {
+    throw new DatabaseError(`Row in ${entity} is missing workspace_id`)
+  }
+  return wsId
+}
+
 async function workspaceNameMap(ids: string[]): Promise<Map<string, string>> {
   const unique = [...new Set(ids.filter(Boolean))]
   if (unique.length === 0) return new Map()
@@ -82,7 +91,19 @@ async function workspaceNameMap(ids: string[]): Promise<Map<string, string>> {
   return map
 }
 
+const adminTargetWorkspaceSchema = z.object({ workspaceId: z.string().uuid() })
+const adminOptionalTargetWorkspaceSchema = z
+  .object({ workspaceId: z.string().uuid().optional() })
+  .optional()
+
 export class AdminControlPlaneService {
+  static parseTargetWorkspaceInput(input: unknown): string {
+    return adminTargetWorkspaceSchema.parse(input).workspaceId
+  }
+
+  static parseOptionalTargetWorkspaceInput(input: unknown): string | undefined {
+    return adminOptionalTargetWorkspaceSchema.parse(input)?.workspaceId
+  }
   static async listSupportTickets(filters: {
     workspaceId?: string | undefined
     status?: string | undefined
@@ -105,7 +126,9 @@ export class AdminControlPlaneService {
     if (error) throw new DatabaseError(error.message)
 
     const rows = (data ?? []) as Array<Record<string, unknown>>
-    const names = await workspaceNameMap(rows.map((r) => String(r.workspace_id ?? '')))
+    const names = await workspaceNameMap(
+      rows.flatMap((r) => (typeof r.workspace_id === 'string' ? [r.workspace_id] : [])),
+    )
     const nowMs = Date.now()
 
     return rows.map((r) => {
@@ -114,7 +137,7 @@ export class AdminControlPlaneService {
       const dueMs = dueRaw ? new Date(dueRaw).getTime() : NaN
       const slaBreached =
         status !== 'resolved' && status !== 'closed' && Number.isFinite(dueMs) && nowMs > dueMs
-      const wsId = String(r.workspace_id ?? '')
+      const wsId = requireRowWorkspaceId(r, 'admin_control_plane')
       return {
         id: String(r.id),
         workspace_id: wsId,
@@ -276,7 +299,9 @@ export class AdminControlPlaneService {
 
     const rows = (data ?? []) as Array<Record<string, unknown>>
     const projectIds = [...new Set(rows.map((r) => String(r.project_id ?? '')).filter(Boolean))]
-    const names = await workspaceNameMap(rows.map((r) => String(r.workspace_id ?? '')))
+    const names = await workspaceNameMap(
+      rows.flatMap((r) => (typeof r.workspace_id === 'string' ? [r.workspace_id] : [])),
+    )
 
     const projectMap = new Map<
       string,
@@ -297,7 +322,7 @@ export class AdminControlPlaneService {
     }
 
     return rows.map((r) => {
-      const wsId = String(r.workspace_id ?? '')
+      const wsId = requireRowWorkspaceId(r, 'admin_control_plane')
       const projId = String(r.project_id ?? '')
       const proj = projectMap.get(projId)
       const projCurrency = proj?.currency ?? null

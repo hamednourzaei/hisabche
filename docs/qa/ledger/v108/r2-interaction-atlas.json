@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "v108.1",
+  "run": "R2",
+  "runId": "v108-r2-2026-11-29",
+  "updatedAt": "2026-11-29T13:25:00Z",
+  "items": [
+    {
+      "id": "V108-R2-001",
+      "run": "R2",
+      "requirement": "Reconcile Source A (registry 67 industries), Source B (onboarding UI 67 business types), Source C (navigation contract), and Source D (AST handler scan)",
+      "sourceFiles": [
+        "packages/validation/src/schemas/industry-profiles.ts",
+        "packages/ui-contract/src/business-types.ts",
+        "packages/ui-contract/src/navigation.ts",
+        "packages/app-shell/src/app/app.tsx"
+      ],
+      "status": "PASS",
+      "severity": "P1",
+      "ownerDecisionId": null,
+      "implementationFiles": ["docs/product-flow/INTERACTION-ATLAS-INDEX.md"],
+      "tests": ["packages/ui/src/__tests__/industry-profile-registry.test.ts"],
+      "evidence": [
+        "industry-profile-registry.test.ts: 3/3 PASS (67/67 IDs match)",
+        "AST scan across 718 files: 2,943 interactive bindings, 0 noop handlers, 0 raw <select>, 4 window.confirm defects"
+      ],
+      "environment": "STATIC_SOURCE",
+      "runId": "v108-r2-2026-11-29",
+      "blocker": null,
+      "updatedAt": "2026-11-29T13:25:00Z"
+    },
+    {
+      "id": "V108-R2-002",
+      "run": "R2",
+      "requirement": "Authenticated browser DOM crawl of onboarding and navigation hubs",
+      "sourceFiles": ["apps/web/e2e/journey-industries.spec.ts"],
+      "status": "BLOCKED",
+      "severity": "P1",
+      "ownerDecisionId": null,
+      "implementationFiles": ["docs/product-flow/INTERACTION-ATLAS-INDEX.md"],
+      "tests": ["apps/web/e2e/journey-industries.spec.ts"],
+      "evidence": [
+        "docs/qa/ENVIRONMENT.md (BROWSER_AUTH=BLOCKED due to REAL_PG/PGLITE_DIR absence on Windows host)"
+      ],
+      "environment": "BROWSER_AUTH",
+      "runId": "v108-r2-2026-11-29",
+      "blocker": "Authenticated Playwright journeys require REAL_PG or PGLITE_DIR which is blocked on Windows host",
+      "updatedAt": "2026-11-29T13:25:00Z"
+    },
+    {
+      "id": "V108-R2-003",
+      "run": "R2",
+      "requirement": "Index all 12 shared 35-column interaction atlases and log control defects (window.confirm, dead/mismatched controls)",
+      "sourceFiles": ["docs/product-flow/shared/INDEX.md"],
+      "status": "PASS",
+      "severity": "P2",
+      "ownerDecisionId": null,
+      "implementationFiles": ["docs/product-flow/INTERACTION-ATLAS-INDEX.md"],
+      "tests": [],
+      "evidence": ["docs/product-flow/INTERACTION-ATLAS-INDEX.md §2 & §4"],
+      "environment": "STATIC_SOURCE",
+      "runId": "v108-r2-2026-11-29",
+      "blocker": null,
+      "updatedAt": "2026-11-29T13:25:00Z"
+    }
+  ]
+}

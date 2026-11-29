@@ -184,7 +184,7 @@ export function buildStorefrontRoutes(
 
     // G09 / G10 / G62 / G63: QR menu + WhatsApp catalog link on the shared storefront core
     fastify.get(
-      `${STOREFRONT_PREFIX}/catalog/qr-whatsapp`,
+      '/api/public/v1/catalog/qr-whatsapp',
       { preHandler: requireStorefront },
       handle(async (request, reply) => {
         const query = z

@@ -175,7 +175,7 @@ function CustomersHub() {
   const [sessionSection, selectSessionSection] = useHubSection(sessionSections)
 
   return (
-    <div className="relative space-y-4" data-guide="customers-page">
+    <div className="relative space-y-2.5 sm:space-y-3 pb-20 lg:pb-0" data-guide="customers-page">
       <RegisterCustomizer
         groups={[
           {
@@ -214,7 +214,7 @@ function CustomersHub() {
         onSelect={select}
       />
 
-      <div role="tabpanel" className="space-y-4">
+      <div role="tabpanel" className="space-y-3">
         {active === 'outreach' ? (
           <>
             <SegmentedControl

@@ -106,7 +106,7 @@ export const MemberPageAccess = memo(function MemberPageAccess({
           type="button"
           onClick={() => void submit()}
           disabled={save.isPending}
-          className="rounded-lg bg-[hsl(var(--color-primary))] px-3 py-1.5 text-xs font-semibold text-[hsl(var(--color-primary-fg))] disabled:opacity-60"
+          className="rounded-lg bg-[image:var(--gradient-brand)] px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:brightness-110 transition-all disabled:opacity-60"
         >
           {t('action.save')}
         </button>

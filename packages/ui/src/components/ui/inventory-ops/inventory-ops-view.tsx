@@ -219,7 +219,7 @@ export function OpsReorderSection({ t }: OpsSectionProps) {
             type="button"
             onClick={handleDraftAll}
             disabled={createDraftPos.isPending}
-            className="min-h-[44px] sm:min-h-[36px] rounded-xl bg-[hsl(var(--color-primary))] px-3.5 text-xs font-semibold text-[hsl(var(--color-primary-fg))] disabled:opacity-50"
+            className="min-h-[44px] sm:min-h-[36px] rounded-xl bg-[image:var(--gradient-brand)] px-3.5 text-xs font-semibold text-white shadow-sm transition-all hover:brightness-110 disabled:opacity-50"
           >
             {tr('ops.createDraftPo', 'ایجاد پیش‌نویس سفارش خرید')}
           </button>
@@ -403,13 +403,13 @@ function ReceiptQualitySection({ poId, t }: { poId: string; t: OpsSectionProps['
         </ul>
       )}
       {canInspect ? (
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-2">
           <input
             type="text"
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder={tr('ops.receiptQualityNotes', 'یادداشت بازرسی')}
-            className="h-7 rounded border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-base))] px-2 text-xs"
+            className="min-h-[44px] sm:min-h-[32px] rounded-lg border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-base))] px-2.5 text-xs"
           />
           <button
             type="button"
@@ -422,7 +422,7 @@ function ReceiptQualitySection({ poId, t }: { poId: string; t: OpsSectionProps['
                 ...(notes.trim() ? { notes: notes.trim() } : {}),
               })
             }
-            className="h-7 rounded border border-[hsl(var(--border-default))] px-2 text-xs"
+            className="min-h-[44px] sm:min-h-[32px] rounded-lg border border-[hsl(var(--border-default))] px-3 text-xs font-medium hover:bg-[hsl(var(--surface-muted))]"
           >
             {tr('ops.receiptQualityPass', 'تایید کیفیت')}
           </button>
@@ -437,7 +437,7 @@ function ReceiptQualitySection({ poId, t }: { poId: string; t: OpsSectionProps['
                 ...(notes.trim() ? { notes: notes.trim() } : {}),
               })
             }
-            className="h-7 rounded border border-[hsl(var(--color-destructive))] px-2 text-xs text-[hsl(var(--color-destructive))]"
+            className="min-h-[44px] sm:min-h-[32px] rounded-lg border border-[hsl(var(--color-destructive))] px-3 text-xs font-medium text-[hsl(var(--color-destructive))] hover:bg-[hsl(var(--color-destructive)/0.08)]"
           >
             {tr('ops.receiptQualityFail', 'رد و قرنطینه')}
           </button>
@@ -710,7 +710,7 @@ export function InventoryOpsView(props: InventoryOpsViewProps) {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3.5 pb-20 lg:pb-0">
       <SegmentedControl
         label={tr('ops.sectionsLabel', 'بخش')}
         options={OPS_SECTIONS.map((value) => ({ value, label: label[value] }))}

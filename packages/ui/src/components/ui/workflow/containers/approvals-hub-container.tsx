@@ -48,7 +48,7 @@ function ApprovalsHub() {
   const [active, select] = useHubTab(APPROVALS_HUB_TABS)
 
   return (
-    <div className="relative space-y-4">
+    <div className="relative space-y-3 pb-20 lg:pb-0">
       <RegisterCustomizer
         groups={[
           {

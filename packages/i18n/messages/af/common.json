@@ -3209,10 +3209,18 @@
     "salesChartTitle": "نمودار فروش",
     "aiInsights": "پیشنهادهای هوشمند",
     "recentActivities": "فعالیت‌های اخیر",
+    "viewAllActivities": "مشاهده همه",
     "noActivities": "فعالیتی ثبت نشده است",
     "totalSales": "فروش کل",
+    "rangeSalesTotal": "دوره",
     "customerDebt": "قرض مشتریان",
     "warehouseValue": "ارزش کل گدام",
+    "financialPosition": "وضعیت مالی و دارایی",
+    "insightUrgency": {
+      "critical": "فوری",
+      "attention": "پیگیری",
+      "info": "پیشنهاد"
+    },
     "vsLastMonth": "نسبت به ماه گذشته",
     "dateRange": "بازه زمانی",
     "noSalesInPeriod": "در این بازه فروشی ثبت نشده است",

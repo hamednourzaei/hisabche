@@ -184,10 +184,7 @@ function LeaveBalanceCard({
     return (
       <p role="status" className="text-xs text-[hsl(var(--fg-secondary))]">
         {message.startsWith('LEAVE_POLICY_SCHEMA_REQUIRED')
-          ? t(
-              'hr.leaveEngineOff',
-              'موتور مرخصی هنوز فعال نشده — سیاست مرخصی را تعریف کنید.',
-            )
+          ? t('hr.leaveEngineOff', 'موتور مرخصی هنوز فعال نشده — سیاست مرخصی را تعریف کنید.')
           : t('hr.leaveBalanceError', 'موجودی مرخصی خوانده نشد.')}
       </p>
     )
@@ -197,12 +194,10 @@ function LeaveBalanceCard({
   }
 
   const b = balance.data
-  const cell = 'flex min-w-0 flex-col items-center gap-0.5 rounded-xl bg-[hsl(var(--surface-base))] px-3 py-2'
+  const cell =
+    'flex min-w-0 flex-col items-center gap-0.5 rounded-xl bg-[hsl(var(--surface-base))] px-3 py-2'
   return (
-    <div
-      className="grid grid-cols-2 gap-2 sm:grid-cols-5"
-      data-leave-balance={leaveType}
-    >
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-5" data-leave-balance={leaveType}>
       <span className={cell}>
         <span className="text-xs text-[hsl(var(--fg-secondary))]">
           {t('hr.balanceAccrued', 'اندوخته شده')}
@@ -348,7 +343,7 @@ export const EmployeeLeavePanel = memo(function EmployeeLeavePanel({
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex items-center gap-1 rounded-full bg-[hsl(var(--color-primary))] px-3 py-1.5 text-xs font-bold text-[hsl(var(--color-primary-fg))]"
+          className="inline-flex items-center gap-1 rounded-full bg-[image:var(--gradient-brand)] px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:brightness-110 transition-all"
         >
           {open ? <X className="size-3.5" /> : <Plus className="size-3.5" />}
           {t('hr.addLeave', 'ثبت مرخصی')}
@@ -472,7 +467,7 @@ export const EmployeeLeavePanel = memo(function EmployeeLeavePanel({
               type="button"
               onClick={() => void submit()}
               disabled={days === null || createLeave.isPending}
-              className="rounded-full bg-[hsl(var(--color-primary))] px-5 py-2 text-sm font-bold text-[hsl(var(--color-primary-fg))] disabled:opacity-50"
+              className="rounded-full bg-[image:var(--gradient-brand)] px-5 py-2 text-sm font-bold text-white shadow-sm hover:brightness-110 transition-all disabled:opacity-50"
             >
               {createLeave.isPending ? '...' : t('action.save', 'ذخیره')}
             </button>

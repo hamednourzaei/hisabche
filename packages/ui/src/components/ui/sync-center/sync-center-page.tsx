@@ -76,11 +76,11 @@ export function SyncCenterPage({
   onBackup,
 }: SyncCenterPageProps) {
   return (
-    <div className="space-y-6 p-4 sm:p-6">
+    <div className="space-y-4 p-4 pb-20 sm:p-6 lg:pb-6">
       {/* Header */}
-      <div className="space-y-1.5">
-        <h1 className="flex items-center gap-3 text-3xl font-bold text-[hsl(var(--fg-primary))]">
-          <Shield className="size-8 text-[hsl(var(--color-primary))]" aria-hidden="true" />
+      <div className="space-y-1">
+        <h1 className="flex items-center gap-2.5 text-xl font-bold text-[hsl(var(--fg-primary))] sm:text-2xl">
+          <Shield className="size-6 shrink-0 text-[hsl(var(--color-primary))]" aria-hidden="true" />
           {t('nav.sync', 'همگام‌سازی')}
         </h1>
         <p className="text-sm text-[hsl(var(--fg-secondary))]">

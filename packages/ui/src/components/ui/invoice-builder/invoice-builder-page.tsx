@@ -225,7 +225,7 @@ export const InvoiceBuilderPage = memo(function InvoiceBuilderPage({
   return (
     // `min-w-0` on the page wrapper and on every flex/grid child is what stops
     // the wide grid from stretching the page. The scroller is inside the card.
-    <div className="mx-auto w-full min-w-0 max-w-[100rem] pb-6">
+    <div className="mx-auto w-full min-w-0 max-w-[100rem] pb-20 md:pb-6">
       {/* ── Below `md`: the card-based workflow. A phone is not a narrow
           desktop, so it gets a different interaction model rather than the
           same table at a smaller size. Both read one draft store. ── */}
@@ -356,7 +356,7 @@ export const InvoiceBuilderPage = memo(function InvoiceBuilderPage({
               </span>
             </Button>
             <Button
-              variant="success"
+              variant="default"
               onClick={onContinue}
               disabled={blocked}
               className="gap-1.5 px-3 sm:px-5"
@@ -500,7 +500,7 @@ export const InvoiceBuilderPage = memo(function InvoiceBuilderPage({
         open={pendingDelete !== null}
         onOpenChange={(open) => !open && setPendingDelete(null)}
       >
-        <DialogContent className="max-w-sm">
+        <DialogContent size="sm">
           <DialogHeader>
             <DialogTitle>{t('invoiceBuilder.toolbar.deleteColumn', 'حذف ستون')}</DialogTitle>
             <DialogDescription>

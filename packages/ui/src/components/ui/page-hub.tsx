@@ -97,7 +97,7 @@ export function PageHub({ label, sectionsLabel, loadingLabel, tabs, lookId }: Pa
   const section = sections.find((candidate) => candidate.id === sectionId) ?? sections[0]
 
   return (
-    <div className="relative space-y-4">
+    <div className="relative space-y-3 pb-20 lg:pb-0">
       {lookId ? (
         <RegisterCustomizer
           groups={[

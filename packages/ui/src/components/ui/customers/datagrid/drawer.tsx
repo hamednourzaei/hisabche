@@ -13,7 +13,14 @@ interface DrawerProps {
   width?: string
 }
 
-export function Drawer({ t, open, onClose, title, children, width = 'w-[480px]' }: DrawerProps) {
+export function Drawer({
+  t,
+  open,
+  onClose,
+  title,
+  children,
+  width = 'w-full max-w-[480px]',
+}: DrawerProps) {
   if (!open) return null
 
   return (
@@ -27,7 +34,7 @@ export function Drawer({ t, open, onClose, title, children, width = 'w-[480px]' 
       {/* Panel */}
       <div
         className={cn(
-          'fixed top-0 end-0 z-[var(--z-modal)] h-full',
+          'fixed top-0 end-0 z-[var(--z-modal)] h-full max-w-full',
           'bg-[hsl(var(--surface-elevated))]',
           'border-s border-[hsl(var(--border-default))]',
           'shadow-[var(--shadow-premium)]',
@@ -37,12 +44,14 @@ export function Drawer({ t, open, onClose, title, children, width = 'w-[480px]' 
         style={{ animationDuration: '200ms' }}
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-[hsl(var(--border-default))]">
-          <h3 className="text-lg font-semibold text-[hsl(var(--fg-primary))]">{title}</h3>
+        <div className="flex items-center justify-between gap-2 p-4 sm:p-5 border-b border-[hsl(var(--border-default))]">
+          <h3 className="min-w-0 truncate text-base sm:text-lg font-semibold text-[hsl(var(--fg-primary))]">
+            {title}
+          </h3>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full p-1.5 text-[hsl(var(--fg-secondary))] hover:bg-[hsl(var(--surface-muted))] hover:text-[hsl(var(--fg-primary))] transition-colors"
+            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full p-1.5 text-[hsl(var(--fg-secondary))] hover:bg-[hsl(var(--surface-muted))] hover:text-[hsl(var(--fg-primary))] transition-colors lg:min-h-0 lg:min-w-0"
             aria-label={t('common.close', 'بستن')}
           >
             <X className="size-5" aria-hidden="true" />

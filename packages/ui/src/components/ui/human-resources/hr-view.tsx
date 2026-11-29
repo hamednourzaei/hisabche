@@ -2,6 +2,7 @@
 'use client'
 
 import { useNumberFormat } from '../../../hooks/use-number-format'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../dialog'
 import { KpiCard } from '../kpi-card'
 import { SelectField } from '../select-field'
 import { cn } from '../../../lib/utils'
@@ -312,12 +313,12 @@ export const HumanResourcesView = memo(function HumanResourcesView({
   const totalPages = useMemo(() => Math.ceil(total / 20), [total])
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 pb-20 lg:pb-0">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Users className="size-6 text-[hsl(var(--color-primary))]" />
-          <h1 className="text-2xl font-bold text-[hsl(var(--fg-primary))]">
+          <Users className="size-5 text-[hsl(var(--color-primary))]" />
+          <h1 className="text-xl font-bold text-[hsl(var(--fg-primary))] sm:text-2xl">
             {t('nav.team', 'تیم و حقوق')}
           </h1>
         </div>
@@ -337,11 +338,12 @@ export const HumanResourcesView = memo(function HumanResourcesView({
             </button>
           )}
           <button
+            type="button"
             onClick={toggleForm}
             className={cn(
-              'inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold',
-              'bg-[hsl(var(--color-primary))] text-[hsl(var(--color-primary-fg))]',
-              'hover:brightness-110 transition',
+              'inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold',
+              'bg-[image:var(--gradient-brand)] text-white shadow-sm',
+              'hover:brightness-110 transition-all',
             )}
           >
             <Plus className="size-4" />
@@ -367,202 +369,214 @@ export const HumanResourcesView = memo(function HumanResourcesView({
       </div>
 
       {/* Form */}
-      {showForm && (
-        <form
-          onSubmit={handleSubmit(onSubmit)}
-          className="rounded-2xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] p-6 space-y-4"
-        >
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <FormField
-              name="firstName"
-              label={t('hr.firstName', 'نام *')}
-              register={register}
-              errors={errors}
-            />
-            <FormField
-              name="lastName"
-              label={t('hr.lastName', 'تخلص *')}
-              register={register}
-              errors={errors}
-            />
-            <FormField
-              name="fatherName"
-              label={t('hr.fatherName', 'نام پدر')}
-              register={register}
-              errors={errors}
-            />
-            <FormField
-              name="employeeCode"
-              label={t('hr.employeeCode', 'کد کارمند *')}
-              register={register}
-              errors={errors}
-            />
-            <FormField
-              name="nationalId"
-              label={t('hr.nationalId', 'تذکره')}
-              register={register}
-              errors={errors}
-            />
-
-            <div>
-              <JalaliDatePicker
-                value={dateOfBirthField.value || ''}
-                onChange={dateOfBirthField.onChange}
-                placeholder={t('hr.dateOfBirth', 'تاریخ تولد')}
+      <Dialog
+        open={showForm}
+        onOpenChange={(nextOpen) => {
+          if (!nextOpen) {
+            setShowForm(false)
+            resetAccessFields()
+          }
+        }}
+      >
+        <DialogContent size="xl">
+          <DialogHeader>
+            <DialogTitle>{t('hr.addEmployee', 'کارمند جدید')}</DialogTitle>
+          </DialogHeader>
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <FormField
+                name="firstName"
+                label={t('hr.firstName', 'نام *')}
+                register={register}
+                errors={errors}
               />
-            </div>
-
-            <SelectField
-              value={(genderField.value as string) ?? ''}
-              onChange={genderField.onChange}
-              placeholder={t('hr.gender', 'جنسیت')}
-              options={[
-                { value: '', label: t('hr.gender', 'جنسیت') },
-                { value: 'male', label: t('hr.male', 'مرد') },
-                { value: 'female', label: t('hr.female', 'زن') },
-              ]}
-              className={cn(inputClass, 'appearance-none w-full')}
-            />
-
-            <div>
-              <PhoneInput
-                value={phoneValue}
-                onChange={setPhoneValue}
-                placeholder={t('hr.phone', 'شماره تماس')}
-                defaultCountry="+93"
+              <FormField
+                name="lastName"
+                label={t('hr.lastName', 'تخلص *')}
+                register={register}
+                errors={errors}
               />
-            </div>
-
-            <FormField
-              name="email"
-              type="email"
-              label={t('hr.email', 'ایمیل')}
-              register={register}
-              errors={errors}
-            />
-            <FormField
-              name="address"
-              label={t('hr.address', 'آدرس')}
-              register={register}
-              errors={errors}
-            />
-            <FormField
-              name="position"
-              label={t('hr.position', 'وظیفه')}
-              register={register}
-              errors={errors}
-            />
-
-            <div>
-              <JalaliDatePicker
-                value={hireDateField.value || ''}
-                onChange={hireDateField.onChange}
-                placeholder={t('hr.hireDate', 'تاریخ استخدام *')}
+              <FormField
+                name="fatherName"
+                label={t('hr.fatherName', 'نام پدر')}
+                register={register}
+                errors={errors}
               />
-              {errors.hireDate && (
-                <p className="text-xs text-[hsl(var(--color-destructive))] mt-1 px-1">
-                  {errors.hireDate.message}
-                </p>
-              )}
-            </div>
-
-            <div>
-              <MoneyInput
-                value={salaryField.value ?? ''}
-                onChange={salaryField.onChange}
-                placeholder={t('hr.salary', 'معاش')}
-                className={cn(inputClass, 'w-full h-auto', errors.salary && errorClass)}
+              <FormField
+                name="employeeCode"
+                label={t('hr.employeeCode', 'کد کارمند *')}
+                register={register}
+                errors={errors}
               />
-              {errors.salary && (
-                <p className="text-xs text-[hsl(var(--color-destructive))] mt-1 px-1">
-                  {errors.salary.message}
-                </p>
-              )}
-            </div>
-          </div>
+              <FormField
+                name="nationalId"
+                label={t('hr.nationalId', 'تذکره')}
+                register={register}
+                errors={errors}
+              />
 
-          {/* Grant Site Access */}
-          <div className="rounded-xl border border-[hsl(var(--border-default))] p-4 space-y-4">
-            <label className="flex items-center justify-between gap-3 cursor-pointer">
-              <span className="text-sm font-medium text-[hsl(var(--fg-primary))]">
-                {t('hr.grantAccess', 'می‌خواهید به او دسترسی به سایت بدهید؟')}
-              </span>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={grantAccess}
-                onClick={() => setGrantAccess((v) => !v)}
-                className={cn(
-                  'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors',
-                  grantAccess ? 'bg-[hsl(var(--color-primary))]' : 'bg-[hsl(var(--surface-muted))]',
-                )}
-              >
-                <span
-                  className={cn(
-                    'inline-block size-4 transform rounded-full bg-white transition-transform',
-                    grantAccess ? '-translate-x-6' : '-translate-x-1',
-                  )}
-                />
-              </button>
-            </label>
-
-            {grantAccess && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="relative">
-                  <Select
-                    value={accessRole}
-                    onValueChange={(value) => setAccessRole(value as 'admin' | 'member')}
-                  >
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="admin">{t('workspace.admin', 'مدیر')}</SelectItem>
-                      <SelectItem value="member">{t('workspace.employee', 'کارمند')}</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <ChevronDown className="absolute end-3 top-1/2 -translate-y-1/2 size-4 text-[hsl(var(--fg-tertiary))] pointer-events-none" />
-                </div>
-                <div />
-                <input
-                  type="email"
-                  value={accessEmail}
-                  onChange={(e) => setAccessEmail(e.target.value)}
-                  placeholder={t('hr.accessEmail', 'ایمیل ورود *')}
-                  className={cn(inputClass, 'w-full')}
-                />
-                <input
-                  type="password"
-                  value={accessPassword}
-                  onChange={(e) => setAccessPassword(e.target.value)}
-                  placeholder={t('hr.accessPassword', 'رمز عبور (حداقل ۸ کاراکتر) *')}
-                  className={cn(inputClass, 'w-full')}
+              <div>
+                <JalaliDatePicker
+                  value={dateOfBirthField.value || ''}
+                  onChange={dateOfBirthField.onChange}
+                  placeholder={t('hr.dateOfBirth', 'تاریخ تولد')}
                 />
               </div>
-            )}
-          </div>
 
-          <div className="flex gap-3">
-            <button
-              type="submit"
-              disabled={isSubmitting || accessInvalid}
-              className="rounded-full bg-[hsl(var(--color-primary))] text-white px-6 py-2.5 text-sm font-bold disabled:opacity-50"
-            >
-              {isSubmitting ? '...' : t('action.save', 'ذخیره')}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setShowForm(false)
-                resetAccessFields()
-              }}
-              className="rounded-full border border-[hsl(var(--border-default))] px-6 py-2.5 text-sm"
-            >
-              {t('action.cancel', 'لغو')}
-            </button>
-          </div>
-        </form>
-      )}
+              <SelectField
+                value={(genderField.value as string) ?? ''}
+                onChange={genderField.onChange}
+                placeholder={t('hr.gender', 'جنسیت')}
+                options={[
+                  { value: '', label: t('hr.gender', 'جنسیت') },
+                  { value: 'male', label: t('hr.male', 'مرد') },
+                  { value: 'female', label: t('hr.female', 'زن') },
+                ]}
+                className={cn(inputClass, 'appearance-none w-full')}
+              />
+
+              <div>
+                <PhoneInput
+                  value={phoneValue}
+                  onChange={setPhoneValue}
+                  placeholder={t('hr.phone', 'شماره تماس')}
+                  defaultCountry="+93"
+                />
+              </div>
+
+              <FormField
+                name="email"
+                type="email"
+                label={t('hr.email', 'ایمیل')}
+                register={register}
+                errors={errors}
+              />
+              <FormField
+                name="address"
+                label={t('hr.address', 'آدرس')}
+                register={register}
+                errors={errors}
+              />
+              <FormField
+                name="position"
+                label={t('hr.position', 'وظیفه')}
+                register={register}
+                errors={errors}
+              />
+
+              <div>
+                <JalaliDatePicker
+                  value={hireDateField.value || ''}
+                  onChange={hireDateField.onChange}
+                  placeholder={t('hr.hireDate', 'تاریخ استخدام *')}
+                />
+                {errors.hireDate && (
+                  <p className="text-xs text-[hsl(var(--color-destructive))] mt-1 px-1">
+                    {errors.hireDate.message}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <MoneyInput
+                  value={salaryField.value ?? ''}
+                  onChange={salaryField.onChange}
+                  placeholder={t('hr.salary', 'معاش')}
+                  className={cn(inputClass, 'w-full h-auto', errors.salary && errorClass)}
+                />
+                {errors.salary && (
+                  <p className="text-xs text-[hsl(var(--color-destructive))] mt-1 px-1">
+                    {errors.salary.message}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {/* Grant Site Access */}
+            <div className="rounded-xl border border-[hsl(var(--border-default))] p-4 space-y-4">
+              <label className="flex items-center justify-between gap-3 cursor-pointer">
+                <span className="text-sm font-medium text-[hsl(var(--fg-primary))]">
+                  {t('hr.grantAccess', 'می‌خواهید به او دسترسی به سایت بدهید؟')}
+                </span>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={grantAccess}
+                  onClick={() => setGrantAccess((v) => !v)}
+                  className={cn(
+                    'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors',
+                    grantAccess
+                      ? 'bg-[hsl(var(--color-primary))]'
+                      : 'bg-[hsl(var(--surface-muted))]',
+                  )}
+                >
+                  <span
+                    className={cn(
+                      'inline-block size-4 transform rounded-full bg-white transition-transform',
+                      grantAccess ? '-translate-x-6' : '-translate-x-1',
+                    )}
+                  />
+                </button>
+              </label>
+
+              {grantAccess && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="relative">
+                    <Select
+                      value={accessRole}
+                      onValueChange={(value) => setAccessRole(value as 'admin' | 'member')}
+                    >
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="admin">{t('workspace.admin', 'مدیر')}</SelectItem>
+                        <SelectItem value="member">{t('workspace.employee', 'کارمند')}</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <ChevronDown className="absolute end-3 top-1/2 -translate-y-1/2 size-4 text-[hsl(var(--fg-tertiary))] pointer-events-none" />
+                  </div>
+                  <div />
+                  <input
+                    type="email"
+                    value={accessEmail}
+                    onChange={(e) => setAccessEmail(e.target.value)}
+                    placeholder={t('hr.accessEmail', 'ایمیل ورود *')}
+                    className={cn(inputClass, 'w-full')}
+                  />
+                  <input
+                    type="password"
+                    value={accessPassword}
+                    onChange={(e) => setAccessPassword(e.target.value)}
+                    placeholder={t('hr.accessPassword', 'رمز عبور (حداقل ۸ کاراکتر) *')}
+                    className={cn(inputClass, 'w-full')}
+                  />
+                </div>
+              )}
+            </div>
+
+            <div className="flex justify-end gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowForm(false)
+                  resetAccessFields()
+                }}
+                className="rounded-xl border border-[hsl(var(--border-default))] px-5 py-2 text-sm text-[hsl(var(--fg-secondary))] hover:bg-[hsl(var(--surface-muted))]"
+              >
+                {t('action.cancel', 'لغو')}
+              </button>
+              <button
+                type="submit"
+                disabled={isSubmitting || accessInvalid}
+                className="min-h-[44px] sm:min-h-[38px] rounded-xl bg-[image:var(--gradient-brand)] px-6 py-2 text-sm font-bold text-white shadow-sm hover:brightness-110 transition-all disabled:opacity-50"
+              >
+                {isSubmitting ? '...' : t('action.save', 'ذخیره')}
+              </button>
+            </div>
+          </form>
+        </DialogContent>
+      </Dialog>
 
       {/* Search & Sort */}
       {employees.length > 0 && (

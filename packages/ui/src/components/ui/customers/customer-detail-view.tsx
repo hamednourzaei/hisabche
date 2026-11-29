@@ -116,9 +116,9 @@ export interface CustomerDetailViewProps {
 const card =
   'rounded-2xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] shadow-sm'
 const outlineBtn =
-  'inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border border-[hsl(var(--border-default))] px-4 text-sm font-medium text-[hsl(var(--fg-secondary))] transition-colors motion-reduce:transition-none hover:bg-[hsl(var(--surface-muted))] hover:text-[hsl(var(--fg-primary))] disabled:opacity-50'
+  'inline-flex min-h-[44px] sm:min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-[hsl(var(--border-default))] px-4 text-sm font-medium text-[hsl(var(--fg-secondary))] transition-colors motion-reduce:transition-none hover:bg-[hsl(var(--surface-muted))] hover:text-[hsl(var(--fg-primary))] disabled:opacity-50'
 const primaryBtn =
-  'inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-[hsl(var(--color-primary))] px-5 text-sm font-bold text-[hsl(var(--color-primary-fg))] shadow-sm transition motion-reduce:transition-none hover:brightness-110'
+  'inline-flex min-h-[44px] sm:min-h-[38px] items-center justify-center gap-2 rounded-xl bg-[image:var(--gradient-brand)] px-5 text-sm font-bold text-white shadow-sm transition motion-reduce:transition-none hover:opacity-95'
 const iconBtn = cn(outlineBtn, 'w-10 px-0')
 
 /** A figure that is bad news (money overdue). */

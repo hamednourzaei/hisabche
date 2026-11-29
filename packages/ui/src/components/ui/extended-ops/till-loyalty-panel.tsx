@@ -23,11 +23,14 @@ import {
 import { useDeviceStore } from '@hisabche/store'
 import { useBookCurrency } from '../../../hooks/use-book-currency'
 import { Button } from '../button'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../dialog'
 import { Input } from '../input'
 import { ExpressCard, ExpressResultBox } from './express-card'
 
-export function TillLoyaltyPanel() {
+export function TillLoyaltyPanel({ compactTrigger = false }: { compactTrigger?: boolean } = {}) {
   const t = useTranslations('extendedOps')
+  const tCommon = useTranslations('common')
+  const [open, setOpen] = useState(false)
   const bookCurrency = useBookCurrency()
   const current = useCurrentSession()
   const sessionId = (current.data as { session?: { id?: string } } | undefined)?.session?.id ?? null
@@ -62,6 +65,42 @@ export function TillLoyaltyPanel() {
   const reconcileSettlement = useReconcilePaymentSettlement()
 
   const currency = bookCurrency || ''
+
+  if (compactTrigger) {
+    return (
+      <>
+        <section
+          data-extended-panel="till-loyalty"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[hsl(var(--color-primary)/0.2)] bg-[hsl(var(--surface-elevated))] px-4 py-3 text-start"
+        >
+          <div className="min-w-0 space-y-0.5">
+            <p className="text-sm font-semibold text-[hsl(var(--fg-primary))]">
+              {t('till.sectionTitle')}
+            </p>
+            <p className="text-xs text-[hsl(var(--fg-tertiary))]">
+              {t('till.zReportTitle')} · {t('till.pinLockTitle')} · {t('till.giftLoyaltyTitle')}
+            </p>
+          </div>
+          <Button
+            type="button"
+            size="sm"
+            onClick={() => setOpen(true)}
+            className="min-h-[44px] sm:min-h-[36px] shrink-0 rounded-xl bg-[image:var(--gradient-brand)] px-4 text-white shadow-sm hover:brightness-110"
+          >
+            {tCommon('open')}
+          </Button>
+        </section>
+        <Dialog open={open} onOpenChange={setOpen}>
+          <DialogContent size="xl">
+            <DialogHeader>
+              <DialogTitle>{t('till.sectionTitle')}</DialogTitle>
+            </DialogHeader>
+            <TillLoyaltyPanel />
+          </DialogContent>
+        </Dialog>
+      </>
+    )
+  }
 
   return (
     <section

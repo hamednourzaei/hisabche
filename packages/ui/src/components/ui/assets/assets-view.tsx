@@ -529,7 +529,7 @@ export const AssetsView = memo(function AssetsView({
       ) : null}
       {adding ? (
         <Dialog open onOpenChange={(open) => !open && setAdding(false)}>
-          <DialogContent className="sm:max-w-lg" data-add-asset="">
+          <DialogContent size="lg" data-add-asset="">
             <DialogHeader>
               <DialogTitle>{t('assets.add', 'افزودن دارایی')}</DialogTitle>
             </DialogHeader>
@@ -620,7 +620,7 @@ export const AssetsView = memo(function AssetsView({
 
       {disposing && selected ? (
         <Dialog open onOpenChange={(open) => !open && setDisposing(false)}>
-          <DialogContent className="sm:max-w-sm" data-dispose-asset="">
+          <DialogContent size="sm" data-dispose-asset="">
             <DialogHeader>
               <DialogTitle>
                 {t('assets.dispose', 'واگذاری دارایی')} — {selected.name}

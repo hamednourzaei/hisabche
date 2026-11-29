@@ -181,6 +181,8 @@ export class FakeDatabase {
       const replay = events.find(
         (ev) =>
           ev.workspace_id === wsId &&
+          ev.signature_verified === true &&
+          ev.processing_status === 'processed' &&
           ((eventId && ev.gateway_name === gatewayName && ev.event_id === eventId) ||
             (ev.payment_id === paymentId &&
               externalRef &&

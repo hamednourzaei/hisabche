@@ -1045,7 +1045,7 @@ export async function authRoutes(fastify: FastifyInstance) {
     async (request: FastifyRequest, reply: FastifyReply) => {
       try {
         const body = z
-          .object({ factorId: z.string().min(1).max(100), code: z.string().regex(/^d{6}$/) })
+          .object({ factorId: z.string().min(1).max(100), code: z.string().regex(/^\d{6}$/) })
           .parse(request.body)
         const { workspace2faService } =
           await import('../services/authorization/workspace-2fa.service')

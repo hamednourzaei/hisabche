@@ -1,5 +1,11 @@
 # 00 — MASTER FLOW TREE
 
+<!-- V102-ATLAS-LINK:START -->
+
+> **V102 Interaction Atlas Upgrade (2026-11-28):** Full 35-column shared component trees, backend/SQLite traceability, and repaired auth/tenancy/residency flows are documented in [`shared/INDEX.md`](./shared/INDEX.md) and all 67 [`industries/*.md`](./industries/agriculture.md) specs.
+
+<!-- V102-ATLAS-LINK:END -->
+
 commit: `05f749a2` · date: 2026-11-01 · وضعیت کل: **PARTIAL** (عمق: ۱۲ مسیر بحرانی بررسی‌شده، بقیه NOT_VERIFIED) · هیچ گره‌ای VERIFIED_RUNTIME نیست
 مرتبط: همهٔ اسناد این پوشه · رجیستری ماشینی: [flow-index.json](flow-index.json) · گزارش: [99](99-FLOW-VERIFICATION-REPORT.md)
 

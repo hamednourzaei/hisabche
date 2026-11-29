@@ -70,6 +70,7 @@ import { BranchForm, type BranchFormValues } from '../branch-form'
 import { useLocalePush, useLocaleReplace } from '../../../../hooks/use-locale-push'
 import { HubTabs, useHubSection, useHubTab } from '../../hub-tabs'
 import { SegmentedControl } from '../../segmented-control'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../../dialog'
 
 const TimesheetsContainer = lazy(() =>
   import('../../timesheets/containers/timesheets-container').then((m) => ({
@@ -172,7 +173,7 @@ function TeamHub() {
   }, [moved, localeReplace])
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3 pb-20 lg:pb-0">
       <HubTabs
         label={t('teamHub.label')}
         items={TEAM_HUB_TABS.map((id) => ({
@@ -449,21 +450,36 @@ function TeamAndPayrollScreen({ section }: { section: TeamTab | 'timesheets' }) 
 
   const branchesTab = useMemo(
     () => (
-      <div className="space-y-4">
-        {showBranchForm && (
-          <BranchForm
-            t={t}
-            branches={branches}
-            employees={employees}
-            isSubmitting={createBranch.isPending}
-            error={branchFormError}
-            onSubmit={handleCreateBranch}
-            onCancel={() => {
+      <div className="space-y-3">
+        <Dialog
+          open={showBranchForm}
+          onOpenChange={(open) => {
+            if (!open) {
               setShowBranchForm(false)
               setBranchFormError(null)
-            }}
-          />
-        )}
+            }
+          }}
+        >
+          <DialogContent size="lg">
+            <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
+              <DialogTitle>{t('branch.addTitle', 'افزودن شعبه')}</DialogTitle>
+            </DialogHeader>
+            <div className="relative z-10 pt-1">
+              <BranchForm
+                t={t}
+                branches={branches}
+                employees={employees}
+                isSubmitting={createBranch.isPending}
+                error={branchFormError}
+                onSubmit={handleCreateBranch}
+                onCancel={() => {
+                  setShowBranchForm(false)
+                  setBranchFormError(null)
+                }}
+              />
+            </div>
+          </DialogContent>
+        </Dialog>
 
         <BranchTreeView
           t={t}

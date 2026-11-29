@@ -20,7 +20,7 @@ import { useMemo, useRef, useState } from 'react'
 import { useNow } from '../../../hooks/use-now'
 import { useAdjustOnChange } from '../../../hooks/use-adjust-on-change'
 import { useLocale, useTranslations } from 'next-intl'
-import { Wallet } from 'lucide-react'
+import { Plus, Wallet } from 'lucide-react'
 import {
   useCancelWalletTopup,
   useRequestWalletTopup,
@@ -35,6 +35,7 @@ import {
 import { toIsoDay } from '@hisabche/formatting'
 
 import { useDateFormat } from '../../../hooks/use-date-format'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../dialog'
 import { JalaliDatePicker } from '../jalali-datepicker'
 import {
   ActionButton,
@@ -145,6 +146,7 @@ function TopupForm({ methods }: { methods: WalletPaymentMethod[] }) {
   const fileRef = useRef<HTMLInputElement | null>(null)
 
   const [methodId, setMethodId] = useState('')
+  const [open, setOpen] = useState(false)
   const [amount, setAmount] = useState('')
   const [reference, setReference] = useState('')
   const [last4, setLast4] = useState('')
@@ -212,110 +214,138 @@ function TopupForm({ methods }: { methods: WalletPaymentMethod[] }) {
           setNote('')
           setReceipt(null)
           if (fileRef.current) fileRef.current.value = ''
+          setOpen(false)
         },
       },
     )
   }
 
   return (
-    <Panel title={t('wallet.topup.title')} description={t('wallet.topup.howItWorks')}>
-      <form
-        className="space-y-4"
-        onSubmit={(event) => {
-          event.preventDefault()
-          void submit()
-        }}
-      >
-        <SelectField
-          label={t('wallet.topup.method')}
-          value={method?.id ?? ''}
-          onChange={(value) => {
-            setMethodId(value)
-            request.reset()
-          }}
-          options={methods.map((m) => ({
-            value: m.id,
-            label: `${m.title} · ${t(`wallet.methodKind.${m.kind}`)} · ${m.currency}`,
-          }))}
-        />
-
-        {method ? (
-          <div
-            className="space-y-2 rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-muted))] p-3 text-sm"
-            data-wallet-instructions=""
-          >
-            <p className="font-medium text-[hsl(var(--fg-primary))]">{t('wallet.topup.payTo')}</p>
-            <p dir="ltr" className="select-all break-all font-mono text-base">
-              {method.destination}
-            </p>
-            {method.instructions ? (
-              <p className="whitespace-pre-line text-[hsl(var(--fg-secondary))]">
-                {method.instructions}
-              </p>
-            ) : null}
-          </div>
-        ) : null}
-
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Field
-            label={t('wallet.topup.amount', { currency: method?.currency ?? '' })}
-            value={amount}
-            onChange={setAmount}
-            dir="ltr"
-          />
-          <Field
-            label={t('wallet.topup.reference')}
-            value={reference}
-            onChange={setReference}
-            dir="ltr"
-          />
-          {method?.kind === 'card_to_card' ? (
-            <Field
-              label={t('wallet.topup.cardLast4')}
-              value={last4}
-              onChange={(value) => setLast4(value.replace(/\D/g, '').slice(0, 4))}
-              dir="ltr"
-            />
-          ) : null}
-          <div className="space-y-1.5">
-            <span className="text-sm font-medium text-[hsl(var(--fg-primary))]">
-              {t('wallet.topup.paidAt')}
-            </span>
-            <JalaliDatePicker value={paidAt} onChange={setPaidAt} />
-          </div>
-        </div>
-
-        <Field label={t('wallet.topup.note')} value={note} onChange={setNote} />
-
-        <label className="block space-y-1.5 text-sm">
-          <span className="font-medium text-[hsl(var(--fg-primary))]">
-            {t('wallet.topup.receipt')}
-          </span>
-          <input
-            ref={fileRef}
-            type="file"
-            accept={RECEIPT_ACCEPT}
-            onChange={(event) => setReceipt(event.target.files?.[0] ?? null)}
-            className="block w-full text-sm"
-          />
-          <span className="block text-xs text-[hsl(var(--fg-tertiary))]">
-            {t('wallet.topup.receiptHint')}
-          </span>
-        </label>
-
-        {localError ? <ErrorNote message={localError} /> : null}
-        {request.isError ? <ErrorNote message={walletErrorText(request.error, t)} /> : null}
-        {request.isSuccess ? (
-          <p role="status" className="text-sm text-[hsl(var(--color-success))]">
-            {t('wallet.topup.sent')}
+    <>
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[hsl(var(--color-primary)/0.2)] bg-[hsl(var(--surface-elevated))] px-4 py-3">
+        <div className="min-w-0 space-y-0.5">
+          <p className="text-sm font-semibold text-[hsl(var(--fg-primary))]">
+            {t('wallet.topup.title')}
           </p>
-        ) : null}
-
-        <ActionButton type="submit" disabled={request.isPending}>
-          {t('wallet.topup.submit')}
+          <p className="text-xs text-[hsl(var(--fg-tertiary))]">{t('wallet.topup.howItWorks')}</p>
+          {request.isSuccess ? (
+            <p role="status" className="text-xs font-medium text-[hsl(var(--color-success))]">
+              {t('wallet.topup.sent')}
+            </p>
+          ) : null}
+        </div>
+        <ActionButton onClick={() => setOpen(true)}>
+          <Plus className="size-4" aria-hidden="true" />
+          {t('wallet.topup.title')}
         </ActionButton>
-      </form>
-    </Panel>
+      </div>
+
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent size="lg">
+          <DialogHeader>
+            <DialogTitle>{t('wallet.topup.title')}</DialogTitle>
+          </DialogHeader>
+          <form
+            className="space-y-4"
+            onSubmit={(event) => {
+              event.preventDefault()
+              void submit()
+            }}
+          >
+            <SelectField
+              label={t('wallet.topup.method')}
+              value={method?.id ?? ''}
+              onChange={(value) => {
+                setMethodId(value)
+                request.reset()
+              }}
+              options={methods.map((m) => ({
+                value: m.id,
+                label: `${m.title} · ${t(`wallet.methodKind.${m.kind}`)} · ${m.currency}`,
+              }))}
+            />
+
+            {method ? (
+              <div
+                className="space-y-2 rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-muted))] p-3 text-sm"
+                data-wallet-instructions=""
+              >
+                <p className="font-medium text-[hsl(var(--fg-primary))]">
+                  {t('wallet.topup.payTo')}
+                </p>
+                <p dir="ltr" className="select-all break-all font-mono text-base">
+                  {method.destination}
+                </p>
+                {method.instructions ? (
+                  <p className="whitespace-pre-line text-[hsl(var(--fg-secondary))]">
+                    {method.instructions}
+                  </p>
+                ) : null}
+              </div>
+            ) : null}
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Field
+                label={t('wallet.topup.amount', { currency: method?.currency ?? '' })}
+                value={amount}
+                onChange={setAmount}
+                dir="ltr"
+              />
+              <Field
+                label={t('wallet.topup.reference')}
+                value={reference}
+                onChange={setReference}
+                dir="ltr"
+              />
+              {method?.kind === 'card_to_card' ? (
+                <Field
+                  label={t('wallet.topup.cardLast4')}
+                  value={last4}
+                  onChange={(value) => setLast4(value.replace(/\D/g, '').slice(0, 4))}
+                  dir="ltr"
+                />
+              ) : null}
+              <div className="space-y-1.5">
+                <span className="text-sm font-medium text-[hsl(var(--fg-primary))]">
+                  {t('wallet.topup.paidAt')}
+                </span>
+                <JalaliDatePicker value={paidAt} onChange={setPaidAt} />
+              </div>
+            </div>
+
+            <Field label={t('wallet.topup.note')} value={note} onChange={setNote} />
+
+            <label className="block space-y-1.5 text-sm">
+              <span className="font-medium text-[hsl(var(--fg-primary))]">
+                {t('wallet.topup.receipt')}
+              </span>
+              <input
+                ref={fileRef}
+                type="file"
+                accept={RECEIPT_ACCEPT}
+                onChange={(event) => setReceipt(event.target.files?.[0] ?? null)}
+                className="block w-full text-sm"
+              />
+              <span className="block text-xs text-[hsl(var(--fg-tertiary))]">
+                {t('wallet.topup.receiptHint')}
+              </span>
+            </label>
+
+            {localError ? <ErrorNote message={localError} /> : null}
+            {request.isError ? <ErrorNote message={walletErrorText(request.error, t)} /> : null}
+
+            <div className="flex justify-end gap-2 pt-2">
+              <ActionButton variant="quiet" onClick={() => setOpen(false)}>
+                {t('common.cancel')}
+              </ActionButton>
+              <ActionButton type="submit" disabled={request.isPending}>
+                {t('wallet.topup.submit')}
+              </ActionButton>
+            </div>
+          </form>
+        </DialogContent>
+      </Dialog>
+    </>
   )
 }
 

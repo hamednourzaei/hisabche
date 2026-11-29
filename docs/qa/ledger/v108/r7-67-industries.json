@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "v108.1",
+  "run": "R7",
+  "runId": "v108-r7-2026-11-29",
+  "updatedAt": "2026-11-29T14:25:00Z",
+  "items": [
+    {
+      "id": "V108-R7-001",
+      "run": "R7",
+      "requirement": "Reconcile all 67 INDUSTRY_KEYS against docs/product-flow/industries/<id>.md and execute HTTP + SQLite composition suites",
+      "sourceFiles": [
+        "packages/validation/src/schemas/industry-profiles.ts",
+        "docs/product-flow/industries/"
+      ],
+      "status": "PASS",
+      "severity": "P1",
+      "ownerDecisionId": "D13",
+      "implementationFiles": ["docs/qa/V108-67-INDUSTRY-MATRIX.md"],
+      "tests": [
+        "backend/src/__tests__/v102-67-industry-http-composition.test.ts",
+        "packages/local-engine/src/__tests__/v102-67-industry-journey.test.ts"
+      ],
+      "evidence": [
+        "67/67 industry specs present and matched to INDUSTRY_KEYS",
+        "v102-67-industry-http-composition.test.ts: 68/68 PASS (FAKE_DB)",
+        "v102-67-industry-journey.test.ts: 68/68 PASS (SQLite)"
+      ],
+      "environment": "FAKE_DB",
+      "runId": "v108-r7-2026-11-29",
+      "blocker": null,
+      "updatedAt": "2026-11-29T14:25:00Z"
+    },
+    {
+      "id": "V108-R7-002",
+      "run": "R7",
+      "requirement": "Verify 13 planned capabilities remain labeled Planned/Limited and not misrepresented as Available (W040-W055)",
+      "sourceFiles": ["packages/validation/src/schemas/business-capabilities.ts"],
+      "status": "NEEDS_OWNER_DECISION",
+      "severity": "P2",
+      "ownerDecisionId": "D13",
+      "implementationFiles": ["docs/qa/V108-67-INDUSTRY-MATRIX.md"],
+      "tests": ["packages/validation/src/__tests__/capability-claims-match-code.test.ts"],
+      "evidence": [
+        "7 industries carry 12 planned capability refs (fuel, pharmacy, clinic, optician, travelAgency, printing, laundry) + room_nights = 13 planned capabilities"
+      ],
+      "environment": "STATIC_SOURCE",
+      "runId": "v108-r7-2026-11-29",
+      "blocker": null,
+      "updatedAt": "2026-11-29T14:25:00Z"
+    },
+    {
+      "id": "V108-R7-003",
+      "run": "R7",
+      "requirement": "Execute 67-industry authenticated browser journeys (journey-industries.spec.ts) and REAL_PG industry verification",
+      "sourceFiles": ["apps/web/e2e/journey-industries.spec.ts"],
+      "status": "BLOCKED",
+      "severity": "P1",
+      "ownerDecisionId": null,
+      "implementationFiles": ["docs/qa/V108-67-INDUSTRY-MATRIX.md"],
+      "tests": ["apps/web/e2e/journey-industries.spec.ts"],
+      "evidence": [
+        "BROWSER_AUTH and REAL_PG are BLOCKED on Windows host (initdb.exe exit 3221225794)"
+      ],
+      "environment": "BROWSER_AUTH",
+      "runId": "v108-r7-2026-11-29",
+      "blocker": "Requires Linux CI or local disposable PostgreSQL / PGLITE_DIR",
+      "updatedAt": "2026-11-29T14:25:00Z"
+    }
+  ]
+}

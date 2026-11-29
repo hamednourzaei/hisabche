@@ -134,7 +134,7 @@ export function SubscriptionLockDialog({ hashRouter }: { hashRouter?: boolean | 
 
   return (
     <Dialog open={open} onOpenChange={(next) => (next ? undefined : close())}>
-      <DialogContent className="max-w-md">
+      <DialogContent size="md">
         <DialogTitle className="sr-only">{t('subscriptionLock.title')}</DialogTitle>
         <DialogDescription className="sr-only">
           {t('subscriptionLock.description')}

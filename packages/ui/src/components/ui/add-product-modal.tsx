@@ -332,7 +332,7 @@ export const AddProductModal = memo(function AddProductModal({
 
           {/* Quantity + Unit */}
           {formData.offeringType === 'goods' ? (
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="product-quantity">{t('warehouse.initialStock')}</Label>
                 <Input
@@ -376,7 +376,7 @@ export const AddProductModal = memo(function AddProductModal({
           )}
 
           {/* Buy Price + Sell Price */}
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="product-buy-price">{t('warehouse.buyPrice')}</Label>
               <div className="relative">

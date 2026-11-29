@@ -4,6 +4,7 @@ import { JalaliDatePicker } from '../jalali-datepicker'
 import { SUPPORTED_CURRENCIES } from '@hisabche/store'
 import { SelectField } from '../select-field'
 import { Switch } from '../switch'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../dialog'
 import { Briefcase, Plus } from 'lucide-react'
 import { useState, useMemo, useCallback, memo } from 'react'
 import { EmployeeListTable, type EmployeeRow } from './employee-list-table'
@@ -315,7 +316,7 @@ export const TeamAndPayrollView = memo(function TeamAndPayrollView({
   }, [employees])
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
+    <div className="space-y-3">
       {/*
         ⚠️ NO PAGE TITLE OR KPI CARDS HERE (owner, 18 Oct 2026: «هی تکرار میشه
         تو همه صفحات»). «تیم و حقوق», «جمع کارمندان» and «جمع حقوق پرداختی»
@@ -348,7 +349,7 @@ export const TeamAndPayrollView = memo(function TeamAndPayrollView({
                       'اول یک شعبه ثبت کنید؛ هر کارمند باید شعبه داشته باشد.',
                     )
               }
-              className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold bg-[hsl(var(--color-primary))] text-[hsl(var(--color-primary-fg))] hover:brightness-110 transition disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center gap-2 rounded-xl min-h-[44px] sm:min-h-[36px] px-4 text-sm font-bold bg-[image:var(--gradient-brand)] text-white shadow-sm hover:opacity-95 transition disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Plus className="size-4" />
               {t('team.addEmployee', 'کارمند جدید')}
@@ -358,70 +359,74 @@ export const TeamAndPayrollView = memo(function TeamAndPayrollView({
       )}
 
       {/* Employee Form */}
-      {showEmployeeForm && statusFilter === 'employees' && (
-        <div className="rounded-2xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] p-6 space-y-4">
-          <h2 className="text-lg font-semibold text-[hsl(var(--fg-primary))]">
-            {t('team.addNewEmployee', 'افزودن کارمند جدید')}
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <label className="flex flex-col gap-1.5">
-              <span className="text-xs text-[hsl(var(--fg-secondary))]">
-                {t('team.firstName', 'نام')}
-              </span>
-              <input
-                value={form.firstName}
-                onChange={(e) => setField('firstName')(e.target.value)}
-                name="firstName"
-                className={FORM_FIELD}
-                disabled={isSubmitting}
-              />
-              {fieldError('firstName')}
-            </label>
+      <Dialog
+        open={showEmployeeForm && statusFilter === 'employees'}
+        onOpenChange={(open) => setShowEmployeeForm(open)}
+      >
+        <DialogContent size="xl">
+          <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
+            <DialogTitle>{t('team.addNewEmployee', 'افزودن کارمند جدید')}</DialogTitle>
+          </DialogHeader>
+          <div className="relative z-10 space-y-4 pt-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-xs text-[hsl(var(--fg-secondary))]">
+                  {t('team.firstName', 'نام')}
+                </span>
+                <input
+                  value={form.firstName}
+                  onChange={(e) => setField('firstName')(e.target.value)}
+                  name="firstName"
+                  className={FORM_FIELD}
+                  disabled={isSubmitting}
+                />
+                {fieldError('firstName')}
+              </label>
 
-            <label className="flex flex-col gap-1.5">
-              <span className="text-xs text-[hsl(var(--fg-secondary))]">
-                {t('team.lastName', 'تخلص')}
-              </span>
-              <input
-                value={form.lastName}
-                onChange={(e) => setField('lastName')(e.target.value)}
-                name="lastName"
-                className={FORM_FIELD}
-                disabled={isSubmitting}
-              />
-              {fieldError('lastName')}
-            </label>
+              <label className="flex flex-col gap-1.5">
+                <span className="text-xs text-[hsl(var(--fg-secondary))]">
+                  {t('team.lastName', 'تخلص')}
+                </span>
+                <input
+                  value={form.lastName}
+                  onChange={(e) => setField('lastName')(e.target.value)}
+                  name="lastName"
+                  className={FORM_FIELD}
+                  disabled={isSubmitting}
+                />
+                {fieldError('lastName')}
+              </label>
 
-            <label className="flex flex-col gap-1.5">
-              <span className="text-xs text-[hsl(var(--fg-secondary))]">
-                {t('team.employeeCode', 'کد پرسنلی')}
-              </span>
-              <input
-                value={form.employeeCode}
-                onChange={(e) => setField('employeeCode')(e.target.value)}
-                name="employeeCode"
-                placeholder={t('team.employeeCodeAuto', 'خالی بگذارید تا خودکار ساخته شود')}
-                className={FORM_FIELD}
-                disabled={isSubmitting}
-              />
-              {fieldError('employeeCode')}
-            </label>
+              <label className="flex flex-col gap-1.5">
+                <span className="text-xs text-[hsl(var(--fg-secondary))]">
+                  {t('team.employeeCode', 'کد پرسنلی')}
+                </span>
+                <input
+                  value={form.employeeCode}
+                  onChange={(e) => setField('employeeCode')(e.target.value)}
+                  name="employeeCode"
+                  placeholder={t('team.employeeCodeAuto', 'خالی بگذارید تا خودکار ساخته شود')}
+                  className={FORM_FIELD}
+                  disabled={isSubmitting}
+                />
+                {fieldError('employeeCode')}
+              </label>
 
-            <label className="flex flex-col gap-1.5">
-              <span className="text-xs text-[hsl(var(--fg-secondary))]">
-                {t('team.position', 'موقعیت')}
-              </span>
-              <input
-                value={form.position}
-                onChange={(e) => setField('position')(e.target.value)}
-                name="position"
-                className={FORM_FIELD}
-                disabled={isSubmitting}
-              />
-              {fieldError('position')}
-            </label>
+              <label className="flex flex-col gap-1.5">
+                <span className="text-xs text-[hsl(var(--fg-secondary))]">
+                  {t('team.position', 'موقعیت')}
+                </span>
+                <input
+                  value={form.position}
+                  onChange={(e) => setField('position')(e.target.value)}
+                  name="position"
+                  className={FORM_FIELD}
+                  disabled={isSubmitting}
+                />
+                {fieldError('position')}
+              </label>
 
-            {/*
+              {/*
               ─── G2 — the branch ────────────────────────────────────────────
               This replaces a hardcoded department select whose four options
               (IT, HR, Finance, Sales) were literals in this file, matched no
@@ -431,30 +436,30 @@ export const TeamAndPayrollView = memo(function TeamAndPayrollView({
               row — a PRIMARY posting starting today — not a column on
               `employees`. See phase-d-01 for why that distinction matters.
             */}
-            <label className="flex flex-col gap-1.5">
-              <span className="text-xs text-[hsl(var(--fg-secondary))]">
-                {t('team.branch', 'شعبه')}
-              </span>
-              <SelectField
-                value={form.branchId}
-                onChange={(value) => setField('branchId')(value)}
-                data-field="branchId"
-                options={[
-                  // No «بدون شعبه»: an employee belongs to a branch, and the
-                  // form cannot be submitted without one.
-                  { value: '', label: t('team.chooseBranch', 'انتخاب شعبه') },
-                  ...branches.map((branch) => ({
-                    value: branch.id,
-                    label: `${branch.name} (${branch.code})`,
-                  })),
-                ]}
-                className={FORM_FIELD}
-                disabled={isSubmitting}
-              />
-              {fieldError('branchId')}
-            </label>
+              <label className="flex flex-col gap-1.5">
+                <span className="text-xs text-[hsl(var(--fg-secondary))]">
+                  {t('team.branch', 'شعبه')}
+                </span>
+                <SelectField
+                  value={form.branchId}
+                  onChange={(value) => setField('branchId')(value)}
+                  data-field="branchId"
+                  options={[
+                    // No «بدون شعبه»: an employee belongs to a branch, and the
+                    // form cannot be submitted without one.
+                    { value: '', label: t('team.chooseBranch', 'انتخاب شعبه') },
+                    ...branches.map((branch) => ({
+                      value: branch.id,
+                      label: `${branch.name} (${branch.code})`,
+                    })),
+                  ]}
+                  className={FORM_FIELD}
+                  disabled={isSubmitting}
+                />
+                {fieldError('branchId')}
+              </label>
 
-            {/*
+              {/*
               ─── Sign-in access ─────────────────────────────────────────────
 
               ⚠️ AN EMPLOYEE AND A USER ARE NOT THE SAME THING.
@@ -474,371 +479,374 @@ export const TeamAndPayrollView = memo(function TeamAndPayrollView({
 
               The two writes go to two endpoints; see the container.
             */}
-            <div className="sm:col-span-2 rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-muted)/0.4)] p-4">
-              <div className="flex items-start justify-between gap-4">
-                <div className="min-w-0">
-                  <label
-                    htmlFor="employee-has-access"
-                    className="text-sm font-medium text-[hsl(var(--fg-primary))]"
-                  >
-                    {t('team.hasAccessTitle', 'آیا می‌خواهید جزئی از پرسنل سایت شود؟')}
-                  </label>
-                  <p className="mt-1 text-xs leading-relaxed text-[hsl(var(--fg-tertiary))]">
-                    {t(
-                      'team.hasAccessHint',
-                      'با روشن کردن این گزینه یک حساب کاربری ساخته می‌شود و این شخص می‌تواند با ایمیل و رمزی که وارد می‌کنید وارد حسابچه شود.',
-                    )}
-                  </p>
-                </div>
-                <Switch
-                  id="employee-has-access"
-                  checked={form.hasAccess}
-                  onCheckedChange={(checked) => setAccess({ hasAccess: checked })}
-                  disabled={isSubmitting}
-                />
-              </div>
-
-              {form.hasAccess ? (
-                <div className="mt-4 grid gap-4 border-t border-[hsl(var(--border-default))] pt-4 sm:grid-cols-2">
-                  <label className="flex flex-col gap-1.5">
-                    <span className="text-xs text-[hsl(var(--fg-secondary))]">
-                      {t('team.accessEmail', 'ایمیل ورود')}
-                    </span>
-                    <input
-                      type="email"
-                      // `dir="ltr"` — an email address is Latin text, and in an
-                      // RTL field the dot-separated parts render in the wrong
-                      // visual order while the value stays correct, which
-                      // reads as the field having mangled what was typed.
-                      dir="ltr"
-                      autoComplete="off"
-                      value={form.accessEmail}
-                      onChange={(e) => setAccess({ accessEmail: e.target.value })}
-                      className={FORM_FIELD}
-                      disabled={isSubmitting}
-                    />
-                  </label>
-
-                  <label className="flex flex-col gap-1.5">
-                    <span className="text-xs text-[hsl(var(--fg-secondary))]">
-                      {t('team.accessPassword', 'رمز عبور')}
-                    </span>
-                    <input
-                      type="password"
-                      dir="ltr"
-                      // `new-password` so the browser does not offer the
-                      // OWNER's saved credentials for someone else's account.
-                      autoComplete="new-password"
-                      value={form.accessPassword}
-                      onChange={(e) => setAccess({ accessPassword: e.target.value })}
-                      className={FORM_FIELD}
-                      disabled={isSubmitting}
-                    />
-                    <span className="text-xs text-[hsl(var(--fg-tertiary))]">
-                      {t('team.accessPasswordHint', 'حداقل ۸ نویسه.')}
-                    </span>
-                  </label>
-
-                  {/* ONE question: which role. A role made in «دسترسی‌ها» decides
-                      exactly what this person sees; «مدیر» and «کارمند» are the two
-                      every business has. Nothing else is asked about access. */}
-                  <label className="flex flex-col gap-1.5 sm:col-span-2">
-                    <span className="text-xs text-[hsl(var(--fg-secondary))]">
-                      {t('team.memberRole', 'نقش')}
-                    </span>
-                    <SelectField
-                      value={
-                        form.permissionProfileId
-                          ? `role:${form.permissionProfileId}`
-                          : `base:${form.accessRole}`
-                      }
-                      onChange={(value) =>
-                        value.startsWith('role:')
-                          ? setForm((p) => ({
-                              ...p,
-                              accessRole: 'member',
-                              permissionProfileId: value.slice(5),
-                            }))
-                          : setForm((p) => ({
-                              ...p,
-                              accessRole: value === 'base:admin' ? 'admin' : 'member',
-                              permissionProfileId: '',
-                            }))
-                      }
-                      data-field="permissionProfileId"
-                      options={[
-                        ...permissionProfiles.map((profile) => ({
-                          value: `role:${profile.id}`,
-                          label: profile.name,
-                        })),
-                        { value: 'base:member', label: t('team.roleMember', 'کارمند') },
-                        { value: 'base:admin', label: t('team.roleAdmin', 'مدیر') },
-                      ]}
-                      className={FORM_FIELD}
-                      disabled={isSubmitting}
-                    />
-                    <span className="text-xs text-[hsl(var(--fg-tertiary))]">
-                      {permissionProfiles.length === 0
-                        ? t(
-                            'team.memberRoleNoCustom',
-                            'هنوز نقشی نساخته‌اید. در «حاکمیت ← دسترسی‌ها» نقش بسازید تا این‌جا انتخابش کنید.',
-                          )
-                        : t(
-                            'team.memberRoleHint',
-                            'هر نقش دقیقاً همان بخش‌هایی را نشان می‌دهد که در «دسترسی‌ها» برایش تعیین کرده‌اید.',
-                          )}
-                    </span>
-                    {fieldError('permissionProfileId')}
-                  </label>
-                </div>
-              ) : null}
-            </div>
-
-            <label className="flex flex-col gap-1.5">
-              <span className="text-xs text-[hsl(var(--fg-secondary))]">
-                {t('hr.nationalId', 'کد ملی')}
-              </span>
-              <input
-                value={form.nationalId}
-                onChange={(e) => setField('nationalId')(e.target.value)}
-                name="nationalId"
-                className={FORM_FIELD}
-                dir="ltr"
-                disabled={isSubmitting}
-              />
-              {fieldError('nationalId')}
-            </label>
-
-            <label className="flex flex-col gap-1.5">
-              <span className="text-xs text-[hsl(var(--fg-secondary))]">
-                {t('hr.dateOfBirth', 'تاریخ تولد')}
-              </span>
-              <JalaliDatePicker
-                value={form.dateOfBirth}
-                onChange={setField('dateOfBirth')}
-                data-field="dateOfBirth"
-                disabled={isSubmitting}
-              />
-              {fieldError('dateOfBirth')}
-            </label>
-
-            <label className="flex flex-col gap-1.5">
-              <span className="text-xs text-[hsl(var(--fg-secondary))]">
-                {t('hr.gender', 'جنسیت')}
-              </span>
-              <SelectField
-                value={form.gender}
-                onChange={(value) => setField('gender')(value)}
-                data-field="gender"
-                options={[
-                  { value: '', label: t('team.notSpecified', 'مشخص نشده') },
-                  { value: 'male', label: t('hr.gender_male', 'مرد') },
-                  { value: 'female', label: t('hr.gender_female', 'زن') },
-                  { value: 'other', label: t('hr.gender_other', 'دیگر') },
-                ]}
-                disabled={isSubmitting}
-              />
-              {fieldError('gender')}
-            </label>
-
-            <label className="flex flex-col gap-1.5">
-              <span className="text-xs text-[hsl(var(--fg-secondary))]">
-                {t('hr.phone', 'شماره تماس')}
-              </span>
-              <input
-                type="tel"
-                value={form.phone}
-                onChange={(e) => setField('phone')(e.target.value)}
-                name="phone"
-                className={FORM_FIELD}
-                dir="ltr"
-                disabled={isSubmitting}
-              />
-              {fieldError('phone')}
-            </label>
-
-            <label className="flex flex-col gap-1.5">
-              <span className="text-xs text-[hsl(var(--fg-secondary))]">
-                {t('hr.email', 'ایمیل')}
-              </span>
-              <input
-                type="email"
-                value={form.email}
-                onChange={(e) => setField('email')(e.target.value)}
-                name="email"
-                className={FORM_FIELD}
-                dir="ltr"
-                aria-invalid={!emailLooksValid}
-                disabled={isSubmitting}
-              />
-              {/* The message sits ON the field that is wrong — a disabled
-                  Save button with no reason beside it is the same dead end as
-                  the 400 was. */}
-              {!emailLooksValid && (
-                <span className="text-xs text-[hsl(var(--color-destructive))]" role="alert">
-                  {t('hr.emailInvalid', 'ایمیل معتبر نیست — باید شامل @ و دامنه باشد.')}
-                </span>
-              )}
-              {fieldError('email')}
-            </label>
-
-            <label className="flex flex-col gap-1.5">
-              <span className="text-xs text-[hsl(var(--fg-secondary))]">
-                {t('hr.employmentType', 'نوع قرارداد')}
-              </span>
-              <SelectField
-                value={form.employmentType}
-                onChange={(value) => setField('employmentType')(value)}
-                data-field="employmentType"
-                options={(
-                  ['full_time', 'part_time', 'contractor', 'intern', 'consultant'] as const
-                ).map((type) => ({ value: type, label: t(`hr.employment_${type}`, type) }))}
-                disabled={isSubmitting}
-              />
-              {fieldError('employmentType')}
-            </label>
-
-            <label className="flex flex-col gap-1.5 sm:col-span-2">
-              <span className="text-xs text-[hsl(var(--fg-secondary))]">
-                {t('hr.address', 'آدرس')}
-              </span>
-              <input
-                value={form.address}
-                onChange={(e) => setField('address')(e.target.value)}
-                name="address"
-                className={FORM_FIELD}
-                disabled={isSubmitting}
-              />
-              {fieldError('address')}
-            </label>
-
-            {/* ━━━ Attendance Settings ━━━ */}
-            <div className="sm:col-span-2 mt-2 border-t border-[hsl(var(--border-default))] pt-4">
-              <h4 className="text-sm font-medium text-[hsl(var(--fg-primary))] mb-3">
-                {t('attendance.settings', 'تنظیمات حضور و غیاب (دستگاه)')}
-              </h4>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <label className="flex flex-col gap-1.5">
-                  <span className="text-xs text-[hsl(var(--fg-secondary))]">
-                    {t('attendance.method', 'روش احراز هویت')}
-                  </span>
-                  <SelectField
-                    value={form.attendanceMethod}
-                    onChange={(value) => setField('attendanceMethod')(value)}
-                    data-field="attendanceMethod"
-                    options={[
-                      { value: '', label: t('common.none', 'ندارد / ثبت دستی') },
-                      {
-                        value: 'fingerprint',
-                        label: t('attendance.method_fingerprint', 'اثر انگشت'),
-                      },
-                      { value: 'face', label: t('attendance.method_face', 'تشخیص چهره') },
-                      { value: 'card', label: t('attendance.method_card', 'کارت (RFID)') },
-                      { value: 'pin', label: t('attendance.method_pin', 'رمز عبور / PIN') },
-                    ]}
+              <div className="sm:col-span-2 rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-muted)/0.4)] p-4">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="min-w-0">
+                    <label
+                      htmlFor="employee-has-access"
+                      className="text-sm font-medium text-[hsl(var(--fg-primary))]"
+                    >
+                      {t('team.hasAccessTitle', 'آیا می‌خواهید جزئی از پرسنل سایت شود؟')}
+                    </label>
+                    <p className="mt-1 text-xs leading-relaxed text-[hsl(var(--fg-tertiary))]">
+                      {t(
+                        'team.hasAccessHint',
+                        'با روشن کردن این گزینه یک حساب کاربری ساخته می‌شود و این شخص می‌تواند با ایمیل و رمزی که وارد می‌کنید وارد حسابچه شود.',
+                      )}
+                    </p>
+                  </div>
+                  <Switch
+                    id="employee-has-access"
+                    checked={form.hasAccess}
+                    onCheckedChange={(checked) => setAccess({ hasAccess: checked })}
                     disabled={isSubmitting}
                   />
-                </label>
+                </div>
 
-                {form.attendanceMethod &&
-                  form.attendanceMethod !== 'fingerprint' &&
-                  form.attendanceMethod !== 'face' && (
+                {form.hasAccess ? (
+                  <div className="mt-4 grid gap-4 border-t border-[hsl(var(--border-default))] pt-4 sm:grid-cols-2">
                     <label className="flex flex-col gap-1.5">
                       <span className="text-xs text-[hsl(var(--fg-secondary))]">
-                        {t('attendance.credential', 'شناسه / شماره کارت')}
+                        {t('team.accessEmail', 'ایمیل ورود')}
                       </span>
                       <input
-                        value={form.attendanceCredential}
-                        onChange={(e) => setField('attendanceCredential')(e.target.value)}
-                        name="attendanceCredential"
-                        className={FORM_FIELD}
+                        type="email"
+                        // `dir="ltr"` — an email address is Latin text, and in an
+                        // RTL field the dot-separated parts render in the wrong
+                        // visual order while the value stays correct, which
+                        // reads as the field having mangled what was typed.
                         dir="ltr"
+                        autoComplete="off"
+                        value={form.accessEmail}
+                        onChange={(e) => setAccess({ accessEmail: e.target.value })}
+                        className={FORM_FIELD}
                         disabled={isSubmitting}
-                        placeholder={form.attendanceMethod === 'card' ? '123456789' : 'PIN...'}
                       />
                     </label>
-                  )}
 
-                {(form.attendanceMethod === 'fingerprint' || form.attendanceMethod === 'face') && (
-                  <div className="flex items-center text-xs text-[hsl(var(--fg-secondary))] mt-6">
-                    {t(
-                      'attendance.biometricHint',
-                      'پس از ثبت کارمند، بیومتریک باید مستقیماً روی دستگاه تعریف شود.',
-                    )}
+                    <label className="flex flex-col gap-1.5">
+                      <span className="text-xs text-[hsl(var(--fg-secondary))]">
+                        {t('team.accessPassword', 'رمز عبور')}
+                      </span>
+                      <input
+                        type="password"
+                        dir="ltr"
+                        // `new-password` so the browser does not offer the
+                        // OWNER's saved credentials for someone else's account.
+                        autoComplete="new-password"
+                        value={form.accessPassword}
+                        onChange={(e) => setAccess({ accessPassword: e.target.value })}
+                        className={FORM_FIELD}
+                        disabled={isSubmitting}
+                      />
+                      <span className="text-xs text-[hsl(var(--fg-tertiary))]">
+                        {t('team.accessPasswordHint', 'حداقل ۸ نویسه.')}
+                      </span>
+                    </label>
+
+                    {/* ONE question: which role. A role made in «دسترسی‌ها» decides
+                      exactly what this person sees; «مدیر» and «کارمند» are the two
+                      every business has. Nothing else is asked about access. */}
+                    <label className="flex flex-col gap-1.5 sm:col-span-2">
+                      <span className="text-xs text-[hsl(var(--fg-secondary))]">
+                        {t('team.memberRole', 'نقش')}
+                      </span>
+                      <SelectField
+                        value={
+                          form.permissionProfileId
+                            ? `role:${form.permissionProfileId}`
+                            : `base:${form.accessRole}`
+                        }
+                        onChange={(value) =>
+                          value.startsWith('role:')
+                            ? setForm((p) => ({
+                                ...p,
+                                accessRole: 'member',
+                                permissionProfileId: value.slice(5),
+                              }))
+                            : setForm((p) => ({
+                                ...p,
+                                accessRole: value === 'base:admin' ? 'admin' : 'member',
+                                permissionProfileId: '',
+                              }))
+                        }
+                        data-field="permissionProfileId"
+                        options={[
+                          ...permissionProfiles.map((profile) => ({
+                            value: `role:${profile.id}`,
+                            label: profile.name,
+                          })),
+                          { value: 'base:member', label: t('team.roleMember', 'کارمند') },
+                          { value: 'base:admin', label: t('team.roleAdmin', 'مدیر') },
+                        ]}
+                        className={FORM_FIELD}
+                        disabled={isSubmitting}
+                      />
+                      <span className="text-xs text-[hsl(var(--fg-tertiary))]">
+                        {permissionProfiles.length === 0
+                          ? t(
+                              'team.memberRoleNoCustom',
+                              'هنوز نقشی نساخته‌اید. در «حاکمیت ← دسترسی‌ها» نقش بسازید تا این‌جا انتخابش کنید.',
+                            )
+                          : t(
+                              'team.memberRoleHint',
+                              'هر نقش دقیقاً همان بخش‌هایی را نشان می‌دهد که در «دسترسی‌ها» برایش تعیین کرده‌اید.',
+                            )}
+                      </span>
+                      {fieldError('permissionProfileId')}
+                    </label>
                   </div>
-                )}
+                ) : null}
               </div>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-xs text-[hsl(var(--fg-secondary))]">
+                  {t('hr.nationalId', 'کد ملی')}
+                </span>
+                <input
+                  value={form.nationalId}
+                  onChange={(e) => setField('nationalId')(e.target.value)}
+                  name="nationalId"
+                  className={FORM_FIELD}
+                  dir="ltr"
+                  disabled={isSubmitting}
+                />
+                {fieldError('nationalId')}
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-xs text-[hsl(var(--fg-secondary))]">
+                  {t('hr.dateOfBirth', 'تاریخ تولد')}
+                </span>
+                <JalaliDatePicker
+                  value={form.dateOfBirth}
+                  onChange={setField('dateOfBirth')}
+                  data-field="dateOfBirth"
+                  disabled={isSubmitting}
+                />
+                {fieldError('dateOfBirth')}
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-xs text-[hsl(var(--fg-secondary))]">
+                  {t('hr.gender', 'جنسیت')}
+                </span>
+                <SelectField
+                  value={form.gender}
+                  onChange={(value) => setField('gender')(value)}
+                  data-field="gender"
+                  options={[
+                    { value: '', label: t('team.notSpecified', 'مشخص نشده') },
+                    { value: 'male', label: t('hr.gender_male', 'مرد') },
+                    { value: 'female', label: t('hr.gender_female', 'زن') },
+                    { value: 'other', label: t('hr.gender_other', 'دیگر') },
+                  ]}
+                  disabled={isSubmitting}
+                />
+                {fieldError('gender')}
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-xs text-[hsl(var(--fg-secondary))]">
+                  {t('hr.phone', 'شماره تماس')}
+                </span>
+                <input
+                  type="tel"
+                  value={form.phone}
+                  onChange={(e) => setField('phone')(e.target.value)}
+                  name="phone"
+                  className={FORM_FIELD}
+                  dir="ltr"
+                  disabled={isSubmitting}
+                />
+                {fieldError('phone')}
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-xs text-[hsl(var(--fg-secondary))]">
+                  {t('hr.email', 'ایمیل')}
+                </span>
+                <input
+                  type="email"
+                  value={form.email}
+                  onChange={(e) => setField('email')(e.target.value)}
+                  name="email"
+                  className={FORM_FIELD}
+                  dir="ltr"
+                  aria-invalid={!emailLooksValid}
+                  disabled={isSubmitting}
+                />
+                {/* The message sits ON the field that is wrong — a disabled
+                  Save button with no reason beside it is the same dead end as
+                  the 400 was. */}
+                {!emailLooksValid && (
+                  <span className="text-xs text-[hsl(var(--color-destructive))]" role="alert">
+                    {t('hr.emailInvalid', 'ایمیل معتبر نیست — باید شامل @ و دامنه باشد.')}
+                  </span>
+                )}
+                {fieldError('email')}
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-xs text-[hsl(var(--fg-secondary))]">
+                  {t('hr.employmentType', 'نوع قرارداد')}
+                </span>
+                <SelectField
+                  value={form.employmentType}
+                  onChange={(value) => setField('employmentType')(value)}
+                  data-field="employmentType"
+                  options={(
+                    ['full_time', 'part_time', 'contractor', 'intern', 'consultant'] as const
+                  ).map((type) => ({ value: type, label: t(`hr.employment_${type}`, type) }))}
+                  disabled={isSubmitting}
+                />
+                {fieldError('employmentType')}
+              </label>
+
+              <label className="flex flex-col gap-1.5 sm:col-span-2">
+                <span className="text-xs text-[hsl(var(--fg-secondary))]">
+                  {t('hr.address', 'آدرس')}
+                </span>
+                <input
+                  value={form.address}
+                  onChange={(e) => setField('address')(e.target.value)}
+                  name="address"
+                  className={FORM_FIELD}
+                  disabled={isSubmitting}
+                />
+                {fieldError('address')}
+              </label>
+
+              {/* ━━━ Attendance Settings ━━━ */}
+              <div className="sm:col-span-2 mt-2 border-t border-[hsl(var(--border-default))] pt-4">
+                <h4 className="text-sm font-medium text-[hsl(var(--fg-primary))] mb-3">
+                  {t('attendance.settings', 'تنظیمات حضور و غیاب (دستگاه)')}
+                </h4>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <label className="flex flex-col gap-1.5">
+                    <span className="text-xs text-[hsl(var(--fg-secondary))]">
+                      {t('attendance.method', 'روش احراز هویت')}
+                    </span>
+                    <SelectField
+                      value={form.attendanceMethod}
+                      onChange={(value) => setField('attendanceMethod')(value)}
+                      data-field="attendanceMethod"
+                      options={[
+                        { value: '', label: t('common.none', 'ندارد / ثبت دستی') },
+                        {
+                          value: 'fingerprint',
+                          label: t('attendance.method_fingerprint', 'اثر انگشت'),
+                        },
+                        { value: 'face', label: t('attendance.method_face', 'تشخیص چهره') },
+                        { value: 'card', label: t('attendance.method_card', 'کارت (RFID)') },
+                        { value: 'pin', label: t('attendance.method_pin', 'رمز عبور / PIN') },
+                      ]}
+                      disabled={isSubmitting}
+                    />
+                  </label>
+
+                  {form.attendanceMethod &&
+                    form.attendanceMethod !== 'fingerprint' &&
+                    form.attendanceMethod !== 'face' && (
+                      <label className="flex flex-col gap-1.5">
+                        <span className="text-xs text-[hsl(var(--fg-secondary))]">
+                          {t('attendance.credential', 'شناسه / شماره کارت')}
+                        </span>
+                        <input
+                          value={form.attendanceCredential}
+                          onChange={(e) => setField('attendanceCredential')(e.target.value)}
+                          name="attendanceCredential"
+                          className={FORM_FIELD}
+                          dir="ltr"
+                          disabled={isSubmitting}
+                          placeholder={form.attendanceMethod === 'card' ? '123456789' : 'PIN...'}
+                        />
+                      </label>
+                    )}
+
+                  {(form.attendanceMethod === 'fingerprint' ||
+                    form.attendanceMethod === 'face') && (
+                    <div className="flex items-center text-xs text-[hsl(var(--fg-secondary))] mt-6">
+                      {t(
+                        'attendance.biometricHint',
+                        'پس از ثبت کارمند، بیومتریک باید مستقیماً روی دستگاه تعریف شود.',
+                      )}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-xs text-[hsl(var(--fg-secondary))]">
+                  {t('team.salary', 'حقوق')}
+                </span>
+                <input
+                  type="number"
+                  value={form.salary}
+                  onChange={(e) => setField('salary')(e.target.value)}
+                  name="salary"
+                  className={FORM_FIELD}
+                  disabled={isSubmitting}
+                />
+                {fieldError('salary')}
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-xs text-[hsl(var(--fg-secondary))]">
+                  {t('team.salaryCurrency', 'ارز حقوق')}
+                </span>
+                <SelectField
+                  value={form.salaryCurrency}
+                  onChange={(value) => setField('salaryCurrency')(value)}
+                  data-field="salaryCurrency"
+                  options={SUPPORTED_CURRENCIES.map((code) => ({ value: code, label: code }))}
+                  className={FORM_FIELD}
+                  disabled={isSubmitting}
+                />
+                {fieldError('salaryCurrency')}
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-xs text-[hsl(var(--fg-secondary))]">
+                  {t('team.hireDate', 'تاریخ استخدام')}
+                </span>
+                <JalaliDatePicker
+                  value={form.hireDate}
+                  onChange={setField('hireDate')}
+                  data-field="hireDate"
+                  disabled={isSubmitting}
+                />
+                {fieldError('hireDate')}
+              </label>
             </div>
 
-            <label className="flex flex-col gap-1.5">
-              <span className="text-xs text-[hsl(var(--fg-secondary))]">
-                {t('team.salary', 'حقوق')}
-              </span>
-              <input
-                type="number"
-                value={form.salary}
-                onChange={(e) => setField('salary')(e.target.value)}
-                name="salary"
-                className={FORM_FIELD}
-                disabled={isSubmitting}
-              />
-              {fieldError('salary')}
-            </label>
+            {employeeFormError && (
+              <p className="text-sm text-[hsl(var(--color-destructive))]" role="alert">
+                {employeeFormError}
+              </p>
+            )}
 
-            <label className="flex flex-col gap-1.5">
-              <span className="text-xs text-[hsl(var(--fg-secondary))]">
-                {t('team.salaryCurrency', 'ارز حقوق')}
-              </span>
-              <SelectField
-                value={form.salaryCurrency}
-                onChange={(value) => setField('salaryCurrency')(value)}
-                data-field="salaryCurrency"
-                options={SUPPORTED_CURRENCIES.map((code) => ({ value: code, label: code }))}
-                className={FORM_FIELD}
+            <div className="flex gap-2 justify-end pt-2">
+              <button
+                type="button"
+                onClick={() => setShowEmployeeForm(false)}
+                className="min-h-[44px] sm:min-h-[38px] rounded-xl border border-[hsl(var(--border-default))] px-5 text-sm font-medium hover:bg-[hsl(var(--surface-muted))] transition-colors"
                 disabled={isSubmitting}
-              />
-              {fieldError('salaryCurrency')}
-            </label>
-
-            <label className="flex flex-col gap-1.5">
-              <span className="text-xs text-[hsl(var(--fg-secondary))]">
-                {t('team.hireDate', 'تاریخ استخدام')}
-              </span>
-              <JalaliDatePicker
-                value={form.hireDate}
-                onChange={setField('hireDate')}
-                data-field="hireDate"
-                disabled={isSubmitting}
-              />
-              {fieldError('hireDate')}
-            </label>
+              >
+                {t('action.cancel', 'لغو')}
+              </button>
+              <button
+                type="button"
+                onClick={handleSubmitEmployee}
+                className="min-h-[44px] sm:min-h-[38px] rounded-xl bg-[image:var(--gradient-brand)] text-white shadow-sm px-6 text-sm font-bold disabled:opacity-50 hover:opacity-95 transition-all"
+                disabled={!canSubmitEmployee}
+              >
+                {isSubmitting ? '...' : t('action.save', 'ذخیره')}
+              </button>
+            </div>
           </div>
-
-          {employeeFormError && (
-            <p className="text-sm text-[hsl(var(--color-destructive))]" role="alert">
-              {employeeFormError}
-            </p>
-          )}
-
-          <div className="flex gap-3 justify-end">
-            <button
-              onClick={() => setShowEmployeeForm(false)}
-              className="rounded-full border border-[hsl(var(--border-default))] px-6 py-2.5 text-sm font-medium hover:bg-[hsl(var(--surface-muted))] transition-colors"
-              disabled={isSubmitting}
-            >
-              {t('action.cancel', 'لغو')}
-            </button>
-            <button
-              type="button"
-              onClick={handleSubmitEmployee}
-              className="rounded-full bg-[hsl(var(--color-primary))] text-[hsl(var(--color-primary-fg))] px-6 py-2.5 text-sm font-bold disabled:opacity-50 hover:brightness-110 transition-all"
-              disabled={!canSubmitEmployee}
-            >
-              {isSubmitting ? '...' : t('action.save', 'ذخیره')}
-            </button>
-          </div>
-        </div>
-      )}
+        </DialogContent>
+      </Dialog>
 
       {/* ─── G2 — the «شعب» tab ──────────────────────────────────────────────
         Rendered BEFORE the employee grid and returning early, because that

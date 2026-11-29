@@ -1,20 +1,13 @@
 // apps/web/app/[lang]/reset-password/ResetPasswordClient.tsx
-"use client";
+'use client'
 
-import { useState, useEffect, useCallback, memo } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useTranslations } from "next-intl";
-import { cn } from "@/lib/utils";
-import {
-  Lock,
-  ArrowLeft,
-  Loader2,
-  CheckCircle,
-  XCircle,
-  Eye,
-  EyeOff,
-} from "lucide-react";
-import { apiClient } from "@hisabche/api";
+import { useState, useEffect, useCallback, memo } from 'react'
+import { useSearchParams } from 'next/navigation'
+import { useTranslations } from 'next-intl'
+import { cn } from '@/lib/utils'
+import { Lock, ArrowLeft, Loader2, CheckCircle, XCircle, Eye, EyeOff } from 'lucide-react'
+import { apiClient } from '@hisabche/api'
+import { useLocalePush } from '@hisabche/ui'
 
 /* ═══════════════════════════════════════════════════════════
    ResetPasswordClient v3 — Fixed: confirmPassword + focus
@@ -25,12 +18,12 @@ import { apiClient } from "@hisabche/api";
 
 // ─── Password Field (خارج از کامپوننت — ثابت بودن identity) ──
 interface PasswordFieldProps {
-  value: string;
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  placeholder: string;
-  show: boolean;
-  onToggle: () => void;
-  autoFocus?: boolean;
+  value: string
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void
+  placeholder: string
+  show: boolean
+  onToggle: () => void
+  autoFocus?: boolean
 }
 
 const PasswordField = memo(function PasswordField({
@@ -45,32 +38,32 @@ const PasswordField = memo(function PasswordField({
     <div className="relative">
       <Lock className="absolute start-3 top-1/2 -translate-y-1/2 size-5 text-[hsl(var(--fg-tertiary))] pointer-events-none" />
       <input
-        type={show ? "text" : "password"}
+        type={show ? 'text' : 'password'}
         value={value}
         onChange={onChange}
         placeholder={placeholder}
         autoFocus={autoFocus}
         required
         className={cn(
-          "w-full rounded-xl ps-10 pe-12 py-3 text-sm",
-          "border-2 border-[hsl(var(--border-default))]",
-          "bg-[hsl(var(--surface-base))] text-[hsl(var(--fg-primary))]",
-          "placeholder:text-[hsl(var(--fg-tertiary))]",
-          "focus:outline-none focus:border-[hsl(var(--color-primary)/0.5)]",
-          "transition-colors duration-200"
+          'w-full rounded-xl ps-10 pe-12 py-3 text-sm',
+          'border-2 border-[hsl(var(--border-default))]',
+          'bg-[hsl(var(--surface-base))] text-[hsl(var(--fg-primary))]',
+          'placeholder:text-[hsl(var(--fg-tertiary))]',
+          'focus:outline-none focus:border-[hsl(var(--color-primary)/0.5)]',
+          'transition-colors duration-200',
         )}
       />
       <button
         type="button"
         onClick={onToggle}
         className={cn(
-          "absolute end-3 top-1/2 -translate-y-1/2",
-          "p-1.5 rounded-lg",
-          "text-[hsl(var(--fg-tertiary))]",
-          "hover:text-[hsl(var(--fg-primary))] hover:bg-[hsl(var(--surface-muted))]",
-          "transition-colors duration-150"
+          'absolute end-2 top-1/2 -translate-y-1/2',
+          'inline-flex min-h-[44px] min-w-[44px] items-center justify-center p-1.5 rounded-lg lg:min-h-0 lg:min-w-0 lg:end-3',
+          'text-[hsl(var(--fg-tertiary))]',
+          'hover:text-[hsl(var(--fg-primary))] hover:bg-[hsl(var(--surface-muted))]',
+          'transition-colors duration-150',
         )}
-        aria-label={show ? "مخفی کردن رمز" : "نمایش رمز"}
+        aria-label={show ? 'مخفی کردن رمز' : 'نمایش رمز'}
       >
         {show ? (
           <EyeOff className="size-5" aria-hidden="true" />
@@ -79,94 +72,88 @@ const PasswordField = memo(function PasswordField({
         )}
       </button>
     </div>
-  );
-});
+  )
+})
 
 // ─── Main Component ─────────────────────────────────────
 export const ResetPasswordClient = memo(function ResetPasswordClient() {
-  const t = useTranslations();
-  const router = useRouter();
-  const params = useSearchParams();
-  const token = params.get("token");
+  const t = useTranslations()
+  const localePush = useLocalePush()
+  const params = useSearchParams()
+  const token = params.get('token')
 
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
-  const [error, setError] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [password, setPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [success, setSuccess] = useState(false)
+  const [error, setError] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false)
 
   useEffect(() => {
     if (!token) {
-      setError(t("auth.invalidToken"));
+      setError(t('auth.invalidToken'))
     }
-  }, [token, t]);
+  }, [token, t])
 
   const handleSubmit = useCallback(
     async (e: React.FormEvent) => {
-      e.preventDefault();
-      if (!password || !token) return;
+      e.preventDefault()
+      if (!password || !token) return
 
       if (password !== confirmPassword) {
-        setError(
-          t("auth.passwordMismatch")
-        );
-        return;
+        setError(t('auth.passwordMismatch'))
+        return
       }
 
       if (password.length < 8) {
-        setError(
-          t("auth.passwordMinLength")
-        );
-        return;
+        setError(t('auth.passwordMinLength'))
+        return
       }
 
-      setLoading(true);
-      setError("");
+      setLoading(true)
+      setError('')
 
       try {
         // ✅ FIX: confirmPassword هم فرستاده می‌شود
-        const { data } = await apiClient.post("/auth/reset-password", {
+        const { data } = await apiClient.post('/auth/reset-password', {
           token,
           password,
           confirmPassword,
-        });
+        })
 
         if (data?.message) {
-          setSuccess(true);
+          setSuccess(true)
           setTimeout(() => {
-            router.push("/login");
-          }, 3000);
+            localePush('/login')
+          }, 3000)
         }
       } catch (err) {
         // ✅ FIX: به‌جای `err: any`، با type guard دستی پیام خطا استخراج می‌شود
         const message =
           err &&
-          typeof err === "object" &&
-          "response" in err &&
+          typeof err === 'object' &&
+          'response' in err &&
           err.response &&
-          typeof err.response === "object" &&
-          "data" in err.response &&
+          typeof err.response === 'object' &&
+          'data' in err.response &&
           err.response.data &&
-          typeof err.response.data === "object" &&
-          "message" in err.response.data
+          typeof err.response.data === 'object' &&
+          'message' in err.response.data
             ? String((err.response.data as { message: unknown }).message)
-            : undefined;
+            : undefined
 
-        setError(
-          message || t("auth.invalidToken")
-        );
+        setError(message || t('auth.invalidToken'))
       } finally {
-        setLoading(false);
+        setLoading(false)
       }
     },
-    [password, confirmPassword, token, router, t]
-  );
+    [password, confirmPassword, token, localePush, t],
+  )
 
   const handleBackToLogin = useCallback(() => {
-    router.push("/login");
-  }, [router]);
+    localePush('/login')
+  }, [localePush])
 
   return (
     <div className="flex min-h-[80vh] items-center justify-center p-4">
@@ -176,12 +163,12 @@ export const ResetPasswordClient = memo(function ResetPasswordClient() {
           type="button"
           onClick={handleBackToLogin}
           className={cn(
-            "mb-6 inline-flex items-center gap-2 text-sm font-medium",
-            "text-[hsl(var(--fg-secondary))] hover:text-[hsl(var(--fg-primary))] transition-colors"
+            'mb-6 inline-flex items-center gap-2 text-sm font-medium',
+            'text-[hsl(var(--fg-secondary))] hover:text-[hsl(var(--fg-primary))] transition-colors',
           )}
         >
           <ArrowLeft className="size-4" />
-          {t("action.back")}
+          {t('action.back')}
         </button>
 
         {/* Header */}
@@ -197,17 +184,17 @@ export const ResetPasswordClient = memo(function ResetPasswordClient() {
           </div>
           <h1 className="text-2xl font-bold text-[hsl(var(--fg-primary))]">
             {success
-              ? t("auth.resetSuccess")
+              ? t('auth.resetSuccess')
               : token
-                ? t("auth.resetPassword")
-                : t("auth.invalidToken")}
+                ? t('auth.resetPassword')
+                : t('auth.invalidToken')}
           </h1>
           <p className="mt-2 text-sm text-[hsl(var(--fg-secondary))]">
             {success
-              ? t("auth.redirectingToLogin")
+              ? t('auth.redirectingToLogin')
               : token
-                ? t("auth.enterNewPassword")
-                : t("auth.tokenExpired")}
+                ? t('auth.enterNewPassword')
+                : t('auth.tokenExpired')}
           </p>
         </div>
 
@@ -217,7 +204,7 @@ export const ResetPasswordClient = memo(function ResetPasswordClient() {
             <PasswordField
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder={t("auth.newPassword")}
+              placeholder={t('auth.newPassword')}
               show={showPassword}
               onToggle={() => setShowPassword((p) => !p)}
               autoFocus
@@ -226,31 +213,27 @@ export const ResetPasswordClient = memo(function ResetPasswordClient() {
             <PasswordField
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              placeholder={t("auth.confirmPassword")}
+              placeholder={t('auth.confirmPassword')}
               show={showConfirmPassword}
               onToggle={() => setShowConfirmPassword((p) => !p)}
             />
 
-            {error && (
-              <p className="text-sm text-[hsl(var(--color-destructive))]">
-                {error}
-              </p>
-            )}
+            {error && <p className="text-sm text-[hsl(var(--color-destructive))]">{error}</p>}
 
             <button
               type="submit"
               disabled={loading || !password || !confirmPassword}
               className={cn(
-                "w-full inline-flex items-center justify-center gap-2 rounded-full px-6 py-3",
-                "text-sm font-bold text-white",
-                "bg-[hsl(var(--color-primary))]",
-                "shadow-sm shadow-[hsl(var(--color-primary)/0.15)]",
-                "transition-all duration-200 hover:brightness-110 active:scale-[0.98]",
-                "disabled:opacity-40 disabled:cursor-not-allowed"
+                'w-full inline-flex items-center justify-center gap-2 rounded-full px-6 py-3',
+                'text-sm font-bold text-white',
+                'bg-[hsl(var(--color-primary))]',
+                'shadow-sm shadow-[hsl(var(--color-primary)/0.15)]',
+                'transition-all duration-200 hover:brightness-110 active:scale-[0.98]',
+                'disabled:opacity-40 disabled:cursor-not-allowed',
               )}
             >
               {loading && <Loader2 className="size-4 animate-spin" />}
-              {t("auth.resetPassword")}
+              {t('auth.resetPassword')}
             </button>
           </form>
         )}
@@ -262,20 +245,20 @@ export const ResetPasswordClient = memo(function ResetPasswordClient() {
               type="button"
               onClick={handleBackToLogin}
               className={cn(
-                "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3",
-                "text-sm font-bold text-white",
-                "bg-[hsl(var(--color-primary))]",
-                "shadow-sm shadow-[hsl(var(--color-primary)/0.15)]",
-                "transition-all duration-200 hover:brightness-110 active:scale-[0.98]"
+                'inline-flex items-center justify-center gap-2 rounded-full px-6 py-3',
+                'text-sm font-bold text-white',
+                'bg-[hsl(var(--color-primary))]',
+                'shadow-sm shadow-[hsl(var(--color-primary)/0.15)]',
+                'transition-all duration-200 hover:brightness-110 active:scale-[0.98]',
               )}
             >
-              {t("action.back")}
+              {t('action.back')}
             </button>
           </div>
         )}
       </div>
     </div>
-  );
-});
+  )
+})
 
-ResetPasswordClient.displayName = "ResetPasswordClient";
+ResetPasswordClient.displayName = 'ResetPasswordClient'

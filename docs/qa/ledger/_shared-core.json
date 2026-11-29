@@ -1,0 +1,484 @@
+{
+  "version": "V101",
+  "generatedAt": "2026-11-28",
+  "counts": {
+    "industries": 67,
+    "clusters": 60,
+    "engines": 21,
+    "capabilities": 54,
+    "capabilityContracts": 46,
+    "featurePacks": 7,
+    "featureRegistryEntries": 211,
+    "offlineEndpoints": 750,
+    "webPageFiles": 67,
+    "appShellRouteDeclarations": 73,
+    "backendRouteFiles": 131,
+    "backendDeclaredHandlers": 1146,
+    "localEngineRouteFiles": 60,
+    "localEngineDeclaredHandlers": 314,
+    "navItemsTotal": 29,
+    "disabledPages": ["/market-seller", "/marketplace"],
+    "disabledPanels": ["developers/storefront", "developers/oauth"],
+    "currenciesSupported": [
+      "AFN",
+      "IRT",
+      "IRR",
+      "PKR",
+      "INR",
+      "TRY",
+      "AED",
+      "SAR",
+      "IQD",
+      "TJS",
+      "UZS",
+      "TMT",
+      "CNY",
+      "RUB",
+      "USD",
+      "EUR",
+      "GBP",
+      "CHF",
+      "JPY",
+      "CAD",
+      "AUD",
+      "XAU",
+      "XAG",
+      "XPT",
+      "XPD"
+    ],
+    "guideCatalogRoutes": 15
+  },
+  "stages": {
+    "stage1_baseline_discovery": "PASS",
+    "stage2_interaction_atlas": "PASS",
+    "stage3_web_runtime": "PASS_PUBLIC_AUTH_BLOCKED_LIVE_DB",
+    "stage4_composition": "PASS",
+    "stage5_db_finance_security_sync": "PASS_UNIT_HTTP_PG_BLOCKED_ON_HOST",
+    "stage6_android": "PASS_JEST_BRIDGE_ADB_BLOCKED_ON_HOST",
+    "stage7_windows": "PASS_JEST_SQLITE_IPC_E2E_BLOCKED_ON_HOST",
+    "stage8_repair_loop": "PASS_P0_TO_P3_VERIFIED",
+    "stage9_final_reports": "PASS"
+  },
+  "clusters": [
+    {
+      "clusterId": "C01-1f3b24",
+      "clusterHash": "1f3b244782bd",
+      "memberCount": 1,
+      "members": ["retail"],
+      "archetypeHint": "RETAIL_STORE"
+    },
+    {
+      "clusterId": "C02-73fda4",
+      "clusterHash": "73fda45139ea",
+      "memberCount": 1,
+      "members": ["wholesale"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C03-f81b84",
+      "clusterHash": "f81b84b7d4e1",
+      "memberCount": 1,
+      "members": ["grocery"],
+      "archetypeHint": "RETAIL_STORE"
+    },
+    {
+      "clusterId": "C04-9126e8",
+      "clusterHash": "9126e8f97517",
+      "memberCount": 1,
+      "members": ["bakery"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C05-c1e444",
+      "clusterHash": "c1e4443532e7",
+      "memberCount": 2,
+      "members": ["butcher", "seedsFertilizer"],
+      "archetypeHint": "RETAIL_STORE"
+    },
+    {
+      "clusterId": "C06-27d98f",
+      "clusterHash": "27d98f8cd534",
+      "memberCount": 1,
+      "members": ["restaurant"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C07-2d59ef",
+      "clusterHash": "2d59ef937911",
+      "memberCount": 1,
+      "members": ["cafe"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C08-5d0bc8",
+      "clusterHash": "5d0bc842ca7c",
+      "memberCount": 1,
+      "members": ["fruitVegetable"],
+      "archetypeHint": "RETAIL_STORE"
+    },
+    {
+      "clusterId": "C09-a35fde",
+      "clusterHash": "a35fde401ba8",
+      "memberCount": 1,
+      "members": ["dairy"],
+      "archetypeHint": "RETAIL_STORE"
+    },
+    {
+      "clusterId": "C10-547614",
+      "clusterHash": "547614a2cdff",
+      "memberCount": 1,
+      "members": ["nuts"],
+      "archetypeHint": "RETAIL_STORE"
+    },
+    {
+      "clusterId": "C11-19a7a8",
+      "clusterHash": "19a7a811d3eb",
+      "memberCount": 1,
+      "members": ["spices"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C12-32ed90",
+      "clusterHash": "32ed9053a9db",
+      "memberCount": 1,
+      "members": ["jewellery"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C13-52c8aa",
+      "clusterHash": "52c8aaefa29c",
+      "memberCount": 1,
+      "members": ["watches"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C14-71af49",
+      "clusterHash": "71af49f4067b",
+      "memberCount": 1,
+      "members": ["currencyExchange"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C15-a1a422",
+      "clusterHash": "a1a42227cdcc",
+      "memberCount": 2,
+      "members": ["clothing", "shoes"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C16-80686a",
+      "clusterHash": "80686a927b80",
+      "memberCount": 2,
+      "members": ["fabric", "fabricRoll"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C17-1d83ac",
+      "clusterHash": "1d83ac5edaf4",
+      "memberCount": 1,
+      "members": ["carpet"],
+      "archetypeHint": "RETAIL_STORE"
+    },
+    {
+      "clusterId": "C18-49677e",
+      "clusterHash": "49677e84b79e",
+      "memberCount": 1,
+      "members": ["tailoring"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C19-405590",
+      "clusterHash": "4055902f63ae",
+      "memberCount": 1,
+      "members": ["mobilePhones"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C20-b68110",
+      "clusterHash": "b68110c56b1e",
+      "memberCount": 3,
+      "members": ["computers", "computerComponents", "electronics"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C21-16a630",
+      "clusterHash": "16a6307adb9e",
+      "memberCount": 1,
+      "members": ["itServices"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C22-f69cae",
+      "clusterHash": "f69cae051a42",
+      "memberCount": 1,
+      "members": ["hardware"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C23-2ca33d",
+      "clusterHash": "2ca33db9ae15",
+      "memberCount": 1,
+      "members": ["buildingMaterials"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C24-161b0d",
+      "clusterHash": "161b0d57243d",
+      "memberCount": 1,
+      "members": ["paint"],
+      "archetypeHint": "RETAIL_STORE"
+    },
+    {
+      "clusterId": "C25-59a0c3",
+      "clusterHash": "59a0c32292e3",
+      "memberCount": 1,
+      "members": ["timber"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C26-86a82e",
+      "clusterHash": "86a82ea05a96",
+      "memberCount": 1,
+      "members": ["glass"],
+      "archetypeHint": "RETAIL_STORE"
+    },
+    {
+      "clusterId": "C27-369447",
+      "clusterHash": "3694473d626b",
+      "memberCount": 1,
+      "members": ["construction"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C28-9ab6b5",
+      "clusterHash": "9ab6b5290bb9",
+      "memberCount": 1,
+      "members": ["manufacturing"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C29-568818",
+      "clusterHash": "56881859ddba",
+      "memberCount": 1,
+      "members": ["autoParts"],
+      "archetypeHint": "SERVICE_REPAIR"
+    },
+    {
+      "clusterId": "C30-94eaee",
+      "clusterHash": "94eaee58a10a",
+      "memberCount": 1,
+      "members": ["carDealer"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C31-679b47",
+      "clusterHash": "679b47a0d96d",
+      "memberCount": 1,
+      "members": ["mechanic"],
+      "archetypeHint": "SERVICE_REPAIR"
+    },
+    {
+      "clusterId": "C32-e20ef5",
+      "clusterHash": "e20ef5a3b31f",
+      "memberCount": 1,
+      "members": ["fuel"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C33-4449b7",
+      "clusterHash": "4449b7615436",
+      "memberCount": 2,
+      "members": ["furniture", "toys"],
+      "archetypeHint": "RETAIL_STORE"
+    },
+    {
+      "clusterId": "C34-f86442",
+      "clusterHash": "f86442137996",
+      "memberCount": 1,
+      "members": ["kitchenware"],
+      "archetypeHint": "RETAIL_STORE"
+    },
+    {
+      "clusterId": "C35-03cea4",
+      "clusterHash": "03cea4fdb0f3",
+      "memberCount": 1,
+      "members": ["homeAppliances"],
+      "archetypeHint": "RETAIL_STORE"
+    },
+    {
+      "clusterId": "C36-68d26a",
+      "clusterHash": "68d26ab72a96",
+      "memberCount": 1,
+      "members": ["stationery"],
+      "archetypeHint": "RETAIL_STORE"
+    },
+    {
+      "clusterId": "C37-ab6731",
+      "clusterHash": "ab6731b0b62d",
+      "memberCount": 1,
+      "members": ["giftShop"],
+      "archetypeHint": "RETAIL_STORE"
+    },
+    {
+      "clusterId": "C38-514d17",
+      "clusterHash": "514d177c5040",
+      "memberCount": 1,
+      "members": ["pharmacy"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C39-7d6562",
+      "clusterHash": "7d6562add649",
+      "memberCount": 1,
+      "members": ["cosmetics"],
+      "archetypeHint": "RETAIL_STORE"
+    },
+    {
+      "clusterId": "C40-1128e0",
+      "clusterHash": "1128e0d2ddd5",
+      "memberCount": 1,
+      "members": ["clinic"],
+      "archetypeHint": "NAIL_TECH_BEAUTY"
+    },
+    {
+      "clusterId": "C41-8b38a1",
+      "clusterHash": "8b38a1364feb",
+      "memberCount": 2,
+      "members": ["barber", "beautySalon"],
+      "archetypeHint": "NAIL_TECH_BEAUTY"
+    },
+    {
+      "clusterId": "C42-353e35",
+      "clusterHash": "353e35299eb6",
+      "memberCount": 1,
+      "members": ["optician"],
+      "archetypeHint": "NAIL_TECH_BEAUTY"
+    },
+    {
+      "clusterId": "C43-aa54e5",
+      "clusterHash": "aa54e5ba4f6a",
+      "memberCount": 1,
+      "members": ["agriculture"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C44-061779",
+      "clusterHash": "061779085e09",
+      "memberCount": 1,
+      "members": ["livestock"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C45-a1729a",
+      "clusterHash": "a1729a63753a",
+      "memberCount": 1,
+      "members": ["flowers"],
+      "archetypeHint": "RETAIL_STORE"
+    },
+    {
+      "clusterId": "C46-334627",
+      "clusterHash": "33462715d35a",
+      "memberCount": 1,
+      "members": ["transport"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C47-763194",
+      "clusterHash": "7631947c13eb",
+      "memberCount": 1,
+      "members": ["freightTransport"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C48-521930",
+      "clusterHash": "5219304348a0",
+      "memberCount": 1,
+      "members": ["passengerTransport"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C49-9cefd9",
+      "clusterHash": "9cefd9014478",
+      "memberCount": 1,
+      "members": ["courier"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C50-d0cf25",
+      "clusterHash": "d0cf25b8da6d",
+      "memberCount": 1,
+      "members": ["travelAgency"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C51-6dc6a0",
+      "clusterHash": "6dc6a03f31e4",
+      "memberCount": 1,
+      "members": ["realEstate"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C52-282d2b",
+      "clusterHash": "282d2bd2c72b",
+      "memberCount": 1,
+      "members": ["printing"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C53-803b57",
+      "clusterHash": "803b57e45967",
+      "memberCount": 1,
+      "members": ["photography"],
+      "archetypeHint": "NAIL_TECH_BEAUTY"
+    },
+    {
+      "clusterId": "C54-09daa3",
+      "clusterHash": "09daa3152df9",
+      "memberCount": 1,
+      "members": ["education"],
+      "archetypeHint": "LANGUAGE_TEACHER"
+    },
+    {
+      "clusterId": "C55-fce065",
+      "clusterHash": "fce06554e4ed",
+      "memberCount": 1,
+      "members": ["laundry"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C56-e66882",
+      "clusterHash": "e66882acbf3d",
+      "memberCount": 1,
+      "members": ["repairs"],
+      "archetypeHint": "SERVICE_REPAIR"
+    },
+    {
+      "clusterId": "C57-c748fb",
+      "clusterHash": "c748fbadef49",
+      "memberCount": 1,
+      "members": ["wedding"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C58-57c69c",
+      "clusterHash": "57c69cec04a3",
+      "memberCount": 1,
+      "members": ["security"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C59-f673d4",
+      "clusterHash": "f673d4b67cbb",
+      "memberCount": 1,
+      "members": ["consulting"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    },
+    {
+      "clusterId": "C60-8717f9",
+      "clusterHash": "8717f9b9977a",
+      "memberCount": 1,
+      "members": ["other"],
+      "archetypeHint": "GENERIC_BUSINESS"
+    }
+  ]
+}

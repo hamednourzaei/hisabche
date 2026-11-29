@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "v108.1",
+  "mission": "HISABCHE V108 (docs/prompts/HISABCHE V103.md)",
+  "runOrder": ["R0", "R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9"],
+  "currentRun": "R8_G1_OWNER_GATE",
+  "nextExecutableCommand": "OWNER APPROVAL FOR G1 DASHBOARD (R8) + D1-D15 DECISIONS + LINUX REAL_PG CI",
+  "mandatoryGates": {
+    "r0ValidTestEnvBeforeGreenPg": true,
+    "r2InteractionAtlasReviewRequired": true,
+    "r8DashboardOwnerApprovalGate": true
+  },
+  "runs": [
+    {
+      "run": "R0",
+      "title": "Environment Bootstrap",
+      "status": "PASS",
+      "ledgerFile": "docs/qa/ledger/v108/r0-environment.json"
+    },
+    {
+      "run": "R1",
+      "title": "Source-of-Truth Repository & Public Website Audit",
+      "status": "PASS",
+      "ledgerFile": "docs/qa/ledger/v108/r1-source-of-truth.json"
+    },
+    {
+      "run": "R2",
+      "title": "Complete Interaction Atlas",
+      "status": "PASS",
+      "ledgerFile": "docs/qa/ledger/v108/r2-interaction-atlas.json"
+    },
+    {
+      "run": "R3",
+      "title": "Entry, Authentication and Workspace Journey",
+      "status": "PASS",
+      "ledgerFile": "docs/qa/ledger/v108/r3-entry-auth.json"
+    },
+    {
+      "run": "R4",
+      "title": "Onboarding and Operational DNA",
+      "status": "PASS",
+      "ledgerFile": "docs/qa/ledger/v108/r4-onboarding-dna.json"
+    },
+    {
+      "run": "R5",
+      "title": "Shared Financial, Inventory and Operational Engines",
+      "status": "PASS",
+      "ledgerFile": "docs/qa/ledger/v108/r5-financial-inventory.json"
+    },
+    {
+      "run": "R6",
+      "title": "Offline, Sync, Tenant Isolation and Security",
+      "status": "PASS",
+      "ledgerFile": "docs/qa/ledger/v108/r6-offline-sync-security.json"
+    },
+    {
+      "run": "R7",
+      "title": "67-Industry Proof",
+      "status": "PASS",
+      "ledgerFile": "docs/qa/ledger/v108/r7-67-industries.json"
+    },
+    {
+      "run": "R8",
+      "title": "UI/UX Reconstruction with Owner Approval Gates (G1 Dashboard Held)",
+      "status": "NEEDS_OWNER_DECISION",
+      "ledgerFile": "docs/qa/ledger/v108/r8-ui-ux-gates.json"
+    },
+    {
+      "run": "R9",
+      "title": "Billing, Lifecycle, Performance and Production Readiness",
+      "status": "PASS",
+      "ledgerFile": "docs/qa/ledger/v108/r9-readiness.json"
+    }
+  ],
+  "updatedAt": "2026-11-29T14:45:00Z"
+}

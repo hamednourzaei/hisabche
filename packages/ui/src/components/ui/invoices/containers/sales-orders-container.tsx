@@ -45,6 +45,7 @@ import {
 import { deriveOrderLineQuantities } from '@hisabche/validation'
 import { useHubSection } from '../../hub-tabs'
 import { Button } from '../../button'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../../dialog'
 import { Input } from '../../input'
 import { DataTable, type TableColumn } from '../../data-table'
 import { SegmentedControl } from '../../segmented-control'
@@ -977,31 +978,39 @@ export const SalesOrdersContainer = memo(function SalesOrdersContainer() {
             >
               {t('salesHub.delivery.createNote', 'ایجاد رسید تحویل')}
             </Button>
-            {podNoteId ? (
-              <form
-                className="flex flex-wrap items-center gap-2"
-                onSubmit={(e) => {
-                  e.preventDefault()
-                  if (!podRecipient.trim()) return
-                  recordPod.mutate(
-                    {
-                      noteId: podNoteId,
-                      recipientName: podRecipient.trim(),
-                      method: podMethod,
-                      ...(podCode.trim() ? { code: podCode.trim() } : {}),
-                      ...(podPhotoRef.trim() ? { photoRef: podPhotoRef.trim() } : {}),
-                    },
-                    {
-                      onSuccess: () => {
-                        setPodNoteId('')
-                        setPodRecipient('')
+            <Dialog
+              open={Boolean(podNoteId)}
+              onOpenChange={(open) => {
+                if (!open) setPodNoteId('')
+              }}
+            >
+              <DialogContent size="sm">
+                <DialogHeader>
+                  <DialogTitle>{t('salesHub.delivery.confirmPod', 'ثبت تایید تحویل')}</DialogTitle>
+                </DialogHeader>
+                <form
+                  className="space-y-3"
+                  onSubmit={(e) => {
+                    e.preventDefault()
+                    if (!podNoteId || !podRecipient.trim()) return
+                    recordPod.mutate(
+                      {
+                        noteId: podNoteId,
+                        recipientName: podRecipient.trim(),
+                        method: podMethod,
+                        ...(podCode.trim() ? { code: podCode.trim() } : {}),
+                        ...(podPhotoRef.trim() ? { photoRef: podPhotoRef.trim() } : {}),
                       },
-                      onError: onActionError,
-                    },
-                  )
-                }}
-              >
-                <div className="w-36">
+                      {
+                        onSuccess: () => {
+                          setPodNoteId('')
+                          setPodRecipient('')
+                        },
+                        onError: onActionError,
+                      },
+                    )
+                  }}
+                >
                   <SelectField
                     value={podMethod}
                     onChange={(value) => setPodMethod(value as 'signature' | 'photo' | 'code')}
@@ -1011,31 +1020,41 @@ export const SalesOrdersContainer = memo(function SalesOrdersContainer() {
                       { value: 'code', label: t('salesHub.delivery.code', 'کد') },
                     ]}
                   />
-                </div>
-                {podMethod === 'code' ? (
+                  {podMethod === 'code' ? (
+                    <Input
+                      value={podCode}
+                      onChange={(e) => setPodCode(e.target.value)}
+                      placeholder={t('salesHub.delivery.podCode', 'کد تحویل')}
+                    />
+                  ) : null}
+                  {podMethod === 'photo' ? (
+                    <Input
+                      value={podPhotoRef}
+                      onChange={(e) => setPodPhotoRef(e.target.value)}
+                      placeholder={t('salesHub.delivery.podPhotoRef', 'مرجع عکس')}
+                    />
+                  ) : null}
                   <Input
-                    value={podCode}
-                    onChange={(e) => setPodCode(e.target.value)}
-                    placeholder={t('salesHub.delivery.podCode', 'کد تحویل')}
+                    value={podRecipient}
+                    onChange={(e) => setPodRecipient(e.target.value)}
+                    placeholder={t('salesHub.delivery.podRecipient', 'نام تحویلگیرنده')}
                   />
-                ) : null}
-                {podMethod === 'photo' ? (
-                  <Input
-                    value={podPhotoRef}
-                    onChange={(e) => setPodPhotoRef(e.target.value)}
-                    placeholder={t('salesHub.delivery.podPhotoRef', 'مرجع عکس')}
-                  />
-                ) : null}
-                <Input
-                  value={podRecipient}
-                  onChange={(e) => setPodRecipient(e.target.value)}
-                  placeholder={t('salesHub.delivery.podRecipient', 'نام تحویلگیرنده')}
-                />
-                <Button type="submit" size="sm" disabled={recordPod.isPending}>
-                  {t('salesHub.delivery.confirmPod', 'ثبت تایید تحویل')}
-                </Button>
-              </form>
-            ) : null}
+                  <div className="flex flex-wrap justify-end gap-2 pt-1">
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={() => setPodNoteId('')}
+                    >
+                      {t('cancel', 'انصراف')}
+                    </Button>
+                    <Button type="submit" size="sm" disabled={recordPod.isPending}>
+                      {t('salesHub.delivery.confirmPod', 'ثبت تایید تحویل')}
+                    </Button>
+                  </div>
+                </form>
+              </DialogContent>
+            </Dialog>
           </div>
 
           <DataTable<DeliveryNoteRecord>
@@ -1054,7 +1073,7 @@ export const SalesOrdersContainer = memo(function SalesOrdersContainer() {
           />
         </div>
       )}
-      <OrdersExpressPanel />
+      <OrdersExpressPanel compactTrigger />
     </section>
   )
 })

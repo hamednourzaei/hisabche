@@ -138,12 +138,12 @@ export function AnalysisContainer() {
   ]
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-5 px-4">
+    <div className="w-full space-y-3 pb-20 lg:pb-0">
       <header>
-        <h1 className="text-2xl font-bold text-[hsl(var(--fg-primary))]">
+        <h1 className="text-lg sm:text-xl font-bold text-[hsl(var(--fg-primary))]">
           {t('nav.analysis', 'تحلیل کسب‌وکار')}
         </h1>
-        <p className="mt-1 text-sm text-[hsl(var(--fg-tertiary))]">
+        <p className="mt-0.5 text-xs sm:text-sm text-[hsl(var(--fg-tertiary))]">
           {t(
             'nav.analysis_description',
             'چه کسی بدهکار است، کدام تأمین‌کننده دیر می‌رساند، و کجا سربه‌سر می‌شوید',
@@ -682,7 +682,7 @@ function CostFromBuyPrice({ t, invoiceIds }: { t: T; invoiceIds: readonly string
             data-cost-from-buy-price=""
             disabled={running}
             onClick={() => void run()}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[hsl(var(--color-primary))] px-3 font-medium text-[hsl(var(--color-primary-fg))] disabled:opacity-60"
+            className="inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-1.5 rounded-xl bg-[image:var(--gradient-brand)] px-3.5 font-semibold text-white shadow-sm hover:brightness-110 transition-all disabled:opacity-60"
           >
             {running ? <Loader2 className="size-3.5 animate-spin" aria-hidden="true" /> : null}
             {t('analysis.breakEven.costFromBuyPrice', 'ثبت بها از قیمت خرید')}

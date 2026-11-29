@@ -89,7 +89,7 @@ export function CostingMethodPicker({ t }: { t: (key: string, fallback?: string)
       />
 
       <Dialog open={pending !== null} onOpenChange={(open) => (open ? null : setPending(null))}>
-        <DialogContent data-costing-confirm="" className="w-[calc(100vw-2rem)] max-w-md">
+        <DialogContent size="sm" data-costing-confirm="">
           <DialogHeader>
             <DialogTitle>
               {t('warehouse.costing.confirmTitle', 'روش بهای تمام‌شده عوض شود؟')}
@@ -120,7 +120,7 @@ export function CostingMethodPicker({ t }: { t: (key: string, fallback?: string)
                 if (!pending) return
                 setMethod.mutate(pending, { onSuccess: () => setPending(null) })
               }}
-              className="h-9 rounded-full bg-[hsl(var(--color-primary))] px-5 text-xs font-bold text-[hsl(var(--color-primary-fg))] disabled:opacity-40"
+              className="h-9 rounded-full bg-[image:var(--gradient-brand)] px-5 text-xs font-bold text-white shadow-sm hover:brightness-110 transition-all disabled:opacity-40"
             >
               {t('warehouse.costing.confirmYes', 'بله، عوض شود')}
             </button>

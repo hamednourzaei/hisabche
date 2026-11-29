@@ -209,7 +209,7 @@ describe('a page the role does not include is not mounted', () => {
     // nothing protected is mounted either (only /onboarding is), and the
     // waiting line is translated, not hard-coded Persian.
     expect(web).toContain(
-      ") : routeDenied ? ( <NoAccessNotice onHome={() => router.push(withLocale('/dashboard'))} /> ) : !workspaceId && hasNoWorkspace && !isOnboardingRoute(pathname) ? (",
+      ") : routeDenied ? ( <NoAccessNotice onHome={() => router.push(withLocale('/dashboard'))} /> ) : !workspaceId && hasNoWorkspace !== false && !isOnboardingRoute(pathname) ? (",
     )
     expect(web).toContain(
       "{t('onboarding.preparingWorkspace')} </p> </div> ) : ( <LanguageSwitchProvider value={languageSwitch}> <Fragment key={metalUnit}>{children}</Fragment> </LanguageSwitchProvider> )}",

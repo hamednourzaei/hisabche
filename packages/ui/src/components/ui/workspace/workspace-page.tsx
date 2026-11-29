@@ -309,7 +309,7 @@ export const WorkspacePage = memo(function WorkspacePage() {
           <button
             type="button"
             onClick={() => setShowInvite(true)}
-            className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold bg-[hsl(var(--color-primary))] text-white shadow-sm shadow-[hsl(var(--color-primary)/0.15)] transition-all duration-200 hover:brightness-110 active:scale-[0.98]"
+            className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold bg-[image:var(--gradient-brand)] text-white shadow-sm shadow-[hsl(var(--color-primary)/0.15)] transition-all duration-200 hover:brightness-110 active:scale-[0.98]"
           >
             <UserPlus className="size-4" />
             {safeT('workspace.inviteMember')}

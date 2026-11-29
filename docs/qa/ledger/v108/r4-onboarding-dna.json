@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "v108.1",
+  "run": "R4",
+  "runId": "v108-r4-2026-11-29",
+  "updatedAt": "2026-11-29T13:45:00Z",
+  "items": [
+    {
+      "id": "V108-R4-001",
+      "run": "R4",
+      "requirement": "Verify 6-step onboarding wizard, autosave, resume, and server-authoritative activation gate (W026-W038)",
+      "sourceFiles": [
+        "packages/ui/src/components/ui/onboarding/containers/onboarding-container.tsx",
+        "packages/ui/src/components/ui/onboarding/onboarding-page.tsx",
+        "backend/src/services/onboarding/activation-gate.service.ts",
+        "backend/src/routes/workspace-profile.routes.ts"
+      ],
+      "status": "PASS",
+      "severity": "P1",
+      "ownerDecisionId": "D5",
+      "implementationFiles": ["docs/product-flow/screens/ONBOARDING-DNA-SPEC.md"],
+      "tests": [
+        "packages/validation/src/__tests__/onboarding-gate.test.ts",
+        "backend/src/__tests__/workspace-profile.test.ts",
+        "backend/src/__tests__/operational-profile.test.ts"
+      ],
+      "evidence": [
+        "@hisabche/validation suite: 106/106 files, 1,277/1,277 PASS",
+        "backend workspace-profile + operational-profile: 42/42 PASS"
+      ],
+      "environment": "FAKE_DB",
+      "runId": "v108-r4-2026-11-29",
+      "blocker": null,
+      "updatedAt": "2026-11-29T13:45:00Z"
+    },
+    {
+      "id": "V108-R4-002",
+      "run": "R4",
+      "requirement": "Trace and verify Operational DNA chain (Answers -> Registry -> DNA -> Capabilities -> Navigation -> Terminology -> Local parity) and non-destructive industry change behavior",
+      "sourceFiles": [
+        "packages/validation/src/schemas/operational-dna.ts",
+        "packages/validation/src/schemas/industry-profiles.ts",
+        "packages/ui/src/hooks/use-operational-dna.ts",
+        "packages/local-engine/src/routes/workspace-profile.ts"
+      ],
+      "status": "PASS",
+      "severity": "P1",
+      "ownerDecisionId": null,
+      "implementationFiles": ["docs/product-flow/screens/ONBOARDING-DNA-SPEC.md"],
+      "tests": [
+        "packages/validation/src/__tests__/operational-dna.test.ts",
+        "packages/validation/src/__tests__/dna-multi-industry.test.ts",
+        "packages/validation/src/__tests__/industry-profiles.test.ts"
+      ],
+      "evidence": [
+        "Included in @hisabche/validation 106/106 PASS",
+        "workspace-profile.routes.ts:10-12 preserves historical rows on profile change"
+      ],
+      "environment": "JEST_ONLY",
+      "runId": "v108-r4-2026-11-29",
+      "blocker": null,
+      "updatedAt": "2026-11-29T13:45:00Z"
+    }
+  ]
+}

@@ -72,11 +72,11 @@ export function BillingContainer() {
   const expired = subscription.access?.expired === true
 
   return (
-    <div className="space-y-5 sm:space-y-6">
+    <div className="space-y-4 sm:space-y-5">
       {/* The header */}
       <div>
-        <h1 className="text-2xl font-bold">{t('billing.title')}</h1>
-        <p className="text-[hsl(var(--fg-tertiary))]">{t('billing.subtitle')}</p>
+        <h1 className="text-xl font-bold sm:text-2xl">{t('billing.title')}</h1>
+        <p className="text-sm text-[hsl(var(--fg-tertiary))]">{t('billing.subtitle')}</p>
       </div>
 
       {/* Expiry is stated by the server, not guessed from the browser clock.
@@ -300,7 +300,7 @@ export function BillingContainer() {
                 ⚠️ {t('billing.usage.freeWarning')}
               </div>
             )}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <div className="flex justify-between text-sm">
                   <span>{t('billing.usage.invoices')}</span>

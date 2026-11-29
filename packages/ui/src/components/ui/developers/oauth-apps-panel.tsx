@@ -26,6 +26,7 @@ import { AppWindow, BadgeCheck, Copy, RefreshCw, Store, Trash2 } from 'lucide-re
 import { Badge } from '../badge'
 import { Button } from '../button'
 import { Card, CardContent } from '../card'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../dialog'
 import { Input } from '../input'
 import { oauthStatusLabel } from '../../../lib/oauth-labels'
 import { AppManagePanel, type AppManagePanelProps } from './app-manage-panel'
@@ -227,6 +228,7 @@ export const OAuthAppsPanel = memo(function OAuthAppsPanel(props: OAuthAppsPanel
   const [homepage, setHomepage] = useState('')
   const [redirects, setRedirects] = useState('')
   const [scopes, setScopes] = useState<ApiKeyScope[]>([])
+  const [newAppOpen, setNewAppOpen] = useState(false)
 
   const redirectList = redirects
     .split(/\s+/)
@@ -519,75 +521,102 @@ export const OAuthAppsPanel = memo(function OAuthAppsPanel(props: OAuthAppsPanel
                 <p className="text-[hsl(var(--fg-secondary))]">{t('oauth.integrationWebhooks')}</p>
               </div>
 
-              <form
-                className="space-y-2"
-                onSubmit={(e) => {
-                  e.preventDefault()
-                  if (!canCreate) return
-                  props.onCreateApp({
-                    name: name.trim(),
-                    description: description.trim(),
-                    homepageUrl: homepage.trim() || undefined,
-                    redirectUris: redirectList,
-                    requestedScopes: scopes,
-                  })
-                  setName('')
-                  setDescription('')
-                  setHomepage('')
-                  setRedirects('')
-                  setScopes([])
-                }}
-              >
-                <p className="font-medium text-[hsl(var(--fg-primary))]">{t('oauth.newApp')}</p>
-                <Input
-                  name="name"
-                  value={name}
-                  maxLength={80}
-                  placeholder={t('oauth.appNamePlaceholder')}
-                  aria-label={t('oauth.appName')}
-                  onChange={(e) => setName(e.target.value)}
-                />
-                <Input
-                  name="description"
-                  value={description}
-                  maxLength={1000}
-                  placeholder={t('oauth.appDescription')}
-                  aria-label={t('oauth.appDescription')}
-                  onChange={(e) => setDescription(e.target.value)}
-                />
-                <Input
-                  name="homepageUrl"
-                  dir="ltr"
-                  value={homepage}
-                  placeholder="https://myapp.com"
-                  aria-label={t('oauth.homepage')}
-                  onChange={(e) => setHomepage(e.target.value)}
-                />
-                <textarea
-                  name="redirectUris"
-                  dir="ltr"
-                  rows={2}
-                  value={redirects}
-                  placeholder="https://myapp.com/oauth/callback"
-                  aria-label={t('oauth.redirectUris')}
-                  onChange={(e) => setRedirects(e.target.value)}
-                  className="w-full rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] px-3 py-2 text-sm"
-                />
-                <p className="text-xs text-[hsl(var(--fg-tertiary))]">
-                  {t('oauth.redirectUrisHelp')}
-                </p>
-                <p className="text-sm text-[hsl(var(--fg-secondary))]">{t('oauth.scopes')}</p>
-                <CheckList
-                  name="requestedScopes"
-                  values={props.scopes}
-                  selected={scopes}
-                  onChange={setScopes}
-                  label={(s) => t(scopeKey(s), s)}
-                />
-                <Button type="submit" size="sm" disabled={!canCreate} loading={props.creatingApp}>
-                  {t('oauth.createApp')}
+              <div className="pt-1">
+                <Button type="button" size="sm" onClick={() => setNewAppOpen(true)}>
+                  + {t('oauth.newApp')}
                 </Button>
-              </form>
+              </div>
+              <Dialog open={newAppOpen} onOpenChange={setNewAppOpen}>
+                <DialogContent size="lg">
+                  <DialogHeader>
+                    <DialogTitle>{t('oauth.newApp')}</DialogTitle>
+                  </DialogHeader>
+                  <form
+                    className="space-y-3"
+                    onSubmit={(e) => {
+                      e.preventDefault()
+                      if (!canCreate) return
+                      props.onCreateApp({
+                        name: name.trim(),
+                        description: description.trim(),
+                        homepageUrl: homepage.trim() || undefined,
+                        redirectUris: redirectList,
+                        requestedScopes: scopes,
+                      })
+                      setName('')
+                      setDescription('')
+                      setHomepage('')
+                      setRedirects('')
+                      setScopes([])
+                      setNewAppOpen(false)
+                    }}
+                  >
+                    <Input
+                      name="name"
+                      value={name}
+                      maxLength={80}
+                      placeholder={t('oauth.appNamePlaceholder')}
+                      aria-label={t('oauth.appName')}
+                      onChange={(e) => setName(e.target.value)}
+                    />
+                    <Input
+                      name="description"
+                      value={description}
+                      maxLength={1000}
+                      placeholder={t('oauth.appDescription')}
+                      aria-label={t('oauth.appDescription')}
+                      onChange={(e) => setDescription(e.target.value)}
+                    />
+                    <Input
+                      name="homepageUrl"
+                      dir="ltr"
+                      value={homepage}
+                      placeholder="https://myapp.com"
+                      aria-label={t('oauth.homepage')}
+                      onChange={(e) => setHomepage(e.target.value)}
+                    />
+                    <textarea
+                      name="redirectUris"
+                      dir="ltr"
+                      rows={2}
+                      value={redirects}
+                      placeholder="https://myapp.com/oauth/callback"
+                      aria-label={t('oauth.redirectUris')}
+                      onChange={(e) => setRedirects(e.target.value)}
+                      className="w-full rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] px-3 py-2 text-sm"
+                    />
+                    <p className="text-xs text-[hsl(var(--fg-tertiary))]">
+                      {t('oauth.redirectUrisHelp')}
+                    </p>
+                    <p className="text-sm text-[hsl(var(--fg-secondary))]">{t('oauth.scopes')}</p>
+                    <CheckList
+                      name="requestedScopes"
+                      values={props.scopes}
+                      selected={scopes}
+                      onChange={setScopes}
+                      label={(s) => t(scopeKey(s), s)}
+                    />
+                    <div className="flex flex-wrap justify-end gap-2 pt-1">
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={() => setNewAppOpen(false)}
+                      >
+                        {t('common.cancel', 'انصراف')}
+                      </Button>
+                      <Button
+                        type="submit"
+                        size="sm"
+                        disabled={!canCreate}
+                        loading={props.creatingApp}
+                      >
+                        {t('oauth.createApp')}
+                      </Button>
+                    </div>
+                  </form>
+                </DialogContent>
+              </Dialog>
             </>
           )}
         </section>

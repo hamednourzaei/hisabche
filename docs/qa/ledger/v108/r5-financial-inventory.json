@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "v108.1",
+  "run": "R5",
+  "runId": "v108-r5-2026-11-29",
+  "updatedAt": "2026-11-29T13:55:00Z",
+  "items": [
+    {
+      "id": "V108-R5-001",
+      "run": "R5",
+      "requirement": "Verify single-core double-entry ledger, period locks, reversal immutability, unknown=null costing, multi-currency neutrality, and server-derived totals (W056-W072)",
+      "sourceFiles": [
+        "packages/validation/src/schemas/costing.domain.ts",
+        "backend/src/services/inventory-costing/costing.domain.ts",
+        "backend/src/services/inventory-costing/costing.repository.ts",
+        "backend/src/services/accounting/profit-report.domain.ts",
+        "backend/src/utils/concurrency-safety-map.ts"
+      ],
+      "status": "PASS",
+      "severity": "P0",
+      "ownerDecisionId": "D4, D9, D10",
+      "implementationFiles": ["docs/qa/FINANCIAL-INVARIANTS.md"],
+      "tests": [
+        "backend/src/__tests__/reversal-ledger.test.ts",
+        "backend/src/__tests__/concurrency-safety-map.test.ts",
+        "backend/src/__tests__/invoice-derived-money.test.ts",
+        "backend/src/__tests__/cost-unknown-is-not-zero.test.ts",
+        "backend/src/__tests__/accounting-close-and-ledger.test.ts",
+        "backend/src/__tests__/financial-ledger-integrity.test.ts",
+        "backend/src/__tests__/inventory-costing-rules.test.ts",
+        "backend/src/__tests__/money-is-reversed-not-deleted.test.ts",
+        "backend/src/__tests__/v100-currency-neutrality.test.ts",
+        "backend/src/__tests__/reverse-invoice.test.ts",
+        "backend/src/__tests__/reverse-guards.test.ts"
+      ],
+      "evidence": [
+        "reversal-ledger + concurrency-safety-map + invoice-derived-money: 3/3 files, 96/96 PASS",
+        "accounting/costing/reversal/currency suites executed in session (see exact output)"
+      ],
+      "environment": "FAKE_DB",
+      "runId": "v108-r5-2026-11-29",
+      "blocker": null,
+      "updatedAt": "2026-11-29T13:55:00Z"
+    },
+    {
+      "id": "V108-R5-002",
+      "run": "R5",
+      "requirement": "Execute real PostgreSQL financial, costing, concurrency, and RPC invariants (*.pg.test.ts)",
+      "sourceFiles": [
+        "backend/src/__tests__/inventory-avco-01.pg.test.ts",
+        "backend/src/__tests__/invoice-return-05.pg.test.ts",
+        "backend/src/__tests__/credit-concurrency-01.pg.test.ts",
+        "backend/src/__tests__/pos-till-currency.pg.test.ts",
+        "backend/src/__tests__/variant-cost-layers.pg.test.ts"
+      ],
+      "status": "BLOCKED",
+      "severity": "P0",
+      "ownerDecisionId": null,
+      "implementationFiles": ["docs/qa/FINANCIAL-INVARIANTS.md"],
+      "tests": [],
+      "evidence": [
+        "docs/qa/ENVIRONMENT.md (REAL_PG=BLOCKED on Windows host, initdb.exe exit 3221225794)"
+      ],
+      "environment": "REAL_PG",
+      "runId": "v108-r5-2026-11-29",
+      "blocker": "REAL_PG unavailable on Windows host; must execute via .github/workflows/v102-linux-pg-and-journeys.yml",
+      "updatedAt": "2026-11-29T13:55:00Z"
+    }
+  ]
+}

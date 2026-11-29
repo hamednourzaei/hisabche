@@ -44,7 +44,7 @@ const input =
 const button =
   'inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border border-[hsl(var(--border-default))] px-4 text-sm font-medium text-[hsl(var(--fg-secondary))] hover:bg-[hsl(var(--surface-muted))] disabled:opacity-50'
 const primary =
-  'inline-flex min-h-10 items-center justify-center rounded-full bg-[hsl(var(--color-primary))] px-5 text-sm font-bold text-[hsl(var(--color-primary-fg))] disabled:opacity-50'
+  'inline-flex min-h-10 items-center justify-center rounded-full bg-[image:var(--gradient-brand)] px-5 text-sm font-bold text-white shadow-sm hover:brightness-110 transition-all disabled:opacity-50'
 
 export interface CustomerProfilePanelProps {
   customerId: string

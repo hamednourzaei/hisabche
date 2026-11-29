@@ -58,7 +58,7 @@ export function BarcodeScanDialog({
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent data-barcode-dialog={problem.kind}>
+      <DialogContent size="sm" data-barcode-dialog={problem.kind}>
         <DialogHeader>
           <DialogTitle>
             {problem.kind === 'unknown'

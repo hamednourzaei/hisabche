@@ -232,8 +232,8 @@ function WarehouseHub() {
   }, [oldMapAddress, mapWarehouse, localeReplace])
 
   return (
-    <div className="relative space-y-3.5 sm:space-y-4 pb-20 lg:pb-0" data-guide="warehouse-page">
-      <div className="flex flex-col items-center gap-2.5 border-b border-[hsl(var(--border-default)/0.6)] pb-3 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center">
+    <div className="relative space-y-3 pb-20 lg:pb-0" data-guide="warehouse-page">
+      <div className="flex flex-col items-center gap-2 border-b border-[hsl(var(--border-default)/0.6)] pb-2.5 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center">
         <div className="hidden md:block" aria-hidden="true" />
         <div className="flex justify-center">
           <HubTabs
@@ -271,7 +271,7 @@ function WarehouseHub() {
         </div>
       </div>
 
-      <div role="tabpanel" className="space-y-3.5 sm:space-y-4">
+      <div role="tabpanel" className="space-y-3">
         {active === 'expiry' ? (
           <Suspense
             fallback={
@@ -284,21 +284,19 @@ function WarehouseHub() {
           </Suspense>
         ) : (
           <>
-            <div className="flex w-full justify-center">
-              <SegmentedControl
-                branch
-                label={t('warehouseHub.sectionsLabel')}
-                options={STOCK_SECTION_BAR_ORDER.map((value) => ({
-                  value,
-                  label: t(`warehouseHub.sections.${value}`),
-                  icon: STOCK_SECTION_ICON[value],
-                }))}
-                value={section}
-                onChange={selectSection}
-                overflowAfter={STOCK_SECTION_BAR_COUNT}
-                moreLabel={t('nav.more')}
-              />
-            </div>
+            <SegmentedControl
+              branch
+              label={t('warehouseHub.sectionsLabel')}
+              options={STOCK_SECTION_BAR_ORDER.map((value) => ({
+                value,
+                label: t(`warehouseHub.sections.${value}`),
+                icon: STOCK_SECTION_ICON[value],
+              }))}
+              value={section}
+              onChange={selectSection}
+              overflowAfter={STOCK_SECTION_BAR_COUNT}
+              moreLabel={t('nav.more')}
+            />
             {/* Both branches are ELEMENTS. See WarehouseStockTab above for why. */}
             {section === 'reorder' || section === 'deadStock' ? (
               <Suspense
@@ -329,9 +327,11 @@ function WarehouseHub() {
         )}
       </div>
       {active === 'stock' && (section === 'products' || section === 'warehouses') ? (
-        <WarehouseDiagnosticsPanel />
+        <WarehouseDiagnosticsPanel compactTrigger />
       ) : null}
-      {active === 'stock' && section === 'warehouses' ? <AgriculturePanel industryOnly /> : null}
+      {active === 'stock' && section === 'warehouses' ? (
+        <AgriculturePanel industryOnly compactTrigger />
+      ) : null}
     </div>
   )
 }

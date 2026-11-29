@@ -20,8 +20,10 @@ describe('Onboarding bootstrap render guard', () => {
 
   it('dashboard-layout exempts isOnboardingRoute from the no-workspace blocking screen', () => {
     const layout = code('apps/web/app/[lang]/(dashboard)/dashboard-layout.tsx')
-    // Asserts that !workspaceId && hasNoWorkspace is guarded with !isOnboardingRoute(pathname)
-    expect(layout).toContain('!workspaceId && hasNoWorkspace && !isOnboardingRoute(pathname)')
+    // Asserts that !workspaceId && hasNoWorkspace !== false is guarded with !isOnboardingRoute(pathname)
+    expect(layout).toContain(
+      '!workspaceId && hasNoWorkspace !== false && !isOnboardingRoute(pathname)',
+    )
   })
 
   it('protected routes still mount the no-workspace blocking screen', () => {

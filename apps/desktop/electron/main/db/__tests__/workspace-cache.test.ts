@@ -196,4 +196,62 @@ describe('unsynced offline work is never destroyed by a switch', () => {
     expect(setCachedWorkspace(WS_A)).toEqual({ purged: false, blockedByPendingMutations: 0 })
     expect(readQueue()).toHaveLength(1)
   })
+
+  it('preserves dirty=1 local customer/invoice rows when pull upserts server copies', () => {
+    upsertMany('customer', [
+      {
+        id: 'c-dirty',
+        full_name: 'تغییر محلی ارسال‌نشده',
+        phone: '0700000001',
+        email: '',
+        dirty: 1,
+        updated_at: '2026-11-28T00:00:00.000Z',
+      },
+      {
+        id: 'c-clean',
+        full_name: 'نسخه قدیمی سرور',
+        phone: '0700000002',
+        email: '',
+        dirty: 0,
+        updated_at: '2026-11-28T00:00:00.000Z',
+      },
+    ])
+
+    // Repeated login / pull tries to overwrite both with server state (dirty: 0)
+    upsertMany('customer', [
+      {
+        id: 'c-dirty',
+        full_name: 'نسخه سرور که نباید جایگزین شود',
+        phone: '0700000099',
+        email: '',
+        dirty: 0,
+        updated_at: '2026-11-28T01:00:00.000Z',
+      },
+      {
+        id: 'c-clean',
+        full_name: 'نسخه به‌روز سرور',
+        phone: '0700000002',
+        email: '',
+        dirty: 0,
+        updated_at: '2026-11-28T01:00:00.000Z',
+      },
+    ])
+
+    const rows = query<{ id: string; full_name: string; dirty: number }>({
+      table: 'customer',
+      limit: 10,
+      offset: 0,
+      orderBy: 'id',
+      direction: 'asc',
+    }).rows
+
+    expect(rows.find((r) => r.id === 'c-dirty')).toMatchObject({
+      full_name: 'تغییر محلی ارسال‌نشده',
+      dirty: 1,
+    })
+    expect(rows.find((r) => r.id === 'c-clean')).toMatchObject({
+      full_name: 'نسخه به‌روز سرور',
+      dirty: 0,
+    })
+  })
 })

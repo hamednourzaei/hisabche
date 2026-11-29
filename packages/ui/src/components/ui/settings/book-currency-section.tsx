@@ -105,7 +105,7 @@ export const BookCurrencySection = memo(function BookCurrencySection() {
                     type="button"
                     onClick={handleSave}
                     disabled={!chosen || chosen === current || save.isPending}
-                    className="h-9 rounded-lg bg-[hsl(var(--color-primary))] px-4 text-sm font-medium text-[hsl(var(--color-primary-fg))] disabled:opacity-50"
+                    className="h-9 rounded-lg bg-[image:var(--gradient-brand)] px-4 text-sm font-medium text-white shadow-sm hover:brightness-110 transition-all disabled:opacity-50"
                   >
                     {t('settings.bookCurrency.save')}
                   </button>

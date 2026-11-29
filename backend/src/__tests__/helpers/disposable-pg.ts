@@ -26,16 +26,108 @@ export interface DisposableDatabase {
   drop: () => Promise<void>
 }
 
-export const disposableEnabled = (): boolean =>
-  Boolean(process.env.HISABCHE_TEST_PG_URL) && process.env.HISABCHE_TEST_PG_DISPOSABLE === 'yes'
+const ALLOWED_LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '::1'])
+
+const PRODUCTION_HOST_SUFFIXES = [
+  '.supabase.co',
+  '.supabase.com',
+  '.supabase.in',
+  '.supabase.net',
+  '.neon.tech',
+  '.rds.amazonaws.com',
+  '.render.com',
+  '.elephantsql.com',
+  '.cockroachlabs.cloud',
+]
+
+export interface DisposablePgTarget {
+  host: string
+  port: string
+  protocol: string
+}
+
+/**
+ * Inspect the target connection string and fail closed on any production-looking,
+ * non-local, or unclassifiable host BEFORE opening a connection or printing credentials.
+ */
+export function assertDisposablePgTarget(rawUrl: string): DisposablePgTarget {
+  let url: URL
+  try {
+    url = new URL(rawUrl)
+  } catch {
+    throw new Error('REFUSED: invalid HISABCHE_TEST_PG_URL (could not parse URL; target aborted)')
+  }
+
+  if (url.protocol !== 'postgres:' && url.protocol !== 'postgresql:') {
+    throw new Error(
+      `REFUSED: unsupported database protocol "${url.protocol}" (expected postgres: or postgresql:)`,
+    )
+  }
+
+  const host = url.hostname.toLowerCase().replace(/^\[|\]$/g, '')
+  if (!host) {
+    throw new Error('REFUSED: database URL has an empty hostname (fail-closed)')
+  }
+
+  const matchedSuffix = PRODUCTION_HOST_SUFFIXES.find(
+    (suffix) => host === suffix.slice(1) || host.endsWith(suffix),
+  )
+  if (matchedSuffix) {
+    throw new Error(
+      `REFUSED: production-looking cloud database host "${host}" is forbidden for disposable tests`,
+    )
+  }
+
+  if (!ALLOWED_LOCAL_HOSTS.has(host)) {
+    throw new Error(
+      `REFUSED: non-local or unknown database host "${host}" rejected (fail-closed; only localhost, 127.0.0.1, ::1 allowed)`,
+    )
+  }
+
+  return { host, port: url.port || '5432', protocol: url.protocol }
+}
+
+/**
+ * Fail closed if SUPABASE_URL in a test process points to a real/non-local Supabase host.
+ * Test setup uses https://test.supabase.example.com or http://127.0.0.1:<port>.
+ */
+export function assertSafeTestSupabaseUrl(rawUrl: string | undefined): void {
+  if (!rawUrl) return
+  let url: URL
+  try {
+    url = new URL(rawUrl)
+  } catch {
+    throw new Error('REFUSED: invalid SUPABASE_URL in test environment (fail-closed)')
+  }
+  const host = url.hostname.toLowerCase().replace(/^\[|\]$/g, '')
+  if (host === 'test.supabase.example.com' || ALLOWED_LOCAL_HOSTS.has(host)) return
+  throw new Error(
+    `REFUSED: non-local/non-placeholder SUPABASE_URL host "${host}" is forbidden during tests`,
+  )
+}
+
+export const disposableEnabled = (): boolean => {
+  if (!process.env.HISABCHE_TEST_PG_URL || process.env.HISABCHE_TEST_PG_DISPOSABLE !== 'yes') {
+    return false
+  }
+  try {
+    assertDisposablePgTarget(process.env.HISABCHE_TEST_PG_URL)
+    return true
+  } catch {
+    return false
+  }
+}
 
 export const SKIP_REASON =
   'BLOCKED_EXTERNAL: set HISABCHE_TEST_PG_URL (admin database of a throwaway server) and HISABCHE_TEST_PG_DISPOSABLE=yes'
 
 /** Create an isolated database on the declared-disposable server, or throw WITHOUT revealing the connection string. */
 export async function createDisposableDatabase(): Promise<DisposableDatabase> {
-  if (!disposableEnabled()) throw new Error(SKIP_REASON)
-  const url = new URL(process.env.HISABCHE_TEST_PG_URL!)
+  if (!process.env.HISABCHE_TEST_PG_URL || process.env.HISABCHE_TEST_PG_DISPOSABLE !== 'yes') {
+    throw new Error(SKIP_REASON)
+  }
+  assertDisposablePgTarget(process.env.HISABCHE_TEST_PG_URL)
+  const url = new URL(process.env.HISABCHE_TEST_PG_URL)
   const admin = postgres(url.toString(), { max: 1, onnotice: () => undefined })
   const name = `qa_m5_${randomBytes(6).toString('hex')}`
   try {

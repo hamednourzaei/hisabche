@@ -203,12 +203,12 @@ export const AuditView = memo(function AuditView({
   )
 
   return (
-    <div className="space-y-6 max-w-6xl mx-auto px-4">
+    <div className="mx-auto max-w-6xl space-y-4 px-3 pb-20 sm:px-4 lg:pb-0">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <Shield className="size-6 text-[hsl(var(--color-primary))]" />
-          <h1 className="text-2xl font-bold text-[hsl(var(--fg-primary))]">
+          <Shield className="size-5 shrink-0 text-[hsl(var(--color-primary))]" />
+          <h1 className="text-xl font-bold text-[hsl(var(--fg-primary))] sm:text-2xl">
             {t('nav.history', 'سابقه تغییرات')}
           </h1>
           <span className="text-xs text-[hsl(var(--fg-tertiary))] bg-[hsl(var(--surface-muted))] px-2 py-1 rounded-full">

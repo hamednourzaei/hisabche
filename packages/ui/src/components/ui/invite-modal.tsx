@@ -190,7 +190,7 @@ export const InviteModal = memo(function InviteModal({ open, onClose, workspaceI
 
               <button
                 onClick={handleClose}
-                className="w-full rounded-full px-4 py-2.5 text-sm font-bold text-white bg-[hsl(var(--color-primary))]"
+                className="w-full rounded-full px-4 py-2.5 text-sm font-bold text-white bg-[image:var(--gradient-brand)] shadow-sm hover:brightness-110 transition-all"
               >
                 {t('action.done', 'تمام')}
               </button>
@@ -235,7 +235,7 @@ export const InviteModal = memo(function InviteModal({ open, onClose, workspaceI
                 <button
                   onClick={handleInvite}
                   disabled={!email.trim() || isPending}
-                  className="w-full rounded-full px-4 py-2.5 text-sm font-bold text-white bg-[hsl(var(--color-primary))] disabled:opacity-40"
+                  className="w-full rounded-full px-4 py-2.5 text-sm font-bold text-white bg-[image:var(--gradient-brand)] shadow-sm hover:brightness-110 transition-all disabled:opacity-40"
                 >
                   {isPending
                     ? t('app.loading', 'در حال ارسال...')

@@ -92,8 +92,9 @@ describe('Gate 7: Offline Phase 7 — «این کار اینترنت می‌خو
     // client (`purchase.rfq`, `hr.org_chart`, `inventory.consignment`,
     // `product.bundles`, `crm.rfm`, `data.snapshots`) — server tables, no device engine.
     // 98: +3 server-execution capabilities (`pos.gift_cards`, `pos.store_credit`, `crm.loyalty`).
-    it('has exactly 98 server-execution features in FEATURE_REGISTRY', () => {
-      expect(serverFeatures.length).toBe(98)
+    // 99: +1 server-execution capability (`payments.gateway_settlement`).
+    it('has exactly 99 server-execution features in FEATURE_REGISTRY', () => {
+      expect(serverFeatures.length).toBe(99)
     })
 
     it('refuses EVERY server-execution feature when offline with REQUIRES_ONLINE', () => {

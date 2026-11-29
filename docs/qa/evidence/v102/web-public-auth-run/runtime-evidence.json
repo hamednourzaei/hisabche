@@ -1,0 +1,1084 @@
+[
+  {
+    "runId": "v102-web-public-auth-run",
+    "name": "landing-fa-1366x768",
+    "route": "/fa",
+    "viewport": "1366x768",
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:3039/fa#beat-0",
+    "dir": "rtl",
+    "lang": "fa",
+    "overflow": false,
+    "scrollWidth": 1366,
+    "clientWidth": 1366,
+    "rawI18nKey": null,
+    "hasErrorBoundary": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedResponses": [],
+    "interactiveSample": [
+      {
+        "tag": "a",
+        "text": "حسابچه.",
+        "href": "/fa"
+      },
+      {
+        "tag": "a",
+        "text": "خانه",
+        "href": "#hero"
+      },
+      {
+        "tag": "a",
+        "text": "سیستم",
+        "href": "#features"
+      },
+      {
+        "tag": "a",
+        "text": "آفلاین",
+        "href": "#offline"
+      },
+      {
+        "tag": "a",
+        "text": "امنیت",
+        "href": "#security"
+      },
+      {
+        "tag": "a",
+        "text": "ورود",
+        "href": "/fa/login"
+      },
+      {
+        "tag": "a",
+        "text": "حسابچه را رایگان شروع کنید←",
+        "href": "/fa/signup"
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "href": null
+      },
+      {
+        "tag": "a",
+        "text": "حسابچه را رایگان شروع کنید",
+        "href": "/fa/signup"
+      },
+      {
+        "tag": "a",
+        "text": "رفتن به مستندات",
+        "href": "/fa/docs/getting-started"
+      },
+      {
+        "tag": "a",
+        "text": "رد کردن داستان",
+        "href": "#features"
+      },
+      {
+        "tag": "button",
+        "text": "پرداخت",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "صندوق / بانک",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "موجودی کالا",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "دفتر کل",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "گزارش",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "شروع",
+        "href": null
+      },
+      {
+        "tag": "a",
+        "text": "رایگان شروع کنید",
+        "href": "/fa/signup"
+      },
+      {
+        "tag": "button",
+        "text": "مشاهده مجدد",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "رد کردن داستان",
+        "href": null
+      }
+    ],
+    "screenshot": "docs/qa/evidence/v102/web-public-auth-run/landing-fa-1366x768.png"
+  },
+  {
+    "runId": "v102-web-public-auth-run",
+    "name": "landing-af-360x800",
+    "route": "/af",
+    "viewport": "360x800",
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:3039/af#beat-0",
+    "dir": "rtl",
+    "lang": "fa-AF",
+    "overflow": false,
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "rawI18nKey": null,
+    "hasErrorBoundary": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedResponses": [],
+    "interactiveSample": [
+      {
+        "tag": "a",
+        "text": "حسابچه.",
+        "href": "/af"
+      },
+      {
+        "tag": "a",
+        "text": "صفحه اصلی",
+        "href": "#hero"
+      },
+      {
+        "tag": "a",
+        "text": "سیستم",
+        "href": "#features"
+      },
+      {
+        "tag": "a",
+        "text": "آفلاین",
+        "href": "#offline"
+      },
+      {
+        "tag": "a",
+        "text": "امنیت",
+        "href": "#security"
+      },
+      {
+        "tag": "a",
+        "text": "ورود",
+        "href": "/af/login"
+      },
+      {
+        "tag": "a",
+        "text": "حسابچه را رایگان شروع کنید←",
+        "href": "/af/signup"
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "href": null
+      },
+      {
+        "tag": "a",
+        "text": "حسابچه را رایگان شروع کنید",
+        "href": "/af/signup"
+      },
+      {
+        "tag": "a",
+        "text": "رفتن به مستندات",
+        "href": "/af/docs/getting-started"
+      },
+      {
+        "tag": "a",
+        "text": "گذشتن از داستان",
+        "href": "#features"
+      },
+      {
+        "tag": "button",
+        "text": "پرداخت",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "صندوق / بانک",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "موجودی جنس",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "دفتر کل",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "گزارش",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "شروع",
+        "href": null
+      },
+      {
+        "tag": "a",
+        "text": "رایگان شروع کنید",
+        "href": "/af/signup"
+      },
+      {
+        "tag": "button",
+        "text": "دیدن دوباره",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "گذشتن از داستان",
+        "href": null
+      }
+    ],
+    "screenshot": null
+  },
+  {
+    "runId": "v102-web-public-auth-run",
+    "name": "landing-en-1920x1080",
+    "route": "/en",
+    "viewport": "1920x1080",
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:3039/en#beat-0",
+    "dir": "ltr",
+    "lang": "en",
+    "overflow": false,
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "rawI18nKey": null,
+    "hasErrorBoundary": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedResponses": [],
+    "interactiveSample": [
+      {
+        "tag": "a",
+        "text": "Hisabche.",
+        "href": "/en"
+      },
+      {
+        "tag": "a",
+        "text": "Home",
+        "href": "#hero"
+      },
+      {
+        "tag": "a",
+        "text": "System",
+        "href": "#features"
+      },
+      {
+        "tag": "a",
+        "text": "Offline",
+        "href": "#offline"
+      },
+      {
+        "tag": "a",
+        "text": "Security",
+        "href": "#security"
+      },
+      {
+        "tag": "a",
+        "text": "Sign In",
+        "href": "/en/login"
+      },
+      {
+        "tag": "a",
+        "text": "Start Hisabche free→",
+        "href": "/en/signup"
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "href": null
+      },
+      {
+        "tag": "a",
+        "text": "Start Hisabche free",
+        "href": "/en/signup"
+      },
+      {
+        "tag": "a",
+        "text": "Read the docs",
+        "href": "/en/docs/getting-started"
+      },
+      {
+        "tag": "a",
+        "text": "Skip the story",
+        "href": "#features"
+      },
+      {
+        "tag": "button",
+        "text": "Payment",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "Till / Bank",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "Stock",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "General ledger",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "Report",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "Start",
+        "href": null
+      },
+      {
+        "tag": "a",
+        "text": "Start free",
+        "href": "/en/signup"
+      },
+      {
+        "tag": "button",
+        "text": "Replay Journey",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "Skip the story",
+        "href": null
+      }
+    ],
+    "screenshot": null
+  },
+  {
+    "runId": "v102-web-public-auth-run",
+    "name": "login-fa-390x844",
+    "route": "/fa/login",
+    "viewport": "390x844",
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:3039/fa/login",
+    "dir": "rtl",
+    "lang": "fa",
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "rawI18nKey": null,
+    "hasErrorBoundary": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedResponses": [],
+    "interactiveSample": [
+      {
+        "tag": "button",
+        "text": "",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "href": null
+      },
+      {
+        "tag": "a",
+        "text": "رمز عبور را فراموش کردید؟",
+        "href": "/forgot-password"
+      },
+      {
+        "tag": "button",
+        "text": "ورود",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "ورود نمایشی",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "ثبت نام",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "🇦🇫+93",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "ایجاد حساب کاربری",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "ورود",
+        "href": null
+      }
+    ],
+    "screenshot": "docs/qa/evidence/v102/web-public-auth-run/login-fa-390x844.png"
+  },
+  {
+    "runId": "v102-web-public-auth-run",
+    "name": "signup-fa-1366x768",
+    "route": "/fa/signup",
+    "viewport": "1366x768",
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:3039/fa/signup",
+    "dir": "rtl",
+    "lang": "fa",
+    "overflow": false,
+    "scrollWidth": 1366,
+    "clientWidth": 1366,
+    "rawI18nKey": null,
+    "hasErrorBoundary": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedResponses": [],
+    "interactiveSample": [
+      {
+        "tag": "button",
+        "text": "",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "href": null
+      },
+      {
+        "tag": "a",
+        "text": "رمز عبور را فراموش کردید؟",
+        "href": "/forgot-password"
+      },
+      {
+        "tag": "button",
+        "text": "ورود",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "ورود نمایشی",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "ثبت نام",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "🇦🇫+93",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "ایجاد حساب کاربری",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "ورود",
+        "href": null
+      }
+    ],
+    "screenshot": "docs/qa/evidence/v102/web-public-auth-run/signup-fa-1366x768.png"
+  },
+  {
+    "runId": "v102-web-public-auth-run",
+    "name": "signup-en-1920x1080",
+    "route": "/en/signup",
+    "viewport": "1920x1080",
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:3039/en/signup",
+    "dir": "ltr",
+    "lang": "en",
+    "overflow": false,
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "rawI18nKey": null,
+    "hasErrorBoundary": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedResponses": [],
+    "interactiveSample": [
+      {
+        "tag": "button",
+        "text": "",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "href": null
+      },
+      {
+        "tag": "a",
+        "text": "Forgot Password?",
+        "href": "/forgot-password"
+      },
+      {
+        "tag": "button",
+        "text": "Sign In",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "Demo Login",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "Sign Up",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "🇦🇫+93",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "Create Account",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "Sign In",
+        "href": null
+      }
+    ],
+    "screenshot": null
+  },
+  {
+    "runId": "v102-web-public-auth-run",
+    "name": "forgot-fa-768x1024",
+    "route": "/fa/forgot-password",
+    "viewport": "768x1024",
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:3039/fa/forgot-password",
+    "dir": "rtl",
+    "lang": "fa",
+    "overflow": false,
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "rawI18nKey": null,
+    "hasErrorBoundary": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedResponses": [],
+    "interactiveSample": [
+      {
+        "tag": "button",
+        "text": "بازگشت",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "ارسال لینک بازنشانی",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "بازگشت",
+        "href": null
+      }
+    ],
+    "screenshot": null
+  },
+  {
+    "runId": "v102-web-public-auth-run",
+    "name": "reset-fa-390x844",
+    "route": "/fa/reset-password",
+    "viewport": "390x844",
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:3039/fa/reset-password",
+    "dir": "rtl",
+    "lang": "fa",
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "rawI18nKey": null,
+    "hasErrorBoundary": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedResponses": [],
+    "interactiveSample": [
+      {
+        "tag": "button",
+        "text": "بازگشت",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "بازگشت",
+        "href": null
+      }
+    ],
+    "screenshot": null
+  },
+  {
+    "runId": "v102-web-public-auth-run",
+    "name": "invite-fa-390x844",
+    "route": "/fa/accept-invite",
+    "viewport": "390x844",
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:3039/fa/accept-invite",
+    "dir": "rtl",
+    "lang": "fa",
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "rawI18nKey": null,
+    "hasErrorBoundary": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedResponses": [],
+    "interactiveSample": [
+      {
+        "tag": "button",
+        "text": "تلاش دوباره",
+        "href": null
+      },
+      {
+        "tag": "button",
+        "text": "رفتن به ورک‌اسپیس",
+        "href": null
+      }
+    ],
+    "screenshot": null
+  },
+  {
+    "runId": "v102-web-public-auth-run",
+    "name": "privacy-af-768x1024",
+    "route": "/af/legal/privacy",
+    "viewport": "768x1024",
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:3039/af/legal/privacy",
+    "dir": "rtl",
+    "lang": "fa-AF",
+    "overflow": false,
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "rawI18nKey": null,
+    "hasErrorBoundary": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedResponses": [],
+    "interactiveSample": [
+      {
+        "tag": "a",
+        "text": "حسابچه.",
+        "href": "/af"
+      },
+      {
+        "tag": "a",
+        "text": "بازگشت به صفحه اصلی",
+        "href": "/af"
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "href": "https://t.me/hisabche"
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "href": "https://facebook.com/hisabche"
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "href": "https://instagram.com/hisabche"
+      },
+      {
+        "tag": "a",
+        "text": "امکانات",
+        "href": "/af#features"
+      },
+      {
+        "tag": "a",
+        "text": "قیمت",
+        "href": "/af#pricing"
+      },
+      {
+        "tag": "a",
+        "text": "امنیت داده",
+        "href": "/af#security"
+      },
+      {
+        "tag": "a",
+        "text": "سوالات متداول",
+        "href": "/af#faq"
+      },
+      {
+        "tag": "a",
+        "text": "دفتر قرض مشتریان",
+        "href": "/af/features/customer-debt"
+      },
+      {
+        "tag": "a",
+        "text": "حسابداری آفلاین",
+        "href": "/af/features/offline"
+      },
+      {
+        "tag": "a",
+        "text": "نرم‌افزار حسابداری دوکان",
+        "href": "/af/features/shop-accounting"
+      },
+      {
+        "tag": "a",
+        "text": "بل فروش آنلاین",
+        "href": "/af/features/invoicing"
+      },
+      {
+        "tag": "a",
+        "text": "گدام‌داری ساده",
+        "href": "/af/features/inventory"
+      },
+      {
+        "tag": "a",
+        "text": "روزنامچه و حساب سود",
+        "href": "/af/features/daybook"
+      },
+      {
+        "tag": "a",
+        "text": "وبلاگ",
+        "href": "/af/blog"
+      },
+      {
+        "tag": "a",
+        "text": "رهنما",
+        "href": "/af/docs/getting-started"
+      },
+      {
+        "tag": "a",
+        "text": "درباره ما",
+        "href": "/af/about"
+      },
+      {
+        "tag": "a",
+        "text": "تماس با ما",
+        "href": "/af/contact"
+      },
+      {
+        "tag": "a",
+        "text": "شرایط استفاده",
+        "href": "/af/legal/terms"
+      }
+    ],
+    "screenshot": "docs/qa/evidence/v102/web-public-auth-run/privacy-af-768x1024.png"
+  },
+  {
+    "runId": "v102-web-public-auth-run",
+    "name": "about-fa-1366x768",
+    "route": "/fa/about",
+    "viewport": "1366x768",
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:3039/fa/about",
+    "dir": "rtl",
+    "lang": "fa",
+    "overflow": false,
+    "scrollWidth": 1366,
+    "clientWidth": 1366,
+    "rawI18nKey": null,
+    "hasErrorBoundary": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedResponses": [],
+    "interactiveSample": [
+      {
+        "tag": "a",
+        "text": "حسابچه.",
+        "href": "/fa"
+      },
+      {
+        "tag": "a",
+        "text": "بازگشت به صفحه اصلی",
+        "href": "/fa"
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "href": "https://t.me/hisabche"
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "href": "https://facebook.com/hisabche"
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "href": "https://instagram.com/hisabche"
+      },
+      {
+        "tag": "a",
+        "text": "امکانات",
+        "href": "/fa#features"
+      },
+      {
+        "tag": "a",
+        "text": "قیمت‌گذاری",
+        "href": "/fa#pricing"
+      },
+      {
+        "tag": "a",
+        "text": "امنیت داده",
+        "href": "/fa#security"
+      },
+      {
+        "tag": "a",
+        "text": "سوالات متداول",
+        "href": "/fa#faq"
+      },
+      {
+        "tag": "a",
+        "text": "دفتر نسیه و بدهی مشتریان",
+        "href": "/fa/features/customer-debt"
+      },
+      {
+        "tag": "a",
+        "text": "حسابداری آفلاین",
+        "href": "/fa/features/offline"
+      },
+      {
+        "tag": "a",
+        "text": "نرم‌افزار حسابداری فروشگاهی",
+        "href": "/fa/features/shop-accounting"
+      },
+      {
+        "tag": "a",
+        "text": "صدور فاکتور آنلاین",
+        "href": "/fa/features/invoicing"
+      },
+      {
+        "tag": "a",
+        "text": "انبارداری ساده",
+        "href": "/fa/features/inventory"
+      },
+      {
+        "tag": "a",
+        "text": "دفتر روزنامه و سود و زیان",
+        "href": "/fa/features/daybook"
+      },
+      {
+        "tag": "a",
+        "text": "وبلاگ",
+        "href": "/fa/blog"
+      },
+      {
+        "tag": "a",
+        "text": "راهنما",
+        "href": "/fa/docs/getting-started"
+      },
+      {
+        "tag": "a",
+        "text": "درباره ما",
+        "href": "/fa/about"
+      },
+      {
+        "tag": "a",
+        "text": "تماس با ما",
+        "href": "/fa/contact"
+      },
+      {
+        "tag": "a",
+        "text": "شرایط استفاده",
+        "href": "/fa/legal/terms"
+      }
+    ],
+    "screenshot": null
+  },
+  {
+    "runId": "v102-web-public-auth-run",
+    "name": "contact-fa-1366x768",
+    "route": "/fa/contact",
+    "viewport": "1366x768",
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:3039/fa/contact",
+    "dir": "rtl",
+    "lang": "fa",
+    "overflow": false,
+    "scrollWidth": 1366,
+    "clientWidth": 1366,
+    "rawI18nKey": null,
+    "hasErrorBoundary": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedResponses": [],
+    "interactiveSample": [
+      {
+        "tag": "a",
+        "text": "حسابچه.",
+        "href": "/fa"
+      },
+      {
+        "tag": "a",
+        "text": "بازگشت به صفحه اصلی",
+        "href": "/fa"
+      },
+      {
+        "tag": "a",
+        "text": "ایمیل پشتیبانیsupport@hisabche.com",
+        "href": "mailto:support@hisabche.com"
+      },
+      {
+        "tag": "a",
+        "text": "تلگرام@hisabche",
+        "href": "https://t.me/hisabche"
+      },
+      {
+        "tag": "a",
+        "text": "Facebookhisabche",
+        "href": "https://facebook.com/hisabche"
+      },
+      {
+        "tag": "a",
+        "text": "Instagramhisabche",
+        "href": "https://instagram.com/hisabche"
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "href": "https://t.me/hisabche"
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "href": "https://facebook.com/hisabche"
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "href": "https://instagram.com/hisabche"
+      },
+      {
+        "tag": "a",
+        "text": "امکانات",
+        "href": "/fa#features"
+      },
+      {
+        "tag": "a",
+        "text": "قیمت‌گذاری",
+        "href": "/fa#pricing"
+      },
+      {
+        "tag": "a",
+        "text": "امنیت داده",
+        "href": "/fa#security"
+      },
+      {
+        "tag": "a",
+        "text": "سوالات متداول",
+        "href": "/fa#faq"
+      },
+      {
+        "tag": "a",
+        "text": "دفتر نسیه و بدهی مشتریان",
+        "href": "/fa/features/customer-debt"
+      },
+      {
+        "tag": "a",
+        "text": "حسابداری آفلاین",
+        "href": "/fa/features/offline"
+      },
+      {
+        "tag": "a",
+        "text": "نرم‌افزار حسابداری فروشگاهی",
+        "href": "/fa/features/shop-accounting"
+      },
+      {
+        "tag": "a",
+        "text": "صدور فاکتور آنلاین",
+        "href": "/fa/features/invoicing"
+      },
+      {
+        "tag": "a",
+        "text": "انبارداری ساده",
+        "href": "/fa/features/inventory"
+      },
+      {
+        "tag": "a",
+        "text": "دفتر روزنامه و سود و زیان",
+        "href": "/fa/features/daybook"
+      },
+      {
+        "tag": "a",
+        "text": "وبلاگ",
+        "href": "/fa/blog"
+      }
+    ],
+    "screenshot": null
+  }
+]

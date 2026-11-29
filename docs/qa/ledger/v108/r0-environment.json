@@ -1,0 +1,156 @@
+{
+  "schemaVersion": "v108.1",
+  "run": "R0",
+  "runId": "v108-r0-2026-11-29",
+  "updatedAt": "2026-11-29T12:59:00Z",
+  "items": [
+    {
+      "id": "V108-R0-001",
+      "run": "R0",
+      "requirement": "Detect current host environment (OS, Node, pnpm, Python path policy, PostgreSQL, Docker, WSL2, Playwright, Electron, Android SDK/emulator, CI workflows)",
+      "sourceFiles": [
+        "package.json",
+        "backend/package.json",
+        "apps/web/package.json",
+        "apps/desktop/package.json",
+        "apps/mobile/package.json",
+        ".github/workflows/v102-linux-pg-and-journeys.yml",
+        ".github/workflows/ci.yml"
+      ],
+      "status": "PASS",
+      "severity": "P1",
+      "ownerDecisionId": null,
+      "implementationFiles": ["docs/qa/ENVIRONMENT.md"],
+      "tests": [],
+      "evidence": [
+        "docs/qa/ENVIRONMENT.md",
+        "Win32_OperatingSystem=Windows 11 Home 10.0.26200",
+        "node=v22.22.0, pnpm=11.9.0",
+        "Playwright 1.62.1 + Chromium 151.0.7922.34 launch verified",
+        "wsl --status: WSL not installed; docker/psql/postgres/initdb absent"
+      ],
+      "environment": "STATIC_SOURCE",
+      "runId": "v108-r0-2026-11-29",
+      "blocker": null,
+      "updatedAt": "2026-11-29T12:59:00Z"
+    },
+    {
+      "id": "V108-R0-002",
+      "run": "R0",
+      "requirement": "Identify safe disposable PostgreSQL options and establish docs/qa/ENVIRONMENT.md",
+      "sourceFiles": [
+        "backend/vitest.config.mts",
+        "backend/src/__tests__/pg-preflight.setup.ts",
+        "backend/src/__tests__/helpers/pg-binaries.ts",
+        "backend/src/__tests__/helpers/disposable-pg.ts",
+        "backend/src/__tests__/helpers/real-postgres.ts",
+        "backend/src/__tests__/helpers/pg-test-harness.ts",
+        "backend/src/__tests__/helpers/journey-server.ts"
+      ],
+      "status": "PASS",
+      "severity": "P1",
+      "ownerDecisionId": null,
+      "implementationFiles": ["docs/qa/ENVIRONMENT.md"],
+      "tests": [],
+      "evidence": ["docs/qa/ENVIRONMENT.md", ".github/workflows/v102-linux-pg-and-journeys.yml"],
+      "environment": "STATIC_SOURCE",
+      "runId": "v108-r0-2026-11-29",
+      "blocker": null,
+      "updatedAt": "2026-11-29T12:59:00Z"
+    },
+    {
+      "id": "V108-R0-003",
+      "run": "R0",
+      "requirement": "Production-target protection: fail closed on production-looking Supabase URLs, non-local hosts, and unknown hosts before any mutating PG test",
+      "sourceFiles": [
+        "backend/src/__tests__/helpers/disposable-pg.ts",
+        "backend/src/__tests__/pg-preflight.setup.ts",
+        "backend/src/__tests__/setup.ts"
+      ],
+      "status": "PASS",
+      "severity": "P0",
+      "ownerDecisionId": null,
+      "implementationFiles": [
+        "backend/src/__tests__/helpers/disposable-pg.ts",
+        "backend/src/__tests__/pg-preflight.setup.ts",
+        "backend/src/__tests__/disposable-pg-safety.test.ts"
+      ],
+      "tests": ["backend/src/__tests__/disposable-pg-safety.test.ts"],
+      "evidence": [
+        "pnpm --filter @hisabche/backend exec vitest run --project unit src/__tests__/disposable-pg-safety.test.ts (6/6 PASS)",
+        "HISABCHE_TEST_PG_URL=postgresql://postgres:secret@db.prod.supabase.co:5432/postgres vitest run --project pg src/__tests__/v100-hardening-migrations.pg.test.ts -> aborted with REFUSED: production-looking cloud database host \"db.prod.supabase.co\" is forbidden"
+      ],
+      "environment": "FAKE_DB",
+      "runId": "v108-r0-2026-11-29",
+      "blocker": null,
+      "updatedAt": "2026-11-29T12:59:00Z"
+    },
+    {
+      "id": "V108-R0-004",
+      "run": "R0",
+      "requirement": "Establish Environment Capability Table across REAL_PG, BROWSER_PUBLIC, BROWSER_AUTH, ELECTRON_GUI, NATIVE_EMULATOR, NATIVE_DEVICE, STAGING",
+      "sourceFiles": [
+        "apps/web/playwright.config.ts",
+        "apps/web/playwright.journey.config.ts",
+        "apps/desktop/playwright.config.ts",
+        "apps/desktop/e2e/app.e2e.ts"
+      ],
+      "status": "PASS",
+      "severity": "P1",
+      "ownerDecisionId": null,
+      "implementationFiles": ["docs/qa/ENVIRONMENT.md"],
+      "tests": [],
+      "evidence": [
+        "BROWSER_PUBLIC=AVAILABLE (Chromium 151.0.7922.34 launched via Playwright 1.62.1)",
+        "REAL_PG=BLOCKED (initdb.exe exit 3221225794 / 0xC0000142; no Docker/WSL2/local PG/PGLITE_DIR)",
+        "BROWSER_AUTH=BLOCKED (depends on REAL_PG journey-server)",
+        "ELECTRON_GUI=BLOCKED (electron.launch exited 2147483651 / 0x80000003)",
+        "NATIVE_EMULATOR=BLOCKED (AVD 'my' exists, 0 running on adb devices)",
+        "NATIVE_DEVICE=BLOCKED (0 attached devices on adb devices)",
+        "STAGING=BLOCKED (no staging URL or credentials provided)"
+      ],
+      "environment": "BROWSER_PUBLIC",
+      "runId": "v108-r0-2026-11-29",
+      "blocker": null,
+      "updatedAt": "2026-11-29T12:59:00Z"
+    },
+    {
+      "id": "V108-R0-005",
+      "run": "R0",
+      "requirement": "Discover and execute existing *.pg.test.ts suite against disposable real PostgreSQL (or record exact blocker without marking PASS)",
+      "sourceFiles": ["backend/src/__tests__/v100-hardening-migrations.pg.test.ts"],
+      "status": "BLOCKED",
+      "severity": "P1",
+      "ownerDecisionId": null,
+      "implementationFiles": ["docs/qa/ENVIRONMENT.md"],
+      "tests": ["backend/src/__tests__/v100-hardening-migrations.pg.test.ts"],
+      "evidence": [
+        "193 *.pg.test.ts files discovered",
+        "Direct initdb.exe --version exited 3221225794",
+        "pnpm --filter @hisabche/backend exec vitest run --project pg src/__tests__/v100-hardening-migrations.pg.test.ts failed (code: 3221225794, 5 skipped)"
+      ],
+      "environment": "REAL_PG",
+      "runId": "v108-r0-2026-11-29",
+      "blocker": "Windows embedded-postgres initdb.exe exits 3221225794 (0xC0000142 STATUS_DLL_INIT_FAILED); no Docker, WSL2, local PG, or PGLITE_DIR available on this host. Executable via Linux CI (.github/workflows/v102-linux-pg-and-journeys.yml) or after installing local disposable PG/Docker/WSL2.",
+      "updatedAt": "2026-11-29T12:59:00Z"
+    },
+    {
+      "id": "V108-R0-006",
+      "run": "R0",
+      "requirement": "Verify Electron GUI Playwright probe status honestly",
+      "sourceFiles": ["apps/desktop/playwright.config.ts", "apps/desktop/e2e/app.e2e.ts"],
+      "status": "BLOCKED",
+      "severity": "P2",
+      "ownerDecisionId": null,
+      "implementationFiles": ["docs/qa/ENVIRONMENT.md"],
+      "tests": ["apps/desktop/e2e/app.e2e.ts"],
+      "evidence": [
+        "pnpm --filter @hisabche/desktop run e2e -> electron.launch Process failed to launch! exitCode=2147483651 (0x80000003)"
+      ],
+      "environment": "ELECTRON_GUI",
+      "runId": "v108-r0-2026-11-29",
+      "blocker": "electron.exe exits 2147483651 (0x80000003) in this terminal session",
+      "updatedAt": "2026-11-29T12:59:00Z"
+    }
+  ]
+}

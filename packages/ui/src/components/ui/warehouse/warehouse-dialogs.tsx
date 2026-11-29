@@ -40,11 +40,11 @@ import { useAdjustOnChange } from '../../../hooks/use-adjust-on-change'
 type T = (key: string, fallback?: string) => string
 
 const input =
-  'min-h-10 w-full rounded-lg border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-base))] px-3 text-sm text-[hsl(var(--fg-primary))]'
+  'min-h-[44px] sm:min-h-10 w-full rounded-lg border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-base))] px-3 text-sm text-[hsl(var(--fg-primary))]'
 const primary =
-  'inline-flex min-h-10 items-center justify-center rounded-full bg-[hsl(var(--color-primary))] px-5 text-sm font-bold text-[hsl(var(--color-primary-fg))] disabled:opacity-50'
+  'inline-flex min-h-[44px] sm:min-h-10 items-center justify-center rounded-full bg-[image:var(--gradient-brand)] px-5 text-sm font-bold text-white shadow-sm shadow-[hsl(var(--color-primary)/0.2)] transition-all hover:brightness-110 disabled:opacity-50'
 const quiet =
-  'inline-flex min-h-10 items-center justify-center rounded-full border border-[hsl(var(--border-default))] px-4 text-sm text-[hsl(var(--fg-secondary))]'
+  'inline-flex min-h-[44px] sm:min-h-10 items-center justify-center rounded-full border border-[hsl(var(--border-default))] px-4 text-sm text-[hsl(var(--fg-secondary))] hover:bg-[hsl(var(--surface-muted))]'
 
 const errorText = (t: T, err: unknown) => {
   const code = (err as { response?: { data?: { code?: string } } })?.response?.data?.code ?? ''

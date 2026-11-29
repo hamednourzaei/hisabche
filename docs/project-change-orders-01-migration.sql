@@ -36,29 +36,18 @@ ALTER TABLE public.project_change_orders ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE public.project_change_orders FROM PUBLIC, anon, authenticated;
 GRANT SELECT, INSERT, UPDATE ON TABLE public.project_change_orders TO service_role;
 
-DO $$
+DO $lockdown$
+DECLARE
+  r record;
 BEGIN
-  IF NOT EXISTS (
-    SELECT 1 FROM pg_policies
+  FOR r IN
+    SELECT policyname FROM pg_policies
     WHERE schemaname = 'public' AND tablename = 'project_change_orders'
-      AND policyname = 'pco_workspace_isolation'
-  ) THEN
-    CREATE POLICY pco_workspace_isolation ON public.project_change_orders
-      FOR ALL TO authenticated
-      USING (
-        workspace_id IN (
-          SELECT wm.workspace_id FROM public.workspace_members wm
-          WHERE wm.user_id = auth.uid() AND wm.has_access = true AND wm.suspended_at IS NULL
-        )
-      )
-      WITH CHECK (
-        workspace_id IN (
-          SELECT wm.workspace_id FROM public.workspace_members wm
-          WHERE wm.user_id = auth.uid() AND wm.has_access = true AND wm.suspended_at IS NULL
-        )
-      );
-  END IF;
-END $$;
+  LOOP
+    EXECUTE format('DROP POLICY IF EXISTS %I ON public.project_change_orders', r.policyname);
+  END LOOP;
+END $lockdown$;
+REVOKE ALL ON TABLE public.project_change_orders FROM PUBLIC, anon, authenticated;
 
 COMMIT;
 

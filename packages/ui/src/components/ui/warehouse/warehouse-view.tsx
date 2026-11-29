@@ -169,14 +169,14 @@ const WarehouseHeader = memo(function WarehouseHeader({
             <ChevronRight className="size-5 ltr:rotate-180" aria-hidden="true" />
           </button>
         ) : null}
-        <div className="min-w-0 space-y-1.5">
+        <div className="min-w-0 space-y-1">
           {eyebrow ? (
             <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[hsl(var(--fg-tertiary))]">
               <Warehouse className="size-3.5 shrink-0" aria-hidden="true" />
               {eyebrow}
             </div>
           ) : null}
-          <h1 className="flex items-center gap-2 text-2xl font-bold sm:text-3xl text-[hsl(var(--fg-primary))]">
+          <h1 className="flex items-center gap-2 text-lg font-bold sm:text-xl text-[hsl(var(--fg-primary))]">
             <span className="truncate">{title}</span>
             {onEditCurrent ? (
               <button
@@ -184,7 +184,7 @@ const WarehouseHeader = memo(function WarehouseHeader({
                 onClick={onEditCurrent}
                 aria-label={t('warehouse.editWarehouse', 'ویرایش انبار')}
                 className={cn(
-                  'inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium text-[hsl(var(--color-primary))] hover:bg-[hsl(var(--surface-muted))]',
+                  'inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium text-[hsl(var(--color-primary))] hover:bg-[hsl(var(--surface-muted))]',
                   FOCUS_RING,
                 )}
               >
@@ -193,7 +193,7 @@ const WarehouseHeader = memo(function WarehouseHeader({
               </button>
             ) : null}
           </h1>
-          <p className="text-sm text-[hsl(var(--fg-secondary))]">{description}</p>
+          <p className="text-xs sm:text-sm text-[hsl(var(--fg-secondary))]">{description}</p>
         </div>
       </div>
 
@@ -207,7 +207,7 @@ const WarehouseHeader = memo(function WarehouseHeader({
             onClick={onShelvesAction}
             data-warehouse-shelves-open=""
             className={cn(
-              'inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full border border-[hsl(var(--border-default))] px-4 text-sm font-medium sm:min-h-[40px]',
+              'inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-xl border border-[hsl(var(--border-default))] px-3.5 text-sm font-medium sm:min-h-[36px]',
               'text-[hsl(var(--fg-secondary))] hover:bg-[hsl(var(--surface-muted))]',
               FOCUS_RING,
             )}
@@ -222,7 +222,7 @@ const WarehouseHeader = memo(function WarehouseHeader({
             onClick={onTransferAction}
             data-transfer-stock-open=""
             className={cn(
-              'inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full border border-[hsl(var(--border-default))] px-4 text-sm font-medium sm:min-h-[40px]',
+              'inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-xl border border-[hsl(var(--border-default))] px-3.5 text-sm font-medium sm:min-h-[36px]',
               'text-[hsl(var(--fg-secondary))] hover:bg-[hsl(var(--surface-muted))]',
               FOCUS_RING,
             )}
@@ -235,7 +235,7 @@ const WarehouseHeader = memo(function WarehouseHeader({
             type="button"
             onClick={onSecondaryAction}
             className={cn(
-              'inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[hsl(var(--border-default))] px-4 text-sm font-medium sm:min-h-[40px]',
+              'inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[hsl(var(--border-default))] px-3.5 text-sm font-medium sm:min-h-[36px]',
               'text-[hsl(var(--fg-secondary))] hover:bg-[hsl(var(--surface-muted))]',
               FOCUS_RING,
             )}
@@ -247,11 +247,11 @@ const WarehouseHeader = memo(function WarehouseHeader({
           type="button"
           onClick={onOpenAddModal}
           className={cn(
-            'inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 sm:px-5',
-            'min-h-[44px] sm:min-h-[40px]',
+            'inline-flex shrink-0 items-center gap-2 rounded-full px-4 sm:px-5',
+            'min-h-[44px] sm:min-h-[38px]',
             'text-sm font-bold text-white',
             'bg-[image:var(--gradient-brand)]',
-            'shadow-sm shadow-[hsl(var(--color-primary)/0.15)]',
+            'shadow-sm shadow-[hsl(var(--color-primary)/0.2)]',
             'transition-all duration-200 hover:brightness-110 active:scale-[0.98]',
             FOCUS_RING,
             'motion-reduce:transition-none',
@@ -548,7 +548,7 @@ export const WarehouseView = memo(function WarehouseView({
           scope under one heading. */}
       <div
         className={cn(
-          'grid gap-2.5',
+          'grid gap-2',
           showUnassigned
             ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-[1.32fr_1fr_.96fr_.96fr_1.18fr]'
             : 'grid-cols-2 md:grid-cols-4',

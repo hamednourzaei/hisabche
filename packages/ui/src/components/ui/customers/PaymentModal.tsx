@@ -186,16 +186,16 @@ export function PaymentModal({ open, onClose, onPaid, customer, openInvoices }: 
 
   return (
     <Dialog open={open} onOpenChange={(open) => !open && handleClose()}>
-      <DialogContent className="max-w-md">
+      <DialogContent size="md">
         <SaveIndicator show={showSaved} message={t('common.saved')} />
 
-        <DialogHeader>
+        <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
           <DialogTitle>
             {t('customers.recordPayment')} — {name}
           </DialogTitle>
         </DialogHeader>
 
-        <div className="space-y-4">
+        <div className="relative z-10 space-y-3 pt-1">
           {openInvoices.length > 1 && (
             <SelectField
               value={invoiceId}
@@ -262,11 +262,15 @@ export function PaymentModal({ open, onClose, onPaid, customer, openInvoices }: 
               )}
 
               <div className="flex gap-3 pt-2">
-                <Button variant="outline" className="w-full" onClick={handleClose}>
+                <Button
+                  variant="outline"
+                  className="w-full min-h-[44px] sm:min-h-[38px] rounded-xl"
+                  onClick={handleClose}
+                >
                   {t('common.cancel')}
                 </Button>
                 <Button
-                  className="w-full"
+                  className="w-full min-h-[44px] sm:min-h-[38px] rounded-xl bg-[image:var(--gradient-brand)] text-white shadow-sm hover:opacity-95"
                   onClick={submit}
                   disabled={!canSubmit || recordPayment.isPending}
                 >

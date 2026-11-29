@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "v108.1",
+  "run": "R3",
+  "runId": "v108-r3-2026-11-29",
+  "updatedAt": "2026-11-29T13:35:00Z",
+  "items": [
+    {
+      "id": "V108-R3-001",
+      "run": "R3",
+      "requirement": "Document and verify Entry -> Login -> Signup -> MFA -> Recovery -> Accept-Invite screen specs and backend routes",
+      "sourceFiles": [
+        "packages/ui/src/components/ui/auth/containers/auth-container.tsx",
+        "packages/ui/src/components/ui/auth/AuthShell.tsx",
+        "apps/web/app/[lang]/accept-invite/page.tsx",
+        "backend/src/routes/auth.routes.ts"
+      ],
+      "status": "PASS",
+      "severity": "P1",
+      "ownerDecisionId": "D6, D7",
+      "implementationFiles": ["docs/product-flow/screens/ENTRY-AUTH-WORKSPACE-SPECS.md"],
+      "tests": [
+        "backend/src/__tests__/auth-mfa-verify-http.test.ts",
+        "backend/src/__tests__/auth-and-storage-independence.test.ts",
+        "packages/ui/src/__tests__/auth-locale-preservation.test.tsx"
+      ],
+      "evidence": [
+        "backend auth/tenancy unit+HTTP tests: 4/4 files, 88/88 PASS",
+        "packages/ui auth-locale-preservation: 4/4 PASS"
+      ],
+      "environment": "FAKE_DB",
+      "runId": "v108-r3-2026-11-29",
+      "blocker": null,
+      "updatedAt": "2026-11-29T13:35:00Z"
+    },
+    {
+      "id": "V108-R3-002",
+      "run": "R3",
+      "requirement": "Verify zero-workspace and incomplete-onboarding routing guards on both client shells and server middleware",
+      "sourceFiles": [
+        "apps/web/app/[lang]/(dashboard)/dashboard-layout.tsx",
+        "packages/app-shell/src/features/auth/require-auth.tsx",
+        "backend/src/middleware/onboarding.middleware.ts",
+        "backend/src/middleware/auth.middleware.ts"
+      ],
+      "status": "PASS",
+      "severity": "P0",
+      "ownerDecisionId": null,
+      "implementationFiles": ["docs/product-flow/screens/ENTRY-AUTH-WORKSPACE-SPECS.md"],
+      "tests": [
+        "packages/ui/src/__tests__/onboarding-bootstrap-guard.test.ts",
+        "packages/ui/src/__tests__/personal-view.test.ts",
+        "backend/src/__tests__/tenancy-isolation.test.ts"
+      ],
+      "evidence": [
+        "onboarding-bootstrap-guard.test.ts: 3/3 PASS",
+        "personal-view.test.ts: 24/24 PASS",
+        "tenancy-isolation.test.ts: 22/22 PASS",
+        "onboarding.middleware.ts: fail-closed 428 ONBOARDING_REQUIRED / 503 ONBOARDING_STATE_UNAVAILABLE"
+      ],
+      "environment": "FAKE_DB",
+      "runId": "v108-r3-2026-11-29",
+      "blocker": null,
+      "updatedAt": "2026-11-29T13:35:00Z"
+    },
+    {
+      "id": "V108-R3-003",
+      "run": "R3",
+      "requirement": "Audit self-service session management, account export/deletion, and lost-device recovery gaps (W022, W024, W025)",
+      "sourceFiles": [
+        "backend/src/routes/auth.routes.ts",
+        "backend/src/routes/workspace.routes.ts",
+        "backend/src/routes/admin-security.routes.ts",
+        "apps/web/app/[lang]/legal/data-deletion/page.tsx"
+      ],
+      "status": "NEEDS_OWNER_DECISION",
+      "severity": "P2",
+      "ownerDecisionId": "D15",
+      "implementationFiles": ["docs/product-flow/screens/ENTRY-AUTH-WORKSPACE-SPECS.md"],
+      "tests": [],
+      "evidence": [
+        "Admin session revoke exists (admin-security.routes.ts); workspace export-bundle exists (workspace.routes.ts); self-service user session list/revoke-all and user DELETE /api/auth/account not implemented"
+      ],
+      "environment": "STATIC_SOURCE",
+      "runId": "v108-r3-2026-11-29",
+      "blocker": null,
+      "updatedAt": "2026-11-29T13:35:00Z"
+    }
+  ]
+}

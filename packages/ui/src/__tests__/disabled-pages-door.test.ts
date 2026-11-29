@@ -8,16 +8,24 @@
 // request through the real proxy.
 // ============================================
 
+import { createRequire } from 'node:module'
+import { join } from 'node:path'
 import { NextRequest, NextResponse } from 'next/server'
 import { describe, expect, it, vi } from 'vitest'
 
 // The locale middleware is not under test (and does not load outside Next): it
 // answers 200 with no Location, which is all «left to the locale middleware» means.
-vi.mock('next-intl/middleware', () => ({ default: () => () => NextResponse.next() }))
+// Resolve from apps/web as well because pnpm links a separate next-intl peer copy there.
+const mockLocaleMiddleware = () => ({ default: () => () => NextResponse.next() })
+vi.doMock('next-intl/middleware', mockLocaleMiddleware)
+const webNextIntl = createRequire(import.meta.url).resolve('next-intl/middleware', {
+  paths: [join(__dirname, '../../../../apps/web')],
+})
+vi.doMock(webNextIntl, mockLocaleMiddleware)
 
 import { DISABLED_PAGES } from '@hisabche/ui-contract'
 
-import proxy from '../../../../apps/web/proxy'
+const { default: proxy } = await import('../../../../apps/web/proxy')
 
 const get = (path: string) => proxy(new NextRequest(`https://hisabche.com${path}`))
 

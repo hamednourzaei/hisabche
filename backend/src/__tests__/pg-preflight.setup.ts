@@ -21,7 +21,13 @@
 // Postgres at all.
 // ============================================
 
+import { assertDisposablePgTarget, assertSafeTestSupabaseUrl } from './helpers/disposable-pg'
 import { assertPostgresCanStart, assertPostgresExecutables } from './helpers/pg-binaries'
+
+assertSafeTestSupabaseUrl(process.env.SUPABASE_URL)
+if (process.env.HISABCHE_TEST_PG_URL) {
+  assertDisposablePgTarget(process.env.HISABCHE_TEST_PG_URL)
+}
 
 assertPostgresExecutables()
 assertPostgresCanStart()

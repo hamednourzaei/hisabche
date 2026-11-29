@@ -130,7 +130,7 @@ export function CameraScanButton({ t, onCode, disabled, onOpenChange }: CameraSc
       </Button>
 
       <Dialog open={open} onOpenChange={setDialog}>
-        <DialogContent className="max-w-md">
+        <DialogContent size="sm">
           <DialogTitle>{t('barcode.scanTitle')}</DialogTitle>
           <DialogDescription>{t('barcode.scanHint')}</DialogDescription>
 

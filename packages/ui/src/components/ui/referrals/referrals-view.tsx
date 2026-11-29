@@ -206,11 +206,11 @@ export const ReferralsView = memo(function ReferralsView({
   const percent = (bps: number) => `${bps / 100}٪`
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 pb-20 lg:pb-0">
       <header className="flex items-center gap-2">
-        <Gift className="size-6 text-[hsl(var(--color-primary))]" aria-hidden="true" />
+        <Gift className="size-5 shrink-0 text-[hsl(var(--color-primary))]" aria-hidden="true" />
         <div>
-          <h1 className="text-2xl font-bold text-[hsl(var(--fg-primary))]">
+          <h1 className="text-xl font-bold text-[hsl(var(--fg-primary))] sm:text-2xl">
             {t('referral.title', 'معرفی حسابچه')}
           </h1>
           {/* The terms, from the server. See the note at the top of the file. */}
@@ -285,7 +285,7 @@ export const ReferralsView = memo(function ReferralsView({
               <button
                 type="button"
                 onClick={() => void copy()}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[hsl(var(--color-primary))] px-4 py-2 text-sm font-bold text-[hsl(var(--color-primary-fg))] transition hover:brightness-110"
+                className="inline-flex min-h-[44px] sm:min-h-[36px] shrink-0 items-center gap-1.5 rounded-xl bg-[image:var(--gradient-brand)] px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:brightness-110"
               >
                 {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
                 {copied ? t('referral.copied', 'کپی شد') : t('referral.copy', 'کپی لینک')}

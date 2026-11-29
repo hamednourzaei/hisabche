@@ -677,7 +677,7 @@ export const InvoiceBuilderMobile = memo(function InvoiceBuilderMobile({
           </div>
         ) : null}
         <Button
-          variant="success"
+          variant="default"
           onClick={onContinue}
           disabled={blocked}
           fullWidth

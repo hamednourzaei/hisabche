@@ -180,7 +180,7 @@ export function ActivitiesPage() {
         />
       ) : null}
       {/* ─── Header ─────────────────────────────────────────── */}
-      <div className="flex items-center justify-between gap-2 pb-3 md:pb-4 lg:pb-5">
+      <div className="flex items-center justify-between gap-2 pb-2 md:pb-3">
         <div className="flex items-center gap-2 min-w-0">
           <h1 className="font-bold text-[hsl(var(--fg-primary))] truncate text-lg md:text-xl lg:text-2xl">
             {t('nav.events')}
@@ -232,13 +232,13 @@ export function ActivitiesPage() {
       />
 
       {section === 'audit' ? (
-        <div className="pt-3 md:pt-4 lg:pt-5">
+        <div className="pt-2 md:pt-3 pb-20 lg:pb-0">
           <AuditContainer />
         </div>
       ) : (
         <>
           {/* ─── Filter tabs (no search — removed at the owner's request) ─── */}
-          <div className="space-y-2 md:space-y-3 lg:space-y-4 pb-3 md:pb-4 lg:pb-5 pt-3 md:pt-4 lg:pt-5">
+          <div className="space-y-2 pb-20 lg:pb-4">
             <SegmentedControl
               branch
               label={t('activity.filter.all')}

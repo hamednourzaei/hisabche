@@ -6,6 +6,7 @@ import { Check } from 'lucide-react'
 import { useGuideProgress, useMarkGuideStepsSeen } from '@hisabche/api'
 import { SelectField } from '../select-field'
 import { Button } from '../button'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../dialog'
 
 type OnboardingRole = 'owner' | 'cashier' | 'stockkeeper' | 'accountant' | 'manager'
 
@@ -19,14 +20,47 @@ const ROLE_STEP_KEYS: Readonly<
   manager: ['warehouse', 'till', 'team'],
 }
 
-export function RoleOnboardingPanel() {
+export function RoleOnboardingPanel({ compactTrigger = false }: { compactTrigger?: boolean } = {}) {
   const t = useTranslations('extendedOps')
+  const tCommon = useTranslations('common')
+  const [open, setOpen] = useState(false)
   const [role, setRole] = useState<OnboardingRole>('owner')
   const progress = useGuideProgress()
   const markSeen = useMarkGuideStepsSeen()
 
   const seenSet = new Set((progress.data?.steps ?? []).map((s) => s.stepId))
   const roleSteps = ROLE_STEP_KEYS[role]
+
+  if (compactTrigger) {
+    return (
+      <>
+        <section
+          data-extended-panel="role-onboarding"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[hsl(var(--color-primary)/0.2)] bg-[hsl(var(--surface-elevated))] px-4 py-3 text-start"
+        >
+          <span className="text-sm font-semibold text-[hsl(var(--fg-primary))]">
+            {t('ops.onboardingTitle')}
+          </span>
+          <Button
+            type="button"
+            size="sm"
+            onClick={() => setOpen(true)}
+            className="min-h-[44px] sm:min-h-[36px] rounded-xl bg-[image:var(--gradient-brand)] px-4 text-white shadow-sm hover:brightness-110"
+          >
+            {tCommon('open')}
+          </Button>
+        </section>
+        <Dialog open={open} onOpenChange={setOpen}>
+          <DialogContent size="lg">
+            <DialogHeader>
+              <DialogTitle>{t('ops.onboardingTitle')}</DialogTitle>
+            </DialogHeader>
+            <RoleOnboardingPanel />
+          </DialogContent>
+        </Dialog>
+      </>
+    )
+  }
 
   return (
     <section

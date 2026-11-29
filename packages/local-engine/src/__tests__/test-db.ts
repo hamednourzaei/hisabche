@@ -16,22 +16,31 @@ export const TEST_WAREHOUSE_ID = '33333333-3333-4333-8333-333333333333'
 export function createTestDb(filePath = ':memory:'): ClosableLocalDb {
   const db = new DatabaseSync(filePath)
 
-  // Apply all schema tables and indexes
-  for (const stmt of CREATE_STATEMENTS) {
-    db.exec(stmt)
+  // Apply all schema tables, indexes, and default seed inside one transaction so
+  // disk-backed SQLite restart tests do not pay an NTFS fsync per DDL statement.
+  db.exec('BEGIN')
+  try {
+    for (const stmt of CREATE_STATEMENTS) {
+      db.exec(stmt)
+    }
+
+    // Seed default workspace, user, and central warehouse
+    db.exec(`
+      INSERT INTO local_workspace (id, name, base_currency, time_zone, created_at, updated_at)
+      VALUES ('${TEST_WORKSPACE_ID}', 'فروشگاه تستی', 'AFN', 'Asia/Kabul', datetime('now'), datetime('now'));
+
+      INSERT INTO local_user (id, email, full_name, role, created_at, updated_at)
+      VALUES ('${TEST_USER_ID}', 'test@hisabche.local', 'مدیر فروشگاه', 'owner', datetime('now'), datetime('now'));
+
+      INSERT INTO warehouse (id, workspace_id, name, location, is_active, created_at, updated_at)
+      VALUES ('${TEST_WAREHOUSE_ID}', '${TEST_WORKSPACE_ID}', 'انبار مرکزی', 'کابل', 1, datetime('now'), datetime('now'));
+    `)
+    db.exec('COMMIT')
+  } catch (error) {
+    db.exec('ROLLBACK')
+    db.close()
+    throw error
   }
-
-  // Seed default workspace, user, and central warehouse
-  db.exec(`
-    INSERT INTO local_workspace (id, name, base_currency, time_zone, created_at, updated_at)
-    VALUES ('${TEST_WORKSPACE_ID}', 'فروشگاه تستی', 'AFN', 'Asia/Kabul', datetime('now'), datetime('now'));
-
-    INSERT INTO local_user (id, email, full_name, role, created_at, updated_at)
-    VALUES ('${TEST_USER_ID}', 'test@hisabche.local', 'مدیر فروشگاه', 'owner', datetime('now'), datetime('now'));
-
-    INSERT INTO warehouse (id, workspace_id, name, location, is_active, created_at, updated_at)
-    VALUES ('${TEST_WAREHOUSE_ID}', '${TEST_WORKSPACE_ID}', 'انبار مرکزی', 'کابل', 1, datetime('now'), datetime('now'));
-  `)
 
   return wrap(db)
 }
@@ -45,7 +54,15 @@ export function createTestDb(filePath = ':memory:'): ClosableLocalDb {
  */
 export function reopenTestDb(filePath: string): ClosableLocalDb {
   const db = new DatabaseSync(filePath)
-  for (const stmt of CREATE_STATEMENTS) db.exec(stmt)
+  db.exec('BEGIN')
+  try {
+    for (const stmt of CREATE_STATEMENTS) db.exec(stmt)
+    db.exec('COMMIT')
+  } catch (error) {
+    db.exec('ROLLBACK')
+    db.close()
+    throw error
+  }
   return wrap(db)
 }
 

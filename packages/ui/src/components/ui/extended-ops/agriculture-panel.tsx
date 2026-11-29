@@ -11,15 +11,24 @@ import {
   useRecordLivestockGroup,
 } from '@hisabche/api'
 import { Button } from '../button'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../dialog'
 import { Input } from '../input'
 import { ExpressCard, ExpressResultBox } from './express-card'
 import { useBusinessProfile } from '../../../hooks/use-business-profile'
 
 const AGRI_INDUSTRIES = new Set(['agriculture', 'livestock', 'seedsFertilizer', 'flowers'])
 
-export function AgriculturePanel({ industryOnly = false }: { industryOnly?: boolean }) {
+export function AgriculturePanel({
+  industryOnly = false,
+  compactTrigger = false,
+}: {
+  industryOnly?: boolean
+  compactTrigger?: boolean
+} = {}) {
   const { profile } = useBusinessProfile()
   const t = useTranslations('extendedOps')
+  const tCommon = useTranslations('common')
+  const [open, setOpen] = useState(false)
   const cropsQuery = useCropCycles()
   const livestockQuery = useLivestockGroups()
   const createCrop = useCreateCropCycle()
@@ -34,6 +43,37 @@ export function AgriculturePanel({ industryOnly = false }: { industryOnly?: bool
 
   if (industryOnly && (!profile.primary || !AGRI_INDUSTRIES.has(profile.primary))) {
     return null
+  }
+
+  if (compactTrigger) {
+    return (
+      <>
+        <section
+          data-extended-panel="agriculture-ops"
+          className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[hsl(var(--color-primary)/0.2)] bg-[hsl(var(--surface-elevated))] px-4 py-3 text-start"
+        >
+          <p className="text-sm font-semibold text-[hsl(var(--fg-primary))]">
+            {t('warehouse.agriTitle')}
+          </p>
+          <Button
+            type="button"
+            size="sm"
+            onClick={() => setOpen(true)}
+            className="min-h-[44px] sm:min-h-[36px] rounded-xl bg-[image:var(--gradient-brand)] px-4 text-white shadow-sm hover:brightness-110"
+          >
+            {tCommon('open')}
+          </Button>
+        </section>
+        <Dialog open={open} onOpenChange={setOpen}>
+          <DialogContent size="lg">
+            <DialogHeader>
+              <DialogTitle>{t('warehouse.agriTitle')}</DialogTitle>
+            </DialogHeader>
+            <AgriculturePanel />
+          </DialogContent>
+        </Dialog>
+      </>
+    )
   }
 
   return (

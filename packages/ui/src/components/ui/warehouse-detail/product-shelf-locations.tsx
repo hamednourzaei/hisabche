@@ -184,7 +184,7 @@ function MoveDialog({
 
   return (
     <Dialog open onOpenChange={(open) => (open ? null : onClose())}>
-      <DialogContent className="max-w-md">
+      <DialogContent size="sm">
         <DialogHeader>
           <DialogTitle>
             {t('warehouse.shelves.change', 'تغییر موقعیت')}: {warehouse.name}

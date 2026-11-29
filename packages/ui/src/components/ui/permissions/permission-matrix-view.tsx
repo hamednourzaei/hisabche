@@ -33,6 +33,8 @@ import { memo, useMemo, useState } from 'react'
 import { EyeOff, Eye, Lock, Pencil, Plus, Shield, ShieldCheck, Trash2, Users } from 'lucide-react'
 
 import { cn } from '../../../lib/utils'
+import { Button } from '../button'
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../dialog'
 import { SelectField } from '../select-field'
 
 export type AccessLevel = 'none' | 'read' | 'write' | 'full'
@@ -157,6 +159,7 @@ export const PermissionMatrixView = memo(function PermissionMatrixView({
   }, [roles])
   const templates = useMemo(() => roles.filter((role) => role.isTemplate), [roles])
 
+  const [newRoleOpen, setNewRoleOpen] = useState(false)
   const [name, setName] = useState('')
   const [templateId, setTemplateId] = useState('')
 
@@ -174,20 +177,32 @@ export const PermissionMatrixView = memo(function PermissionMatrixView({
     role.isEnforcedBase ? t(`permissions.baseRole.${role.code}`, role.name) : role.name
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-start gap-3">
-        <Shield className="mt-0.5 size-6 shrink-0 text-[hsl(var(--color-primary))]" aria-hidden />
-        <div>
-          <h1 className="text-2xl font-bold text-[hsl(var(--fg-primary))]">
-            {t('permissions.title', 'نقش‌ها و دسترسی‌ها')}
-          </h1>
-          <p className="mt-1 text-sm text-[hsl(var(--fg-secondary))]">
-            {t(
-              'permissions.subtitle',
-              'برای هر نقش مشخص کنید هر بخش را نبیند، فقط ببیند، یا ببیند و تغییر دهد. تغییر هر خانه بلافاصله اعمال می‌شود.',
-            )}
-          </p>
+    <div className="space-y-4 pb-20 lg:pb-0">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex min-w-0 items-start gap-3">
+          <Shield className="mt-0.5 size-6 shrink-0 text-[hsl(var(--color-primary))]" aria-hidden />
+          <div>
+            <h1 className="text-xl font-bold text-[hsl(var(--fg-primary))] sm:text-2xl">
+              {t('permissions.title', 'نقش‌ها و دسترسی‌ها')}
+            </h1>
+            <p className="mt-1 text-sm text-[hsl(var(--fg-secondary))]">
+              {t(
+                'permissions.subtitle',
+                'برای هر نقش مشخص کنید هر بخش را نبیند، فقط ببیند، یا ببیند و تغییر دهد. تغییر هر خانه بلافاصله اعمال می‌شود.',
+              )}
+            </p>
+          </div>
         </div>
+        {onCreateRole ? (
+          <Button
+            type="button"
+            onClick={() => setNewRoleOpen(true)}
+            className="min-h-[44px] sm:min-h-[36px] shrink-0 rounded-xl bg-[image:var(--gradient-brand)] px-4 text-xs font-bold text-white shadow-sm hover:brightness-110"
+          >
+            <Plus className="size-4" aria-hidden />
+            {t('permissions.newRole', 'نقش جدید')}
+          </Button>
+        ) : null}
       </div>
 
       {/* What the four choices mean — said once, above the table. */}
@@ -222,66 +237,80 @@ export const PermissionMatrixView = memo(function PermissionMatrixView({
 
       {/* A role of your own. */}
       {onCreateRole ? (
-        <form
-          className="space-y-3 rounded-2xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] p-4"
-          data-new-role=""
-          onSubmit={(event) => {
-            event.preventDefault()
-            const trimmed = name.trim()
-            if (!trimmed) return
-            onCreateRole({ name: trimmed, ...(templateId ? { templateRoleId: templateId } : {}) })
-            setName('')
-            setTemplateId('')
-          }}
-        >
-          <div>
-            <h2 className="text-sm font-semibold text-[hsl(var(--fg-primary))]">
-              {t('permissions.newRole', 'نقش جدید')}
-            </h2>
-            <p className="mt-1 text-xs text-[hsl(var(--fg-secondary))]">
-              {t(
-                'permissions.newRoleHint',
-                'نقشی برای کسب‌وکار خودتان بسازید — مثلاً «انباردار». کسی که این نقش را بگیرد دقیقاً همان چیزهایی را می‌بیند که در ستون آن تعیین می‌کنید.',
-              )}
-            </p>
-          </div>
-          <div className="flex flex-wrap items-end gap-2">
-            <label className="flex min-w-[12rem] flex-1 flex-col gap-1 text-xs text-[hsl(var(--fg-secondary))]">
-              {t('permissions.roleName', 'نام نقش')}
-              <input
-                name="name"
-                value={name}
-                maxLength={60}
-                onChange={(event) => setName(event.target.value)}
-                className={FIELD}
-              />
-            </label>
-            <label className="flex min-w-[12rem] flex-1 flex-col gap-1 text-xs text-[hsl(var(--fg-secondary))]">
-              {t('permissions.startFrom', 'شروع از')}
-              <SelectField
-                value={templateId}
-                onChange={setTemplateId}
-                data-field="templateRoleId"
-                options={[
-                  { value: '', label: t('permissions.startEmpty', 'خالی (هیچ بخشی را نمی‌بیند)') },
-                  ...templates.map((role) => ({ value: role.id, label: role.name })),
-                  ...columns
-                    .filter((role) => role.isCustom)
-                    .map((role) => ({ value: role.id, label: role.name })),
-                ]}
-                className={FIELD}
-              />
-            </label>
-            <button
-              type="submit"
-              disabled={isCreatingRole || name.trim().length === 0}
-              className="inline-flex min-h-10 items-center gap-2 whitespace-nowrap rounded-full bg-[hsl(var(--color-primary))] px-5 text-sm font-bold text-[hsl(var(--color-primary-fg))] disabled:opacity-50"
+        <Dialog open={newRoleOpen} onOpenChange={setNewRoleOpen}>
+          <DialogContent size="md">
+            <DialogHeader>
+              <DialogTitle>{t('permissions.newRole', 'نقش جدید')}</DialogTitle>
+              <DialogDescription>
+                {t(
+                  'permissions.newRoleHint',
+                  'نقشی برای کسب‌وکار خودتان بسازید — مثلاً «انباردار». کسی که این نقش را بگیرد دقیقاً همان چیزهایی را می‌بیند که در ستون آن تعیین می‌کنید.',
+                )}
+              </DialogDescription>
+            </DialogHeader>
+            <form
+              className="space-y-4"
+              data-new-role=""
+              onSubmit={(event) => {
+                event.preventDefault()
+                const trimmed = name.trim()
+                if (!trimmed) return
+                onCreateRole({
+                  name: trimmed,
+                  ...(templateId ? { templateRoleId: templateId } : {}),
+                })
+                setName('')
+                setTemplateId('')
+                setNewRoleOpen(false)
+              }}
             >
-              <Plus className="size-4" aria-hidden />
-              {t('permissions.createRole', 'ساخت نقش')}
-            </button>
-          </div>
-        </form>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <label className="flex flex-col gap-1 text-xs text-[hsl(var(--fg-secondary))]">
+                  {t('permissions.roleName', 'نام نقش')}
+                  <input
+                    name="name"
+                    value={name}
+                    maxLength={60}
+                    onChange={(event) => setName(event.target.value)}
+                    className={FIELD}
+                  />
+                </label>
+                <label className="flex flex-col gap-1 text-xs text-[hsl(var(--fg-secondary))]">
+                  {t('permissions.startFrom', 'شروع از')}
+                  <SelectField
+                    value={templateId}
+                    onChange={setTemplateId}
+                    data-field="templateRoleId"
+                    options={[
+                      {
+                        value: '',
+                        label: t('permissions.startEmpty', 'خالی (هیچ بخشی را نمی‌بیند)'),
+                      },
+                      ...templates.map((role) => ({ value: role.id, label: role.name })),
+                      ...columns
+                        .filter((role) => role.isCustom)
+                        .map((role) => ({ value: role.id, label: role.name })),
+                    ]}
+                    className={FIELD}
+                  />
+                </label>
+              </div>
+              <div className="flex justify-end gap-2">
+                <Button type="button" variant="outline" onClick={() => setNewRoleOpen(false)}>
+                  {t('common.cancel', 'انصراف')}
+                </Button>
+                <Button
+                  type="submit"
+                  disabled={isCreatingRole || name.trim().length === 0}
+                  className="min-h-[44px] sm:min-h-[36px] rounded-xl bg-[image:var(--gradient-brand)] px-5 text-sm font-bold text-white shadow-sm hover:brightness-110"
+                >
+                  <Plus className="size-4" aria-hidden />
+                  {t('permissions.createRole', 'ساخت نقش')}
+                </Button>
+              </div>
+            </form>
+          </DialogContent>
+        </Dialog>
       ) : null}
 
       {error && (

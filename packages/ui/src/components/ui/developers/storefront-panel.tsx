@@ -18,6 +18,7 @@ import { Copy, Store } from 'lucide-react'
 import { Badge } from '../badge'
 import { Button } from '../button'
 import { Card, CardContent } from '../card'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../dialog'
 import { Input } from '../input'
 import { SelectField } from '../select-field'
 import type { SectionState } from './developers-view'
@@ -54,6 +55,7 @@ export const StorefrontPanel = memo(function StorefrontPanel(props: StorefrontPa
   const [draft, setDraft] = useState<StorefrontSettings | null>(props.settings)
   const [name, setName] = useState('')
   const [origins, setOrigins] = useState('')
+  const [keyModalOpen, setKeyModalOpen] = useState(false)
 
   // A fresh read replaces the draft only when nothing has been edited yet.
   useEffect(() => {
@@ -221,46 +223,69 @@ export const StorefrontPanel = memo(function StorefrontPanel(props: StorefrontPa
                 </ul>
               )}
 
-              <form
-                className="space-y-2"
-                onSubmit={(e) => {
-                  e.preventDefault()
-                  if (!name.trim() || originList.length === 0 || props.creatingKey) return
-                  props.onCreateKey({ name: name.trim(), allowedOrigins: originList })
-                  setName('')
-                  setOrigins('')
-                }}
-              >
-                <Input
-                  name="name"
-                  value={name}
-                  maxLength={80}
-                  placeholder={t('storefront.keyNamePlaceholder')}
-                  aria-label={t('developer.keyName')}
-                  onChange={(e) => setName(e.target.value)}
-                />
-                <textarea
-                  name="allowedOrigins"
-                  dir="ltr"
-                  rows={2}
-                  value={origins}
-                  placeholder="https://myshop.com"
-                  aria-label={t('storefront.origins')}
-                  onChange={(e) => setOrigins(e.target.value)}
-                  className="w-full rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] px-3 py-2 text-sm"
-                />
-                <p className="text-xs text-[hsl(var(--fg-tertiary))]">
-                  {t('storefront.originsHelp')}
-                </p>
-                <Button
-                  type="submit"
-                  size="sm"
-                  disabled={!name.trim() || originList.length === 0}
-                  loading={props.creatingKey}
-                >
-                  {t('storefront.createKey')}
+              <div className="pt-1">
+                <Button type="button" size="sm" onClick={() => setKeyModalOpen(true)}>
+                  + {t('storefront.createKey')}
                 </Button>
-              </form>
+              </div>
+              <Dialog open={keyModalOpen} onOpenChange={setKeyModalOpen}>
+                <DialogContent size="md">
+                  <DialogHeader>
+                    <DialogTitle>{t('storefront.createKey')}</DialogTitle>
+                  </DialogHeader>
+                  <form
+                    className="space-y-3"
+                    onSubmit={(e) => {
+                      e.preventDefault()
+                      if (!name.trim() || originList.length === 0 || props.creatingKey) return
+                      props.onCreateKey({ name: name.trim(), allowedOrigins: originList })
+                      setName('')
+                      setOrigins('')
+                      setKeyModalOpen(false)
+                    }}
+                  >
+                    <Input
+                      name="name"
+                      value={name}
+                      maxLength={80}
+                      placeholder={t('storefront.keyNamePlaceholder')}
+                      aria-label={t('developer.keyName')}
+                      onChange={(e) => setName(e.target.value)}
+                    />
+                    <textarea
+                      name="allowedOrigins"
+                      dir="ltr"
+                      rows={2}
+                      value={origins}
+                      placeholder="https://myshop.com"
+                      aria-label={t('storefront.origins')}
+                      onChange={(e) => setOrigins(e.target.value)}
+                      className="w-full rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] px-3 py-2 text-sm"
+                    />
+                    <p className="text-xs text-[hsl(var(--fg-tertiary))]">
+                      {t('storefront.originsHelp')}
+                    </p>
+                    <div className="flex flex-wrap justify-end gap-2 pt-1">
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={() => setKeyModalOpen(false)}
+                      >
+                        {t('common.cancel', 'انصراف')}
+                      </Button>
+                      <Button
+                        type="submit"
+                        size="sm"
+                        disabled={!name.trim() || originList.length === 0}
+                        loading={props.creatingKey}
+                      >
+                        {t('storefront.createKey')}
+                      </Button>
+                    </div>
+                  </form>
+                </DialogContent>
+              </Dialog>
             </div>
           </>
         )}

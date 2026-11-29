@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "v108.1",
+  "run": "R9",
+  "runId": "v108-r9-2026-11-29",
+  "updatedAt": "2026-11-29T14:45:00Z",
+  "items": [
+    {
+      "id": "V108-R9-001",
+      "run": "R9",
+      "requirement": "Verify subscription lifecycle, expiry lock, plan limits, and monitoring core registry",
+      "sourceFiles": [
+        "backend/src/services/billing.service.ts",
+        "backend/src/services/plan-limit-defaults.ts",
+        "backend/src/services/monitoring/core-registry.ts"
+      ],
+      "status": "PASS",
+      "severity": "P1",
+      "ownerDecisionId": "D2, D3, D5, D14",
+      "implementationFiles": ["docs/architecture/V108-FINAL-ACCEPTANCE-REPORT.md"],
+      "tests": [
+        "backend/src/__tests__/subscription-expiry-lock.test.ts",
+        "backend/src/__tests__/subscription-order-lifecycle.test.ts",
+        "backend/src/__tests__/subscription-workspace-tenancy.test.ts",
+        "backend/src/__tests__/monitoring-core-registry.test.ts"
+      ],
+      "evidence": [
+        "4/4 backend billing/monitoring files, 49/49 PASS (FAKE_DB)",
+        "@hisabche/api 45/45 (322/322 PASS); @hisabche/admin 10/10 (97/97 PASS); @hisabche/i18n 2/2 (29/29 PASS)"
+      ],
+      "environment": "FAKE_DB",
+      "runId": "v108-r9-2026-11-29",
+      "blocker": null,
+      "updatedAt": "2026-11-29T14:45:00Z"
+    },
+    {
+      "id": "V108-R9-002",
+      "run": "R9",
+      "requirement": "Account for all 100 weakness IDs (W001-W100) with source evidence and allowed final statuses",
+      "sourceFiles": ["docs/prompts/HISABCHE V103.md"],
+      "status": "PASS",
+      "severity": "P1",
+      "ownerDecisionId": null,
+      "implementationFiles": ["docs/qa/WEAKNESS-REGISTER.md"],
+      "tests": [],
+      "evidence": ["docs/qa/WEAKNESS-REGISTER.md (100/100 IDs verified)"],
+      "environment": "STATIC_SOURCE",
+      "runId": "v108-r9-2026-11-29",
+      "blocker": null,
+      "updatedAt": "2026-11-29T14:45:00Z"
+    },
+    {
+      "id": "V108-R9-003",
+      "run": "R9",
+      "requirement": "Evaluate Production-Readiness Gates A-J and issue honest final verdict",
+      "sourceFiles": ["docs/qa/ENVIRONMENT.md", "docs/qa/V108-67-INDUSTRY-MATRIX.md"],
+      "status": "FAIL",
+      "severity": "P0",
+      "ownerDecisionId": "D1-D15",
+      "implementationFiles": ["docs/architecture/V108-FINAL-ACCEPTANCE-REPORT.md"],
+      "tests": [],
+      "evidence": [
+        "Final Verdict: NOT_PRODUCTION_READY (REAL_PG, BROWSER_AUTH, ELECTRON_GUI, NATIVE_EMULATOR, NATIVE_DEVICE, STAGING are BLOCKED; D1-D15 & R8 G1 owner decisions pending; W002/W003/W005/W007-W011 & 4 window.confirm defects open)"
+      ],
+      "environment": "REAL_PG",
+      "runId": "v108-r9-2026-11-29",
+      "blocker": "See Production-Readiness Gates B, C, E, F, G, H, I, J in V108-FINAL-ACCEPTANCE-REPORT.md",
+      "updatedAt": "2026-11-29T14:45:00Z"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "v102.1",
+  "generatedAt": "2026-11-28T15:45:00.000Z",
+  "runId": "v102-optician-20261128",
+  "industryId": "optician",
+  "names": {
+    "fa": "عینک‌فروشی",
+    "af": "عینک‌فروشی",
+    "en": "Optician"
+  },
+  "category": "specialized",
+  "operator": "health",
+  "clusterId": "C42-353e35",
+  "clusterHash": "353e35299eb6",
+  "clusterMembers": ["optician"],
+  "clusterEquivalenceProven": true,
+  "sourceMapping": "PASS",
+  "navigationStatus": "PASS",
+  "metrics": {
+    "atlasRows": 37,
+    "executedRows": 4,
+    "sourceOnlyRows": 33,
+    "working": 35,
+    "disabled": 6,
+    "roleRestricted": 5,
+    "capabilityHidden": 4,
+    "envRestricted": 4,
+    "deadHandlers": 0,
+    "broken": 0,
+    "planned": 2
+  },
+  "capabilityBreakdown": {
+    "available": ["multi_unit"],
+    "partial": ["batch_expiry", "serialized_items"],
+    "planned": ["optical_prescription", "lens_order"],
+    "unsupported": ["optical_prescription", "lens_order"],
+    "missing": []
+  },
+  "operationalDna": {
+    "version": 1,
+    "offering": ["UNRESOLVED"],
+    "intake": ["WALK_IN"],
+    "inventory": ["UNRESOLVED"],
+    "settlement": ["IMMEDIATE_SETTLEMENT"],
+    "workforce": ["UNRESOLVED"],
+    "customer": ["STANDARD_PARTY"],
+    "topology": ["SINGLE_LOCATION"],
+    "terminology": {
+      "partyLabelKey": "common.customer",
+      "itemLabelKey": "common.product",
+      "transactionLabelKey": "common.sale",
+      "inventoryLabelKey": "common.stock"
+    },
+    "archetypeHint": "GENERIC_BUSINESS"
+  },
+  "executions": {
+    "onboarding": {
+      "status": "PASS",
+      "backendDurationMs": 3.19,
+      "localDurationMs": 11.92,
+      "checks": ["profile-put-v0-v1", "stale-409", "f101-active-block", "active-readback"]
+    },
+    "coreWorkflow": {
+      "status": "PASS",
+      "holdsStock": true,
+      "testFile": "packages/local-engine/src/__tests__/v102-67-industry-journey.test.ts"
+    },
+    "financialScenario": {
+      "status": "PASS",
+      "currencies": ["AFN", "USD"],
+      "checks": [
+        "tampered-client-total-overridden",
+        "missing-fx-rate-400",
+        "double-entry-debit-equals-credit",
+        "trial-balance-equal"
+      ]
+    },
+    "databaseAssertions": {
+      "status": "PARTIAL_BLOCKED",
+      "sqliteLocalDb": "PASS",
+      "postgresEmbeddedPg": "BLOCKED(embedded-postgres initdb exit -1073741502; 193 *.pg.test.ts deferred to Linux CI)"
+    },
+    "offlineScenario": {
+      "status": "PASS",
+      "checks": ["sqlite-create-readback", "sync-queue-workspace-scoped", "dirty-0-overwrite-guard"]
+    },
+    "tenantIsolation": {
+      "status": "PASS",
+      "checks": [
+        "seller-rbac-403",
+        "workspace-mismatch-403",
+        "gate1-workspace-id-filter",
+        "gate2-static-rls-222"
+      ]
+    },
+    "web": "PARTIAL_PASS(Public/Auth Chromium Playwright PASS; Auth Live-PG Journey BLOCKED)",
+    "windows": "PARTIAL_PASS(Desktop Jest + node:sqlite + IPC PASS; Live Electron Window BLOCKED)",
+    "android": "PARTIAL_PASS(Mobile Jest + AppBridge + Hermes PASS; Live adb Emulator BLOCKED)"
+  },
+  "defects": ["V100-007", "V102-001", "V102-002", "V102-003", "V102-004"],
+  "finalStatus": "PASS_HTTP_SQLITE / PARTIAL_PLANNED_CAPS / BLOCKED_PG_ANDROID_ELECTRON_GUI",
+  "evidencePaths": [
+    "docs/product-flow/industries/optician.md",
+    "docs/qa/evidence/v102/v102-optician-20261128/summary.json",
+    "docs/qa/evidence/v102/web-public-auth-run/runtime-evidence.json",
+    "backend/src/__tests__/v102-67-industry-http-composition.test.ts",
+    "packages/local-engine/src/__tests__/v102-67-industry-journey.test.ts"
+  ]
+}

@@ -31,10 +31,13 @@ import {
   type InvestmentHolding,
 } from '@hisabche/api'
 
+import { Plus } from 'lucide-react'
 import { cn } from '../../../../lib/utils'
 import { useDateFormat } from '../../../../hooks/use-date-format'
 import { useIntlLocale } from '../../../../hooks/use-intl-locale'
 import { Button } from '../../button'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../../dialog'
+import { Input } from '../../input'
 import { JalaliDatePicker } from '../../jalali-datepicker'
 import { SelectField } from '../../select-field'
 import { SegmentedControl } from '../../segmented-control'
@@ -168,118 +171,135 @@ function Loans({ errorText, currencies }: SectionProps) {
     <section className="space-y-3">
       <header className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-lg font-semibold text-[hsl(var(--fg-primary))]">{t('loans.title')}</h2>
-        {!adding ? (
-          <Button size="sm" onClick={() => setAdding(true)}>
-            {t('loans.add')}
-          </Button>
-        ) : null}
+        <Button
+          size="sm"
+          onClick={() => setAdding(true)}
+          className="bg-[image:var(--gradient-brand)] text-white shadow-sm hover:opacity-95 min-h-[44px] sm:min-h-[36px] gap-1.5 rounded-xl"
+        >
+          <Plus className="size-4" aria-hidden="true" />
+          {t('loans.add')}
+        </Button>
       </header>
 
-      {adding ? (
-        <div className={cn(card, 'space-y-3 p-4')}>
-          <div className="grid gap-3 md:grid-cols-3">
-            <div className="space-y-1">
-              <span className={label}>{t('loans.kind')}</span>
-              <SelectField
-                name="kind"
-                data-field="kind"
-                aria-label={t('loans.kind')}
-                value={kind}
-                onChange={(next) => setKind(next as FacilityKind)}
-                options={[
-                  { value: 'loan', label: t('loans.kinds.loan') },
-                  { value: 'receivable_facility', label: t('loans.kinds.receivable_facility') },
-                ]}
-                className={field}
-              />
+      <Dialog open={adding} onOpenChange={setAdding}>
+        <DialogContent size="lg">
+          <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
+            <DialogTitle>{t('loans.add')}</DialogTitle>
+          </DialogHeader>
+          <div className="relative z-10 space-y-3 pt-1">
+            <div className="grid gap-3 md:grid-cols-3">
+              <div className="space-y-1">
+                <span className={label}>{t('loans.kind')}</span>
+                <SelectField
+                  name="kind"
+                  data-field="kind"
+                  aria-label={t('loans.kind')}
+                  value={kind}
+                  onChange={(next) => setKind(next as FacilityKind)}
+                  options={[
+                    { value: 'loan', label: t('loans.kinds.loan') },
+                    { value: 'receivable_facility', label: t('loans.kinds.receivable_facility') },
+                  ]}
+                  className={field}
+                />
+              </div>
+              <label className="space-y-1">
+                <span className={label}>{t('loans.counterparty')}</span>
+                <Input
+                  name="counterparty"
+                  value={counterparty}
+                  maxLength={120}
+                  onChange={(event) => setCounterparty(event.target.value)}
+                />
+              </label>
+              <label className="space-y-1">
+                <span className={label}>{t('loans.principal')}</span>
+                <Input
+                  name="principal"
+                  inputMode="decimal"
+                  dir="ltr"
+                  value={principal}
+                  onChange={(event) => setPrincipal(event.target.value)}
+                  className="tabular-nums"
+                />
+              </label>
+              <div className="space-y-1">
+                <span className={label}>{t('currency')}</span>
+                <SelectField
+                  name="currency"
+                  data-field="currency"
+                  aria-label={t('currency')}
+                  value={currency}
+                  onChange={setCurrency}
+                  options={currencies}
+                  className={field}
+                />
+              </div>
+              <label className="space-y-1">
+                <span className={label}>{t('loans.rate')}</span>
+                <Input
+                  name="annualRatePercent"
+                  inputMode="decimal"
+                  dir="ltr"
+                  value={rate}
+                  onChange={(event) => setRate(event.target.value)}
+                  className="tabular-nums"
+                />
+              </label>
+              <div className="space-y-1">
+                <span className={label}>{t('loans.frequency')}</span>
+                <SelectField
+                  name="chargesPerYear"
+                  data-field="chargesPerYear"
+                  aria-label={t('loans.frequency')}
+                  value={frequency}
+                  onChange={setFrequency}
+                  options={FINANCING_FREQUENCIES.map((option) => ({
+                    value: String(option),
+                    label: t(`loans.frequencies.${option}`),
+                  }))}
+                  className={field}
+                />
+              </div>
+              <div className="space-y-1" data-field="startDate">
+                <span className={label}>{t('loans.startDate')}</span>
+                <JalaliDatePicker value={startDate} onChange={setStartDate} />
+              </div>
+              <div className="space-y-1" data-field="endDate">
+                <span className={label}>{t('loans.endDate')}</span>
+                <JalaliDatePicker
+                  value={endDate}
+                  onChange={setEndDate}
+                  placeholder={t('loans.noEnd')}
+                />
+              </div>
             </div>
-            <label className="space-y-1">
-              <span className={label}>{t('loans.counterparty')}</span>
-              <input
-                name="counterparty"
-                value={counterparty}
-                maxLength={120}
-                onChange={(event) => setCounterparty(event.target.value)}
-                className={field}
-              />
-            </label>
-            <label className="space-y-1">
-              <span className={label}>{t('loans.principal')}</span>
-              <input
-                name="principal"
-                inputMode="decimal"
-                dir="ltr"
-                value={principal}
-                onChange={(event) => setPrincipal(event.target.value)}
-                className={cn(field, 'tabular-nums')}
-              />
-            </label>
-            <div className="space-y-1">
-              <span className={label}>{t('currency')}</span>
-              <SelectField
-                name="currency"
-                data-field="currency"
-                aria-label={t('currency')}
-                value={currency}
-                onChange={setCurrency}
-                options={currencies}
-                className={field}
-              />
-            </div>
-            <label className="space-y-1">
-              <span className={label}>{t('loans.rate')}</span>
-              <input
-                name="annualRatePercent"
-                inputMode="decimal"
-                dir="ltr"
-                value={rate}
-                onChange={(event) => setRate(event.target.value)}
-                className={cn(field, 'tabular-nums')}
-              />
-            </label>
-            <div className="space-y-1">
-              <span className={label}>{t('loans.frequency')}</span>
-              <SelectField
-                name="chargesPerYear"
-                data-field="chargesPerYear"
-                aria-label={t('loans.frequency')}
-                value={frequency}
-                onChange={setFrequency}
-                options={FINANCING_FREQUENCIES.map((option) => ({
-                  value: String(option),
-                  label: t(`loans.frequencies.${option}`),
-                }))}
-                className={field}
-              />
-            </div>
-            <div className="space-y-1" data-field="startDate">
-              <span className={label}>{t('loans.startDate')}</span>
-              <JalaliDatePicker value={startDate} onChange={setStartDate} />
-            </div>
-            <div className="space-y-1" data-field="endDate">
-              <span className={label}>{t('loans.endDate')}</span>
-              <JalaliDatePicker
-                value={endDate}
-                onChange={setEndDate}
-                placeholder={t('loans.noEnd')}
-              />
+            {problem || create.error ? (
+              <p role="alert" className="text-sm text-[hsl(var(--color-destructive))]">
+                {problem ?? errorText(create.error)}
+              </p>
+            ) : null}
+            <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
+              <Button
+                size="sm"
+                variant="outline"
+                className="min-h-[44px] sm:min-h-[38px] rounded-xl"
+                onClick={() => setAdding(false)}
+              >
+                {t('cancel')}
+              </Button>
+              <Button
+                size="sm"
+                disabled={create.isPending}
+                onClick={submit}
+                className="bg-[image:var(--gradient-brand)] text-white shadow-sm hover:opacity-95 min-h-[44px] sm:min-h-[38px] rounded-xl px-5"
+              >
+                {t('save')}
+              </Button>
             </div>
           </div>
-          {problem || create.error ? (
-            <p role="alert" className="text-sm text-[hsl(var(--color-destructive))]">
-              {problem ?? errorText(create.error)}
-            </p>
-          ) : null}
-          <div className="flex gap-2">
-            <Button size="sm" disabled={create.isPending} onClick={submit}>
-              {t('save')}
-            </Button>
-            <Button size="sm" variant="ghost" onClick={() => setAdding(false)}>
-              {t('cancel')}
-            </Button>
-          </div>
-        </div>
-      ) : null}
+        </DialogContent>
+      </Dialog>
 
       {loans.isLoading ? (
         <div className="h-11 animate-pulse rounded-xl bg-[hsl(var(--surface-muted))]" />
@@ -449,76 +469,157 @@ function Holdings({ errorText, currencies }: SectionProps) {
         <h2 className="text-lg font-semibold text-[hsl(var(--fg-primary))]">
           {t('holdings.title')}
         </h2>
-        {!adding ? (
-          <Button size="sm" onClick={() => setAdding(true)}>
-            {t('holdings.add')}
-          </Button>
-        ) : null}
+        <Button
+          size="sm"
+          onClick={() => setAdding(true)}
+          className="bg-[image:var(--gradient-brand)] text-white shadow-sm hover:opacity-95 min-h-[44px] sm:min-h-[36px] gap-1.5 rounded-xl"
+        >
+          <Plus className="size-4" aria-hidden="true" />
+          {t('holdings.add')}
+        </Button>
       </header>
 
-      {adding ? (
-        <div className={cn(card, 'space-y-3 p-4')}>
-          <div className="grid gap-3 md:grid-cols-4">
-            <label className="space-y-1">
-              <span className={label}>{t('holdings.label')}</span>
-              <input
-                name="label"
-                value={name}
-                maxLength={120}
-                onChange={(event) => setName(event.target.value)}
-                className={field}
-              />
-            </label>
-            <label className="space-y-1">
-              <span className={label}>{t('holdings.cost')}</span>
-              <input
-                name="cost"
-                inputMode="decimal"
-                dir="ltr"
-                value={cost}
-                onChange={(event) => setCost(event.target.value)}
-                className={cn(field, 'tabular-nums')}
-              />
-            </label>
-            <label className="space-y-1">
-              <span className={label}>{t('holdings.value')}</span>
-              <input
-                name="marketValue"
-                inputMode="decimal"
-                dir="ltr"
-                value={value}
-                onChange={(event) => setValue(event.target.value)}
-                className={cn(field, 'tabular-nums')}
-              />
-            </label>
-            <div className="space-y-1">
-              <span className={label}>{t('currency')}</span>
-              <SelectField
-                name="currency"
-                data-field="currency"
-                aria-label={t('currency')}
-                value={currency}
-                onChange={setCurrency}
-                options={currencies}
-                className={field}
-              />
+      <Dialog open={adding} onOpenChange={setAdding}>
+        <DialogContent size="md">
+          <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
+            <DialogTitle>{t('holdings.add')}</DialogTitle>
+          </DialogHeader>
+          <div className="relative z-10 space-y-3 pt-1">
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className="space-y-1">
+                <span className={label}>{t('holdings.label')}</span>
+                <Input
+                  name="label"
+                  value={name}
+                  maxLength={120}
+                  onChange={(event) => setName(event.target.value)}
+                />
+              </label>
+              <label className="space-y-1">
+                <span className={label}>{t('holdings.cost')}</span>
+                <Input
+                  name="cost"
+                  inputMode="decimal"
+                  dir="ltr"
+                  value={cost}
+                  onChange={(event) => setCost(event.target.value)}
+                  className="tabular-nums"
+                />
+              </label>
+              <label className="space-y-1">
+                <span className={label}>{t('holdings.value')}</span>
+                <Input
+                  name="marketValue"
+                  inputMode="decimal"
+                  dir="ltr"
+                  value={value}
+                  onChange={(event) => setValue(event.target.value)}
+                  className="tabular-nums"
+                />
+              </label>
+              <div className="space-y-1">
+                <span className={label}>{t('currency')}</span>
+                <SelectField
+                  name="currency"
+                  data-field="currency"
+                  aria-label={t('currency')}
+                  value={currency}
+                  onChange={setCurrency}
+                  options={currencies}
+                  className={field}
+                />
+              </div>
+            </div>
+            {problem || create.error ? (
+              <p role="alert" className="text-sm text-[hsl(var(--color-destructive))]">
+                {problem ?? errorText(create.error)}
+              </p>
+            ) : null}
+            <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
+              <Button
+                size="sm"
+                variant="outline"
+                className="min-h-[44px] sm:min-h-[38px] rounded-xl"
+                onClick={() => setAdding(false)}
+              >
+                {t('cancel')}
+              </Button>
+              <Button
+                size="sm"
+                disabled={create.isPending}
+                onClick={submit}
+                className="bg-[image:var(--gradient-brand)] text-white shadow-sm hover:opacity-95 min-h-[44px] sm:min-h-[38px] rounded-xl px-5"
+              >
+                {t('save')}
+              </Button>
             </div>
           </div>
-          {problem || create.error ? (
-            <p role="alert" className="text-sm text-[hsl(var(--color-destructive))]">
-              {problem ?? errorText(create.error)}
-            </p>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog
+        open={Boolean(revaluing)}
+        onOpenChange={(open) => {
+          if (!open) setRevaluing(null)
+        }}
+      >
+        <DialogContent size="sm">
+          <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
+            <DialogTitle>
+              {t('holdings.revalue')}
+              {revaluing ? ` — ${revaluing.label}` : ''}
+            </DialogTitle>
+          </DialogHeader>
+          {revaluing ? (
+            <div className="relative z-10 space-y-3 pt-1">
+              <label className="block space-y-1">
+                <span className={label}>{t('holdings.value')}</span>
+                <Input
+                  name="marketValue"
+                  inputMode="decimal"
+                  dir="ltr"
+                  aria-label={t('holdings.value')}
+                  value={newValue}
+                  onChange={(event) => setNewValue(event.target.value)}
+                  className="tabular-nums"
+                />
+              </label>
+              {update.error ? (
+                <p role="alert" className="text-sm text-[hsl(var(--color-destructive))]">
+                  {errorText(update.error)}
+                </p>
+              ) : null}
+              <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="min-h-[44px] sm:min-h-[38px] rounded-xl"
+                  onClick={() => setRevaluing(null)}
+                >
+                  {t('cancel')}
+                </Button>
+                <Button
+                  size="sm"
+                  disabled={update.isPending || amountOf(newValue) === null}
+                  className="bg-[image:var(--gradient-brand)] text-white shadow-sm hover:opacity-95 min-h-[44px] sm:min-h-[38px] rounded-xl px-5"
+                  onClick={() =>
+                    update.mutate(
+                      {
+                        id: revaluing.id,
+                        marketValue: amountOf(newValue) ?? 0,
+                        valuedOn: toIsoDay(new Date()),
+                      },
+                      { onSuccess: () => setRevaluing(null) },
+                    )
+                  }
+                >
+                  {t('save')}
+                </Button>
+              </div>
+            </div>
           ) : null}
-          <div className="flex gap-2">
-            <Button size="sm" disabled={create.isPending} onClick={submit}>
-              {t('save')}
-            </Button>
-            <Button size="sm" variant="ghost" onClick={() => setAdding(false)}>
-              {t('cancel')}
-            </Button>
-          </div>
-        </div>
-      ) : null}
+        </DialogContent>
+      </Dialog>
 
       {holdings.isLoading ? (
         <div className="h-11 animate-pulse rounded-xl bg-[hsl(var(--surface-muted))]" />
@@ -586,43 +687,11 @@ function Holdings({ errorText, currencies }: SectionProps) {
                         {holding.currency}
                       </span>
                     </td>
-                    <td className={cn(td, 'tabular-nums')}>
-                      {revaluing?.id === holding.id ? (
-                        <span className="flex items-center gap-1.5">
-                          <input
-                            name="marketValue"
-                            inputMode="decimal"
-                            dir="ltr"
-                            aria-label={t('holdings.value')}
-                            value={newValue}
-                            onChange={(event) => setNewValue(event.target.value)}
-                            className={cn(field, 'h-9 w-28 tabular-nums')}
-                          />
-                          <Button
-                            size="sm"
-                            disabled={update.isPending || amountOf(newValue) === null}
-                            onClick={() =>
-                              update.mutate(
-                                {
-                                  id: holding.id,
-                                  marketValue: amountOf(newValue) ?? 0,
-                                  valuedOn: toIsoDay(new Date()),
-                                },
-                                { onSuccess: () => setRevaluing(null) },
-                              )
-                            }
-                          >
-                            {t('save')}
-                          </Button>
-                        </span>
-                      ) : (
-                        money(holding.marketValue)
-                      )}
-                    </td>
+                    <td className={cn(td, 'tabular-nums')}>{money(holding.marketValue)}</td>
                     <td className={cn(td, 'text-xs')}>{date(holding.valuedOn)}</td>
                     <td className={td}>
                       <div className="flex flex-wrap gap-1.5">
-                        {holding.isActive && revaluing?.id !== holding.id ? (
+                        {holding.isActive ? (
                           <Button
                             size="sm"
                             variant="outline"

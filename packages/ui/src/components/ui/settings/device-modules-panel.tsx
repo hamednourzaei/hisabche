@@ -90,7 +90,7 @@ export function DeviceModulesPanel({
                     <button
                       type="button"
                       onClick={() => onRetry(packId)}
-                      className="rounded-lg bg-[hsl(var(--color-primary))] px-2.5 py-1 text-xs text-[hsl(var(--color-primary-fg))]"
+                      className="rounded-lg bg-[image:var(--gradient-brand)] px-2.5 py-1 text-xs font-medium text-white shadow-sm hover:brightness-110 transition-all"
                     >
                       {t('actions.retry')}
                     </button>
@@ -98,7 +98,7 @@ export function DeviceModulesPanel({
                     <button
                       type="button"
                       onClick={() => onInstall(packId)}
-                      className="rounded-lg bg-[hsl(var(--color-primary))] px-2.5 py-1 text-xs text-[hsl(var(--color-primary-fg))]"
+                      className="rounded-lg bg-[image:var(--gradient-brand)] px-2.5 py-1 text-xs font-medium text-white shadow-sm hover:brightness-110 transition-all"
                     >
                       {t('actions.install')}
                     </button>

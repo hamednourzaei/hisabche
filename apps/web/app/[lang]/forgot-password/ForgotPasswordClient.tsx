@@ -1,12 +1,13 @@
 // apps/web/app/[lang]/forgot-password/ForgotPasswordClient.tsx
-"use client";
+'use client'
 
-import { useState, useCallback, memo } from "react";
-import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
-import { cn } from "@/lib/utils";
-import { Mail, ArrowLeft, Loader2, CheckCircle } from "lucide-react";
-import { apiClient } from "@hisabche/api";
+import { useState, useCallback, memo } from 'react'
+import { useRouter } from 'next/navigation'
+import { useTranslations } from 'next-intl'
+import { cn } from '@/lib/utils'
+import { Mail, ArrowLeft, Loader2, CheckCircle } from 'lucide-react'
+import { apiClient } from '@hisabche/api'
+import { useLocalePush } from '@hisabche/ui'
 
 /* ═══════════════════════════════════════════════════════════════════════════
    ForgotPasswordClient v2 — Memoized · Performance Optimized
@@ -14,50 +15,51 @@ import { apiClient } from "@hisabche/api";
    ═══════════════════════════════════════════════════════════════════════════ */
 
 export const ForgotPasswordClient = memo(function ForgotPasswordClient() {
-  const t = useTranslations();
-  const router = useRouter();
-  const [email, setEmail] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [sent, setSent] = useState(false);
-  const [error, setError] = useState("");
+  const t = useTranslations()
+  const router = useRouter()
+  const localePush = useLocalePush()
+  const [email, setEmail] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [sent, setSent] = useState(false)
+  const [error, setError] = useState('')
 
   const handleSubmit = useCallback(
     async (e: React.FormEvent) => {
-      e.preventDefault();
-      const trimmedEmail = email.trim();
-      if (!trimmedEmail) return;
+      e.preventDefault()
+      const trimmedEmail = email.trim()
+      if (!trimmedEmail) return
 
-      setLoading(true);
-      setError("");
+      setLoading(true)
+      setError('')
 
       try {
-        await apiClient.post("/auth/forgot-password", { email: trimmedEmail });
-        setSent(true);
+        await apiClient.post('/auth/forgot-password', { email: trimmedEmail })
+        setSent(true)
       } catch {
         // ✅ Still show success to prevent email enumeration
-        setSent(true);
+        setSent(true)
       } finally {
-        setLoading(false);
+        setLoading(false)
       }
     },
-    [email]
-  );
+    [email],
+  )
 
   const handleEmailChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
-      setEmail(e.target.value);
-      if (error) setError("");
+      setEmail(e.target.value)
+      if (error) setError('')
     },
-    [error]
-  );
+    [error],
+  )
 
   const handleGoBack = useCallback(() => {
-    router.back();
-  }, [router]);
+    router.back()
+  }, [router])
 
   const handleGoToLogin = useCallback(() => {
-    router.push("/login");
-  }, [router]);
+    localePush('/login')
+  }, [localePush])
 
   return (
     <div className="flex min-h-[80vh] items-center justify-center p-4">
@@ -67,12 +69,12 @@ export const ForgotPasswordClient = memo(function ForgotPasswordClient() {
           type="button"
           onClick={handleGoBack}
           className={cn(
-            "mb-6 inline-flex items-center gap-2 text-sm font-medium",
-            "text-[hsl(var(--fg-secondary))] hover:text-[hsl(var(--fg-primary))] transition-colors"
+            'mb-6 inline-flex items-center gap-2 text-sm font-medium',
+            'text-[hsl(var(--fg-secondary))] hover:text-[hsl(var(--fg-primary))] transition-colors',
           )}
         >
           <ArrowLeft className="size-4" />
-          {t("action.back")}
+          {t('action.back')}
         </button>
 
         {/* Header */}
@@ -85,14 +87,10 @@ export const ForgotPasswordClient = memo(function ForgotPasswordClient() {
             )}
           </div>
           <h1 className="text-2xl font-bold text-[hsl(var(--fg-primary))]">
-            {sent
-              ? t("auth.resetLinkSent")
-              : t("auth.forgotPassword")}
+            {sent ? t('auth.resetLinkSent') : t('auth.forgotPassword')}
           </h1>
           <p className="mt-2 text-sm text-[hsl(var(--fg-secondary))]">
-            {sent
-              ? t("auth.checkEmail")
-              : t("auth.enterEmailForReset")}
+            {sent ? t('auth.checkEmail') : t('auth.enterEmailForReset')}
           </p>
         </div>
 
@@ -105,38 +103,36 @@ export const ForgotPasswordClient = memo(function ForgotPasswordClient() {
                 type="email"
                 value={email}
                 onChange={handleEmailChange}
-                placeholder={t("auth.email")}
+                placeholder={t('auth.email')}
                 autoFocus
                 required
                 className={cn(
-                  "w-full rounded-xl ps-10 pe-4 py-3 text-sm",
-                  "border-2 border-[hsl(var(--border-default))]",
-                  "bg-[hsl(var(--surface-base))] text-[hsl(var(--fg-primary))]",
-                  "placeholder:text-[hsl(var(--fg-tertiary))]",
-                  "focus:outline-none focus:border-[hsl(var(--color-primary)/0.5)]",
-                  "transition-colors duration-200"
+                  'w-full rounded-xl ps-10 pe-4 py-3 text-sm',
+                  'border-2 border-[hsl(var(--border-default))]',
+                  'bg-[hsl(var(--surface-base))] text-[hsl(var(--fg-primary))]',
+                  'placeholder:text-[hsl(var(--fg-tertiary))]',
+                  'focus:outline-none focus:border-[hsl(var(--color-primary)/0.5)]',
+                  'transition-colors duration-200',
                 )}
               />
             </div>
 
-            {error && (
-              <p className="text-sm text-[hsl(var(--color-destructive))]">{error}</p>
-            )}
+            {error && <p className="text-sm text-[hsl(var(--color-destructive))]">{error}</p>}
 
             <button
               type="submit"
               disabled={loading || !email.trim()}
               className={cn(
-                "w-full inline-flex items-center justify-center gap-2 rounded-full px-6 py-3",
-                "text-sm font-bold text-white",
-                "bg-[hsl(var(--color-primary))]",
-                "shadow-sm shadow-[hsl(var(--color-primary)/0.15)]",
-                "transition-all duration-200 hover:brightness-110 active:scale-[0.98]",
-                "disabled:opacity-40 disabled:cursor-not-allowed"
+                'w-full inline-flex items-center justify-center gap-2 rounded-full px-6 py-3',
+                'text-sm font-bold text-white',
+                'bg-[hsl(var(--color-primary))]',
+                'shadow-sm shadow-[hsl(var(--color-primary)/0.15)]',
+                'transition-all duration-200 hover:brightness-110 active:scale-[0.98]',
+                'disabled:opacity-40 disabled:cursor-not-allowed',
               )}
             >
               {loading && <Loader2 className="size-4 animate-spin" />}
-              {t("auth.sendResetLink")}
+              {t('auth.sendResetLink')}
             </button>
           </form>
         )}
@@ -148,12 +144,12 @@ export const ForgotPasswordClient = memo(function ForgotPasswordClient() {
             onClick={handleGoToLogin}
             className="text-[hsl(var(--color-primary))] hover:underline font-semibold"
           >
-            {t("action.back")}
+            {t('action.back')}
           </button>
         </p>
       </div>
     </div>
-  );
-});
+  )
+})
 
-ForgotPasswordClient.displayName = "ForgotPasswordClient";
+ForgotPasswordClient.displayName = 'ForgotPasswordClient'

@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
+import { Plus } from 'lucide-react'
 import {
   apiErrorMessage,
   useBillContractPeriod,
@@ -25,6 +26,7 @@ import { useBookCurrency } from '../../../hooks/use-book-currency'
 import { useDateFormat } from '../../../hooks/use-date-format'
 import { Button } from '../button'
 import { DataTable, type TableColumn } from '../data-table'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../dialog'
 import { EmptyState } from '../empty-state'
 import { Input } from '../input'
 import { SelectField } from '../select-field'
@@ -75,6 +77,7 @@ export function ContractsSection() {
   const flagSla = useFlagContractSlaBreach()
   const returnLease = useReturnLeaseAsset()
 
+  const [createOpen, setCreateOpen] = useState(false)
   const [title, setTitle] = useState('')
   const [customerId, setCustomerId] = useState('')
   const [contractType, setContractType] = useState<ContractType>('service')
@@ -133,6 +136,7 @@ export function ContractsSection() {
       setAmountText('')
       setDepositText('')
       setSerialId('')
+      setCreateOpen(false)
       toast.success(tr('contracts.created'))
     } catch (err) {
       toast.error(apiErrorMessage(err, tr('contracts.createFailed')))
@@ -285,116 +289,153 @@ export function ContractsSection() {
   ]
 
   return (
-    <div className="space-y-4" data-contracts-section="">
+    <div className="space-y-3" data-contracts-section="">
       {canWrite && (
-        <div className="space-y-3 rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] p-4">
-          <h3 className="text-sm font-semibold text-[hsl(var(--fg-primary))]">
-            {tr('contracts.createTitle')}
-          </h3>
-          <div className="grid gap-3 sm:grid-cols-3">
-            <Input
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder={tr('contracts.fields.title')}
-            />
-            <SelectField
-              value={customerId}
-              onChange={setCustomerId}
-              options={partyOptions}
-              placeholder={tr('contracts.fields.party')}
-              searchable
-            />
-            <SelectField
-              value={contractType}
-              onChange={(v) => setContractType(v as ContractType)}
-              options={CONTRACT_TYPES.map((k: ContractType) => ({
-                value: k,
-                label: tr(`contracts.kind.${k}`),
-              }))}
-            />
-            <SelectField
-              value={billingCadence}
-              onChange={(v) => setBillingCadence(v as ContractCadence)}
-              options={CONTRACT_CADENCES.map((p: ContractCadence) => ({
-                value: p,
-                label: tr(`contracts.period.${p}`),
-              }))}
-            />
-            <Input
-              inputMode="decimal"
-              value={amountText}
-              onChange={(e) => setAmountText(e.target.value)}
-              placeholder={`${tr('contracts.fields.amount')} (${bookCurrency ?? ''})`}
-            />
-            <Input
-              inputMode="decimal"
-              value={depositText}
-              onChange={(e) => setDepositText(e.target.value)}
-              placeholder={`${tr('contracts.fields.deposit')} (${bookCurrency ?? ''})`}
-            />
-            {contractType === 'lease' && (
-              <>
-                <SelectField
-                  value={resourceBookingId}
-                  onChange={setResourceBookingId}
-                  options={resourceOptions}
-                  placeholder={tr('contracts.fields.resource')}
-                  searchable
-                />
-                <Input
-                  value={serialId}
-                  onChange={(e) => setSerialId(e.target.value)}
-                  placeholder={tr('contracts.fields.serialId')}
-                />
-              </>
-            )}
-            <Input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
-          </div>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              <Input
-                className="w-32"
-                value={periodKey}
-                onChange={(e) => setPeriodKey(e.target.value)}
-                placeholder={tr('contracts.fields.periodKey')}
-              />
-              <Input
-                type="date"
-                className="w-36"
-                value={dueDate}
-                onChange={(e) => setDueDate(e.target.value)}
-              />
-              <Input
-                className="w-40"
-                value={slaReason}
-                onChange={(e) => setSlaReason(e.target.value)}
-                placeholder={tr('contracts.fields.slaReason')}
-              />
-              <Input
-                className="w-20"
-                inputMode="numeric"
-                value={slaHours}
-                onChange={(e) => setSlaHours(e.target.value)}
-              />
-              <SelectField
-                className="w-36"
-                value={returnCond}
-                onChange={(v) => setReturnCond(v as (typeof RETURN_CONDITIONS)[number])}
-                options={RETURN_CONDITIONS.map((c) => ({
-                  value: c,
-                  label: tr(`contracts.returnCondition.${c}`),
-                }))}
-              />
-            </div>
+        <>
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated)/0.6)] px-3.5 py-2.5">
+            <h3 className="text-sm font-semibold text-[hsl(var(--fg-primary))]">
+              {tr('contracts.createTitle')}
+            </h3>
             <Button
               size="sm"
-              disabled={createContract.isPending || !title.trim() || !customerId || !bookCurrency}
-              onClick={() => void handleCreate()}
+              onClick={() => setCreateOpen(true)}
+              className="bg-[image:var(--gradient-brand)] text-white shadow-sm hover:opacity-95 min-h-[44px] sm:min-h-[36px] gap-1.5 rounded-xl shrink-0"
             >
+              <Plus className="size-4" aria-hidden="true" />
               {tr('contracts.actions.create')}
             </Button>
           </div>
-        </div>
+
+          <Dialog open={createOpen} onOpenChange={setCreateOpen}>
+            <DialogContent size="xl">
+              <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
+                <DialogTitle>{tr('contracts.createTitle')}</DialogTitle>
+              </DialogHeader>
+              <div className="relative z-10 space-y-3 pt-1">
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  <Input
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    placeholder={tr('contracts.fields.title')}
+                  />
+                  <SelectField
+                    value={customerId}
+                    onChange={setCustomerId}
+                    options={partyOptions}
+                    placeholder={tr('contracts.fields.party')}
+                    searchable
+                  />
+                  <SelectField
+                    value={contractType}
+                    onChange={(v) => setContractType(v as ContractType)}
+                    options={CONTRACT_TYPES.map((k: ContractType) => ({
+                      value: k,
+                      label: tr(`contracts.kind.${k}`),
+                    }))}
+                  />
+                  <SelectField
+                    value={billingCadence}
+                    onChange={(v) => setBillingCadence(v as ContractCadence)}
+                    options={CONTRACT_CADENCES.map((p: ContractCadence) => ({
+                      value: p,
+                      label: tr(`contracts.period.${p}`),
+                    }))}
+                  />
+                  <Input
+                    inputMode="decimal"
+                    value={amountText}
+                    onChange={(e) => setAmountText(e.target.value)}
+                    placeholder={`${tr('contracts.fields.amount')} (${bookCurrency ?? ''})`}
+                  />
+                  <Input
+                    inputMode="decimal"
+                    value={depositText}
+                    onChange={(e) => setDepositText(e.target.value)}
+                    placeholder={`${tr('contracts.fields.deposit')} (${bookCurrency ?? ''})`}
+                  />
+                  {contractType === 'lease' && (
+                    <>
+                      <SelectField
+                        value={resourceBookingId}
+                        onChange={setResourceBookingId}
+                        options={resourceOptions}
+                        placeholder={tr('contracts.fields.resource')}
+                        searchable
+                      />
+                      <Input
+                        value={serialId}
+                        onChange={(e) => setSerialId(e.target.value)}
+                        placeholder={tr('contracts.fields.serialId')}
+                      />
+                    </>
+                  )}
+                  <Input
+                    type="date"
+                    value={startDate}
+                    onChange={(e) => setStartDate(e.target.value)}
+                  />
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[hsl(var(--border-default)/0.6)] pt-3">
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <Input
+                      className="w-32"
+                      value={periodKey}
+                      onChange={(e) => setPeriodKey(e.target.value)}
+                      placeholder={tr('contracts.fields.periodKey')}
+                    />
+                    <Input
+                      type="date"
+                      className="w-36"
+                      value={dueDate}
+                      onChange={(e) => setDueDate(e.target.value)}
+                    />
+                    <Input
+                      className="w-40"
+                      value={slaReason}
+                      onChange={(e) => setSlaReason(e.target.value)}
+                      placeholder={tr('contracts.fields.slaReason')}
+                    />
+                    <Input
+                      className="w-20"
+                      inputMode="numeric"
+                      value={slaHours}
+                      onChange={(e) => setSlaHours(e.target.value)}
+                    />
+                    <SelectField
+                      className="w-36"
+                      value={returnCond}
+                      onChange={(v) => setReturnCond(v as (typeof RETURN_CONDITIONS)[number])}
+                      options={RETURN_CONDITIONS.map((c) => ({
+                        value: c,
+                        label: tr(`contracts.returnCondition.${c}`),
+                      }))}
+                    />
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="min-h-[44px] sm:min-h-[38px] rounded-xl"
+                      onClick={() => setCreateOpen(false)}
+                    >
+                      {tr('action.cancel')}
+                    </Button>
+                    <Button
+                      size="sm"
+                      disabled={
+                        createContract.isPending || !title.trim() || !customerId || !bookCurrency
+                      }
+                      onClick={() => void handleCreate()}
+                      className="bg-[image:var(--gradient-brand)] text-white shadow-sm hover:opacity-95 min-h-[44px] sm:min-h-[38px] rounded-xl px-5"
+                    >
+                      {tr('contracts.actions.create')}
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
+        </>
       )}
 
       {contracts.isLoading ? (

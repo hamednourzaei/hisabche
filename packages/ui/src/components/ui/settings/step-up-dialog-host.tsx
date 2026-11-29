@@ -95,7 +95,7 @@ export function StepUpDialogHost() {
 
   return (
     <Dialog open={pending !== null} onOpenChange={(open) => (open ? undefined : close(null))}>
-      <DialogContent className="max-w-sm">
+      <DialogContent size="sm">
         <DialogHeader>
           <DialogTitle>{t('stepUp.title')}</DialogTitle>
           <DialogDescription>

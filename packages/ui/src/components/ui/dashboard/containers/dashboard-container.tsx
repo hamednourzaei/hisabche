@@ -235,6 +235,20 @@ export function DashboardContainer() {
   const hasInvoices = Boolean(invs.data && (invs.data.invoices?.length > 0 || invs.data.total > 0))
   const hasSessions = Boolean(sess.data && sess.data.length > 0)
 
+  const showLowStockVariants =
+    profile.dashboard.includes('lowStockVariants') && look.shows('lowStockVariants')
+  const showTodaySessions =
+    profile.dashboard.includes('todaySessions') && look.shows('todaySessions')
+  const showPackageCreditsLow =
+    profile.dashboard.includes('packageCreditsLow') && look.shows('packageCreditsLow')
+  const showOpenRepairTickets =
+    profile.dashboard.includes('openRepairTickets') && look.shows('openRepairTickets')
+  const showSalonOperations =
+    (operationalProfile.data?.dna?.archetypeHint === 'SALON_MULTI_STAFF' ||
+      operationalProfile.data?.dna?.archetypeHint === 'NAIL_TECH_BEAUTY' ||
+      profile.primary === 'beautySalon') &&
+    may('invoice.read')
+
   return (
     <div className="space-y-3 sm:space-y-3.5 pb-20 lg:pb-0">
       {/* §12 — what needs doing, above what happened.
@@ -445,14 +459,11 @@ export function DashboardContainer() {
       ) : null}
 
       {look.shows('manufacturing') ||
-      (profile.dashboard.includes('lowStockVariants') && look.shows('lowStockVariants')) ||
-      (profile.dashboard.includes('todaySessions') && look.shows('todaySessions')) ||
-      (profile.dashboard.includes('packageCreditsLow') && look.shows('packageCreditsLow')) ||
-      (profile.dashboard.includes('openRepairTickets') && look.shows('openRepairTickets')) ||
-      ((operationalProfile.data?.dna?.archetypeHint === 'SALON_MULTI_STAFF' ||
-        operationalProfile.data?.dna?.archetypeHint === 'NAIL_TECH_BEAUTY' ||
-        profile.primary === 'beautySalon') &&
-        may('invoice.read')) ? (
+      showLowStockVariants ||
+      showTodaySessions ||
+      showPackageCreditsLow ||
+      showOpenRepairTickets ||
+      showSalonOperations ? (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 items-start">
           {look.shows('manufacturing') ? (
             <ManufacturingDashboardCard
@@ -464,7 +475,7 @@ export function DashboardContainer() {
             />
           ) : null}
 
-          {profile.dashboard.includes('lowStockVariants') && look.shows('lowStockVariants') ? (
+          {showLowStockVariants ? (
             <LowStockVariantsCard
               t={t}
               locale={intlLocale}
@@ -473,7 +484,7 @@ export function DashboardContainer() {
             />
           ) : null}
 
-          {profile.dashboard.includes('todaySessions') && look.shows('todaySessions') ? (
+          {showTodaySessions ? (
             <TodaySessionsCard
               t={t}
               locale={intlLocale}
@@ -482,7 +493,7 @@ export function DashboardContainer() {
             />
           ) : null}
 
-          {profile.dashboard.includes('packageCreditsLow') && look.shows('packageCreditsLow') ? (
+          {showPackageCreditsLow ? (
             <PackageCreditsLowCard
               t={t}
               locale={intlLocale}
@@ -491,7 +502,7 @@ export function DashboardContainer() {
             />
           ) : null}
 
-          {profile.dashboard.includes('openRepairTickets') && look.shows('openRepairTickets') ? (
+          {showOpenRepairTickets ? (
             <OpenRepairTicketsCard
               t={t}
               locale={intlLocale}
@@ -500,10 +511,7 @@ export function DashboardContainer() {
             />
           ) : null}
 
-          {(operationalProfile.data?.dna?.archetypeHint === 'SALON_MULTI_STAFF' ||
-            operationalProfile.data?.dna?.archetypeHint === 'NAIL_TECH_BEAUTY' ||
-            profile.primary === 'beautySalon') &&
-          may('invoice.read') ? (
+          {showSalonOperations ? (
             <SalonOperationsCard
               t={t}
               locale={intlLocale}

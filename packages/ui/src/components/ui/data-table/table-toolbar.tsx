@@ -171,7 +171,7 @@ const ToolbarButton = memo(function ToolbarButton({
       title={label}
       aria-label={label}
       className={cn(
-        'inline-flex size-9 items-center justify-center rounded-xl',
+        'inline-flex size-11 md:size-9 items-center justify-center rounded-xl',
         'border border-[hsl(var(--border-default))]',
         'text-[hsl(var(--fg-secondary))]',
         'hover:bg-[hsl(var(--surface-muted))] hover:text-[hsl(var(--fg-primary))]',

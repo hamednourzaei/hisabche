@@ -311,7 +311,7 @@ export const ExpiryView = memo(function ExpiryView({
               setEditing(row)
             }}
             aria-label={`${t('expiry.edit_expiry', 'ویرایش انقضا')} — ${row.batchNumber}`}
-            className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs text-[hsl(var(--color-primary))] hover:bg-[hsl(var(--surface-muted))]"
+            className="inline-flex min-h-[44px] sm:min-h-[32px] items-center gap-1 rounded-full px-2.5 py-1 text-xs text-[hsl(var(--color-primary))] hover:bg-[hsl(var(--surface-muted))]"
           >
             <Pencil className="size-3.5" aria-hidden="true" />
             {t('common.edit', 'ویرایش')}
@@ -448,8 +448,8 @@ export const ExpiryView = memo(function ExpiryView({
 
       {editing ? (
         <Dialog open onOpenChange={(open) => !open && setEditing(null)}>
-          <DialogContent className="sm:max-w-sm" data-expiry-edit="">
-            <DialogHeader>
+          <DialogContent size="sm" data-expiry-edit="">
+            <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
               <DialogTitle>
                 {t('expiry.edit_expiry', 'ویرایش انقضا')} —{' '}
                 <span dir="ltr" className="font-mono text-sm">

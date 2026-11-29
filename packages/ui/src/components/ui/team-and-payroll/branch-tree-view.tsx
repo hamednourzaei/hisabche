@@ -219,7 +219,7 @@ export const BranchTreeView = memo(function BranchTreeView({
           <button
             type="button"
             onClick={onAddBranch}
-            className="inline-flex items-center gap-2 rounded-full bg-[hsl(var(--color-primary))] px-4 py-2 text-sm font-bold text-[hsl(var(--color-primary-fg))] transition hover:brightness-110"
+            className="inline-flex items-center gap-2 rounded-full bg-[image:var(--gradient-brand)] px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:brightness-110"
           >
             <Building2 className="size-4" aria-hidden />
             {t('branch.add', 'افزودن شعبه')}

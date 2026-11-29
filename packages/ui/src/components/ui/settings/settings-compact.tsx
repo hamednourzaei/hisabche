@@ -68,7 +68,7 @@ export function SettingsQuickChips({ items }: { items: readonly QuickSetting[] }
       </div>
       <Dialog open={open !== null} onOpenChange={(next) => (next ? undefined : setOpenId(null))}>
         {open ? (
-          <DialogContent className="max-w-xl">
+          <DialogContent size="lg">
             <DialogTitle className="sr-only">{tr(open.titleKey)}</DialogTitle>
             {open.render()}
           </DialogContent>

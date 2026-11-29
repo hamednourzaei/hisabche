@@ -48,7 +48,7 @@ export function OfflineAccountPrompt({
 
   return (
     <Dialog open={open} onOpenChange={(isOpen) => (!isOpen ? onClose() : undefined)}>
-      <DialogContent className="max-w-md text-center">
+      <DialogContent size="sm" className="text-center">
         <div className="mx-auto mb-3 flex size-14 items-center justify-center rounded-full bg-[hsl(var(--color-primary)/0.12)] text-[hsl(var(--color-primary))]">
           <HardDrive className="size-7" aria-hidden="true" />
         </div>

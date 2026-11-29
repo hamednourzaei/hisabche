@@ -20,11 +20,11 @@ import {
   Edit,
   Phone,
   Plus,
-  X,
   Wallet,
 } from 'lucide-react'
 import { useState, useEffect, useCallback, useMemo, memo } from 'react'
 import { JalaliDatePicker } from '../../ui/jalali-datepicker'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../dialog'
 import { SelectField } from '../select-field'
 import { SUPPORTED_CURRENCIES } from '@hisabche/store'
 import { PhoneInput } from '../../ui/phone-input'
@@ -325,7 +325,7 @@ const AddPaymentForm = memo(function AddPaymentForm({
   }, [amount, date, notes, currency, isValid, onSubmit])
 
   return (
-    <div className="rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-base))] p-4 space-y-3">
+    <div className="space-y-3">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <MoneyInput
           value={amount}
@@ -352,21 +352,21 @@ const AddPaymentForm = memo(function AddPaymentForm({
         placeholder={t('hr.paymentNotes', 'توضیحات (اختیاری)')}
         className="w-full rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-base))] px-4 py-2.5 text-sm text-[hsl(var(--fg-primary))] placeholder:text-[hsl(var(--fg-tertiary))] focus:outline-none focus:border-[hsl(var(--color-primary)/0.5)]"
       />
-      <div className="flex gap-2">
+      <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
+        <button
+          type="button"
+          onClick={onCancel}
+          className="min-h-[44px] sm:min-h-[38px] rounded-xl border border-[hsl(var(--border-default))] px-5 text-sm font-medium hover:bg-[hsl(var(--surface-muted))]"
+        >
+          {t('action.cancel', 'لغو')}
+        </button>
         <button
           type="button"
           onClick={handleSubmit}
           disabled={!isValid || submitting}
-          className="rounded-full bg-[hsl(var(--color-primary))] text-white px-5 py-2 text-sm font-bold disabled:opacity-50"
+          className="min-h-[44px] sm:min-h-[38px] rounded-xl bg-[image:var(--gradient-brand)] text-white shadow-sm px-5 text-sm font-bold disabled:opacity-50 hover:opacity-95"
         >
           {submitting ? '...' : t('action.save', 'ذخیره')}
-        </button>
-        <button
-          type="button"
-          onClick={onCancel}
-          className="rounded-full border border-[hsl(var(--border-default))] px-5 py-2 text-sm"
-        >
-          {t('action.cancel', 'لغو')}
         </button>
       </div>
     </div>
@@ -675,22 +675,29 @@ export const EmployeeDetailView = memo(function EmployeeDetailView({
           </div>
           <button
             type="button"
-            onClick={() => setShowAddPayment((v) => !v)}
-            className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-bold bg-[hsl(var(--color-primary))] text-white"
+            onClick={() => setShowAddPayment(true)}
+            className="inline-flex items-center gap-1.5 rounded-xl min-h-[44px] sm:min-h-[36px] px-3.5 text-xs font-bold bg-[image:var(--gradient-brand)] text-white shadow-sm hover:opacity-95"
           >
-            {showAddPayment ? <X className="size-3.5" /> : <Plus className="size-3.5" />}
+            <Plus className="size-3.5" />
             {t('hr.addPayment', 'ثبت پرداخت')}
           </button>
         </div>
 
-        {showAddPayment && (
-          <AddPaymentForm
-            t={t}
-            onSubmit={handleAddPayment}
-            onCancel={() => setShowAddPayment(false)}
-            defaultCurrency={employee.salary_currency || ''}
-          />
-        )}
+        <Dialog open={showAddPayment} onOpenChange={setShowAddPayment}>
+          <DialogContent size="md">
+            <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
+              <DialogTitle>{t('hr.addPayment', 'ثبت پرداخت')}</DialogTitle>
+            </DialogHeader>
+            <div className="relative z-10 pt-1">
+              <AddPaymentForm
+                t={t}
+                onSubmit={handleAddPayment}
+                onCancel={() => setShowAddPayment(false)}
+                defaultCurrency={employee.salary_currency || ''}
+              />
+            </div>
+          </DialogContent>
+        </Dialog>
 
         {isLoadingPayrolls ? (
           <div className="h-16 rounded-xl bg-[hsl(var(--surface-muted))] animate-pulse" />

@@ -22,6 +22,7 @@ import {
 
 import { Badge } from '../capability/capability-kit'
 import { Button } from '../button'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../dialog'
 import { Input } from '../input'
 import { SelectField } from '../select-field'
 
@@ -59,6 +60,7 @@ export function PackageGrantsPanel({ customerId, maySuspend }: PackageGrantsPane
   const [error, setError] = useState<string | null>(null)
   const [grantProductId, setGrantProductId] = useState('')
   const [grantQty, setGrantQty] = useState('1')
+  const [grantOpen, setGrantOpen] = useState(false)
 
   if (grants.isLoading) {
     return (
@@ -78,44 +80,61 @@ export function PackageGrantsPanel({ customerId, maySuspend }: PackageGrantsPane
     .map((p) => ({ value: p.id, label: p.name }))
 
   const grantForm = maySuspend ? (
-    <form
-      className="flex flex-wrap items-center gap-2 rounded-md border border-[hsl(var(--border-default))] p-2"
-      onSubmit={(e) => {
-        e.preventDefault()
-        const qty = Number(grantQty)
-        if (!grantProductId || !Number.isFinite(qty) || qty <= 0) return
-        setError(null)
-        grantCredits.mutate(
-          { customerId, packageProductId: grantProductId, quantity: qty },
-          {
-            onSuccess: () => {
-              setGrantProductId('')
-              setGrantQty('1')
-            },
-            onError: (cause) =>
-              setError(apiErrorMessage(cause, t('packageGrants.failed', 'ثبت نشد.'))),
-          },
-        )
-      }}
-    >
-      <SelectField
-        value={grantProductId}
-        onChange={setGrantProductId}
-        options={packageOptions}
-        placeholder={t('packageGrants.selectPackage', 'بسته')}
-        className="w-40"
-      />
-      <Input
-        type="number"
-        min={1}
-        value={grantQty}
-        onChange={(e) => setGrantQty(e.target.value)}
-        className="w-20"
-      />
-      <Button type="submit" size="sm" disabled={grantCredits.isPending || !grantProductId}>
-        {t('packageGrants.grantAction', 'اعطای اعتبار')}
+    <>
+      <Button type="button" size="sm" onClick={() => setGrantOpen(true)}>
+        + {t('packageGrants.grantAction', 'اعطای اعتبار')}
       </Button>
-    </form>
+      <Dialog open={grantOpen} onOpenChange={setGrantOpen}>
+        <DialogContent size="sm">
+          <DialogHeader>
+            <DialogTitle>{t('packageGrants.grantAction', 'اعطای اعتبار')}</DialogTitle>
+          </DialogHeader>
+          <form
+            className="space-y-3"
+            onSubmit={(e) => {
+              e.preventDefault()
+              const qty = Number(grantQty)
+              if (!grantProductId || !Number.isFinite(qty) || qty <= 0) return
+              setError(null)
+              grantCredits.mutate(
+                { customerId, packageProductId: grantProductId, quantity: qty },
+                {
+                  onSuccess: () => {
+                    setGrantProductId('')
+                    setGrantQty('1')
+                    setGrantOpen(false)
+                  },
+                  onError: (cause) =>
+                    setError(apiErrorMessage(cause, t('packageGrants.failed', 'ثبت نشد.'))),
+                },
+              )
+            }}
+          >
+            <SelectField
+              value={grantProductId}
+              onChange={setGrantProductId}
+              options={packageOptions}
+              placeholder={t('packageGrants.selectPackage', 'بسته')}
+              className="w-full"
+            />
+            <Input
+              type="number"
+              min={1}
+              value={grantQty}
+              onChange={(e) => setGrantQty(e.target.value)}
+            />
+            <div className="flex flex-wrap justify-end gap-2 pt-1">
+              <Button type="button" size="sm" variant="outline" onClick={() => setGrantOpen(false)}>
+                {t('packageGrants.cancel', 'انصراف')}
+              </Button>
+              <Button type="submit" size="sm" disabled={grantCredits.isPending || !grantProductId}>
+                {t('packageGrants.grantAction', 'اعطای اعتبار')}
+              </Button>
+            </div>
+          </form>
+        </DialogContent>
+      </Dialog>
+    </>
   ) : null
 
   if (items.length === 0) {

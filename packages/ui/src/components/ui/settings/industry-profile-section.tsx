@@ -260,7 +260,7 @@ export function IndustryProfileSection({
             disabled={isSaving}
             onClick={() => void save()}
             data-industry-save=""
-            className="h-9 rounded-lg bg-[hsl(var(--color-primary))] px-3 text-xs font-medium text-white disabled:opacity-50"
+            className="h-9 rounded-lg bg-[image:var(--gradient-brand)] px-3 text-xs font-medium text-white shadow-sm hover:brightness-110 transition-all disabled:opacity-50"
           >
             {isSaving ? t('common.saving', 'در حال ذخیره…') : t('common.save', 'ذخیره')}
           </button>

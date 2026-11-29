@@ -117,7 +117,7 @@ export function AiAssistantLauncher({ t, fullPageHref }: AiAssistantLauncherProp
 
       {open ? (
         <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-0 sm:items-center sm:p-4"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-[hsl(var(--surface-base)/0.6)] p-0 backdrop-blur-md sm:items-center sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-label={tr('ai.title', 'دستیار حسابچه')}
@@ -127,10 +127,10 @@ export function AiAssistantLauncher({ t, fullPageHref }: AiAssistantLauncherProp
         >
           <div
             className={cn(
-              'flex w-full flex-col overflow-hidden bg-[hsl(var(--surface-base))]',
+              'flex w-full flex-col overflow-hidden bg-[hsl(var(--surface-elevated))]',
               // Full height on a phone, a panel on a desktop.
               'h-[85vh] rounded-t-2xl sm:h-[70vh] sm:max-w-lg sm:rounded-2xl',
-              'border border-[hsl(var(--border-default))] shadow-2xl',
+              'border border-[hsl(var(--color-primary)/0.25)] shadow-2xl shadow-black/20',
             )}
           >
             <header className="flex items-center justify-between border-b border-[hsl(var(--border-default))] px-4 py-3">

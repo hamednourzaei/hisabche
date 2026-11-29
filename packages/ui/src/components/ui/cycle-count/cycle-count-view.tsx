@@ -42,6 +42,14 @@ import type { CycleCount, CycleCountLine } from '@hisabche/api'
 
 import { Badge } from '../badge'
 import { Button } from '../button'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '../dialog'
 import { EmptyState } from '../empty-state'
 import { Input } from '../input'
 import { cn } from '../../../lib/utils'
@@ -110,6 +118,8 @@ export function CycleCountView({
   startSlot,
 }: CycleCountViewProps) {
   const [confirming, setConfirming] = React.useState(false)
+  const [cancelOpen, setCancelOpen] = React.useState(false)
+  const [cancelReason, setCancelReason] = React.useState('')
 
   if (isLoading) {
     return <div className="h-40 animate-pulse rounded-2xl bg-[hsl(var(--surface-muted))]" />
@@ -120,7 +130,7 @@ export function CycleCountView({
   const remaining = lines.length - done.length
 
   return (
-    <div className="space-y-5 sm:space-y-6">
+    <div className="space-y-4 pb-20 lg:pb-0">
       {error ? (
         <p
           role="alert"
@@ -329,10 +339,20 @@ export function CycleCountView({
                     )}
                   </p>
                   <div className="mt-3 flex gap-2">
-                    <Button size="sm" onClick={onComplete} disabled={Boolean(isBusy)}>
+                    <Button
+                      size="sm"
+                      onClick={onComplete}
+                      disabled={Boolean(isBusy)}
+                      className="min-h-[44px] sm:min-h-[36px] rounded-xl"
+                    >
                       {t('cycleCount.confirmComplete', 'بله، تکمیل کن')}
                     </Button>
-                    <Button size="sm" variant="outline" onClick={() => setConfirming(false)}>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => setConfirming(false)}
+                      className="min-h-[44px] sm:min-h-[36px] rounded-xl"
+                    >
                       {t('common.cancel', 'انصراف')}
                     </Button>
                   </div>
@@ -343,6 +363,7 @@ export function CycleCountView({
                     size="sm"
                     onClick={() => setConfirming(true)}
                     disabled={Boolean(isBusy) || done.length === 0}
+                    className="min-h-[44px] sm:min-h-[36px] rounded-xl"
                   >
                     {t('cycleCount.complete', 'تکمیل شمارش')}
                   </Button>
@@ -350,12 +371,11 @@ export function CycleCountView({
                     size="sm"
                     variant="outline"
                     disabled={Boolean(isBusy)}
+                    className="min-h-[44px] sm:min-h-[36px] rounded-xl"
                     onClick={() => {
                       // The server requires a reason and refuses without one.
-                      const reason = window.prompt(
-                        t('cycleCount.cancelReason', 'دلیل لغو این شمارش؟'),
-                      )
-                      if (reason && reason.trim()) onCancel(reason.trim())
+                      setCancelReason('')
+                      setCancelOpen(true)
                     }}
                   >
                     {t('cycleCount.cancel', 'لغو شمارش')}
@@ -395,6 +415,44 @@ export function CycleCountView({
           ) : null}
         </section>
       ) : null}
+
+      <Dialog open={cancelOpen} onOpenChange={setCancelOpen}>
+        <DialogContent size="sm">
+          <DialogHeader>
+            <DialogTitle>{t('cycleCount.cancel', 'لغو شمارش')}</DialogTitle>
+            <DialogDescription>
+              {t('cycleCount.cancelReason', 'دلیل لغو این شمارش؟')}
+            </DialogDescription>
+          </DialogHeader>
+          <form
+            className="space-y-4"
+            onSubmit={(event) => {
+              event.preventDefault()
+              const trimmed = cancelReason.trim()
+              if (!trimmed) return
+              onCancel(trimmed)
+              setCancelOpen(false)
+              setCancelReason('')
+            }}
+          >
+            <Input
+              autoFocus
+              value={cancelReason}
+              onChange={(event) => setCancelReason(event.target.value)}
+              placeholder={t('cycleCount.cancelReason', 'دلیل لغو این شمارش؟')}
+              aria-label={t('cycleCount.cancelReason', 'دلیل لغو این شمارش؟')}
+            />
+            <DialogFooter className="gap-2">
+              <Button type="button" variant="outline" onClick={() => setCancelOpen(false)}>
+                {t('common.cancel', 'انصراف')}
+              </Button>
+              <Button type="submit" disabled={!cancelReason.trim() || Boolean(isBusy)}>
+                {t('cycleCount.cancel', 'لغو شمارش')}
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }

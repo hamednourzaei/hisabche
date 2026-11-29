@@ -83,20 +83,21 @@ ALTER TABLE public.runtime_rollout_telemetry ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.runtime_halt_directives ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS runtime_rollout_telemetry_ws_isolation ON public.runtime_rollout_telemetry;
-CREATE POLICY runtime_rollout_telemetry_ws_isolation
-  ON public.runtime_rollout_telemetry
-  FOR ALL
-  TO authenticated
-  USING (
-    workspace_id IN (
-      SELECT wm.workspace_id FROM public.workspace_members wm WHERE wm.user_id = auth.uid()
-    )
-  )
-  WITH CHECK (
-    workspace_id IN (
-      SELECT wm.workspace_id FROM public.workspace_members wm WHERE wm.user_id = auth.uid()
-    )
-  );
+
+DO $lockdown$
+DECLARE
+  r record;
+BEGIN
+  FOR r IN
+    SELECT policyname, tablename FROM pg_policies
+    WHERE schemaname = 'public'
+      AND tablename = ANY (ARRAY['runtime_release_artifacts', 'runtime_rollout_telemetry', 'runtime_halt_directives'])
+  LOOP
+    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', r.policyname, r.tablename);
+  END LOOP;
+END $lockdown$;
+REVOKE ALL ON TABLE public.runtime_release_artifacts, public.runtime_rollout_telemetry, public.runtime_halt_directives
+  FROM PUBLIC, anon, authenticated;
 
 CREATE OR REPLACE FUNCTION public.halt_runtime_release_atomic(
   p_release_id uuid,

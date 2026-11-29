@@ -22,7 +22,7 @@ export interface PublicAuthActionsProps {
 }
 
 const PRIMARY =
-  'inline-flex min-h-9 items-center gap-1 rounded-full px-4 text-sm font-bold text-[hsl(var(--color-primary-fg))] bg-[image:var(--gradient-brand)] hover:brightness-110 transition-all motion-reduce:transition-none shrink-0 lg:min-h-10 lg:px-5'
+  'inline-flex min-h-11 items-center gap-1 rounded-full px-4 text-sm font-bold text-[hsl(var(--color-primary-fg))] bg-[image:var(--gradient-brand)] hover:brightness-110 transition-all motion-reduce:transition-none shrink-0 lg:min-h-10 lg:px-5'
 
 export function PublicAuthActions({
   routePrefix,

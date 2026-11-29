@@ -837,10 +837,11 @@ export function upsertMany(table: LocalTable, rows: Array<Record<string, unknown
       const assignments = columns
         .filter((c) => c !== 'id')
         .map((c) => `${ident(c)} = excluded.${ident(c)}`)
+      const dirtyGuard = allowed.includes('dirty') ? ` WHERE ${ident(table)}.dirty = 0` : ''
       const sql =
         `INSERT INTO ${ident(table)} (${columns.map(ident).join(', ')}) ` +
         `VALUES (${columns.map(() => '?').join(', ')}) ` +
-        `ON CONFLICT(id) DO UPDATE SET ${assignments.join(', ')}`
+        `ON CONFLICT(id) DO UPDATE SET ${assignments.join(', ')}${dirtyGuard}`
 
       database.prepare(sql).run(...columns.map((c) => normalize(row[c])))
     }

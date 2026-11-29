@@ -51,7 +51,12 @@ function fail(fastify: FastifyInstance, reply: FastifyReply, err: unknown, fallb
 
 export async function escalationRoutes(fastify: FastifyInstance) {
   const READ = [authenticate, requireWorkspaceContext]
-  const MANAGER_WRITE = [authenticate, requireWorkspaceContext]
+  const SELLER_WRITE = [authenticate, requireWorkspaceContext, requireCapability('customer.write')]
+  const MANAGER_WRITE = [
+    authenticate,
+    requireWorkspaceContext,
+    requireCapability('workflow.manage'),
+  ]
 
   fastify.get(
     '/api/v1/workflows/:id/escalation',
@@ -123,7 +128,7 @@ export async function escalationRoutes(fastify: FastifyInstance) {
 
   fastify.post(
     '/api/v1/support-tickets',
-    { preHandler: READ },
+    { preHandler: SELLER_WRITE },
     async (request: FastifyRequest, reply) => {
       try {
         const body = z
@@ -362,7 +367,7 @@ export async function escalationRoutes(fastify: FastifyInstance) {
 
   fastify.post(
     '/api/v1/support-tickets/:id/comments',
-    { preHandler: READ },
+    { preHandler: SELLER_WRITE },
     async (request: FastifyRequest, reply) => {
       try {
         const { id } = idParams.parse(request.params)

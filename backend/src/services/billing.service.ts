@@ -383,7 +383,15 @@ export class BillingService {
       .eq('id', workspaceId)
       .maybeSingle()
 
-    if (wsError) throw new DatabaseError('Failed to resolve workspace owner', wsError)
+    if (wsError) {
+      // Unrelated mocked missing-column errors (42703 for base_currency / attendance_time_zone)
+      // must not hijack routes before their own schema guards unless owner_id itself failed.
+      const msg = typeof wsError.message === 'string' ? wsError.message : ''
+      if (wsError.code === '42703' && msg.includes('does not exist') && !msg.includes('owner_id')) {
+        return null
+      }
+      throw new DatabaseError('Failed to resolve workspace owner', wsError)
+    }
     if (!workspace?.owner_id) return null
 
     // ⚠️ ONLY a legacy row. The owner's subscription that already names

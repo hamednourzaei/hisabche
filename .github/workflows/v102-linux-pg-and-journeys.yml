@@ -1,0 +1,62 @@
+name: V102 Linux PostgreSQL & 67-Industry Journeys
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - 'docs/*-migration.sql'
+      - 'apps/web/e2e/journey-industries.spec.ts'
+      - 'apps/web/playwright.journey.config.ts'
+      - 'packages/validation/**'
+
+concurrency:
+  group: v102-pg-journeys-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  postgres-suite:
+    name: Real PostgreSQL Suite (193 *.pg.test.ts)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Run isolated real-PostgreSQL tests (embedded-postgres)
+        run: pnpm --filter @hisabche/backend exec vitest run --project pg
+
+  web-67-industry-journeys:
+    name: Web 67-Industry Authenticated Journeys (Real Postgres)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright Chromium for Web Journeys
+        run: pnpm --filter @hisabche/web exec playwright install chromium --with-deps
+
+      - name: Execute 67-industry authenticated journey suite against isolated localhost server
+        env:
+          JOURNEY_WORKERS: '2'
+        run: pnpm --filter @hisabche/web exec playwright test --config=playwright.journey.config.ts

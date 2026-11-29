@@ -92,8 +92,10 @@ function SettingsHub({ general }: { general: () => ReactNode }) {
           },
         ]}
       />
-      <RoleOnboardingPanel />
-      <WorkspaceOpsPanel />
+      <div className="mx-auto mt-3 w-full max-w-6xl space-y-2.5 px-3 pb-20 sm:px-4 lg:px-6 lg:pb-0">
+        <RoleOnboardingPanel compactTrigger />
+        <WorkspaceOpsPanel compactTrigger />
+      </div>
     </>
   )
 }

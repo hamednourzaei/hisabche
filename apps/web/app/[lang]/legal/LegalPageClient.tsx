@@ -55,7 +55,7 @@ export function LegalPageClient({
           </Link>
           <Link
             href={home}
-            className="text-sm text-[hsl(var(--fg-tertiary))] hover:text-[hsl(var(--fg-primary))] transition-colors"
+            className="inline-flex min-h-[44px] items-center px-2 text-sm text-[hsl(var(--fg-tertiary))] hover:text-[hsl(var(--fg-primary))] transition-colors lg:min-h-0"
           >
             {safeT('landing.legalPage.backHome', 'Back to home')}
           </Link>

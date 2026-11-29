@@ -33,29 +33,19 @@ ALTER TABLE public.payment_gateway_events ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE public.payment_gateway_events FROM PUBLIC, anon, authenticated;
 GRANT SELECT, INSERT ON TABLE public.payment_gateway_events TO service_role;
 
-DO $$
+DO $lockdown$
+DECLARE
+  r record;
 BEGIN
-  IF NOT EXISTS (
-    SELECT 1 FROM pg_policies
+  FOR r IN
+    SELECT policyname FROM pg_policies
     WHERE schemaname = 'public' AND tablename = 'payment_gateway_events'
-      AND policyname = 'payment_gateway_events_workspace_isolation'
-  ) THEN
-    CREATE POLICY payment_gateway_events_workspace_isolation ON public.payment_gateway_events
-      FOR ALL TO authenticated
-      USING (
-        workspace_id IN (
-          SELECT wm.workspace_id FROM public.workspace_members wm
-          WHERE wm.user_id = auth.uid() AND wm.has_access = true AND wm.suspended_at IS NULL
-        )
-      )
-      WITH CHECK (
-        workspace_id IN (
-          SELECT wm.workspace_id FROM public.workspace_members wm
-          WHERE wm.user_id = auth.uid() AND wm.has_access = true AND wm.suspended_at IS NULL
-        )
-      );
-  END IF;
-END $$;
+  LOOP
+    EXECUTE format('DROP POLICY IF EXISTS %I ON public.payment_gateway_events', r.policyname);
+  END LOOP;
+END $lockdown$;
+ALTER TABLE public.payment_gateway_events ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON TABLE public.payment_gateway_events FROM PUBLIC, anon, authenticated;
 
 COMMIT;
 

@@ -9,6 +9,7 @@
 // ============================================
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
+import { Plus } from 'lucide-react'
 import {
   useConsignmentLots,
   useCreateConsignmentLot,
@@ -21,6 +22,7 @@ import { useBookCurrency } from '../../../hooks/use-book-currency'
 import { useDateFormat } from '../../../hooks/use-date-format'
 import { Button } from '../button'
 import { DataTable, type TableColumn } from '../data-table'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../dialog'
 import { EmptyState } from '../empty-state'
 import { Input } from '../input'
 import { useToast } from '../toast-provider'
@@ -62,6 +64,7 @@ export function ConsignmentSection() {
   const lots = useConsignmentLots()
   const create = useCreateConsignmentLot()
 
+  const [open, setOpen] = useState(false)
   const [direction, setDirection] = useState<ConsignmentDirection>('in')
   const [party, setParty] = useState('')
   const [warehouse, setWarehouse] = useState('')
@@ -158,6 +161,7 @@ export function ConsignmentSection() {
         onSuccess: () => {
           setQuantity('')
           setPrice('')
+          setOpen(false)
           toast.success(tr('saved'))
         },
         onError: (e) => toast.error(refusalText(e, CONSIGNMENT_ERROR_CODES, tr)),
@@ -166,71 +170,96 @@ export function ConsignmentSection() {
   }
 
   return (
-    <div className="space-y-4 p-4">
-      <p className="text-sm text-[hsl(var(--fg-secondary))]">{tr('intro')}</p>
-      <div className={erpCard}>
-        <LabeledSelect
-          name="direction"
-          label={tr('form.direction')}
-          value={direction}
-          onChange={(v) => setDirection(v === 'out' ? 'out' : 'in')}
-          options={[
-            { value: 'in', label: tr('direction.in') },
-            { value: 'out', label: tr('direction.out') },
-          ]}
-        />
-        <LabeledSelect
-          name="party_id"
-          label={tr('form.party')}
-          value={party}
-          onChange={setParty}
-          options={parties}
-        />
-        <LabeledSelect
-          name="warehouse_id"
-          label={tr('form.warehouse')}
-          value={warehouse}
-          onChange={setWarehouse}
-          options={warehouses}
-        />
-        <LabeledSelect
-          name="product_id"
-          label={tr('form.product')}
-          value={product}
-          onChange={setProduct}
-          options={products}
-        />
-        <label className={fieldLabel}>
-          {tr('form.quantity')}
-          <Input
-            name="quantity"
-            inputMode="decimal"
-            value={quantity}
-            onChange={(e) => setQuantity(e.target.value)}
-          />
-        </label>
-        <label className={fieldLabel}>
-          {tr('form.price')}
-          <Input
-            name="unit_agreed_price_minor"
-            inputMode="decimal"
-            value={price}
-            onChange={(e) => setPrice(e.target.value)}
-          />
-        </label>
-        <LabeledSelect
-          name="currency"
-          label={tr('form.currency')}
-          value={chosenCurrency}
-          onChange={setCurrency}
-          options={CURRENCY_CODES.map((code) => ({ value: code, label: code }))}
-        />
-        <div className="flex items-end sm:col-span-2">
-          <Button size="sm" disabled={create.isPending} onClick={submit}>
-            {tr('form.save')}
-          </Button>
-        </div>
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm text-[hsl(var(--fg-secondary))]">{tr('intro')}</p>
+        <Button
+          size="sm"
+          className="min-h-[44px] sm:min-h-[36px] shrink-0 gap-1.5 rounded-xl"
+          onClick={() => setOpen(true)}
+        >
+          <Plus className="size-4" aria-hidden="true" />
+          {tr('form.save')}
+        </Button>
       </div>
+
+      <Dialog open={open} onOpenChange={(next) => !next && setOpen(false)}>
+        <DialogContent size="lg">
+          <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
+            <DialogTitle>{tr('form.save')}</DialogTitle>
+          </DialogHeader>
+          <div className={`${erpCard} relative z-10 border-0 bg-transparent p-0`}>
+            <LabeledSelect
+              name="direction"
+              label={tr('form.direction')}
+              value={direction}
+              onChange={(v) => setDirection(v === 'out' ? 'out' : 'in')}
+              options={[
+                { value: 'in', label: tr('direction.in') },
+                { value: 'out', label: tr('direction.out') },
+              ]}
+            />
+            <LabeledSelect
+              name="party_id"
+              label={tr('form.party')}
+              value={party}
+              onChange={setParty}
+              options={parties}
+            />
+            <LabeledSelect
+              name="warehouse_id"
+              label={tr('form.warehouse')}
+              value={warehouse}
+              onChange={setWarehouse}
+              options={warehouses}
+            />
+            <LabeledSelect
+              name="product_id"
+              label={tr('form.product')}
+              value={product}
+              onChange={setProduct}
+              options={products}
+            />
+            <label className={fieldLabel}>
+              {tr('form.quantity')}
+              <Input
+                name="quantity"
+                inputMode="decimal"
+                className="min-h-[44px] sm:min-h-[38px]"
+                value={quantity}
+                onChange={(e) => setQuantity(e.target.value)}
+              />
+            </label>
+            <label className={fieldLabel}>
+              {tr('form.price')}
+              <Input
+                name="unit_agreed_price_minor"
+                inputMode="decimal"
+                className="min-h-[44px] sm:min-h-[38px]"
+                value={price}
+                onChange={(e) => setPrice(e.target.value)}
+              />
+            </label>
+            <LabeledSelect
+              name="currency"
+              label={tr('form.currency')}
+              value={chosenCurrency}
+              onChange={setCurrency}
+              options={CURRENCY_CODES.map((code) => ({ value: code, label: code }))}
+            />
+            <div className="flex items-end justify-end sm:col-span-2 pt-2">
+              <Button
+                size="sm"
+                className="min-h-[44px] sm:min-h-[36px] rounded-xl"
+                disabled={create.isPending}
+                onClick={submit}
+              >
+                {tr('form.save')}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       <QueryState
         isLoading={lots.isLoading}

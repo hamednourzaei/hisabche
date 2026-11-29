@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "v108.1",
+  "run": "R1",
+  "runId": "v108-r1-2026-11-29",
+  "updatedAt": "2026-11-29T13:15:00Z",
+  "items": [
+    {
+      "id": "V108-R1-001",
+      "run": "R1",
+      "requirement": "Extract actual monorepo structure, apps, packages, backend routes/services, and migration counts from source",
+      "sourceFiles": ["apps/", "packages/", "backend/src/", "docs/"],
+      "status": "PASS",
+      "severity": "P1",
+      "ownerDecisionId": null,
+      "implementationFiles": ["docs/architecture/V108-SOURCE-OF-TRUTH.md"],
+      "tests": [],
+      "evidence": ["docs/architecture/V108-SOURCE-OF-TRUTH.md §1"],
+      "environment": "STATIC_SOURCE",
+      "runId": "v108-r1-2026-11-29",
+      "blocker": null,
+      "updatedAt": "2026-11-29T13:15:00Z"
+    },
+    {
+      "id": "V108-R1-002",
+      "run": "R1",
+      "requirement": "Reconcile historical baseline counts (67 industries, 53 capabilities, 30+37 web routes, 31 redirects, 74 app-shell, 27 admin, UI components)",
+      "sourceFiles": [
+        "packages/validation/src/schemas/industry-profiles.ts",
+        "packages/validation/src/schemas/business-capabilities.ts",
+        "packages/app-shell/src/app/app.tsx",
+        "apps/web/next.config.js"
+      ],
+      "status": "PASS",
+      "severity": "P1",
+      "ownerDecisionId": null,
+      "implementationFiles": ["docs/architecture/V108-SOURCE-OF-TRUTH.md"],
+      "tests": [],
+      "evidence": [
+        "67 industries, 53 capabilities (4/36/13), 21 engines, 30+37 web pages, 31 next.config redirects, 74 app-shell entries (40 active/34 redirects), 27 admin pages"
+      ],
+      "environment": "STATIC_SOURCE",
+      "runId": "v108-r1-2026-11-29",
+      "blocker": null,
+      "updatedAt": "2026-11-29T13:15:00Z"
+    },
+    {
+      "id": "V108-R1-003",
+      "run": "R1",
+      "requirement": "Audit public website localized copy, pricing, FAQ, platform claims, and security claims against real implementation",
+      "sourceFiles": [
+        "apps/web/app/[lang]/page.tsx",
+        "packages/i18n/messages/fa/common.json",
+        "packages/i18n/messages/af/common.json",
+        "packages/i18n/messages/en/common.json",
+        "packages/ui/src/components/ui/landing/pricing-scene.tsx",
+        "packages/ui/src/components/ui/landing/faq-scene.tsx",
+        "packages/ui/src/components/ui/landing/security-scene.tsx",
+        "backend/src/services/plan-limit-defaults.ts",
+        "backend/src/services/plan-pricing.ts"
+      ],
+      "status": "PASS",
+      "severity": "P1",
+      "ownerDecisionId": "D1, D2, D5, D6, D8",
+      "implementationFiles": [
+        "docs/architecture/V108-SOURCE-OF-TRUTH.md",
+        "docs/architecture/V108-OWNER-DECISIONS.md"
+      ],
+      "tests": [
+        "packages/ui/src/__tests__/landing-claims.test.ts",
+        "packages/ui/src/__tests__/landing-i18n-keys.test.ts",
+        "packages/ui/src/__tests__/landing-client-message-keys.test.ts",
+        "packages/ui/src/__tests__/disabled-pages-door.test.ts"
+      ],
+      "evidence": [
+        "packages/ui landing tests: 4/4 files, 93/93 PASS",
+        "Verified defects logged for W002, W003, W005, W007, W008, W009, W010, W011, W013"
+      ],
+      "environment": "JEST_ONLY",
+      "runId": "v108-r1-2026-11-29",
+      "blocker": null,
+      "updatedAt": "2026-11-29T13:15:00Z"
+    },
+    {
+      "id": "V108-R1-004",
+      "run": "R1",
+      "requirement": "Create Owner Decision Register (D1-D15) grounded in current source behavior",
+      "sourceFiles": [
+        "backend/src/services/billing.service.ts",
+        "backend/src/services/inventory-costing/costing.repository.ts",
+        "backend/src/routes/auth.routes.ts"
+      ],
+      "status": "PASS",
+      "severity": "P1",
+      "ownerDecisionId": "D1-D15",
+      "implementationFiles": ["docs/architecture/V108-OWNER-DECISIONS.md"],
+      "tests": [],
+      "evidence": ["docs/architecture/V108-OWNER-DECISIONS.md"],
+      "environment": "STATIC_SOURCE",
+      "runId": "v108-r1-2026-11-29",
+      "blocker": null,
+      "updatedAt": "2026-11-29T13:15:00Z"
+    }
+  ]
+}

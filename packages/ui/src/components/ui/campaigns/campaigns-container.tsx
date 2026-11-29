@@ -36,9 +36,11 @@ import { cn } from '../../../lib/utils'
 import { useDateFormat } from '../../../hooks/use-date-format'
 import { useIntlLocale } from '../../../hooks/use-intl-locale'
 import { useRouteLang } from '../../../hooks/use-locale-push'
+import { Plus } from 'lucide-react'
 import { Button } from '../button'
 import { KpiCard, KpiGrid } from '../kpi-card'
 import { DataTable, TableFilterSelect, matchesSearch, type TableColumn } from '../data-table'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../dialog'
 import { SelectField } from '../select-field'
 
 export const CAMPAIGN_ERROR_CODES = [
@@ -148,13 +150,24 @@ export function CampaignsContainer() {
   ]
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-5 px-4">
-      <header className="flex flex-wrap items-start justify-between gap-3">
+    <div className="space-y-3">
+      <header className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-2xl font-bold text-[hsl(var(--fg-primary))]">{t('title')}</h1>
-          <p className="mt-1 text-sm text-[hsl(var(--fg-tertiary))]">{t('subtitle')}</p>
+          <h1 className="text-lg sm:text-xl font-bold text-[hsl(var(--fg-primary))]">
+            {t('title')}
+          </h1>
+          <p className="mt-0.5 text-xs sm:text-sm text-[hsl(var(--fg-tertiary))]">
+            {t('subtitle')}
+          </p>
         </div>
-        {!adding ? <Button onClick={() => setAdding(true)}>{t('add')}</Button> : null}
+        <Button
+          size="sm"
+          onClick={() => setAdding(true)}
+          className="bg-[image:var(--gradient-brand)] text-white shadow-sm hover:opacity-95 min-h-[44px] sm:min-h-[36px] gap-1.5 rounded-xl"
+        >
+          <Plus className="size-4" aria-hidden="true" />
+          {t('add')}
+        </Button>
       </header>
 
       {campaigns.data && !emailReady ? (
@@ -166,15 +179,22 @@ export function CampaignsContainer() {
         </p>
       ) : null}
 
-      {adding ? (
-        <CampaignForm
-          errorText={errorText}
-          onDone={(created) => {
-            setAdding(false)
-            if (created) setSelected(created.id)
-          }}
-        />
-      ) : null}
+      <Dialog open={adding} onOpenChange={setAdding}>
+        <DialogContent size="lg">
+          <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
+            <DialogTitle>{t('newTitle')}</DialogTitle>
+          </DialogHeader>
+          <div className="relative z-10 pt-1">
+            <CampaignForm
+              errorText={errorText}
+              onDone={(created) => {
+                setAdding(false)
+                if (created) setSelected(created.id)
+              }}
+            />
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {campaigns.isLoading ? (
         <div className="space-y-2">
@@ -268,8 +288,7 @@ function CampaignForm({
     (!needsDays || (Number.isInteger(daysValue) && daysValue >= 1 && daysValue <= 730))
 
   return (
-    <section className={cn(card, 'space-y-3 p-4')}>
-      <h2 className="font-semibold text-[hsl(var(--fg-primary))]">{t('newTitle')}</h2>
+    <div className="space-y-3">
       <div className="grid gap-3 md:grid-cols-2">
         <label className="space-y-1">
           <span className={label}>{t('name')}</span>
@@ -363,9 +382,17 @@ function CampaignForm({
           {errorText(create.error)}
         </p>
       ) : null}
-      <div className="flex gap-2">
+      <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
+        <Button
+          variant="outline"
+          className="min-h-[44px] sm:min-h-[38px] rounded-xl"
+          onClick={() => onDone(null)}
+        >
+          {t('cancel')}
+        </Button>
         <Button
           disabled={!ready || create.isPending}
+          className="bg-[image:var(--gradient-brand)] text-white shadow-sm hover:opacity-95 min-h-[44px] sm:min-h-[38px] rounded-xl px-5"
           onClick={() =>
             create.mutate(
               {
@@ -383,11 +410,8 @@ function CampaignForm({
         >
           {t('saveDraft')}
         </Button>
-        <Button variant="ghost" onClick={() => onDone(null)}>
-          {t('cancel')}
-        </Button>
       </div>
-    </section>
+    </div>
   )
 }
 

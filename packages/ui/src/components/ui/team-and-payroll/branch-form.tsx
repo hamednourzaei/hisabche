@@ -81,11 +81,7 @@ export const BranchForm = memo(function BranchForm({
   }, [canSubmit, name, code, parentBranchId, managerEmployeeId, onSubmit])
 
   return (
-    <div className="space-y-4 rounded-2xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] p-6">
-      <h2 className="text-lg font-semibold text-[hsl(var(--fg-primary))]">
-        {t('branch.addTitle', 'افزودن شعبه')}
-      </h2>
-
+    <div className="space-y-4">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <label className="flex flex-col gap-1.5">
           <span className="text-xs text-[hsl(var(--fg-secondary))]">
@@ -159,12 +155,12 @@ export const BranchForm = memo(function BranchForm({
         </p>
       )}
 
-      <div className="flex justify-end gap-3">
+      <div className="flex justify-end gap-2 pt-2">
         <button
           type="button"
           onClick={onCancel}
           disabled={isSubmitting}
-          className="rounded-full border border-[hsl(var(--border-default))] px-6 py-2.5 text-sm font-medium transition-colors hover:bg-[hsl(var(--surface-muted))]"
+          className="min-h-[44px] sm:min-h-[38px] rounded-xl border border-[hsl(var(--border-default))] px-5 text-sm font-medium transition-colors hover:bg-[hsl(var(--surface-muted))]"
         >
           {t('action.cancel', 'لغو')}
         </button>
@@ -172,7 +168,7 @@ export const BranchForm = memo(function BranchForm({
           type="button"
           onClick={submit}
           disabled={!canSubmit}
-          className="rounded-full bg-[hsl(var(--color-primary))] px-6 py-2.5 text-sm font-bold text-[hsl(var(--color-primary-fg))] transition-all hover:brightness-110 disabled:opacity-50"
+          className="min-h-[44px] sm:min-h-[38px] rounded-xl bg-[image:var(--gradient-brand)] px-6 text-sm font-bold text-white shadow-sm transition-all hover:opacity-95 disabled:opacity-50"
         >
           {isSubmitting ? '...' : t('action.save', 'ذخیره')}
         </button>

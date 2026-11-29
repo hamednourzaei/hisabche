@@ -3209,10 +3209,18 @@
     "salesChartTitle": "Sales Chart",
     "aiInsights": "Smart Insights",
     "recentActivities": "Recent Activities",
+    "viewAllActivities": "View all",
     "noActivities": "No activity recorded yet",
     "totalSales": "Total Sales",
+    "rangeSalesTotal": "Range",
     "customerDebt": "Customer Debt",
     "warehouseValue": "Total Warehouse Value",
+    "financialPosition": "Financial position",
+    "insightUrgency": {
+      "critical": "Urgent",
+      "attention": "Attention",
+      "info": "Suggestion"
+    },
     "vsLastMonth": "vs last month",
     "dateRange": "Date range",
     "noSalesInPeriod": "No sales in this period",

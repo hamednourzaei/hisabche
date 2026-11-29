@@ -150,7 +150,7 @@ export const JournalTab = memo(function JournalTab() {
 
   return (
     <div className="flex flex-col h-full">
-      <div className="flex items-center justify-between gap-2 px-3 md:px-4 lg:px-5 py-2.5 md:py-3 lg:py-4 border-b border-[hsl(var(--border-default))]">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3 md:px-4 lg:px-5 py-2 md:py-2.5 border-b border-[hsl(var(--border-default))]">
         <h2 className="text-xs md:text-sm lg:text-base font-semibold text-[hsl(var(--fg-primary))]">
           {t('accounting.journal.title')}
         </h2>
@@ -160,10 +160,10 @@ export const JournalTab = memo(function JournalTab() {
             type="button"
             onClick={handleOpenDialog}
             className={cn(
-              'flex items-center gap-1.5 rounded-lg font-medium transition-opacity',
-              'px-2.5 md:px-3 lg:px-4 py-1.5 md:py-2',
+              'flex items-center gap-1.5 rounded-xl font-medium shadow-sm transition-all',
+              'min-h-[44px] sm:min-h-[36px] px-3 md:px-4 py-1.5',
               'text-sm',
-              'bg-[hsl(var(--color-primary))] text-white hover:opacity-90',
+              'bg-[image:var(--gradient-brand)] text-white hover:opacity-95',
             )}
           >
             <Plus className="size-3.5 md:size-4" aria-hidden="true" />

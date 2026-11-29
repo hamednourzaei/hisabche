@@ -24,6 +24,7 @@
 // ============================================
 import { useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
+import { Plus } from 'lucide-react'
 import {
   asList,
   apiErrorMessage,
@@ -50,6 +51,7 @@ import { useBookCurrency } from '../../../hooks/use-book-currency'
 import { useDateFormat } from '../../../hooks/use-date-format'
 import { Button } from '../button'
 import { DataTable, type TableColumn } from '../data-table'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../dialog'
 import { EmptyState } from '../empty-state'
 import { Input } from '../input'
 import { LabeledSelect, typedMinor, useMoneyText } from '../business-packs/pack-shared'
@@ -160,6 +162,7 @@ export function ExpenseClaimsSection() {
   const reject = useRejectExpenseClaim()
   const reimburse = useReimburseExpenseClaim()
 
+  const [createOpen, setCreateOpen] = useState(false)
   const [employeeId, setEmployeeId] = useState('')
   const [title, setTitle] = useState('')
   const [category, setCategory] = useState<string>('travel')
@@ -234,6 +237,7 @@ export function ExpenseClaimsSection() {
           setTitle('')
           setLines([])
           setAmountText('')
+          setCreateOpen(false)
           toast.success(tr('messages.saved'))
         },
         onError: (error) => toast.error(errorText(error)),
@@ -334,148 +338,200 @@ export function ExpenseClaimsSection() {
   ]
 
   return (
-    <div className="space-y-4 p-4">
-      <p className="text-sm text-[hsl(var(--fg-secondary))]">{tr('intro')}</p>
-      <p className="text-xs text-[hsl(var(--fg-tertiary))]">{tr('approvalNote')}</p>
-
-      <div className="grid gap-3 rounded-2xl border border-[hsl(var(--border-default))] p-4 sm:grid-cols-3">
-        <LabeledSelect
-          name="employee_id"
-          label={tr('form.employee')}
-          value={employeeId}
-          onChange={setEmployeeId}
-          options={employeeOptions}
-        />
-        <label className="space-y-1 text-xs text-[hsl(var(--fg-secondary))]">
-          {tr('form.title')}
-          <Input
-            name="title"
-            value={title}
-            onChange={(event) => setTitle(event.target.value)}
-            maxLength={200}
-          />
-        </label>
-        <LabeledSelect
-          name="category"
-          label={tr('form.category')}
-          value={category}
-          onChange={setCategory}
-          options={EXPENSE_CATEGORIES.map((value) => ({
-            value,
-            label: tr(`categories.${value}`),
-          }))}
-        />
-        <label className="space-y-1 text-xs text-[hsl(var(--fg-secondary))]">
-          {tr('form.amount')}
-          <Input
-            name="amount_minor"
-            inputMode="decimal"
-            value={amountText}
-            onChange={(event) => setAmountText(event.target.value)}
-          />
-        </label>
-        <LabeledSelect
-          name="currency"
-          label={tr('form.currency')}
-          value={chosenCurrency}
-          onChange={setCurrency}
-          options={CURRENCY_CODES.map((code) => ({
-            value: code,
-            label: `${tCurrency(code.toLowerCase())} (${code})`,
-          }))}
-        />
-        <div className="flex items-end">
-          <Button size="sm" variant="outline" onClick={addLine}>
-            {tr('form.addLine')}
-          </Button>
+    <div className="space-y-3 p-3 sm:p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated)/0.6)] px-3.5 py-2.5">
+        <div className="min-w-0 space-y-0.5">
+          <p className="text-xs sm:text-sm text-[hsl(var(--fg-secondary))]">{tr('intro')}</p>
+          <p className="text-xs text-[hsl(var(--fg-tertiary))]">{tr('approvalNote')}</p>
         </div>
-
-        <div className="sm:col-span-3" data-field="lines">
-          <p className="mb-1 text-xs text-[hsl(var(--fg-secondary))]">{tr('form.lines')}</p>
-          {lines.length === 0 ? (
-            <p className="text-xs text-[hsl(var(--fg-tertiary))]">{tr('form.noLines')}</p>
-          ) : (
-            <ul className="space-y-1">
-              {lines.map((line, index) => (
-                <li
-                  key={`${line.category}-${line.currency}-${index}`}
-                  className="flex items-center justify-between gap-2 rounded-lg border border-[hsl(var(--border-default))] px-3 py-1.5 text-sm"
-                >
-                  <span>
-                    {tr(`categories.${line.category}`)} — {money(line.amount_minor, line.currency)}
-                  </span>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    onClick={() =>
-                      setLines((current) => current.filter((_, position) => position !== index))
-                    }
-                  >
-                    {tr('form.removeLine')}
-                  </Button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-
-        <div className="flex flex-wrap gap-2 sm:col-span-3">
-          <Button size="sm" disabled={create.isPending} onClick={() => submit(false)}>
-            {tr('form.submit')}
-          </Button>
-          <Button
-            size="sm"
-            variant="outline"
-            disabled={create.isPending}
-            onClick={() => submit(true)}
-          >
-            {tr('form.saveDraft')}
-          </Button>
-        </div>
+        <Button
+          size="sm"
+          onClick={() => setCreateOpen(true)}
+          className="bg-[image:var(--gradient-brand)] text-white shadow-sm hover:opacity-95 min-h-[44px] sm:min-h-[36px] gap-1.5 rounded-xl shrink-0"
+        >
+          <Plus className="size-4" aria-hidden="true" />
+          {tr('form.submit')}
+        </Button>
       </div>
 
-      {rejectFor ? (
-        <div className="flex flex-wrap items-end gap-2 rounded-2xl border border-[hsl(var(--border-default))] p-4">
-          <label className="space-y-1 text-xs text-[hsl(var(--fg-secondary))]">
-            {tr('reject.reason')}
-            <Input
-              name="rejected_reason"
-              value={rejectReason}
-              onChange={(event) => setRejectReason(event.target.value)}
-              maxLength={400}
-            />
-          </label>
-          <Button
-            size="sm"
-            disabled={!rejectReason.trim() || reject.isPending}
-            onClick={() =>
-              reject.mutate(
-                { id: rejectFor, reason: rejectReason.trim() },
-                {
-                  onSuccess: () => {
-                    setRejectFor(null)
-                    setRejectReason('')
-                    toast.success(tr('messages.rejected'))
-                  },
-                  onError: (error) => toast.error(errorText(error)),
-                },
-              )
-            }
-          >
-            {tr('reject.confirm')}
-          </Button>
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={() => {
-              setRejectFor(null)
-              setRejectReason('')
-            }}
-          >
-            {tr('reject.cancel')}
-          </Button>
-        </div>
-      ) : null}
+      <Dialog open={createOpen} onOpenChange={setCreateOpen}>
+        <DialogContent size="lg">
+          <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
+            <DialogTitle>{tr('form.submit')}</DialogTitle>
+          </DialogHeader>
+          <div className="relative z-10 space-y-3 pt-1">
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <LabeledSelect
+                name="employee_id"
+                label={tr('form.employee')}
+                value={employeeId}
+                onChange={setEmployeeId}
+                options={employeeOptions}
+              />
+              <label className="space-y-1 text-xs text-[hsl(var(--fg-secondary))]">
+                {tr('form.title')}
+                <Input
+                  name="title"
+                  value={title}
+                  onChange={(event) => setTitle(event.target.value)}
+                  maxLength={200}
+                />
+              </label>
+              <LabeledSelect
+                name="category"
+                label={tr('form.category')}
+                value={category}
+                onChange={setCategory}
+                options={EXPENSE_CATEGORIES.map((value) => ({
+                  value,
+                  label: tr(`categories.${value}`),
+                }))}
+              />
+              <label className="space-y-1 text-xs text-[hsl(var(--fg-secondary))]">
+                {tr('form.amount')}
+                <Input
+                  name="amount_minor"
+                  inputMode="decimal"
+                  value={amountText}
+                  onChange={(event) => setAmountText(event.target.value)}
+                />
+              </label>
+              <LabeledSelect
+                name="currency"
+                label={tr('form.currency')}
+                value={chosenCurrency}
+                onChange={setCurrency}
+                options={CURRENCY_CODES.map((code) => ({
+                  value: code,
+                  label: `${tCurrency(code.toLowerCase())} (${code})`,
+                }))}
+              />
+              <div className="flex items-end">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={addLine}
+                  className="min-h-[44px] sm:min-h-[38px] w-full rounded-xl"
+                >
+                  {tr('form.addLine')}
+                </Button>
+              </div>
+            </div>
+
+            <div data-field="lines">
+              <p className="mb-1 text-xs text-[hsl(var(--fg-secondary))]">{tr('form.lines')}</p>
+              {lines.length === 0 ? (
+                <p className="text-xs text-[hsl(var(--fg-tertiary))]">{tr('form.noLines')}</p>
+              ) : (
+                <ul className="space-y-1">
+                  {lines.map((line, index) => (
+                    <li
+                      key={`${line.category}-${line.currency}-${index}`}
+                      className="flex items-center justify-between gap-2 rounded-lg border border-[hsl(var(--border-default))] px-3 py-1.5 text-sm"
+                    >
+                      <span>
+                        {tr(`categories.${line.category}`)} —{' '}
+                        {money(line.amount_minor, line.currency)}
+                      </span>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() =>
+                          setLines((current) => current.filter((_, position) => position !== index))
+                        }
+                      >
+                        {tr('form.removeLine')}
+                      </Button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={create.isPending}
+                onClick={() => submit(true)}
+                className="min-h-[44px] sm:min-h-[38px] rounded-xl"
+              >
+                {tr('form.saveDraft')}
+              </Button>
+              <Button
+                size="sm"
+                disabled={create.isPending}
+                onClick={() => submit(false)}
+                className="bg-[image:var(--gradient-brand)] text-white shadow-sm hover:opacity-95 min-h-[44px] sm:min-h-[38px] rounded-xl px-5"
+              >
+                {tr('form.submit')}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog
+        open={Boolean(rejectFor)}
+        onOpenChange={(open) => {
+          if (!open) {
+            setRejectFor(null)
+            setRejectReason('')
+          }
+        }}
+      >
+        <DialogContent size="sm">
+          <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
+            <DialogTitle>{tr('reject.reason')}</DialogTitle>
+          </DialogHeader>
+          <div className="relative z-10 space-y-3 pt-1">
+            <label className="block space-y-1 text-xs text-[hsl(var(--fg-secondary))]">
+              {tr('reject.reason')}
+              <Input
+                name="rejected_reason"
+                value={rejectReason}
+                onChange={(event) => setRejectReason(event.target.value)}
+                maxLength={400}
+              />
+            </label>
+            <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
+              <Button
+                size="sm"
+                variant="outline"
+                className="min-h-[44px] sm:min-h-[38px] rounded-xl"
+                onClick={() => {
+                  setRejectFor(null)
+                  setRejectReason('')
+                }}
+              >
+                {tr('reject.cancel')}
+              </Button>
+              <Button
+                size="sm"
+                variant="destructive"
+                className="min-h-[44px] sm:min-h-[38px] rounded-xl"
+                disabled={!rejectReason.trim() || reject.isPending || !rejectFor}
+                onClick={() => {
+                  if (!rejectFor) return
+                  reject.mutate(
+                    { id: rejectFor, reason: rejectReason.trim() },
+                    {
+                      onSuccess: () => {
+                        setRejectFor(null)
+                        setRejectReason('')
+                        toast.success(tr('messages.rejected'))
+                      },
+                      onError: (error) => toast.error(errorText(error)),
+                    },
+                  )
+                }}
+              >
+                {tr('reject.confirm')}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {claims.isLoading ? (
         <p className="text-sm text-[hsl(var(--fg-secondary))]">{tr('loading')}</p>

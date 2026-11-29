@@ -324,23 +324,34 @@ export const ManufacturingView = memo(function ManufacturingView({
     'rounded-2xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] overflow-hidden'
 
   return (
-    <div className="space-y-6 max-w-6xl mx-auto px-4">
+    <div className="space-y-3 pb-20 lg:pb-0">
       {/* Header */}
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <div className="flex items-center gap-2">
-          <Factory className="size-6 text-[hsl(var(--color-primary))]" aria-hidden="true" />
-          <h1 className="text-2xl font-bold text-[hsl(var(--fg-primary))]">
+          <Factory className="size-5 text-[hsl(var(--color-primary))]" aria-hidden="true" />
+          <h1 className="text-lg sm:text-xl font-bold text-[hsl(var(--fg-primary))]">
             {t('nav.production', 'ساخت و تولید')}
           </h1>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {activeTab === 'workOrders' ? (
-            <Button type="button" variant="outline" size="sm" onClick={onOpenCreateWorkOrder}>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={onOpenCreateWorkOrder}
+              className="min-h-[44px] sm:min-h-[36px] rounded-xl gap-1.5"
+            >
               <Plus className="size-4" aria-hidden="true" />
               {t('manufacturing.workOrders.create', 'دستور تولید جدید')}
             </Button>
           ) : null}
-          <Button type="button" size="sm" onClick={onProduce}>
+          <Button
+            type="button"
+            size="sm"
+            onClick={onProduce}
+            className="bg-[image:var(--gradient-brand)] text-white shadow-sm hover:opacity-95 min-h-[44px] sm:min-h-[36px] rounded-xl gap-1.5"
+          >
             <Plus className="size-4" aria-hidden="true" />
             {t('manufacturing.produce', 'ساخت محصول')}
           </Button>
@@ -428,7 +439,12 @@ export const ManufacturingView = memo(function ManufacturingView({
                     : t('manufacturing.noMatch', 'چیزی با این فیلتر نیست')}
                 </p>
                 {boms.length === 0 ? (
-                  <Button type="button" size="sm" onClick={onProduce}>
+                  <Button
+                    type="button"
+                    size="sm"
+                    onClick={onProduce}
+                    className="bg-[image:var(--gradient-brand)] text-white shadow-sm hover:opacity-95 min-h-[44px] sm:min-h-[36px] rounded-xl gap-1.5"
+                  >
                     <Plus className="size-4" aria-hidden="true" />
                     {t('manufacturing.produce', 'ساخت محصول')}
                   </Button>

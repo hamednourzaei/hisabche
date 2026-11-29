@@ -15,6 +15,7 @@
 // ============================================
 import { useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
+import { Plus } from 'lucide-react'
 import { apiErrorMessage, useCheques, useCreateCheque, useTransitionCheque } from '@hisabche/api'
 import {
   CHEQUE_STATUSES,
@@ -28,6 +29,7 @@ import { useBookCurrency } from '../../../../hooks/use-book-currency'
 import { useDateFormat } from '../../../../hooks/use-date-format'
 import { Button } from '../../button'
 import { DataTable, type TableColumn } from '../../data-table'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../../dialog'
 import { EmptyState } from '../../empty-state'
 import { Input } from '../../input'
 import { JalaliDatePicker } from '../../jalali-datepicker'
@@ -93,6 +95,7 @@ export function ChequesTab() {
   // The table's column keys are FULL keys («cheques.columns.number»); a reader
   // scoped to «cheques» looked up «cheques.cheques.…» and threw (12 Nov 2026).
   const label = useTableLabel()
+  const tAction = useTranslations('action')
   const tCurrency = useTranslations('currency')
   const toast = useToast()
   const { date } = useDateFormat()
@@ -100,6 +103,7 @@ export function ChequesTab() {
   const bookCurrency = useBookCurrency()
   const parties = useCustomerOptions()
 
+  const [createOpen, setCreateOpen] = useState(false)
   const [statusFilter, setStatusFilter] = useState<string>('')
   const cheques = useCheques(statusFilter || undefined)
   const create = useCreateCheque()
@@ -234,6 +238,7 @@ export function ChequesTab() {
           setNumber('')
           setBank('')
           setAmountText('')
+          setCreateOpen(false)
           toast.success(tr('saved'))
         },
         onError: (e) => toast.error(errorText(e)),
@@ -242,96 +247,156 @@ export function ChequesTab() {
   }
 
   return (
-    <div className="space-y-4 p-4">
-      <p className="text-sm text-[hsl(var(--fg-secondary))]">{tr('intro')}</p>
-
-      <div className="grid gap-3 rounded-2xl border border-[hsl(var(--border-default))] p-4 sm:grid-cols-3">
-        <LabeledSelect
-          name="direction"
-          label={tr('form.direction')}
-          value={direction}
-          onChange={(v) => setDirection(v === 'out' ? 'out' : 'in')}
-          options={[
-            { value: 'in', label: tr('direction.in') },
-            { value: 'out', label: tr('direction.out') },
-          ]}
-        />
-        <label className="space-y-1 text-xs text-[hsl(var(--fg-secondary))]">
-          {tr('form.number')}
-          <Input
-            name="cheque_number"
-            dir="ltr"
-            value={number}
-            onChange={(e) => setNumber(e.target.value)}
-          />
-        </label>
-        <label className="space-y-1 text-xs text-[hsl(var(--fg-secondary))]">
-          {tr('form.bank')}
-          <Input name="bank_name" value={bank} onChange={(e) => setBank(e.target.value)} />
-        </label>
-        <div className="space-y-1 text-xs text-[hsl(var(--fg-secondary))]" data-field="due_date">
-          {tr('form.due')}
-          <JalaliDatePicker value={dueDate} onChange={setDueDate} />
-        </div>
-        <label className="space-y-1 text-xs text-[hsl(var(--fg-secondary))]">
-          {tr('form.amount')}
-          <Input
-            name="amount_minor"
-            inputMode="decimal"
-            value={amountText}
-            onChange={(e) => setAmountText(e.target.value)}
-          />
-        </label>
-        <LabeledSelect
-          name="currency"
-          label={tr('form.currency')}
-          value={chosenCurrency}
-          onChange={setCurrency}
-          options={CURRENCY_CODES.map((code) => ({
-            value: code,
-            label: `${tCurrency(code.toLowerCase())} (${code})`,
-          }))}
-        />
-        <div className="sm:col-span-3">
-          <Button size="sm" disabled={create.isPending} onClick={submit}>
-            {tr('form.save')}
-          </Button>
-        </div>
+    <div className="space-y-3 p-3 sm:p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated)/0.6)] px-3.5 py-2.5">
+        <p className="text-xs sm:text-sm text-[hsl(var(--fg-secondary))]">{tr('intro')}</p>
+        <Button
+          size="sm"
+          onClick={() => setCreateOpen(true)}
+          className="bg-[image:var(--gradient-brand)] text-white shadow-sm hover:opacity-95 min-h-[44px] sm:min-h-[36px] gap-1.5 rounded-xl shrink-0"
+        >
+          <Plus className="size-4" aria-hidden="true" />
+          {tr('form.save')}
+        </Button>
       </div>
 
-      {endorseFor ? (
-        <div className="flex flex-wrap items-end gap-2 rounded-2xl border border-[hsl(var(--border-default))] p-4">
-          <LabeledSelect
-            name="endorsed_to_supplier_id"
-            label={tr('endorse.to')}
-            value={endorseTo}
-            onChange={setEndorseTo}
-            options={parties}
-          />
-          <Button
-            size="sm"
-            disabled={!endorseTo || transition.isPending}
-            onClick={() =>
-              transition.mutate(
-                { id: endorseFor, status: 'endorsed', endorsed_to_supplier_id: endorseTo },
-                {
-                  onSuccess: () => {
-                    setEndorseFor(null)
-                    setEndorseTo('')
-                    toast.success(tr('moved'))
-                  },
-                  onError: (e) => toast.error(errorText(e)),
-                },
-              )
-            }
-          >
-            {tr('endorse.confirm')}
-          </Button>
-          <Button size="sm" variant="outline" onClick={() => setEndorseFor(null)}>
-            {tr('endorse.cancel')}
-          </Button>
-        </div>
-      ) : null}
+      <Dialog open={createOpen} onOpenChange={setCreateOpen}>
+        <DialogContent size="lg">
+          <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
+            <DialogTitle>{tr('form.save')}</DialogTitle>
+          </DialogHeader>
+          <div className="relative z-10 space-y-3 pt-1">
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <LabeledSelect
+                name="direction"
+                label={tr('form.direction')}
+                value={direction}
+                onChange={(v) => setDirection(v === 'out' ? 'out' : 'in')}
+                options={[
+                  { value: 'in', label: tr('direction.in') },
+                  { value: 'out', label: tr('direction.out') },
+                ]}
+              />
+              <label className="space-y-1 text-xs text-[hsl(var(--fg-secondary))]">
+                {tr('form.number')}
+                <Input
+                  name="cheque_number"
+                  dir="ltr"
+                  value={number}
+                  onChange={(e) => setNumber(e.target.value)}
+                />
+              </label>
+              <label className="space-y-1 text-xs text-[hsl(var(--fg-secondary))]">
+                {tr('form.bank')}
+                <Input name="bank_name" value={bank} onChange={(e) => setBank(e.target.value)} />
+              </label>
+              <div
+                className="space-y-1 text-xs text-[hsl(var(--fg-secondary))]"
+                data-field="due_date"
+              >
+                {tr('form.due')}
+                <JalaliDatePicker value={dueDate} onChange={setDueDate} />
+              </div>
+              <label className="space-y-1 text-xs text-[hsl(var(--fg-secondary))]">
+                {tr('form.amount')}
+                <Input
+                  name="amount_minor"
+                  inputMode="decimal"
+                  value={amountText}
+                  onChange={(e) => setAmountText(e.target.value)}
+                />
+              </label>
+              <LabeledSelect
+                name="currency"
+                label={tr('form.currency')}
+                value={chosenCurrency}
+                onChange={setCurrency}
+                options={CURRENCY_CODES.map((code) => ({
+                  value: code,
+                  label: `${tCurrency(code.toLowerCase())} (${code})`,
+                }))}
+              />
+            </div>
+            <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
+              <Button
+                type="button"
+                variant="outline"
+                className="min-h-[44px] sm:min-h-[38px] rounded-xl"
+                onClick={() => setCreateOpen(false)}
+              >
+                {tAction('cancel')}
+              </Button>
+              <Button
+                size="sm"
+                disabled={create.isPending}
+                onClick={submit}
+                className="bg-[image:var(--gradient-brand)] text-white shadow-sm hover:opacity-95 min-h-[44px] sm:min-h-[38px] rounded-xl px-5"
+              >
+                {tr('form.save')}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog
+        open={Boolean(endorseFor)}
+        onOpenChange={(open) => {
+          if (!open) {
+            setEndorseFor(null)
+            setEndorseTo('')
+          }
+        }}
+      >
+        <DialogContent size="sm">
+          <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
+            <DialogTitle>{tr('endorse.to')}</DialogTitle>
+          </DialogHeader>
+          <div className="relative z-10 space-y-3 pt-1">
+            <LabeledSelect
+              name="endorsed_to_supplier_id"
+              label={tr('endorse.to')}
+              value={endorseTo}
+              onChange={setEndorseTo}
+              options={parties}
+            />
+            <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
+              <Button
+                size="sm"
+                variant="outline"
+                className="min-h-[44px] sm:min-h-[38px] rounded-xl"
+                onClick={() => {
+                  setEndorseFor(null)
+                  setEndorseTo('')
+                }}
+              >
+                {tr('endorse.cancel')}
+              </Button>
+              <Button
+                size="sm"
+                disabled={!endorseTo || transition.isPending}
+                className="bg-[image:var(--gradient-brand)] text-white shadow-sm hover:opacity-95 min-h-[44px] sm:min-h-[38px] rounded-xl"
+                onClick={() => {
+                  if (!endorseFor) return
+                  transition.mutate(
+                    { id: endorseFor, status: 'endorsed', endorsed_to_supplier_id: endorseTo },
+                    {
+                      onSuccess: () => {
+                        setEndorseFor(null)
+                        setEndorseTo('')
+                        toast.success(tr('moved'))
+                      },
+                      onError: (e) => toast.error(errorText(e)),
+                    },
+                  )
+                }}
+              >
+                {tr('endorse.confirm')}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {cheques.isLoading ? (
         <p className="text-sm text-[hsl(var(--fg-secondary))]">{tr('loading')}</p>

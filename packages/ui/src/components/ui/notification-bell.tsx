@@ -544,7 +544,7 @@ export const NotificationBell = memo(function NotificationBell({
         type="button"
         onClick={() => setOpen(!open)}
         className={cn(
-          'relative p-2 rounded-xl text-[hsl(var(--fg-secondary))]',
+          'relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center p-2 rounded-xl text-[hsl(var(--fg-secondary))] lg:min-h-0 lg:min-w-0',
           'hover:bg-[hsl(var(--surface-muted))] hover:text-[hsl(var(--fg-primary))]',
           'transition-colors duration-150',
           'focus-visible:ring-2 focus-visible:ring-[hsl(var(--color-primary))] focus-visible:outline-none',
@@ -587,7 +587,7 @@ export const NotificationBell = memo(function NotificationBell({
               // Mobile: fixed position, full width with margin
               isMobile
                 ? 'fixed start-4 end-4 top-16 max-h-[calc(100dvh-80px)] rounded-2xl'
-                : 'absolute end-0 top-full mt-2 w-[400px] max-h-[480px] rounded-2xl',
+                : 'absolute end-0 top-full mt-2 w-[min(400px,calc(100vw-2rem))] max-h-[480px] rounded-2xl',
 
               'animate-in fade-in-0 slide-in-from-top-2 duration-200',
             )}

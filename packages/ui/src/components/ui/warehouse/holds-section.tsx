@@ -120,10 +120,7 @@ export function HoldsSection() {
     )
   }
 
-  const act = (
-    row: StockReservation,
-    action: 'release' | 'settle',
-  ) => {
+  const act = (row: StockReservation, action: 'release' | 'settle') => {
     const mutation = action === 'release' ? release : settle
     mutation.mutate(
       { reservationId: row.id },
@@ -194,7 +191,9 @@ export function HoldsSection() {
           <span className="flex items-center justify-center gap-1">
             <Button
               type="button"
+              size="sm"
               variant="outline"
+              className="min-h-[44px] sm:min-h-[32px] rounded-xl"
               onClick={() => act(row, 'settle')}
               loading={settle.isPending}
             >
@@ -202,7 +201,9 @@ export function HoldsSection() {
             </Button>
             <Button
               type="button"
+              size="sm"
               variant="ghost"
+              className="min-h-[44px] sm:min-h-[32px] rounded-xl"
               onClick={() => act(row, 'release')}
               loading={release.isPending}
             >
@@ -225,7 +226,11 @@ export function HoldsSection() {
             label: t(`holds.status.${value}`, value),
           }))}
         />
-        <Button type="button" onClick={() => setOpen(true)}>
+        <Button
+          type="button"
+          className="min-h-[44px] sm:min-h-[36px] rounded-xl"
+          onClick={() => setOpen(true)}
+        >
           <Plus className="size-4" aria-hidden="true" />
           {t('holds.reserve', 'رزرو موجودی')}
         </Button>
@@ -254,8 +259,8 @@ export function HoldsSection() {
 
       {open ? (
         <Dialog open onOpenChange={(next) => !next && setOpen(false)}>
-          <DialogContent className="max-w-md">
-            <DialogHeader>
+          <DialogContent size="sm">
+            <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
               <DialogTitle>{t('holds.reserveTitle', 'رزرو موجودی')}</DialogTitle>
             </DialogHeader>
             <div className="space-y-3 text-sm">
@@ -289,10 +294,9 @@ export function HoldsSection() {
               </label>
               {warehouseId && productId ? (
                 <p className="text-xs text-[hsl(var(--fg-secondary))]">
-                  {t('holds.availableNow', 'موجود در دسترس: {available} از {onHand}').replace(
-                    '{available}',
-                    String(atp.data?.available ?? '—'),
-                  ).replace('{onHand}', String(atp.data?.onHand ?? '—'))}
+                  {t('holds.availableNow', 'موجود در دسترس: {available} از {onHand}')
+                    .replace('{available}', String(atp.data?.available ?? '—'))
+                    .replace('{onHand}', String(atp.data?.onHand ?? '—'))}
                 </p>
               ) : null}
               <p className="text-xs text-[hsl(var(--fg-tertiary))]">

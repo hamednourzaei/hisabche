@@ -19,6 +19,16 @@ import {
   type InvoiceLedgerPostResult,
 } from '@hisabche/api'
 import { useSubscriptionLocked } from '../../billing/subscription-lock'
+import { Button } from '../../button'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '../../dialog'
+import { Input } from '../../input'
 import { useActionAvailability } from '../../../../lib/capability/use-action-availability'
 import { InvoiceDetailPage, type InvoiceDetailDisplay } from '../invoice-detail-page'
 import InvoicePDFDownload from '../InvoicePDFDownload'
@@ -180,6 +190,8 @@ export function InvoiceDetailContainer() {
   const [exportingPNG, setExportingPNG] = useState(false)
   const [returnsDialogOpen, setReturnsDialogOpen] = useState(false)
   const [refundTarget, setRefundTarget] = useState<RefundTarget | null>(null)
+  const [cancelPaymentId, setCancelPaymentId] = useState<string | null>(null)
+  const [cancelPaymentReason, setCancelPaymentReason] = useState('')
 
   const { data: invoice, isLoading } = useInvoice(id)
 
@@ -653,11 +665,8 @@ export function InvoiceDetailContainer() {
                   : (paymentId) => {
                       // The server requires a reason and refuses without one: a
                       // cancelled payment nobody explained is unauditable.
-                      const reason = window.prompt(
-                        safeT('invoiceDetail.cancelPaymentReason', 'دلیل حذف این پرداخت؟'),
-                      )
-                      if (!reason || !reason.trim()) return
-                      cancelPayment.mutate({ paymentId, reason: reason.trim() })
+                      setCancelPaymentReason('')
+                      setCancelPaymentId(paymentId)
                     }
               }
             />
@@ -719,6 +728,58 @@ export function InvoiceDetailContainer() {
           t={safeT}
         />
       ) : null}
+      <Dialog
+        open={cancelPaymentId !== null}
+        onOpenChange={(next) => {
+          if (!next) setCancelPaymentId(null)
+        }}
+      >
+        <DialogContent size="sm">
+          <DialogHeader>
+            <DialogTitle>{safeT('common.confirm', 'تأیید')}</DialogTitle>
+            <DialogDescription>
+              {safeT('invoiceDetail.cancelPaymentReason', 'دلیل حذف این پرداخت؟')}
+            </DialogDescription>
+          </DialogHeader>
+          <form
+            className="space-y-4"
+            onSubmit={(event) => {
+              event.preventDefault()
+              const trimmed = cancelPaymentReason.trim()
+              if (!cancelPaymentId || !trimmed) return
+              cancelPayment.mutate({ paymentId: cancelPaymentId, reason: trimmed })
+              setCancelPaymentId(null)
+              setCancelPaymentReason('')
+            }}
+          >
+            <Input
+              autoFocus
+              value={cancelPaymentReason}
+              onChange={(event) => setCancelPaymentReason(event.target.value)}
+              placeholder={safeT('invoiceDetail.cancelPaymentReason', 'دلیل حذف این پرداخت؟')}
+              aria-label={safeT('invoiceDetail.cancelPaymentReason', 'دلیل حذف این پرداخت؟')}
+            />
+            <DialogFooter className="gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => {
+                  setCancelPaymentId(null)
+                  setCancelPaymentReason('')
+                }}
+              >
+                {safeT('common.cancel', 'انصراف')}
+              </Button>
+              <Button
+                type="submit"
+                disabled={!cancelPaymentReason.trim() || cancelPayment.isPending}
+              >
+                {safeT('common.confirm', 'تأیید')}
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
     </>
   )
 }

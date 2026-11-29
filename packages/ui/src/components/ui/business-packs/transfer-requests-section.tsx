@@ -23,6 +23,7 @@ import {
 } from '@hisabche/api'
 
 import { Button } from '../button'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../dialog'
 import { Input } from '../input'
 import { DataTable, type TableColumn } from '../data-table'
 import { TableFilterSelect } from '../data-table/table-filter-select'
@@ -32,7 +33,6 @@ import { refusalText } from '../../../lib/refusal-text'
 import { useDateFormat } from '../../../hooks/use-date-format'
 import {
   labelOf,
-  packCard,
   usePackT,
   useProductOptions,
   useWarehouseOptions,
@@ -213,14 +213,24 @@ export function TransferRequestsSection() {
       render: (row) => {
         const next = NEXT[row.status]
         return (
-          <div className="flex flex-wrap gap-1">
+          <div className="flex flex-wrap gap-1.5">
             {next ? (
-              <Button size="sm" onClick={() => step(row, next)} disabled={advance.isPending}>
+              <Button
+                size="sm"
+                className="min-h-[44px] sm:min-h-[32px] rounded-xl"
+                onClick={() => step(row, next)}
+                disabled={advance.isPending}
+              >
                 {t(`transferRequests.actionsLabel.${next}`, next)}
               </Button>
             ) : null}
             {CANCELLABLE.includes(row.status) ? (
-              <Button size="sm" variant="ghost" onClick={() => step(row, 'cancel')}>
+              <Button
+                size="sm"
+                variant="ghost"
+                className="min-h-[44px] sm:min-h-[32px] rounded-xl"
+                onClick={() => step(row, 'cancel')}
+              >
                 {t('transferRequests.actionsLabel.cancel', 'لغو')}
               </Button>
             ) : null}
@@ -239,178 +249,226 @@ export function TransferRequestsSection() {
         )}
       </p>
 
-      {open ? (
-        <div className={`${packCard} grid gap-3 sm:grid-cols-2`}>
-          <LabeledSelect
-            name="fromWarehouseId"
-            label={t('transferRequests.from', 'از انبار')}
-            value={from}
-            onChange={setFrom}
-            options={warehouses}
-          />
-          <LabeledSelect
-            name="toWarehouseId"
-            label={t('transferRequests.to', 'به انبار')}
-            value={to}
-            onChange={setTo}
-            options={warehouses}
-          />
-          {lines.map((line, index) => (
-            <div key={line.key} className="sm:col-span-2 flex items-end gap-2">
-              <div className="flex-1">
-                <LabeledSelect
-                  name={`lines.${index}.productId`}
-                  label={index === 0 ? t('transferRequests.product', 'کالا') : undefined}
-                  value={line.productId}
-                  onChange={(v) =>
+      <Dialog open={open} onOpenChange={(next) => !next && setOpen(false)}>
+        <DialogContent size="lg">
+          <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
+            <DialogTitle>{t('transferRequests.new', 'درخواست تازه')}</DialogTitle>
+          </DialogHeader>
+          <div className="relative z-10 grid gap-3 sm:grid-cols-2">
+            <LabeledSelect
+              name="fromWarehouseId"
+              label={t('transferRequests.from', 'از انبار')}
+              value={from}
+              onChange={setFrom}
+              options={warehouses}
+            />
+            <LabeledSelect
+              name="toWarehouseId"
+              label={t('transferRequests.to', 'به انبار')}
+              value={to}
+              onChange={setTo}
+              options={warehouses}
+            />
+            {lines.map((line, index) => (
+              <div key={line.key} className="sm:col-span-2 flex items-end gap-2">
+                <div className="flex-1 min-w-0">
+                  <LabeledSelect
+                    name={`lines.${index}.productId`}
+                    label={index === 0 ? t('transferRequests.product', 'کالا') : undefined}
+                    value={line.productId}
+                    onChange={(v) =>
+                      setLines((all) =>
+                        all.map((l) => (l.key === line.key ? { ...l, productId: v } : l)),
+                      )
+                    }
+                    options={products}
+                  />
+                </div>
+                <Input
+                  className="w-28 min-h-[44px] sm:min-h-[38px]"
+                  name={`lines.${index}.quantity`}
+                  inputMode="decimal"
+                  value={line.quantity}
+                  placeholder={t('transferRequests.quantity', 'تعداد')}
+                  onChange={(e) =>
                     setLines((all) =>
-                      all.map((l) => (l.key === line.key ? { ...l, productId: v } : l)),
+                      all.map((l) => (l.key === line.key ? { ...l, quantity: e.target.value } : l)),
                     )
                   }
-                  options={products}
                 />
+                {lines.length > 1 ? (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    className="min-h-[44px] sm:min-h-[36px]"
+                    aria-label={t('transferRequests.removeLine', 'حذف ردیف')}
+                    onClick={() => setLines((all) => all.filter((l) => l.key !== line.key))}
+                  >
+                    <Trash2 className="h-4 w-4" aria-hidden />
+                  </Button>
+                ) : null}
               </div>
-              <Input
-                className="w-28"
-                name={`lines.${index}.quantity`}
-                inputMode="decimal"
-                value={line.quantity}
-                placeholder={t('transferRequests.quantity', 'تعداد')}
-                onChange={(e) =>
-                  setLines((all) =>
-                    all.map((l) => (l.key === line.key ? { ...l, quantity: e.target.value } : l)),
-                  )
+            ))}
+            <div className="sm:col-span-2 flex flex-wrap items-center gap-2">
+              <Button
+                size="sm"
+                variant="outline"
+                className="min-h-[44px] sm:min-h-[36px] rounded-xl"
+                onClick={() =>
+                  setLines((all) => [...all, { key: Date.now(), productId: '', quantity: '' }])
                 }
+              >
+                <Plus className="h-4 w-4" aria-hidden />
+                {t('transferRequests.addLine', 'کالای دیگر')}
+              </Button>
+              <Input
+                className="flex-1 min-h-[44px] sm:min-h-[38px]"
+                name="notes"
+                value={notes}
+                placeholder={t('transferRequests.notes', 'یادداشت (اختیاری)')}
+                onChange={(e) => setNotes(e.target.value)}
               />
-              {lines.length > 1 ? (
+            </div>
+            <div className="sm:col-span-2 flex flex-wrap justify-end gap-2 border-t border-[hsl(var(--border-default)/0.6)] pt-3">
+              <Button
+                size="sm"
+                variant="ghost"
+                className="min-h-[44px] sm:min-h-[36px] rounded-xl"
+                onClick={() => setOpen(false)}
+              >
+                {t('transferRequests.close', 'انصراف')}
+              </Button>
+              <Button
+                size="sm"
+                className="min-h-[44px] sm:min-h-[36px] rounded-xl"
+                onClick={submit}
+                disabled={!ready || create.isPending}
+              >
+                {t('transferRequests.submit', 'ثبت درخواست')}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={cancelFor !== null} onOpenChange={(next) => !next && setCancelFor(null)}>
+        <DialogContent size="sm">
+          <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
+            <DialogTitle>{t('transferRequests.actionsLabel.cancel', 'لغو')}</DialogTitle>
+          </DialogHeader>
+          {cancelFor ? (
+            <div className="relative z-10 space-y-3">
+              <Input
+                name="reason"
+                className="min-h-[44px] sm:min-h-[38px]"
+                value={cancelReason}
+                placeholder={t('transferRequests.cancelReason', 'دلیل لغو؟')}
+                onChange={(e) => setCancelReason(e.target.value)}
+              />
+              <div className="flex flex-wrap justify-end gap-2">
                 <Button
                   size="sm"
                   variant="ghost"
-                  aria-label={t('transferRequests.removeLine', 'حذف ردیف')}
-                  onClick={() => setLines((all) => all.filter((l) => l.key !== line.key))}
+                  className="min-h-[44px] sm:min-h-[36px] rounded-xl"
+                  onClick={() => setCancelFor(null)}
                 >
-                  <Trash2 className="h-4 w-4" aria-hidden />
+                  {t('transferRequests.close', 'انصراف')}
                 </Button>
-              ) : null}
-            </div>
-          ))}
-          <div className="sm:col-span-2 flex flex-wrap items-center gap-2">
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() =>
-                setLines((all) => [...all, { key: Date.now(), productId: '', quantity: '' }])
-              }
-            >
-              <Plus className="h-4 w-4" aria-hidden />
-              {t('transferRequests.addLine', 'کالای دیگر')}
-            </Button>
-            <Input
-              className="flex-1"
-              name="notes"
-              value={notes}
-              placeholder={t('transferRequests.notes', 'یادداشت (اختیاری)')}
-              onChange={(e) => setNotes(e.target.value)}
-            />
-            <Button size="sm" onClick={submit} disabled={!ready || create.isPending}>
-              {t('transferRequests.submit', 'ثبت درخواست')}
-            </Button>
-            <Button size="sm" variant="ghost" onClick={() => setOpen(false)}>
-              {t('transferRequests.close', 'انصراف')}
-            </Button>
-          </div>
-        </div>
-      ) : null}
-
-      {cancelFor ? (
-        <div className={`${packCard} flex flex-wrap items-center gap-2`}>
-          <Input
-            className="flex-1"
-            name="reason"
-            value={cancelReason}
-            placeholder={t('transferRequests.cancelReason', 'دلیل لغو؟')}
-            onChange={(e) => setCancelReason(e.target.value)}
-          />
-          <Button
-            size="sm"
-            variant="destructive"
-            disabled={!cancelReason.trim() || advance.isPending}
-            onClick={() => step(cancelFor, 'cancel', cancelReason)}
-          >
-            {t('transferRequests.actionsLabel.cancel', 'لغو')}
-          </Button>
-          <Button size="sm" variant="ghost" onClick={() => setCancelFor(null)}>
-            {t('transferRequests.close', 'انصراف')}
-          </Button>
-        </div>
-      ) : null}
-
-      {receivingFor ? (
-        <div className={`${packCard} space-y-2`}>
-          <h4 className="text-sm font-semibold">
-            {t('transferRequests.receiveDiscrepancyTitle', 'تأیید دریافت و ثبت مغایرت')}:{' '}
-            {receivingFor.transfer_number ?? receivingFor.id.slice(0, 8)}
-          </h4>
-          {(receivingDetail.data?.lines ?? receivingFor.lines ?? []).map((line) => {
-            const shipped = Number(line.quantity)
-            const currentVal = receivedQtys[line.id] ?? String(shipped)
-            return (
-              <div key={line.id} className="grid items-center gap-2 sm:grid-cols-3">
-                <span className="text-xs">
-                  {labelOf(products, line.product_id)} ({t('transferRequests.shippedQty', 'ارسالی')}
-                  : {shipped})
-                </span>
-                <Input
-                  name={`received.${line.id}`}
-                  inputMode="decimal"
-                  value={currentVal}
-                  onChange={(e) =>
-                    setReceivedQtys((prev) => ({ ...prev, [line.id]: e.target.value }))
-                  }
-                />
-                <span className="text-xs text-[hsl(var(--fg-secondary))]">
-                  {t('transferRequests.discrepancy', 'مغایرت')}:{' '}
-                  {Math.max(0, shipped - (Number(currentVal) || 0))}
-                </span>
+                <Button
+                  size="sm"
+                  variant="destructive"
+                  className="min-h-[44px] sm:min-h-[36px] rounded-xl"
+                  disabled={!cancelReason.trim() || advance.isPending}
+                  onClick={() => step(cancelFor, 'cancel', cancelReason)}
+                >
+                  {t('transferRequests.actionsLabel.cancel', 'لغو')}
+                </Button>
               </div>
-            )
-          })}
-          <Input
-            name="discrepancyReason"
-            value={discrepancyReason}
-            placeholder={t(
-              'transferRequests.discrepancyReason',
-              'توضیح کسری یا آسیب (در صورت مغایرت)',
-            )}
-            onChange={(e) => setDiscrepancyReason(e.target.value)}
-          />
-          <div className="flex gap-2">
-            <Button
-              size="sm"
-              disabled={advance.isPending}
-              onClick={() => {
-                const detailLines = receivingDetail.data?.lines ?? receivingFor.lines ?? []
-                const payload = detailLines.map((line) => {
-                  const shipped = Number(line.quantity)
-                  const raw = receivedQtys[line.id]
-                  const qty = raw === undefined ? shipped : Number(raw)
-                  return {
-                    lineId: line.id,
-                    receivedQuantity: Number.isFinite(qty) && qty >= 0 ? qty : shipped,
-                    ...(discrepancyReason.trim() ? { reason: discrepancyReason.trim() } : {}),
-                  }
-                })
-                step(receivingFor, 'receive', undefined, payload)
-              }}
-            >
-              {t('transferRequests.actionsLabel.receive', 'تأیید دریافت')}
-            </Button>
-            <Button size="sm" variant="ghost" onClick={() => setReceivingFor(null)}>
-              {t('transferRequests.close', 'انصراف')}
-            </Button>
-          </div>
-        </div>
-      ) : null}
+            </div>
+          ) : null}
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={receivingFor !== null} onOpenChange={(next) => !next && setReceivingFor(null)}>
+        <DialogContent size="md">
+          <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
+            <DialogTitle>
+              {t('transferRequests.receiveDiscrepancyTitle', 'تأیید دریافت و ثبت مغایرت')}:{' '}
+              {receivingFor ? (receivingFor.transfer_number ?? receivingFor.id.slice(0, 8)) : ''}
+            </DialogTitle>
+          </DialogHeader>
+          {receivingFor ? (
+            <div className="relative z-10 space-y-3">
+              {(receivingDetail.data?.lines ?? receivingFor.lines ?? []).map((line) => {
+                const shipped = Number(line.quantity)
+                const currentVal = receivedQtys[line.id] ?? String(shipped)
+                return (
+                  <div key={line.id} className="grid items-center gap-2 sm:grid-cols-3">
+                    <span className="text-xs">
+                      {labelOf(products, line.product_id)} (
+                      {t('transferRequests.shippedQty', 'ارسالی')}: {shipped})
+                    </span>
+                    <Input
+                      name={`received.${line.id}`}
+                      inputMode="decimal"
+                      className="min-h-[44px] sm:min-h-[38px]"
+                      value={currentVal}
+                      onChange={(e) =>
+                        setReceivedQtys((prev) => ({ ...prev, [line.id]: e.target.value }))
+                      }
+                    />
+                    <span className="text-xs text-[hsl(var(--fg-secondary))]">
+                      {t('transferRequests.discrepancy', 'مغایرت')}:{' '}
+                      {Math.max(0, shipped - (Number(currentVal) || 0))}
+                    </span>
+                  </div>
+                )
+              })}
+              <Input
+                name="discrepancyReason"
+                className="min-h-[44px] sm:min-h-[38px]"
+                value={discrepancyReason}
+                placeholder={t(
+                  'transferRequests.discrepancyReason',
+                  'توضیح کسری یا آسیب (در صورت مغایرت)',
+                )}
+                onChange={(e) => setDiscrepancyReason(e.target.value)}
+              />
+              <div className="flex flex-wrap justify-end gap-2 border-t border-[hsl(var(--border-default)/0.6)] pt-3">
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  className="min-h-[44px] sm:min-h-[36px] rounded-xl"
+                  onClick={() => setReceivingFor(null)}
+                >
+                  {t('transferRequests.close', 'انصراف')}
+                </Button>
+                <Button
+                  size="sm"
+                  className="min-h-[44px] sm:min-h-[36px] rounded-xl"
+                  disabled={advance.isPending}
+                  onClick={() => {
+                    const detailLines = receivingDetail.data?.lines ?? receivingFor.lines ?? []
+                    const payload = detailLines.map((line) => {
+                      const shipped = Number(line.quantity)
+                      const raw = receivedQtys[line.id]
+                      const qty = raw === undefined ? shipped : Number(raw)
+                      return {
+                        lineId: line.id,
+                        receivedQuantity: Number.isFinite(qty) && qty >= 0 ? qty : shipped,
+                        ...(discrepancyReason.trim() ? { reason: discrepancyReason.trim() } : {}),
+                      }
+                    })
+                    step(receivingFor, 'receive', undefined, payload)
+                  }}
+                >
+                  {t('transferRequests.actionsLabel.receive', 'تأیید دریافت')}
+                </Button>
+              </div>
+            </div>
+          ) : null}
+        </DialogContent>
+      </Dialog>
 
       {list.isError ? (
         <p role="alert" className="text-sm text-[hsl(var(--color-destructive))]">
@@ -424,7 +482,7 @@ export function TransferRequestsSection() {
           columns={columns}
           rowKey={(row) => row.id}
           actions={
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <TableFilterSelect
                 label={t('transferRequests.filter', 'وضعیت')}
                 value={filter}
@@ -438,12 +496,14 @@ export function TransferRequestsSection() {
                       : t(`transferRequests.status.${value}`, value),
                 }))}
               />
-              {open ? null : (
-                <Button size="sm" onClick={() => setOpen(true)}>
-                  <Plus className="h-4 w-4" aria-hidden />
-                  {t('transferRequests.new', 'درخواست تازه')}
-                </Button>
-              )}
+              <Button
+                size="sm"
+                className="min-h-[44px] sm:min-h-[36px] rounded-xl"
+                onClick={() => setOpen(true)}
+              >
+                <Plus className="h-4 w-4" aria-hidden />
+                {t('transferRequests.new', 'درخواست تازه')}
+              </Button>
             </div>
           }
           emptyState={

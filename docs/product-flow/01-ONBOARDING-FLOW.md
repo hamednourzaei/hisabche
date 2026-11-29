@@ -1,5 +1,11 @@
 # 01 — ONBOARDING FLOW
 
+<!-- V102-ONBOARDING-LINK:START -->
+
+> **V102 Verification Anchor (2026-11-28):** Signup atomically provisions the default owner workspace (`auth.routes.ts`); `F-101` fail-closed activation (`ONBOARDING_STATE_SERVER_ONLY`), `409` optimistic locking, and 15-axis Operational DNA inference were executed across **67/67 industries** via `backend/src/__tests__/v102-67-industry-http-composition.test.ts` and `packages/local-engine/src/__tests__/v102-67-industry-journey.test.ts`. Deep 35-column table: [`shared/onboarding-dna.md`](./shared/onboarding-dna.md).
+
+<!-- V102-ONBOARDING-LINK:END -->
+
 commit: `05f749a2` · date: 2026-11-01 · وضعیت‌ها: VERIFIED_SOURCE ×9، PARTIAL ×2، NOT_VERIFIED ×2
 مرتبط: [02-BUSINESS-CATEGORY-MATRIX](02-BUSINESS-CATEGORY-MATRIX.md) · [12-OFFLINE-SYNC-FLOW](12-OFFLINE-SYNC-FLOW.md) · [20-ANSWERS](20-ANSWERS-TO-THE-FOUR-QUESTIONS.md)
 

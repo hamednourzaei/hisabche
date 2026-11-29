@@ -4354,7 +4354,7 @@
       "columnsAdded": [],
       "functionsChanged": [],
       "triggersChanged": [],
-      "rlsChanges": ["payment_gateway_events_workspace_isolation ON public"],
+      "rlsChanges": [],
       "constraintsAndIndexes": ["idx_payment_gateway_events_ws_pay"],
       "backfillBehavior": "DDL_ONLY",
       "verificationScript": "docs/VERIFY-payment-gateway-events-01.sql",
@@ -4390,10 +4390,7 @@
       ],
       "functionsChanged": ["apply_payment_gateway_event"],
       "triggersChanged": [],
-      "rlsChanges": [
-        "payment_gateway_events_workspace_isolation ON public",
-        "payment_gateway_states_workspace_isolation ON public"
-      ],
+      "rlsChanges": [],
       "constraintsAndIndexes": [
         "idx_payment_gateway_events_ws_event_id",
         "idx_payment_gateway_events_ws_ref_state",
@@ -4437,7 +4434,7 @@
       "columnsAdded": [],
       "functionsChanged": [],
       "triggersChanged": [],
-      "rlsChanges": ["payment_gateway_states_workspace_isolation ON public"],
+      "rlsChanges": [],
       "constraintsAndIndexes": ["idx_payment_gateway_states_ws_state"],
       "backfillBehavior": "DDL_ONLY",
       "verificationScript": "docs/VERIFY-payment-processor-states-01.sql",
@@ -5441,7 +5438,7 @@
       "columnsAdded": [],
       "functionsChanged": [],
       "triggersChanged": [],
-      "rlsChanges": ["pco_workspace_isolation ON public"],
+      "rlsChanges": [],
       "constraintsAndIndexes": ["idx_project_change_orders_ws_proj"],
       "backfillBehavior": "DDL_ONLY",
       "verificationScript": "docs/VERIFY-project-change-orders-01.sql",
@@ -6628,7 +6625,7 @@
       "columnsAdded": [],
       "functionsChanged": [],
       "triggersChanged": [],
-      "rlsChanges": ["support_tickets_workspace_isolation ON public"],
+      "rlsChanges": [],
       "constraintsAndIndexes": ["idx_support_tickets_ws_status"],
       "backfillBehavior": "DDL_ONLY",
       "verificationScript": "docs/VERIFY-support-tickets-01.sql",
@@ -6646,10 +6643,7 @@
       "columnsAdded": ["assigned_to", "closed_at", "reopened_at"],
       "functionsChanged": [],
       "triggersChanged": [],
-      "rlsChanges": [
-        "support_ticket_comments_workspace_isolation ON public",
-        "support_ticket_events_workspace_isolation ON public"
-      ],
+      "rlsChanges": [],
       "constraintsAndIndexes": [
         "idx_support_ticket_comments_ws_ticket",
         "idx_support_ticket_events_ws_ticket"
@@ -7261,7 +7255,7 @@
       "columnsAdded": [],
       "functionsChanged": ["halt_runtime_release_atomic"],
       "triggersChanged": [],
-      "rlsChanges": ["runtime_rollout_telemetry_ws_isolation"],
+      "rlsChanges": [],
       "constraintsAndIndexes": [
         "idx_runtime_release_active_lookup",
         "idx_runtime_rollout_telemetry_release",

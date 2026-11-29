@@ -331,7 +331,7 @@ export function WarehouseShelvesContainer({
               <button
                 type="button"
                 onClick={() => setShelfDialog({ open: true, editing: null })}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[hsl(var(--color-primary))] px-4 text-sm font-bold text-[hsl(var(--color-primary-fg))]"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[image:var(--gradient-brand)] px-4 text-sm font-bold text-white shadow-sm hover:brightness-110 transition-all"
               >
                 {t('warehouseShelves.addShelf')}
               </button>

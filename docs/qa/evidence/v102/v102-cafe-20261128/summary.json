@@ -1,0 +1,36 @@
+{
+  "runId": "v102-cafe-20261128",
+  "generatedAt": "2026-11-28T15:45:00.000Z",
+  "industryId": "cafe",
+  "names": {
+    "fa": "کافه و قهوه‌خانه",
+    "af": "کافه و قهوه‌خانه",
+    "en": "Cafe and teahouse"
+  },
+  "clusterId": "C07-2d59ef",
+  "archetypeHint": "GENERIC_BUSINESS",
+  "holdsStock": true,
+  "backendHttpExecution": {
+    "status": "PASS",
+    "durationMs": 4.94,
+    "testTitle": "industry=cafe verifies HTTP RBAC, DNA state machine, composition plan, and dual-currency balanced ledger",
+    "suiteFile": "backend/src/__tests__/v102-67-industry-http-composition.test.ts"
+  },
+  "sqliteLocalEngineExecution": {
+    "status": "PASS",
+    "durationMs": 12.65,
+    "testTitle": "industry=cafe completes DNA -> catalog -> multi-currency invoice -> balanced ledger -> outbox isolation",
+    "suiteFile": "packages/local-engine/src/__tests__/v102-67-industry-journey.test.ts"
+  },
+  "sharedPlatformEvidence": {
+    "webPublicAuthRun": "docs/qa/evidence/v102/web-public-auth-run/runtime-evidence.json",
+    "webPublicChecksCount": 12,
+    "desktopSqliteIpc": "apps/desktop Jest (node:sqlite + safeStorage + IPC)",
+    "mobileAppBridgeHermes": "apps/mobile Jest (Hermes + WebView bridge + AppBridge SQLite)"
+  },
+  "externalHostBlockers": [
+    "PostgreSQL *.pg.test.ts (193 files) + journey-industries.spec.ts: embedded-postgres initdb exit -1073741502 on Windows",
+    "Electron live GUI: electron.exe exits 2147483651 under Windows session sandbox",
+    "Android adb: adb.exe blocked by Windows Defender SmartScreen"
+  ]
+}

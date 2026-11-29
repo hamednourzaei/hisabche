@@ -49,6 +49,7 @@ import { useBookCurrency } from '../../../hooks/use-book-currency'
 import { nameOfCurrency } from '../../../lib/currency-name'
 import { DataTable, matchesSearch, type TableColumn } from '../data-table'
 import { SegmentedControl } from '../segmented-control'
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../dialog'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '../sheet'
 import { Skeleton } from '../skeleton'
 import { ExportButton } from '../accounting/components/ExportButton'
@@ -900,8 +901,8 @@ export const BudgetsView = memo(function BudgetsView(props: BudgetsViewProps) {
         </SheetContent>
       </Sheet>
 
-      <Sheet open={creating} onOpenChange={setCreating}>
-        <SheetContent side="end" className="w-full overflow-y-auto sm:max-w-lg">
+      <Dialog open={creating} onOpenChange={setCreating}>
+        <DialogContent size="lg">
           <CreateBudget
             t={t}
             accounts={accounts}
@@ -913,8 +914,8 @@ export const BudgetsView = memo(function BudgetsView(props: BudgetsViewProps) {
               setCreating(false)
             }}
           />
-        </SheetContent>
-      </Sheet>
+        </DialogContent>
+      </Dialog>
     </CapabilityPage>
   )
 })
@@ -1274,204 +1275,210 @@ function CreateBudget({
     (!custom || bpTotal === 10_000)
 
   return (
-    <div className="space-y-4">
-      <SheetHeader>
-        <SheetTitle>{t('budgets.new', 'بودجه جدید')}</SheetTitle>
-        <SheetDescription>
+    <>
+      <DialogHeader className="relative z-10 border-b border-[hsl(var(--border-default)/0.6)] pb-3 pe-10">
+        <DialogTitle>{t('budgets.new', 'بودجه جدید')}</DialogTitle>
+        <DialogDescription>
           {t('budgets.new_hint', 'بودجه به‌صورت پیش‌نویس ذخیره می‌شود و پس از تصویب کنترل می‌کند.')}
-        </SheetDescription>
-      </SheetHeader>
-
-      <Field label={t('budgets.name', 'عنوان')} value={name} onChange={setName} disabled={isBusy} />
-      <SegmentedControl
-        label={t('budgets.type', 'نوع')}
-        value={type}
-        onChange={(next) => {
-          setType(next)
-          setAccountId('')
-        }}
-        options={[
-          { value: 'expense', label: t('budgets.type_expense', 'هزینه') },
-          { value: 'revenue', label: t('budgets.type_revenue', 'درآمد') },
-        ]}
-      />
-      <SelectField
-        label={t('budgets.account', 'حساب')}
-        value={accountId}
-        onChange={setAccountId}
-        placeholder={t('budgets.pick_account', 'یک حساب انتخاب کنید')}
-        options={eligible.map((a) => ({ value: a.id, label: `${a.code} · ${a.name}` }))}
-        disabled={isBusy}
-      />
-      {branches.length > 0 ? (
-        <SelectField
-          label={t('budgets.branch', 'شعبه')}
-          value={branchId || 'all'}
-          onChange={(v) => setBranchId(v === 'all' ? '' : v)}
-          options={[
-            { value: 'all', label: t('budgets.branch_all', 'همه‌ی شعب') },
-            ...branches.map((b) => ({ value: b.id, label: b.name })),
-          ]}
-          disabled={isBusy}
-        />
-      ) : null}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <SelectField
-          label={t('budgets.period', 'دوره')}
-          value={period}
-          onChange={(v) => setPeriod(v as typeof period)}
-          options={(['monthly', 'quarterly', 'yearly'] as const).map((v) => ({
-            value: v,
-            label: t(`budgets.period_${v}`, v),
-          }))}
-          disabled={isBusy}
-        />
+        </DialogDescription>
+      </DialogHeader>
+      <div className="relative z-10 space-y-3 pt-1">
         <Field
-          label={t('budgets.starts_on', 'شروع دوره')}
-          type="date"
-          dir="ltr"
-          value={startsOn}
-          onChange={setStartsOn}
+          label={t('budgets.name', 'عنوان')}
+          value={name}
+          onChange={setName}
           disabled={isBusy}
         />
-      </div>
-      <SelectField
-        label={t('budgets.currency', 'ارز بودجه')}
-        value={currency ?? ''}
-        onChange={(value) => setChosenCurrency(value as EnteringCode)}
-        placeholder={t('budgets.pick_currency', 'یک واحد پول انتخاب کنید')}
-        options={enteringCodes.map((code) => ({
-          value: code,
-          label: nameOfCurrency(t, code, code),
-        }))}
-        disabled={isBusy}
-      />
-      {bookCurrency !== undefined && currency !== undefined && currency !== bookCurrency ? (
-        <p className="-mt-2 text-xs text-[hsl(var(--fg-tertiary))]">
-          {t(
-            'budgets.currency_hint',
-            'مبلغ با نرخ ثبت‌شده‌ی همین کسب‌وکار در تاریخ شروع دوره به {book} تبدیل و کنترل می‌شود؛ مبلغ و نرخ اصلی نگهداری می‌شوند.',
-          ).replace('{book}', nameOfCurrency(t, bookCurrency, bookCurrency))}
-        </p>
-      ) : null}
-      <MinorInput
-        label={`${t('budgets.amount_total', 'مبلغ کل دوره')}${
-          currency ? ` (${nameOfCurrency(t, currency, currency)})` : ''
-        }`}
-        value={amountMinor}
-        onChange={setAmountMinor}
-        disabled={isBusy}
-      />
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <SegmentedControl
+          label={t('budgets.type', 'نوع')}
+          value={type}
+          onChange={(next) => {
+            setType(next)
+            setAccountId('')
+          }}
+          options={[
+            { value: 'expense', label: t('budgets.type_expense', 'هزینه') },
+            { value: 'revenue', label: t('budgets.type_revenue', 'درآمد') },
+          ]}
+        />
         <SelectField
-          label={t('budgets.action', 'رفتار کنترلی')}
-          value={action}
-          onChange={(v) => setAction(v as BudgetAction)}
-          options={(['warn', 'block', 'approval', 'track'] as const).map((v) => ({
-            value: v,
-            label: t(`budgets.action_${v}`, v),
+          label={t('budgets.account', 'حساب')}
+          value={accountId}
+          onChange={setAccountId}
+          placeholder={t('budgets.pick_account', 'یک حساب انتخاب کنید')}
+          options={eligible.map((a) => ({ value: a.id, label: `${a.code} · ${a.name}` }))}
+          disabled={isBusy}
+        />
+        {branches.length > 0 ? (
+          <SelectField
+            label={t('budgets.branch', 'شعبه')}
+            value={branchId || 'all'}
+            onChange={(v) => setBranchId(v === 'all' ? '' : v)}
+            options={[
+              { value: 'all', label: t('budgets.branch_all', 'همه‌ی شعب') },
+              ...branches.map((b) => ({ value: b.id, label: b.name })),
+            ]}
+            disabled={isBusy}
+          />
+        ) : null}
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <SelectField
+            label={t('budgets.period', 'دوره')}
+            value={period}
+            onChange={(v) => setPeriod(v as typeof period)}
+            options={(['monthly', 'quarterly', 'yearly'] as const).map((v) => ({
+              value: v,
+              label: t(`budgets.period_${v}`, v),
+            }))}
+            disabled={isBusy}
+          />
+          <Field
+            label={t('budgets.starts_on', 'شروع دوره')}
+            type="date"
+            dir="ltr"
+            value={startsOn}
+            onChange={setStartsOn}
+            disabled={isBusy}
+          />
+        </div>
+        <SelectField
+          label={t('budgets.currency', 'ارز بودجه')}
+          value={currency ?? ''}
+          onChange={(value) => setChosenCurrency(value as EnteringCode)}
+          placeholder={t('budgets.pick_currency', 'یک واحد پول انتخاب کنید')}
+          options={enteringCodes.map((code) => ({
+            value: code,
+            label: nameOfCurrency(t, code, code),
           }))}
           disabled={isBusy}
         />
-        <NumberField
-          label={t('budgets.warn_at', 'آستانه‌ی هشدار (٪)')}
-          value={warnAtPercent}
-          onChange={setWarnAtPercent}
-          min={0}
-          max={100}
+        {bookCurrency !== undefined && currency !== undefined && currency !== bookCurrency ? (
+          <p className="-mt-2 text-xs text-[hsl(var(--fg-tertiary))]">
+            {t(
+              'budgets.currency_hint',
+              'مبلغ با نرخ ثبت‌شده‌ی همین کسب‌وکار در تاریخ شروع دوره به {book} تبدیل و کنترل می‌شود؛ مبلغ و نرخ اصلی نگهداری می‌شوند.',
+            ).replace('{book}', nameOfCurrency(t, bookCurrency, bookCurrency))}
+          </p>
+        ) : null}
+        <MinorInput
+          label={`${t('budgets.amount_total', 'مبلغ کل دوره')}${
+            currency ? ` (${nameOfCurrency(t, currency, currency)})` : ''
+          }`}
+          value={amountMinor}
+          onChange={setAmountMinor}
           disabled={isBusy}
         />
-      </div>
-
-      {months > 1 ? (
-        <fieldset className="space-y-2">
-          <legend className="text-sm font-medium">{t('budgets.distribution', 'توزیع')}</legend>
-          <SegmentedControl
-            label={t('budgets.distribution', 'توزیع')}
-            value={custom ? 'custom' : 'equal'}
-            onChange={(v) => setCustom(v === 'custom')}
-            options={[
-              { value: 'equal', label: t('budgets.distribution_equal', 'برابر') },
-              { value: 'custom', label: t('budgets.distribution_custom', 'دستی (درصد)') },
-            ]}
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <SelectField
+            label={t('budgets.action', 'رفتار کنترلی')}
+            value={action}
+            onChange={(v) => setAction(v as BudgetAction)}
+            options={(['warn', 'block', 'approval', 'track'] as const).map((v) => ({
+              value: v,
+              label: t(`budgets.action_${v}`, v),
+            }))}
+            disabled={isBusy}
           />
-          {custom ? (
-            <>
-              <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
-                {weights.map((w, i) => (
-                  <NumberField
-                    key={i}
-                    label={`${t('budgets.sub_period', 'زیردوره')} ${i + 1}`}
-                    value={w}
-                    min={0}
-                    max={100}
-                    onChange={(value) =>
-                      setWeightsPct((prev) => prev.map((x, j) => (j === i ? value : x)))
-                    }
-                    disabled={isBusy}
-                  />
-                ))}
-              </div>
-              <p
-                className={
-                  bpTotal === 10_000
-                    ? 'text-xs text-[hsl(var(--fg-tertiary))]'
-                    : 'text-xs text-[hsl(var(--color-destructive))]'
-                }
-                role="status"
-              >
-                {t('budgets.distribution_total', 'جمع درصدها')}:{' '}
-                <span dir="ltr" className="tabular-nums">
-                  {bpTotal / 100}%
-                </span>
-              </p>
-            </>
-          ) : null}
-        </fieldset>
-      ) : null}
+          <NumberField
+            label={t('budgets.warn_at', 'آستانه‌ی هشدار (٪)')}
+            value={warnAtPercent}
+            onChange={setWarnAtPercent}
+            min={0}
+            max={100}
+            disabled={isBusy}
+          />
+        </div>
 
-      <div className="rounded-lg bg-[hsl(var(--surface-muted)/0.4)] p-3 text-xs">
-        <p className="font-medium">{t('budgets.preview', 'پیش‌نمایش')}</p>
-        <p className="mt-1">
-          {t('budgets.amount_total', 'مبلغ کل دوره')}:{' '}
-          <span dir="ltr" className="tabular-nums font-medium">
-            {currency ? formatMoney(amountMinor / 100, currency, intlLocale) : '—'}
-          </span>{' '}
-          · {t(`budgets.action_${action}`, action)} · {t('budgets.status_draft', 'پیش‌نویس')}
-        </p>
-        <p className="mt-1 text-[hsl(var(--fg-tertiary))]">
-          {t(
-            'budgets.preview_server',
-            'تقسیم دقیق به ریال/افغانی و بررسی هم‌پوشانی هنگام ذخیره و تصویب روی سرور انجام می‌شود.',
-          )}
-        </p>
+        {months > 1 ? (
+          <fieldset className="space-y-2">
+            <legend className="text-sm font-medium">{t('budgets.distribution', 'توزیع')}</legend>
+            <SegmentedControl
+              label={t('budgets.distribution', 'توزیع')}
+              value={custom ? 'custom' : 'equal'}
+              onChange={(v) => setCustom(v === 'custom')}
+              options={[
+                { value: 'equal', label: t('budgets.distribution_equal', 'برابر') },
+                { value: 'custom', label: t('budgets.distribution_custom', 'دستی (درصد)') },
+              ]}
+            />
+            {custom ? (
+              <>
+                <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+                  {weights.map((w, i) => (
+                    <NumberField
+                      key={i}
+                      label={`${t('budgets.sub_period', 'زیردوره')} ${i + 1}`}
+                      value={w}
+                      min={0}
+                      max={100}
+                      onChange={(value) =>
+                        setWeightsPct((prev) => prev.map((x, j) => (j === i ? value : x)))
+                      }
+                      disabled={isBusy}
+                    />
+                  ))}
+                </div>
+                <p
+                  className={
+                    bpTotal === 10_000
+                      ? 'text-xs text-[hsl(var(--fg-tertiary))]'
+                      : 'text-xs text-[hsl(var(--color-destructive))]'
+                  }
+                  role="status"
+                >
+                  {t('budgets.distribution_total', 'جمع درصدها')}:{' '}
+                  <span dir="ltr" className="tabular-nums">
+                    {bpTotal / 100}%
+                  </span>
+                </p>
+              </>
+            ) : null}
+          </fieldset>
+        ) : null}
+
+        <div className="rounded-lg bg-[hsl(var(--surface-muted)/0.4)] p-3 text-xs">
+          <p className="font-medium">{t('budgets.preview', 'پیش‌نمایش')}</p>
+          <p className="mt-1">
+            {t('budgets.amount_total', 'مبلغ کل دوره')}:{' '}
+            <span dir="ltr" className="tabular-nums font-medium">
+              {currency ? formatMoney(amountMinor / 100, currency, intlLocale) : '—'}
+            </span>{' '}
+            · {t(`budgets.action_${action}`, action)} · {t('budgets.status_draft', 'پیش‌نویس')}
+          </p>
+          <p className="mt-1 text-[hsl(var(--fg-tertiary))]">
+            {t(
+              'budgets.preview_server',
+              'تقسیم دقیق به ریال/افغانی و بررسی هم‌پوشانی هنگام ذخیره و تصویب روی سرور انجام می‌شود.',
+            )}
+          </p>
+        </div>
+
+        <ActionButton
+          className="min-h-11 w-full"
+          disabled={isBusy || !valid}
+          onClick={() =>
+            onSave({
+              accountId,
+              branchId: branchId || null,
+              dimensionValueId: null,
+              period,
+              startsOn,
+              amountMinor,
+              action,
+              warnAtPercent,
+              isActive: true,
+              name: name.trim() || null,
+              type,
+              // Must be present or the button does nothing: `valid` gates on it.
+              ...(currency ? { currency } : {}),
+              distributionWeightsBp: custom && months > 1 ? bp : null,
+            })
+          }
+        >
+          {t('budgets.save_draft', 'ذخیره‌ی پیش‌نویس')}
+        </ActionButton>
       </div>
-
-      <ActionButton
-        className="min-h-11 w-full"
-        disabled={isBusy || !valid}
-        onClick={() =>
-          onSave({
-            accountId,
-            branchId: branchId || null,
-            dimensionValueId: null,
-            period,
-            startsOn,
-            amountMinor,
-            action,
-            warnAtPercent,
-            isActive: true,
-            name: name.trim() || null,
-            type,
-            // Must be present or the button does nothing: `valid` gates on it.
-            ...(currency ? { currency } : {}),
-            distributionWeightsBp: custom && months > 1 ? bp : null,
-          })
-        }
-      >
-        {t('budgets.save_draft', 'ذخیره‌ی پیش‌نویس')}
-      </ActionButton>
-    </div>
+    </>
   )
 }
 

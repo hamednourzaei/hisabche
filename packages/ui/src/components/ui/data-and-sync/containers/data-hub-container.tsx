@@ -80,7 +80,7 @@ function DataHub() {
               id: 'status',
               label: t('nav.data_and_sync'),
               render: () => (
-                <div className="space-y-6">
+                <div className="space-y-4">
                   <DataAndSyncContainer />
                   {/* The old /sync-center keeps its own lock. */}
                   {syncLocked ? null : <SyncCenterContainer />}

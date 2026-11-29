@@ -374,7 +374,7 @@ export function ProductDetailPage({
       : (tabItems[0]?.id ?? 'notes')
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 pb-20 lg:pb-0">
       {/* ── Trail + back ── */}
       <div className="flex min-w-0 items-center gap-2">
         <button
@@ -949,7 +949,7 @@ export function ProductDetailPage({
           if (!open) setOpenSection(null)
         }}
       >
-        <DialogContent className="max-w-2xl" data-section-modal={openSection ?? ''}>
+        <DialogContent size="xl" data-section-modal={openSection ?? ''}>
           <DialogTitle className="sr-only">{openTile?.label ?? ''}</DialogTitle>
           {openSection === 'manufacturing' ? <>{manufacturing}</> : null}
           {openSection === 'customFields' ? <>{customFields}</> : null}

@@ -51,6 +51,7 @@
 | `lens_order` | planned | `NEW_CAPABILITY_REQUIRED` | — | — | ۰ |
 | `laundry_item_tracking` | planned | `NEW_CAPABILITY_REQUIRED` | — | — | ۰ |
 | `production_batch` | partial | `EXISTING_BUT_INCOMPLETE` | `production_bom` | partial | ۰ |
+| `payroll_runs` | partial | `EXISTING_BUT_INCOMPLETE` | `workforce_payroll` | available | ۰ |
 | `fuel_tank_reconciliation` | planned | `NEW_CAPABILITY_REQUIRED` | — | — | ۰ |
 | `print_job` | planned | `NEW_CAPABILITY_REQUIRED` | — | — | ۰ |
 | `travel_booking` | planned | `NEW_CAPABILITY_REQUIRED` | — | — | ۰ |
