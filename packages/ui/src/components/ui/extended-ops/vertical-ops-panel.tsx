@@ -13,6 +13,7 @@ import {
   SPECIALIZED_VERTICAL_CAPABILITIES,
   VERTICAL_CAPABILITY_SPECS,
   computeFuelVarianceMilli,
+  profileAllowsCapability,
   type SpecializedVerticalCapability,
   type VerticalOpStatus,
 } from '@hisabche/validation'
@@ -26,8 +27,6 @@ import { Input } from '../input'
 import { SelectField } from '../select-field'
 import { ExpressCard, ExpressResultBox } from './express-card'
 
-const SPECIALIZED_SET = new Set<string>(SPECIALIZED_VERTICAL_CAPABILITIES)
-
 export function VerticalOpsPanel({
   industryOnly = false,
   compactTrigger = false,
@@ -38,20 +37,25 @@ export function VerticalOpsPanel({
   const t = useTranslations('extendedOps.verticalOps')
   const tCaps = useTranslations('capabilities')
   const tCommon = useTranslations('common')
-  const { profile } = useBusinessProfile()
+  const { profile, declared, businessTypes } = useBusinessProfile()
   const { date } = useDateFormat()
   const bookCurrency = useBookCurrency()
 
   const activeCapabilities = useMemo(() => {
-    const enabled = profile.capabilities.filter((k) => SPECIALIZED_SET.has(k)) as
-      SpecializedVerticalCapability[] | []
+    const enabled = SPECIALIZED_VERTICAL_CAPABILITIES.filter((k) =>
+      profileAllowsCapability(profile, k, { declared, businessTypes }),
+    )
+    if (declared) return enabled
     return enabled.length > 0 ? enabled : SPECIALIZED_VERTICAL_CAPABILITIES
-  }, [profile.capabilities])
+  }, [profile, declared, businessTypes])
 
   const [open, setOpen] = useState(false)
   const [selectedCapability, setSelectedCapability] = useState<SpecializedVerticalCapability>(
     activeCapabilities[0] ?? 'room_nights',
   )
+  const effectiveCapability = activeCapabilities.includes(selectedCapability)
+    ? selectedCapability
+    : (activeCapabilities[0] ?? selectedCapability)
   const [referenceCode, setReferenceCode] = useState('')
   const [title, setTitle] = useState('')
   const [amountInput, setAmountInput] = useState('')
@@ -62,15 +66,17 @@ export function VerticalOpsPanel({
   const [meteredSales, setMeteredSales] = useState('')
   const [formError, setFormError] = useState<string | null>(null)
 
-  const recordsQuery = useVerticalOps(selectedCapability)
+  const recordsQuery = useVerticalOps(
+    activeCapabilities.length > 0 ? effectiveCapability : undefined,
+  )
   const recordOp = useRecordVerticalOp()
   const updateStatus = useUpdateVerticalOpStatus()
 
-  if (industryOnly && profile.capabilities.every((k) => !SPECIALIZED_SET.has(k))) {
+  if ((industryOnly || declared) && activeCapabilities.length === 0) {
     return null
   }
 
-  const spec = VERTICAL_CAPABILITY_SPECS[selectedCapability]
+  const spec = VERTICAL_CAPABILITY_SPECS[effectiveCapability]
 
   const handleSubmit = () => {
     setFormError(null)
@@ -109,7 +115,7 @@ export function VerticalOpsPanel({
     }
 
     if (
-      selectedCapability === 'fuel_tank_reconciliation' &&
+      effectiveCapability === 'fuel_tank_reconciliation' &&
       openingDip.trim() &&
       closingDip.trim() &&
       meteredSales.trim()
@@ -128,7 +134,7 @@ export function VerticalOpsPanel({
 
     recordOp.mutate(
       {
-        capabilityKey: selectedCapability,
+        capabilityKey: effectiveCapability,
         referenceCode: referenceCode.trim(),
         title: title.trim(),
         ...(amountMinor !== undefined ? { amountMinor } : {}),
@@ -189,7 +195,11 @@ export function VerticalOpsPanel({
   }))
 
   return (
-    <section data-extended-panel="vertical-ops" className="mt-4 space-y-4">
+    <section
+      data-extended-panel="vertical-ops"
+      data-active-capabilities={activeCapabilities.join(',')}
+      className="mt-4 space-y-4"
+    >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h3 className="text-base font-bold text-[hsl(var(--fg-primary))]">{t('title')}</h3>
@@ -197,7 +207,7 @@ export function VerticalOpsPanel({
         </div>
         <div className="w-full sm:w-72">
           <SelectField
-            value={selectedCapability}
+            value={effectiveCapability}
             onChange={(v: string) => {
               setSelectedCapability(v as SpecializedVerticalCapability)
               setFormError(null)
@@ -252,7 +262,7 @@ export function VerticalOpsPanel({
               className="min-h-[44px]"
             />
           ) : null}
-          {selectedCapability === 'fuel_tank_reconciliation' ? (
+          {effectiveCapability === 'fuel_tank_reconciliation' ? (
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
               <Input
                 value={openingDip}

@@ -7,6 +7,7 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
 import { authenticate } from '../middleware/auth.middleware'
 import { requireCapability } from '../middleware/authorize.middleware'
+import { requireAnyProfileCapability } from '../middleware/profile-capability.middleware'
 import { requireWorkspaceContext } from '../middleware/workspace.middleware'
 import { ServiceDeliveryService } from '../services/service-delivery/service-delivery.service'
 import { sendFailure } from '../errors/http-failure'
@@ -14,8 +15,24 @@ import { sendCreated } from '../utils/client-request'
 
 export async function serviceDeliveryRoutes(fastify: FastifyInstance) {
   const service = new ServiceDeliveryService()
-  const read = [authenticate, requireWorkspaceContext, requireCapability('invoice.read')]
-  const write = [authenticate, requireWorkspaceContext, requireCapability('invoice.create')]
+  const deliveryProfile = requireAnyProfileCapability([
+    'work_queue_sla',
+    'resource_capacity',
+    'package_credits',
+    'clinical_record',
+  ])
+  const read = [
+    authenticate,
+    requireWorkspaceContext,
+    requireCapability('invoice.read'),
+    deliveryProfile,
+  ]
+  const write = [
+    authenticate,
+    requireWorkspaceContext,
+    requireCapability('invoice.create'),
+    deliveryProfile,
+  ]
 
   // ─── 1. GET /api/service-delivery/sessions ─────────────────────
   fastify.get(

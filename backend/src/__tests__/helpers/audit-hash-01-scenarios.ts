@@ -22,7 +22,10 @@ export interface Scenario {
   run: (run: Run) => Promise<void>
 }
 
-const DOCS = process.env.AUDITHASH_DOCS ?? process.env.RETURN05_DOCS ?? join(process.cwd(), 'docs')
+const DOCS =
+  process.env.AUDITHASH_DOCS ??
+  process.env.RETURN05_DOCS ??
+  join(__dirname, '..', '..', '..', '..', 'docs')
 const migration = () => readFileSync(join(DOCS, 'audit-hash-01-migration.sql'), 'utf8')
 
 const WS = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'

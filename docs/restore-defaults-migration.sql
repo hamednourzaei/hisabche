@@ -144,15 +144,19 @@ DECLARE
   v_skipped text[] := ARRAY[]::text[];
 BEGIN
   FOR r IN
-    SELECT c.table_name, c.column_name, c.data_type
-    FROM information_schema.columns c
-    JOIN information_schema.tables t
-      ON t.table_schema = c.table_schema AND t.table_name = c.table_name
-    WHERE c.table_schema = 'public'
-      AND t.table_type = 'BASE TABLE'
-      AND c.is_nullable = 'NO'
-      AND c.column_default IS NULL
-      AND c.column_name <> 'id'
+    SELECT cls.relname AS table_name,
+           a.attname AS column_name,
+           format_type(a.atttypid, NULL) AS data_type
+    FROM pg_attribute a
+    JOIN pg_class cls ON cls.oid = a.attrelid
+    JOIN pg_namespace ns ON ns.oid = cls.relnamespace
+    WHERE ns.nspname = 'public'
+      AND cls.relkind IN ('r', 'p')
+      AND a.attnum > 0
+      AND NOT a.attisdropped
+      AND a.attnotnull
+      AND NOT a.atthasdef
+      AND a.attname <> 'id'
   LOOP
     v_default := CASE
       -- Read/archive/pin flags: a new row has not been read.
@@ -234,27 +238,25 @@ END $$;
 -- failure list. Act on one only when an insert actually raises `23502` on it.
 
 SELECT
-  c.table_name,
-  c.column_name,
-  c.data_type
-FROM information_schema.columns c
-JOIN information_schema.tables t
-  ON t.table_schema = c.table_schema AND t.table_name = c.table_name
-WHERE c.table_schema = 'public'
-  AND t.table_type = 'BASE TABLE'
-  AND c.is_nullable = 'NO'
-  AND c.column_default IS NULL
-  AND c.column_name NOT IN ('id', 'workspace_id')
+  cls.relname AS table_name,
+  a.attname AS column_name,
+  format_type(a.atttypid, NULL) AS data_type
+FROM pg_attribute a
+JOIN pg_class cls ON cls.oid = a.attrelid
+JOIN pg_namespace ns ON ns.oid = cls.relnamespace
+WHERE ns.nspname = 'public'
+  AND cls.relkind IN ('r', 'p')
+  AND a.attnum > 0
+  AND NOT a.attisdropped
+  AND a.attnotnull
+  AND NOT a.atthasdef
+  AND a.attname NOT IN ('id', 'workspace_id')
   -- Primary keys are NOT NULL by definition and belong here.
   AND NOT EXISTS (
     SELECT 1
-    FROM information_schema.table_constraints tc
-    JOIN information_schema.key_column_usage k
-      ON k.constraint_name = tc.constraint_name
-     AND k.table_schema = tc.table_schema
-    WHERE tc.table_schema = 'public'
-      AND tc.table_name = c.table_name
-      AND tc.constraint_type = 'PRIMARY KEY'
-      AND k.column_name = c.column_name
+    FROM pg_index i
+    WHERE i.indrelid = cls.oid
+      AND i.indisprimary
+      AND a.attnum = ANY(i.indkey)
   )
 ORDER BY 1, 2;

@@ -137,7 +137,7 @@ async function complete(
     0,
   )
   const rows = await run(
-    'SELECT public.cycle_count_complete($1, $2, $3, $4::jsonb, $5, $6, $7) AS r',
+    'SELECT public.cycle_count_complete($1, $2, $3, ($4::text)::jsonb, $5, $6, $7) AS r',
     [WS, countId, USER, JSON.stringify(lines), Math.max(net, 0), Math.max(-net, 0), net],
   )
   return String(rows[0]!.r)
@@ -289,7 +289,7 @@ export const scenarios: Scenario[] = [
       const id = await openCount(run, [[P1, 10, 7]])
       const line = [{ product_id: P1, variance_qty: -3, variance_value: 30 }]
       const wrong = await run(
-        'SELECT public.cycle_count_complete($1, $2, $3, $4::jsonb, 0, 0, 0) AS r',
+        'SELECT public.cycle_count_complete($1, $2, $3, ($4::text)::jsonb, 0, 0, 0) AS r',
         [OTHER_WS, id, USER, JSON.stringify(line)],
       )
       assert.equal(wrong[0]!.r, 'not_found')

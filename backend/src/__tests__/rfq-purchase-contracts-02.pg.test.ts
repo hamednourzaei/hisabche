@@ -18,7 +18,7 @@ describe('rfq-purchase-contracts-02-migration.sql (PG)', () => {
 
   beforeAll(async () => {
     pg = await startPg()
-    const read = (name: string) => readFileSync(resolve(__dirname, '../../docs', name), 'utf8')
+    const read = (name: string) => readFileSync(resolve(__dirname, '../../../docs', name), 'utf8')
     await pg.sql.unsafe(read('base-schema-migration.sql'))
     await pg.sql.unsafe(read('rfq-purchase-contracts-01-migration.sql'))
     await pg.sql.unsafe(read('rfq-purchase-contracts-02-migration.sql'))

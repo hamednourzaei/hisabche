@@ -8,9 +8,12 @@ describe('overhead-allocation-01-migration.sql (PG)', () => {
 
   beforeAll(async () => {
     pg = await startPg()
-    const baseSql = readFileSync(resolve(__dirname, '../../docs/base-schema-migration.sql'), 'utf8')
+    const baseSql = readFileSync(
+      resolve(__dirname, '../../../docs/base-schema-migration.sql'),
+      'utf8',
+    )
     const migSql = readFileSync(
-      resolve(__dirname, '../../docs/overhead-allocation-01-migration.sql'),
+      resolve(__dirname, '../../../docs/overhead-allocation-01-migration.sql'),
       'utf8',
     )
     await pg.sql.unsafe(baseSql)
@@ -28,7 +31,7 @@ describe('overhead-allocation-01-migration.sql (PG)', () => {
     const dimId = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'
     const accId = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc'
 
-    await pg.sql`INSERT INTO public.workspaces (id, name, owner_id) VALUES (${ws}, 'WS', ${actor}) ON CONFLICT DO NOTHING`
+    await pg.sql`INSERT INTO public.workspaces (id, name, slug, owner_id) VALUES (${ws}, 'WS', 'ws-1', ${actor}) ON CONFLICT DO NOTHING`
 
     await expect(
       pg.sql`

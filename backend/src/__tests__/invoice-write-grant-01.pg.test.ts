@@ -45,6 +45,7 @@ const run: Run = async (text, params) => {
 describe('Postgres: a package sale and its GRANT commit together (invoice-write-grant-01)', () => {
   beforeAll(async () => {
     try {
+      await pg.initialise()
       await pg.start()
     } catch {
       // Non-elevated Windows (error 1314) or a quarantined binary: the scenarios are skipped here and run in CI.
@@ -54,10 +55,16 @@ describe('Postgres: a package sale and its GRANT commit together (invoice-write-
     const admin = postgres(`postgres://postgres:test@localhost:${PORT}/postgres`)
     await admin`CREATE DATABASE invoicewritegrant01_test;`
     await admin.end()
-    sql = postgres(`postgres://postgres:test@localhost:${PORT}/invoicewritegrant01_test`, {
-      max: 4,
-    })
-    await setupInvoiceWriteGrant(run)
+    const dbUrl = `postgres://postgres:test@localhost:${PORT}/invoicewritegrant01_test`
+    const setup = postgres(dbUrl, { max: 1, onnotice: () => {} })
+    await setupInvoiceWriteGrant(
+      async (text, params) =>
+        (await setup.unsafe(text, (params ? [...params] : []) as never[])) as Array<
+          Record<string, unknown>
+        >,
+    )
+    await setup.end()
+    sql = postgres(dbUrl, { max: 4 })
   }, 120_000)
 
   afterAll(async () => {

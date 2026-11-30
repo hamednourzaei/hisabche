@@ -21,7 +21,7 @@ import { pgTempDir } from './helpers/pg-temp-dir'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-const DOCS = process.env.CREDIT_DOCS ?? join(process.cwd(), 'docs')
+const DOCS = process.env.CREDIT_DOCS ?? join(__dirname, '..', '..', '..', 'docs')
 const migration = () => readFileSync(join(DOCS, 'credit-concurrency-01-migration.sql'), 'utf8')
 
 const PORT = freePortSync()
@@ -74,6 +74,7 @@ async function attemptSale(
 
 beforeAll(async () => {
   try {
+    await pg.initialise()
     await pg.start()
   } catch {
     return // non-elevated Windows (error 1314) or a quarantined binary: skipped below, run in CI
@@ -82,25 +83,29 @@ beforeAll(async () => {
   const admin = postgres(`postgres://postgres:test@localhost:${PORT}/postgres`)
   await admin`CREATE DATABASE creditconc01_test;`
   await admin.end()
-  sql = postgres(`postgres://postgres:test@localhost:${PORT}/creditconc01_test`, { max: 4 })
-  other = postgres(`postgres://postgres:test@localhost:${PORT}/creditconc01_test`, { max: 1 })
+  const dbUrl = `postgres://postgres:test@localhost:${PORT}/creditconc01_test`
+  const setup = postgres(dbUrl, { max: 1, onnotice: () => {} })
+  const setupRun = async (text: string, params?: readonly unknown[]) =>
+    (await setup.unsafe(text, (params ? [...params] : []) as never[])) as Array<
+      Record<string, unknown>
+    >
 
   for (const role of ['anon', 'authenticated', 'service_role']) {
-    await run(
+    await setupRun(
       `DO $r$ BEGIN CREATE ROLE ${role} NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $r$`,
     )
   }
   // The tables the function reads; the migration itself only creates the function.
-  await run(`CREATE TABLE public.workspaces (
+  await setupRun(`CREATE TABLE public.workspaces (
     id uuid PRIMARY KEY,
     credit_limit_mode text DEFAULT 'warn'
   )`)
-  await run(`CREATE TABLE public.customers (
+  await setupRun(`CREATE TABLE public.customers (
     id uuid PRIMARY KEY,
     workspace_id uuid NOT NULL,
     credit_limit numeric
   )`)
-  await run(`CREATE TABLE public.invoices (
+  await setupRun(`CREATE TABLE public.invoices (
     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
     workspace_id uuid NOT NULL,
     customer_id uuid NOT NULL,
@@ -109,11 +114,15 @@ beforeAll(async () => {
     status text NOT NULL DEFAULT 'issued',
     deleted_at timestamptz
   )`)
-  await run(`INSERT INTO public.workspaces (id) VALUES ('${WS}')`)
-  await run(`INSERT INTO public.customers (id, workspace_id) VALUES ('${CUSTOMER}', '${WS}')`)
+  await setupRun(`INSERT INTO public.workspaces (id) VALUES ('${WS}')`)
+  await setupRun(`INSERT INTO public.customers (id, workspace_id) VALUES ('${CUSTOMER}', '${WS}')`)
 
-  await run(migration())
-  await run(migration()) // re-runnable
+  await setupRun(migration())
+  await setupRun(migration()) // re-runnable
+  await setup.end()
+
+  sql = postgres(dbUrl, { max: 4 })
+  other = postgres(dbUrl, { max: 1 })
 }, 120_000)
 
 afterAll(async () => {

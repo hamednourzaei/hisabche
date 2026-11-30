@@ -7,18 +7,41 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
 import { authenticate } from '../middleware/auth.middleware'
 import { requireCapability } from '../middleware/authorize.middleware'
+import { requireProfileCapability } from '../middleware/profile-capability.middleware'
 import { requireWorkspaceContext } from '../middleware/workspace.middleware'
 import { AgricultureService } from '../services/manufacturing/agriculture.service'
 
 export async function agricultureRoutes(fastify: FastifyInstance) {
   const service = new AgricultureService()
-  const read = [authenticate, requireWorkspaceContext, requireCapability('invoice.read')]
-  const write = [authenticate, requireWorkspaceContext, requireCapability('invoice.create')]
+  const readCrops = [
+    authenticate,
+    requireWorkspaceContext,
+    requireCapability('invoice.read'),
+    requireProfileCapability('crop_cycle'),
+  ]
+  const writeCrops = [
+    authenticate,
+    requireWorkspaceContext,
+    requireCapability('invoice.create'),
+    requireProfileCapability('crop_cycle'),
+  ]
+  const readLivestock = [
+    authenticate,
+    requireWorkspaceContext,
+    requireCapability('invoice.read'),
+    requireProfileCapability('livestock_register'),
+  ]
+  const writeLivestock = [
+    authenticate,
+    requireWorkspaceContext,
+    requireCapability('invoice.create'),
+    requireProfileCapability('livestock_register'),
+  ]
 
   // ─── Crop Cycles ────────────────────────────────────────────
   fastify.get(
     '/api/agriculture/crops',
-    { preHandler: read },
+    { preHandler: readCrops },
     async (request: FastifyRequest, reply: FastifyReply) => {
       const workspaceId = request.tenancy.workspaceId
       const crops = await service.getCropCycles(workspaceId)
@@ -28,7 +51,7 @@ export async function agricultureRoutes(fastify: FastifyInstance) {
 
   fastify.post(
     '/api/agriculture/crops',
-    { preHandler: write },
+    { preHandler: writeCrops },
     async (request: FastifyRequest, reply: FastifyReply) => {
       const workspaceId = request.tenancy.workspaceId
       const body = request.body as {
@@ -45,7 +68,7 @@ export async function agricultureRoutes(fastify: FastifyInstance) {
   // ─── Livestock Groups ───────────────────────────────────────
   fastify.get(
     '/api/agriculture/livestock',
-    { preHandler: read },
+    { preHandler: readLivestock },
     async (request: FastifyRequest, reply: FastifyReply) => {
       const workspaceId = request.tenancy.workspaceId
       const livestock = await service.getLivestockGroups(workspaceId)
@@ -55,7 +78,7 @@ export async function agricultureRoutes(fastify: FastifyInstance) {
 
   fastify.post(
     '/api/agriculture/livestock',
-    { preHandler: write },
+    { preHandler: writeLivestock },
     async (request: FastifyRequest, reply: FastifyReply) => {
       const workspaceId = request.tenancy.workspaceId
       const body = request.body as {

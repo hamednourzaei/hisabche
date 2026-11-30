@@ -6,6 +6,7 @@
 
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
 import {
+  SPECIALIZED_VERTICAL_CAPABILITIES,
   createVerticalOpSchema,
   specializedVerticalCapabilitySchema,
   updateVerticalOpStatusSchema,
@@ -13,6 +14,7 @@ import {
 import { sendFailure } from '../errors/http-failure'
 import { authenticate } from '../middleware/auth.middleware'
 import { requireCapability } from '../middleware/authorize.middleware'
+import { verifyWorkspaceProfileCapability } from '../middleware/profile-capability.middleware'
 import { requireWorkspaceContext } from '../middleware/workspace.middleware'
 import { verticalOpsService } from '../services/vertical-ops.service'
 
@@ -30,6 +32,12 @@ export async function verticalOpsRoutes(fastify: FastifyInstance) {
           typeof q.capabilityKey === 'string' && q.capabilityKey.length > 0
             ? specializedVerticalCapabilitySchema.parse(q.capabilityKey)
             : undefined
+        const allowed = await verifyWorkspaceProfileCapability(
+          request,
+          reply,
+          capabilityKey ?? SPECIALIZED_VERTICAL_CAPABILITIES,
+        )
+        if (!allowed) return reply
         const rows = await verticalOpsService.list(request.tenancy, capabilityKey)
         return reply.send({ data: rows })
       } catch (err) {
@@ -44,6 +52,8 @@ export async function verticalOpsRoutes(fastify: FastifyInstance) {
     async (request: FastifyRequest, reply: FastifyReply) => {
       try {
         const body = createVerticalOpSchema.parse(request.body)
+        const allowed = await verifyWorkspaceProfileCapability(request, reply, body.capabilityKey)
+        if (!allowed) return reply
         const created = await verticalOpsService.record(request.tenancy, body)
         return reply.status(201).send({ data: created })
       } catch (err) {
@@ -57,6 +67,12 @@ export async function verticalOpsRoutes(fastify: FastifyInstance) {
     { preHandler: write },
     async (request: FastifyRequest, reply: FastifyReply) => {
       try {
+        const allowed = await verifyWorkspaceProfileCapability(
+          request,
+          reply,
+          SPECIALIZED_VERTICAL_CAPABILITIES,
+        )
+        if (!allowed) return reply
         const { id } = request.params as { id: string }
         const body = updateVerticalOpStatusSchema.parse(request.body)
         const updated = await verticalOpsService.updateStatus(

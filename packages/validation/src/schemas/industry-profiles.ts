@@ -19,7 +19,11 @@
 // ============================================
 
 import type { CapabilityDiagnostic, CapabilityKey } from './business-capabilities'
-import { USABLE_CAPABILITIES, resolveCapabilities } from './business-capabilities'
+import {
+  USABLE_CAPABILITIES,
+  isUsableCapability,
+  resolveCapabilities,
+} from './business-capabilities'
 import {
   GENERIC_TERMINOLOGY,
   operatingAnswersSchema,
@@ -1183,4 +1187,53 @@ export function isSpecificTerm(
 
 export function industryKeysWithProfiles(): readonly IndustryKey[] {
   return INDUSTRY_KEYS
+}
+
+/**
+ * Union of every usable requested/enabled capability for a set of declared trades.
+ * Single canonical source used by backend `requireProfileCapability`, local-engine,
+ * and UI hubs so `capabilities: []` on trades like `mechanic` or `bakery` is never
+ * misread as "unrestricted".
+ */
+export function requestedCapabilitiesForTypes(
+  types: readonly IndustryKey[],
+): readonly CapabilityKey[] {
+  const out = new Set<CapabilityKey>()
+  for (const key of types) {
+    const def = PROFILES[key]
+    if (!def) continue
+    for (const cap of def.capabilities) out.add(cap)
+    for (const cap of def.requestedCapabilities) {
+      if (isUsableCapability(cap)) out.add(cap)
+    }
+  }
+  return [...out]
+}
+
+/**
+ * Canonical capability gate shared across Backend, Local-Engine, and UI.
+ *
+ * - An UNDECLARED workspace (`declared === false`) is never restricted so existing
+ *   legacy data and unseeded unit fixtures keep working.
+ * - A DECLARED workspace (`declared === true`, including declared generic trades
+ *   such as `mechanic`, `restaurant`, `bakery`, `retail`, or `other`) may use ONLY
+ *   the usable capabilities belonging to its declared trade(s).
+ */
+export function profileAllowsCapability(
+  profile: BusinessProfile,
+  capability: CapabilityKey,
+  options?: {
+    readonly declared?: boolean | undefined
+    readonly businessTypes?: readonly IndustryKey[] | undefined
+  },
+): boolean {
+  if (options?.declared === false) return true
+  if (options?.businessTypes && options.businessTypes.length > 0) {
+    return requestedCapabilitiesForTypes(options.businessTypes).includes(capability)
+  }
+  if (profile.capabilities.includes(capability)) return true
+  return (
+    isUsableCapability(capability) &&
+    profile.primaryDefinition.requestedCapabilities.includes(capability)
+  )
 }

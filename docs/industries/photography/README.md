@@ -11,7 +11,7 @@
 | نوع | صنف |
 | خانواده | [خدمات شخصی](../families/personal_services.md) |
 | پروفایل | `specialized` |
-| archetype | `NAIL_TECH_BEAUTY` |
+| archetype | `APPOINTMENT_SERVICE` |
 
 **وضعیت**
 

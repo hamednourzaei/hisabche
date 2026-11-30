@@ -45,6 +45,7 @@ const run: Run = async (text, params) => {
 describe('Postgres: an invoice and the money it takes at creation commit together (invoice-write-payment-01)', () => {
   beforeAll(async () => {
     try {
+      await pg.initialise()
       await pg.start()
     } catch {
       // Non-elevated Windows (error 1314) or a quarantined binary: the scenarios are skipped here and run in CI.

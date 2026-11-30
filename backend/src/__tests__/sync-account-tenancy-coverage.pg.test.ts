@@ -45,15 +45,16 @@ const WS = '11111111-1111-4111-8111-111111111111'
 describe('Postgres: accounts + inventory_settings sync coverage', () => {
   beforeAll(async () => {
     try {
+      await pg.initialise()
       await pg.start()
       started = true
     } catch {
       return // Non-elevated Windows environment — no live PG witness here.
     }
-    const admin = postgres(`postgres://postgres:test@localhost:${PORT}/postgres`)
+    const admin = postgres(`postgres://postgres:test@localhost:${PORT}/postgres`, { max: 1 })
     await admin`CREATE DATABASE sync_accounts_test;`
     await admin.end()
-    sql = postgres(url)
+    sql = postgres(url, { max: 1 })
     await sql`CREATE EXTENSION IF NOT EXISTS "pgcrypto";`
     // The schema after accounting-core-migration.sql: accounts already has a
     // NOT NULL workspace_id. inventory_settings still has the workspace key
@@ -94,15 +95,14 @@ describe('Postgres: accounts + inventory_settings sync coverage', () => {
         code TEXT NOT NULL DEFAULT ''
       );
       CREATE TABLE IF NOT EXISTS inventory_settings (workspace_id UUID PRIMARY KEY);
-      INSERT INTO inventory_settings (workspace_id) VALUES ($1);
     `,
-      [WS],
     )
+    await sql.unsafe(`INSERT INTO inventory_settings (workspace_id) VALUES ($1);`, [WS])
 
     const migration = read('sync-account-tenancy-coverage-migration.sql')
     await sql.unsafe(migration)
     await sql.unsafe(migration) // idempotency
-    await sql.unsafe(read('VERIFY-sync-account-tenancy-coverage.sql'))
+    await sql.unsafe(read('VERIFY-sync-account-tenancy-coverage.sql')).simple()
   }, 120_000)
 
   afterAll(async () => {
@@ -131,7 +131,7 @@ describe('Postgres: accounts + inventory_settings sync coverage', () => {
     await sql.unsafe(`UPDATE accounts SET code = 'bank' WHERE id = $1`, [id])
 
     const rows = await sql.unsafe<Array<{ entity_type: string; entity_version: number }>>(
-      `SELECT entity_type, entity_version FROM sync_change_log
+      `SELECT entity_type, entity_version::int AS entity_version FROM sync_change_log
         WHERE workspace_id = $1 AND entity_id = $2 ORDER BY sync_version`,
       [WS, id],
     )

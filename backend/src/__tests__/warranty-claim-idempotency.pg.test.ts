@@ -101,9 +101,15 @@ describe('warranty-claim-idempotency migration', () => {
     const rows = (await sql.unsafe(VERIFY).simple()) as unknown as Array<
       Array<Record<string, unknown>>
     >
-    const checks = rows[rows.length - 1]!
-    for (const row of checks) {
+    const structureChecks = rows[0]!
+    expect(structureChecks.length).toBeGreaterThan(0)
+    for (const row of structureChecks) {
       expect([row.check_name, row.ok]).toEqual([row.check_name, true])
+    }
+    const dataChecks = rows[1]!
+    expect(dataChecks.length).toBeGreaterThan(0)
+    for (const row of dataChecks) {
+      expect([row.check_name, Number(row.bad_rows)]).toEqual([row.check_name, 0])
     }
   })
 

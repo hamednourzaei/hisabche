@@ -954,10 +954,13 @@ function inferSingleTradeDna(input: OperationalInferenceInput): OperationalDna {
     ...(approvalDepth ? { approvalDepth } : {}),
     ...(regulatedDomain ? { regulatedDomain } : {}),
     archetypeHint:
-      isAppointmentDriven && workforce.some((w) => w !== 'SOLO_OWNER' && w !== 'UNRESOLVED')
-        ? 'SALON_MULTI_STAFF'
+      isAppointmentDriven &&
+      !NON_SALON_APPOINTMENT_TRADES.has(input.primaryTradeKey ?? input.tradeKey ?? '')
+        ? workforce.some((w) => w !== 'SOLO_OWNER' && w !== 'UNRESOLVED')
+          ? 'SALON_MULTI_STAFF'
+          : 'NAIL_TECH_BEAUTY'
         : isAppointmentDriven
-          ? 'NAIL_TECH_BEAUTY'
+          ? 'APPOINTMENT_SERVICE'
           : isPackageDriven
             ? 'LANGUAGE_TEACHER'
             : isRepairDriven
@@ -1182,6 +1185,7 @@ export const operatingAnswersSchema = z
 
 /** Trades whose work is booked ahead. Onboarding metadata only — never read by a money rule. */
 const APPOINTMENT_TRADES = new Set(['barber', 'beautySalon', 'clinic', 'optician', 'photography'])
+const NON_SALON_APPOINTMENT_TRADES = new Set(['clinic', 'optician', 'photography'])
 const PACKAGE_TRADES = new Set(['education'])
 const REPAIR_TRADES = new Set(['repairs', 'mechanic', 'autoParts'])
 const PRODUCER_TRADES = new Set([

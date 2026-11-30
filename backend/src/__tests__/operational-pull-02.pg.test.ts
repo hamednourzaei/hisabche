@@ -115,7 +115,7 @@ const q = async (text: string, params?: unknown[]) => {
 
 const logFor = async (entityType: string) =>
   q(
-    `SELECT operation, entity_id, entity_version FROM public.sync_change_log
+    `SELECT operation, entity_id, entity_version::int AS entity_version FROM public.sync_change_log
      WHERE entity_type = $1 ORDER BY sync_version ASC`,
     [entityType],
   )

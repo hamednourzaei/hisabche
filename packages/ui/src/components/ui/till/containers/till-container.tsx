@@ -32,6 +32,8 @@ import {
 } from '@hisabche/api'
 import { useLocalePush } from '../../../../hooks/use-locale-push'
 import { useBookCurrency } from '../../../../hooks/use-book-currency'
+import { useBusinessProfile } from '../../../../hooks/use-business-profile'
+import { profileAllowsCapability } from '@hisabche/validation'
 import { TillView } from '../till-view'
 import { TillLoyaltyPanel } from '../../extended-ops/till-loyalty-panel'
 import { ArrowLeftRight, Wallet } from 'lucide-react'
@@ -355,6 +357,36 @@ const EXCHANGE_LABEL: Record<ExchangeView, string> = {
  */
 export function TillContainer() {
   const t = useTranslations()
+  const { profile, declared, businessTypes } = useBusinessProfile()
+  const allowExchange = profileAllowsCapability(profile, 'currency_exchange', {
+    declared,
+    businessTypes,
+  })
+  const tabs = useMemo(
+    () => [
+      {
+        id: 'till',
+        label: t('tillHub.tabs.till'),
+        icon: Wallet,
+        sections: [{ id: 'till', label: t('tillHub.tabs.till'), render: () => <TillDrawer /> }],
+      },
+      ...(allowExchange
+        ? [
+            {
+              id: 'exchange',
+              label: t('tillHub.tabs.exchange'),
+              icon: ArrowLeftRight,
+              sections: EXCHANGE_VIEWS.map((view) => ({
+                id: view,
+                label: t(EXCHANGE_LABEL[view]),
+                render: () => <ExchangeSection view={view} />,
+              })),
+            },
+          ]
+        : []),
+    ],
+    [t, allowExchange],
+  )
   return (
     <div data-guide="till-page" className="space-y-3 pb-20 lg:pb-0">
       <PageHub
@@ -362,24 +394,7 @@ export function TillContainer() {
         sectionsLabel={t('tillHub.sectionsLabel')}
         loadingLabel={t('tillHub.loading')}
         lookId="till"
-        tabs={[
-          {
-            id: 'till',
-            label: t('tillHub.tabs.till'),
-            icon: Wallet,
-            sections: [{ id: 'till', label: t('tillHub.tabs.till'), render: () => <TillDrawer /> }],
-          },
-          {
-            id: 'exchange',
-            label: t('tillHub.tabs.exchange'),
-            icon: ArrowLeftRight,
-            sections: EXCHANGE_VIEWS.map((view) => ({
-              id: view,
-              label: t(EXCHANGE_LABEL[view]),
-              render: () => <ExchangeSection view={view} />,
-            })),
-          },
-        ]}
+        tabs={tabs}
       />
       <div className="mx-auto w-full max-w-6xl px-3 sm:px-4 lg:px-6">
         <TillLoyaltyPanel compactTrigger />

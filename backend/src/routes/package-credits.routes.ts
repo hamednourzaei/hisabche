@@ -7,6 +7,7 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
 import { authenticate } from '../middleware/auth.middleware'
 import { requireCapability } from '../middleware/authorize.middleware'
+import { requireProfileCapability } from '../middleware/profile-capability.middleware'
 import { requireWorkspaceContext } from '../middleware/workspace.middleware'
 import { PackageCreditsService } from '../services/package-credits/package-credits.service'
 import { PackageGrantsService } from '../services/package-credits/package-grants.service'
@@ -16,10 +17,26 @@ import { readClientRequestId, sendCreated } from '../utils/client-request'
 export async function packageCreditsRoutes(fastify: FastifyInstance) {
   const service = new PackageCreditsService()
   const grants = new PackageGrantsService()
-  const read = [authenticate, requireWorkspaceContext, requireCapability('invoice.read')]
-  const write = [authenticate, requireWorkspaceContext, requireCapability('invoice.create')]
+  const pkgProfile = requireProfileCapability('package_credits')
+  const read = [
+    authenticate,
+    requireWorkspaceContext,
+    requireCapability('invoice.read'),
+    pkgProfile,
+  ]
+  const write = [
+    authenticate,
+    requireWorkspaceContext,
+    requireCapability('invoice.create'),
+    pkgProfile,
+  ]
   // Stopping (or letting go of) a customer's prepaid credit is a decision above a sale: manager by default, delegable.
-  const suspend = [authenticate, requireWorkspaceContext, requireCapability('payment.cancel')]
+  const suspend = [
+    authenticate,
+    requireWorkspaceContext,
+    requireCapability('payment.cancel'),
+    pkgProfile,
+  ]
 
   fastify.get(
     '/api/package-credits/balance',

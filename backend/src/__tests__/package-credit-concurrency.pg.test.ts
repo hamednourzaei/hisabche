@@ -7,39 +7,25 @@
 // Final balance is 0, NEVER -1!
 // ============================================
 
-import { existsSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { createRequire } from 'node:module'
 import EmbeddedPostgres from 'embedded-postgres'
 import postgres from 'postgres'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { freePortSync } from './helpers/free-port'
 import { pgTempDir } from './helpers/pg-temp-dir'
 
-const require = createRequire(import.meta.url)
-
-function hasNativeBinary(): boolean {
-  try {
-    const pkgPath = require.resolve('@embedded-postgres/windows-x64/package.json')
-    const binPath = join(pkgPath, '..', 'native', 'bin', 'initdb.exe')
-    return existsSync(binPath)
-  } catch {
-    return false
-  }
-}
-
 const PORT = freePortSync()
 const dir = pgTempDir('hisabche-pg-pkgcredit-')
-const pg = hasNativeBinary()
-  ? new EmbeddedPostgres({
-      databaseDir: dir,
-      port: PORT,
-      user: 'postgres',
-      password: 'test',
-      persistent: false,
-      initdbFlags: ['--encoding=UTF8', '--locale=C'],
-    })
-  : null
+const pg = new EmbeddedPostgres({
+  databaseDir: dir,
+  port: PORT,
+  user: 'postgres',
+  password: 'test',
+  persistent: false,
+  initdbFlags: ['--encoding=UTF8', '--locale=C'],
+  createPostgresUser: process.getuid?.() === 0,
+})
 const url = `postgres://postgres:test@localhost:${PORT}/pkgcredittest`
 let sql: postgres.Sql
 let isPgRunning = false
@@ -59,17 +45,6 @@ const verifySql = readFileSync(
 )
 
 beforeAll(async () => {
-  if (!pg || !hasNativeBinary()) {
-    console.log(
-      '[Postgres Concurrency PG Test] Embedded Postgres native binary not installed on this host.',
-    )
-    console.log(
-      'STATUS: BLOCKED_EXTERNAL (PostgreSQL daemon unavailable in local Windows dev environment)',
-    )
-    isPgRunning = false
-    return
-  }
-
   try {
     await pg.initialise()
     await pg.start()
@@ -168,7 +143,11 @@ describe('Package Credit PostgreSQL Concurrency & Migration Verification', () =>
     }
 
     // Verify all queries in docs/VERIFY-package-credit-ledger-01.sql pass
-    const checks = await sql.unsafe(verifySql)
+    const checkResults = await sql.unsafe(verifySql).simple()
+    const checks = (Array.isArray(checkResults[0]) ? checkResults.flat() : checkResults) as Array<{
+      passed?: boolean
+    }>
+    expect(checks.length).toBeGreaterThan(0)
     for (const row of checks) {
       expect(row.passed).toBe(true)
     }

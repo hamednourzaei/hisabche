@@ -58,7 +58,7 @@ beforeAll(async () => {
   await setup.unsafe(read('advances-03-migration.sql'))
   await setup.unsafe(read('advances-03-migration.sql'))
   await setup.end()
-  sql = postgres(url, { max: 2, onnotice: () => {} })
+  sql = postgres(url, { max: 1, onnotice: () => {} })
 }, 240_000)
 
 afterAll(async () => {
@@ -70,7 +70,7 @@ describe('advances-03', () => {
   it('a pre-sale with lines is accepted and VERIFY is all true', async () => {
     const id = '33333333-3333-4333-8333-333333333333'
     await sql`INSERT INTO order_deposits (id, workspace_id, order_id, customer_id, amount_minor, source_type, document)
-              VALUES (${id}, ${W}, ${id}, ${C}, 500, 'pre_sale', ${doc(1000)}::jsonb)`
+              VALUES (${id}, ${W}, ${id}, ${C}, 500, 'pre_sale', (${doc(1000)}::text)::jsonb)`
     const rows = await sql.unsafe(read('VERIFY-advances-03.sql'))
     expect(rows.length).toBe(5)
     expect(rows.every((row) => row.ok === true)).toBe(true)
@@ -80,20 +80,20 @@ describe('advances-03', () => {
     const id = '44444444-4444-4444-8444-444444444444'
     await expect(
       sql`INSERT INTO order_deposits (id, workspace_id, order_id, customer_id, amount_minor, source_type, document)
-          VALUES (${id}, ${W}, ${id}, ${C}, 1500, 'pre_sale', ${doc(1000)}::jsonb)`,
+          VALUES (${id}, ${W}, ${id}, ${C}, 1500, 'pre_sale', (${doc(1000)}::text)::jsonb)`,
     ).rejects.toThrow(/order_deposits_document_shape/)
   })
 
   it('refuses lines on an ordinary order deposit', async () => {
     await expect(
       sql`INSERT INTO order_deposits (workspace_id, order_id, customer_id, amount_minor, document)
-          VALUES (${W}, ${C}, ${C}, 100, ${doc(1000)}::jsonb)`,
+          VALUES (${W}, ${C}, ${C}, 100, (${doc(1000)}::text)::jsonb)`,
     ).rejects.toThrow(/order_deposits_document_shape/)
   })
 
   it('the document cannot be changed once written', async () => {
     await expect(
-      sql`UPDATE order_deposits SET document = ${doc(2000)}::jsonb WHERE id = '33333333-3333-4333-8333-333333333333'`,
+      sql`UPDATE order_deposits SET document = (${doc(2000)}::text)::jsonb WHERE id = '33333333-3333-4333-8333-333333333333'`,
     ).rejects.toThrow(/ADVANCE_DOCUMENT_FROZEN/)
     await sql`UPDATE order_deposits SET note = 'ok' WHERE id = '33333333-3333-4333-8333-333333333333'`
   })

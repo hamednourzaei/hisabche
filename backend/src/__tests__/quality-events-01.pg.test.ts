@@ -69,11 +69,15 @@ afterAll(async () => {
 
 describe('quality-events-01-migration.sql on Postgres', () => {
   it('passes VERIFY checks after idempotent double run', async () => {
-    const [row] = await sql.unsafe(read('VERIFY-quality-events-01.sql'))
+    const resultSets = (await sql
+      .unsafe(read('VERIFY-quality-events-01.sql'))
+      .simple()) as unknown as Array<Array<Record<string, unknown>>>
+    const row = resultSets[0]?.[0]
     expect(row).toBeDefined()
     expect(Number(row!.table_count)).toBe(2)
-    expect(Number(row!.immutable_trigger_count)).toBe(1)
+    expect(Number(row!.immutable_trigger_count)).toBe(2)
     expect(Number(row!.rls_enabled_count)).toBe(2)
+    expect(resultSets[1]?.[0]?.ok).toBe(true)
   })
 
   it('refuses UPDATE and DELETE on quality_events (append-only)', async () => {

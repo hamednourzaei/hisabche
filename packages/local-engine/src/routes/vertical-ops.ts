@@ -7,6 +7,7 @@
 
 import { buildEnqueue } from '@hisabche/app-bridge'
 import {
+  SPECIALIZED_VERTICAL_CAPABILITIES,
   VERTICAL_CAPABILITY_SPECS,
   createVerticalOpSchema,
   specializedVerticalCapabilitySchema,
@@ -14,7 +15,7 @@ import {
   type SpecializedVerticalCapability,
   type VerticalOpStatus,
 } from '@hisabche/validation'
-import { requireCapability } from '../auth'
+import { requireCapability, requireLocalProfileCapability } from '../auth'
 import { HttpError, ValidationError } from '../errors'
 import type { Router } from '../router'
 import type { RouteHandlerContext } from '../types'
@@ -75,6 +76,7 @@ export function registerVerticalOpsRoutes(router: Router): void {
       typeof rawCap === 'string' && rawCap.length > 0
         ? specializedVerticalCapabilitySchema.parse(rawCap)
         : undefined
+    requireLocalProfileCapability(c, capabilityKey ?? SPECIALIZED_VERTICAL_CAPABILITIES)
 
     const rows = capabilityKey
       ? c.db.all<LocalVerticalRow>(
@@ -100,6 +102,7 @@ export function registerVerticalOpsRoutes(router: Router): void {
       throw new ValidationError(parsed.error.issues[0]?.message ?? 'VERTICAL_OP_INVALID')
     }
     const input = parsed.data
+    requireLocalProfileCapability(c, input.capabilityKey)
     const spec = VERTICAL_CAPABILITY_SPECS[input.capabilityKey]
     const status = input.status ?? spec.defaultStatus
 
@@ -182,6 +185,7 @@ export function registerVerticalOpsRoutes(router: Router): void {
     if (!existing) {
       throw new HttpError(404, 'Vertical operation record not found', 'NOT_FOUND')
     }
+    requireLocalProfileCapability(c, existing.capability_key)
 
     const spec = VERTICAL_CAPABILITY_SPECS[existing.capability_key]
     if (!spec.allowedStatuses.includes(parsed.data.status)) {

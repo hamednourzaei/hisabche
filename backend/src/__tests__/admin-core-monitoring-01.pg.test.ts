@@ -40,6 +40,7 @@ const pg = new EmbeddedPostgres({
   password: 'test',
   persistent: false,
   initdbFlags: ['--encoding=UTF8', '--locale=C'],
+  createPostgresUser: process.getuid?.() === 0,
 })
 const url = `postgres://postgres:test@localhost:${PORT}/coremonitoring`
 let sql: postgres.Sql
@@ -143,11 +144,11 @@ describe('admin-core-monitoring-01-migration.sql', () => {
          dependency_wait_total_ms, dependency_measured_count)
       VALUES
         (${minute}, 'i-1', 'api', 'sales', 'read', 10, 9, 1, 0,
-         500, 90, ${sql.array([0, 5, 5, 0, 0, 0])}, 3, 4, 0, 200, 5),
+         500, 90, ${sql.array([0, 5, 5, 0, 0, 0], 23)}, 3, 4, 0, 200, 5),
         (${minute}, 'i-2', 'api', 'sales', 'read', 5, 5, 0, 0,
-         100, 40, ${sql.array([5, 0, 0, 0, 0, 0])}, 2, 2, 1, NULL, 0),
+         100, 40, ${sql.array([5, 0, 0, 0, 0, 0], 23)}, 2, 2, 1, NULL, 0),
         (${minute}, 'i-1', 'api', 'sales', 'create', 2, 2, 0, 0,
-         300, 150, ${sql.array([0, 0, 2, 0, 0, 0])}, 1, 1, 0, NULL, 0)
+         300, 150, ${sql.array([0, 0, 2, 0, 0, 0], 23)}, 1, 1, 0, NULL, 0)
     `
     await sql`
       INSERT INTO public.core_gauges_minute

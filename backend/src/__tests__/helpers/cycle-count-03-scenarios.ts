@@ -203,7 +203,7 @@ async function finish(
   date = '2026-11-03',
 ): Promise<string> {
   const rows = await run(
-    'SELECT public.cycle_count_finish($1, $2, $3, $4::jsonb, $5, $6, $7, $8::date, $9::jsonb) AS r',
+    'SELECT public.cycle_count_finish($1, $2, $3, ($4::text)::jsonb, $5, $6, $7, $8::date, ($9::text)::jsonb) AS r',
     [
       workspaceId,
       countId,

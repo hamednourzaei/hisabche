@@ -20,6 +20,7 @@ const pg = new EmbeddedPostgres({
   password: 'test',
   persistent: false,
   initdbFlags: ['--encoding=UTF8', '--locale=C'],
+  createPostgresUser: process.getuid?.() === 0,
 })
 const url = `postgres://postgres:test@localhost:${PORT}/ucore`
 let sql: postgres.Sql
@@ -60,14 +61,21 @@ beforeAll(async () => {
       name text NOT NULL,
       created_at timestamptz NOT NULL DEFAULT now()
     );
+    CREATE TABLE IF NOT EXISTS public.workspace_members (
+      workspace_id uuid NOT NULL,
+      user_id uuid NOT NULL,
+      role text NOT NULL DEFAULT 'owner',
+      has_access boolean NOT NULL DEFAULT true,
+      suspended_at timestamptz
+    );
 
     INSERT INTO public.workspaces (id, name) VALUES ('${WS_ID}', 'Universal Core Test WS')
     ON CONFLICT DO NOTHING;
   `)
   await setup.end()
 
-  sql = postgres(url, { max: 5, onnotice: () => {} })
-})
+  sql = postgres(url, { max: 1, onnotice: () => {} })
+}, 120_000)
 
 afterAll(async () => {
   if (sql) await sql.end()

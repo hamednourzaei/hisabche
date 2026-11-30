@@ -29,7 +29,7 @@ import { Suspense, lazy } from 'react'
 import { useTranslations } from 'next-intl'
 import { CalendarClock, Megaphone, Users } from 'lucide-react'
 import { useMyCapabilities } from '@hisabche/api'
-import type { CapabilityKey } from '@hisabche/validation'
+import { profileAllowsCapability, type CapabilityKey } from '@hisabche/validation'
 import { isNavLocked } from '@hisabche/ui-contract'
 import { useActionAvailability } from '../../../../lib/capability/use-action-availability'
 import { useBusinessProfile } from '../../../../hooks/use-business-profile'
@@ -114,12 +114,16 @@ export function CustomersHubContainer() {
 function CustomersHub() {
   const t = useTranslations()
   const capabilities = useMyCapabilities()
-  const { profile } = useBusinessProfile()
+  const { profile, declared, businessTypes } = useBusinessProfile()
   // A part belongs to a trade, not to a permission. The canonical profile is
-  // the only authority: a business that never declared one (generic) keeps
-  // every part, exactly as before this gate existed.
-  const profileAllows = (capability: CapabilityKey): boolean =>
-    profile.isGeneric || profile.primaryDefinition.requestedCapabilities.includes(capability)
+  // the only authority: a workspace that never declared one (`declared === false`)
+  // keeps every part, whereas a declared workspace stays inside its trade's capabilities.
+  const profileAllows = (capability: CapabilityKey): boolean => {
+    if (declared) {
+      return profileAllowsCapability(profile, capability, { declared, businessTypes })
+    }
+    return profile.isGeneric || profile.primaryDefinition.requestedCapabilities.includes(capability)
+  }
   const blocked = capabilities.data?.blockedModules ?? []
   // The offline edition (Windows, mobile) has no follow-up, campaign or stale-sale
   // engine, so the whole tab is not offered there — same rule as a locked module.
@@ -127,7 +131,13 @@ function CustomersHub() {
   // The service-delivery endpoints require `invoice.read`; a role without it
   // gets no tab rather than a screen of 403s. Undefined (still loading) is not
   // «no access».
-  const mayReadSessions = capabilities.can('invoice.read') !== false
+  const profileHasSessions =
+    !declared ||
+    profileAllows('work_queue_sla') ||
+    profileAllows('resource_capacity') ||
+    profileAllows('package_credits') ||
+    profileAllows('clinical_record')
+  const mayReadSessions = capabilities.can('invoice.read') !== false && profileHasSessions
   const allowedSections = OUTREACH_SECTIONS.filter(
     (section) => !outreachOffline && !isNavLocked(OUTREACH_SOURCE[section], blocked),
   )

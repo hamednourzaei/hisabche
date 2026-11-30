@@ -99,6 +99,9 @@ DECLARE
   v_ws uuid;
   v_active boolean;
 BEGIN
+  -- Serialize concurrent bookings on the same resource so GiST overlap check raises 23P01 instead of deadlocking.
+  PERFORM pg_advisory_xact_lock(hashtext(NEW.workspace_id::text || ':' || NEW.resource_id::text));
+
   SELECT workspace_id, is_active INTO v_ws, v_active
     FROM public.service_resources
    WHERE id = NEW.resource_id;

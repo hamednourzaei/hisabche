@@ -103,7 +103,7 @@ const cancel = (session: string, workspace = WS) =>
 
 const logFor = (entityType: string, entityId: string, workspace = WS) =>
   q(
-    `SELECT operation, entity_version, workspace_id FROM public.sync_change_log
+    `SELECT operation, entity_version::int AS entity_version, workspace_id FROM public.sync_change_log
      WHERE entity_type = $1 AND entity_id = $2 AND workspace_id = $3
      ORDER BY sync_version ASC`,
     [entityType, entityId, workspace],
@@ -131,16 +131,20 @@ describe('Postgres: a delivered session and its credit travel the sync road (SC-
     await admin`CREATE DATABASE sd_sync_roundtrip_test;`
     await admin.end()
 
-    sql = postgres(`postgres://postgres:test@localhost:${PORT}/sd_sync_roundtrip_test`, {
-      max: 2,
+    const setup = postgres(`postgres://postgres:test@localhost:${PORT}/sd_sync_roundtrip_test`, {
+      max: 1,
       onnotice: () => {},
     })
+    const setupRun: Run = async (text, params) => {
+      const rows = await setup.unsafe(text, (params ? [...params] : []) as never[])
+      return rows as unknown as Array<Record<string, unknown>>
+    }
 
     // The real service-delivery stack: ledger + sessions + atomic deliver/cancel.
-    await setupServiceDelivery(q)
+    await setupServiceDelivery(setupRun)
 
     // The sync engine's own prerequisites, shaped like the real tables it guards.
-    await q(
+    await setupRun(
       `
       CREATE TABLE IF NOT EXISTS public.transactions (
         id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -171,19 +175,34 @@ describe('Postgres: a delivered session and its credit travel the sync road (SC-
         problem text,
         status text NOT NULL DEFAULT 'received'
       );
-      INSERT INTO public.customers (id, workspace_id) VALUES ($1, $2), ($3, $4);
-      INSERT INTO public.products (id, workspace_id) VALUES ($5, $6), ($7, $8);
     `,
-      [CUST, WS, OTHER_CUST, OTHER_WS, SERVICE, WS, PACKAGE, WS],
     )
+    await setupRun(`INSERT INTO public.customers (id, workspace_id) VALUES ($1, $2), ($3, $4)`, [
+      CUST,
+      WS,
+      OTHER_CUST,
+      OTHER_WS,
+    ])
+    await setupRun(`INSERT INTO public.products (id, workspace_id) VALUES ($1, $2), ($3, $4)`, [
+      SERVICE,
+      WS,
+      PACKAGE,
+      WS,
+    ])
 
     // The sync road itself, in dependency order.
-    await q(read('sync-engine-migration.sql'))
-    await q(read('sync-commit-horizon-migration.sql'))
-    await q(read('sync-scope-01-migration.sql'))
+    await setupRun(read('sync-engine-migration.sql'))
+    await setupRun(read('sync-commit-horizon-migration.sql'))
+    await setupRun(read('sync-scope-01-migration.sql'))
     // Twice: the operational-lift migration must be safe to re-run.
-    await q(read('operational-pull-02-migration.sql'))
-    await q(read('operational-pull-02-migration.sql'))
+    await setupRun(read('operational-pull-02-migration.sql'))
+    await setupRun(read('operational-pull-02-migration.sql'))
+    await setup.end()
+
+    sql = postgres(`postgres://postgres:test@localhost:${PORT}/sd_sync_roundtrip_test`, {
+      max: 2,
+      onnotice: () => {},
+    })
   }, 180_000)
 
   afterAll(async () => {

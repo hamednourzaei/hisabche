@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl'
 // Margin and stock-value rules live in the domain layer so mobile derives the
 // same numbers rather than re-implementing them.
 import {
+  profileAllowsCapability,
   profitPerUnit,
   purchaseValue,
   stockValueAtSellPrice,
@@ -124,7 +125,7 @@ export function ProductDetailContainer() {
   const t = useTranslations()
   const fmtNum = useNumberFormat()
   const fmt = (v: unknown): string => fmtNum(num(v))
-  const { profile } = useBusinessProfile()
+  const { profile, declared, businessTypes } = useBusinessProfile()
   const router = useRouter()
   const push = useLocalePush()
   const { id } = useParams<{ id: string }>()
@@ -334,7 +335,12 @@ ${t('warehouse.deactivateInstead')}`)
       }
       stockPosition={id ? <ProductStockPosition t={safeT} productId={id} fmt={fmt} /> : null}
       manufacturing={
-        id ? (
+        id &&
+        isStocked &&
+        (!declared ||
+          profileAllowsCapability(profile, 'recipe_bom', { declared, businessTypes }) ||
+          profileAllowsCapability(profile, 'production_batch', { declared, businessTypes }) ||
+          profileAllowsCapability(profile, 'quality_inspection', { declared, businessTypes })) ? (
           <ProductManufacturingPanel
             t={safeT}
             locale={locale}
@@ -349,9 +355,16 @@ ${t('warehouse.deactivateInstead')}`)
       }
       notes={id ? <EntityNotes entityType="product" entityId={id} /> : null}
       stockWarehouses={(breakdown.data?.warehouses ?? []).map((w) => ({ id: w.id, name: w.name }))}
-      expiry={id ? <ProductExpiryPanel t={safeT} productId={id} /> : null}
+      expiry={
+        id &&
+        isStocked &&
+        (!declared ||
+          profileAllowsCapability(profile, 'batch_expiry', { declared, businessTypes })) ? (
+          <ProductExpiryPanel t={safeT} productId={id} />
+        ) : null
+      }
       variants={
-        id && profile.capabilities.includes('variants') ? (
+        id && profileAllowsCapability(profile, 'variants', { declared, businessTypes }) ? (
           <>
             <ProductVariantsSection t={safeT} productId={id} />
             {/* Clothing (10 Nov 2026): the size × colour grid and stock per variant. */}
@@ -383,7 +396,7 @@ ${t('warehouse.deactivateInstead')}`)
       specialties={
         id ? (
           <>
-            {profile.capabilities.includes('serialized_items') ? (
+            {profileAllowsCapability(profile, 'serialized_items', { declared, businessTypes }) ? (
               <ProductSerialsPanel
                 t={safeT}
                 productId={id}
@@ -394,10 +407,11 @@ ${t('warehouse.deactivateInstead')}`)
                 }
               />
             ) : null}
-            {profile.capabilities.includes('auto_fitments') ? (
+            {profileAllowsCapability(profile, 'auto_fitments', { declared, businessTypes }) ? (
               <ProductFitmentsSection t={safeT} productId={id} />
             ) : null}
-            {profile.capabilities.includes('serialized_items') ? (
+            {profileAllowsCapability(profile, 'serialized_items', { declared, businessTypes }) ||
+            profileAllowsCapability(profile, 'warranty_claims', { declared, businessTypes }) ? (
               <WarrantiesSection
                 t={safeT}
                 productId={id}

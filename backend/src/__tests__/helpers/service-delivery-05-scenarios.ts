@@ -331,8 +331,8 @@ export const scenarios05: Scenario[] = [
       let failed = false
       try {
         await run(
-          `INSERT INTO public.service_delivery_sessions (id, workspace_id, subject_type, employee_id, service_offering_id, session_date, start_time, end_time, duration_minutes, status, settlement_method)
-           VALUES ($1, $2, 'employee', $3, $4, '2026-11-20', '10:00', '11:00', 60, 'delivered', 'package_credit')`,
+          `INSERT INTO public.service_delivery_sessions (id, workspace_id, subject_type, employee_id, service_offering_id, session_date, start_time, end_time, duration_minutes, status, settlement_method, package_credit_id)
+           VALUES ($1, $2, 'employee', $3, $4, '2026-11-20', '10:00', '11:00', 60, 'delivered', 'package_credit', '99999999-9999-4999-8999-999999999991')`,
           [id, WS, EMP, SERVICE],
         )
       } catch (err: unknown) {

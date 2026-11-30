@@ -14,7 +14,11 @@ import {
   type WorkOrder,
 } from '@hisabche/api'
 
+import { profileAllowsCapability } from '@hisabche/validation'
 import { useIntlLocale } from '../../../../hooks/use-intl-locale'
+import { useBusinessProfile } from '../../../../hooks/use-business-profile'
+import { useOperationalDna } from '../../../../hooks/use-operational-dna'
+import { useLocalePush } from '../../../../hooks/use-locale-push'
 import { ManufacturingView, type ManufacturingTabId } from '../manufacturing-view'
 import {
   CreateWorkOrderDialog,
@@ -26,6 +30,7 @@ import { ProductionHistory } from '../production-history'
 import { manufacturingErrorText } from '../manufacturing-errors'
 import { useActionAvailability } from '../../../../lib/capability'
 import { CloudRequiredNotice } from '../../cloud-required-notice'
+import { NoAccessNotice } from '../../no-access-notice'
 
 /* ═══════════════════════════════════════════════════════════════════════════
    ManufacturingContainer — the manufacturing page.
@@ -44,7 +49,20 @@ interface EditorState {
 
 export const ManufacturingContainer = memo(function ManufacturingContainer() {
   const tOriginal = useTranslations()
+  const push = useLocalePush()
+  const { profile, declared, businessTypes } = useBusinessProfile()
+  const { dna } = useOperationalDna()
+  const allowsProduction =
+    !declared ||
+    profileAllowsCapability(profile, 'recipe_bom', { declared, businessTypes }) ||
+    profileAllowsCapability(profile, 'production_batch', { declared, businessTypes }) ||
+    profileAllowsCapability(profile, 'quality_inspection', { declared, businessTypes }) ||
+    profileAllowsCapability(profile, 'cost_allocation', { declared, businessTypes }) ||
+    Boolean(dna?.inventory.some((inv) => inv === 'RAW_MATERIALS' || inv === 'FINISHED_GOODS'))
   const actionAvailability = useActionAvailability('manufacturing.bom')
+  if (!allowsProduction) {
+    return <NoAccessNotice onHome={() => push('/dashboard')} />
+  }
   if (actionAvailability.requiresOnline) {
     const title = tOriginal('manufacturing.title' as Parameters<typeof tOriginal>[0])
     return (

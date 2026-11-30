@@ -1,6 +1,7 @@
 // packages/ui/src/components/ui/dashboard/containers/dashboard-container.tsx
 'use client'
 
+import { profileAllowsCapability } from '@hisabche/validation'
 import { useTranslations } from 'next-intl'
 import { useCallback, useState } from 'react'
 
@@ -99,7 +100,7 @@ export function DashboardContainer() {
   const look = usePageLook('dashboard')
   // A saved look is the person's own arrangement and must win. Only without
   // one does the selected industry decide which section comes first.
-  const { profile } = useBusinessProfile()
+  const { profile, declared, businessTypes } = useBusinessProfile()
   const operationalProfile = useOperationalProfile()
   const { term, isUnresolved: terminologyUnresolved } = useTerminology()
   const authRole = useAuthStore((s) => s.user?.role)
@@ -225,10 +226,16 @@ export function DashboardContainer() {
     [display, t],
   )
 
+  const hasServiceDeliveryCapability =
+    !declared ||
+    profileAllowsCapability(profile, 'work_queue_sla', { declared, businessTypes }) ||
+    profileAllowsCapability(profile, 'resource_capacity', { declared, businessTypes }) ||
+    profileAllowsCapability(profile, 'package_credits', { declared, businessTypes }) ||
+    profileAllowsCapability(profile, 'clinical_record', { declared, businessTypes })
   const prods = useProducts()
   const custs = useCustomers()
   const invs = useInvoices()
-  const sess = useServiceDeliverySessions()
+  const sess = useServiceDeliverySessions(undefined, { enabled: hasServiceDeliveryCapability })
 
   const hasProducts = Boolean(
     prods.data && (prods.data.products?.length > 0 || prods.data.total > 0),
@@ -239,6 +246,17 @@ export function DashboardContainer() {
   const hasInvoices = Boolean(invs.data && (invs.data.invoices?.length > 0 || invs.data.total > 0))
   const hasSessions = Boolean(sess.data && sess.data.length > 0)
 
+  const canUseManufacturing =
+    !declared ||
+    profileAllowsCapability(profile, 'recipe_bom', { declared, businessTypes }) ||
+    profileAllowsCapability(profile, 'production_batch', { declared, businessTypes }) ||
+    profileAllowsCapability(profile, 'quality_inspection', { declared, businessTypes }) ||
+    profileAllowsCapability(profile, 'cost_allocation', { declared, businessTypes }) ||
+    (operationalProfile.data?.dna?.inventory.some(
+      (inv) => inv === 'RAW_MATERIALS' || inv === 'FINISHED_GOODS',
+    ) ??
+      false)
+  const showManufacturing = canUseManufacturing && look.shows('manufacturing')
   const showLowStockVariants =
     profile.dashboard.includes('lowStockVariants') && look.shows('lowStockVariants')
   const showTodaySessions =
@@ -248,6 +266,8 @@ export function DashboardContainer() {
   const showOpenRepairTickets =
     profile.dashboard.includes('openRepairTickets') && look.shows('openRepairTickets')
   const showSalonOperations =
+    (!declared ||
+      profileAllowsCapability(profile, 'resource_capacity', { declared, businessTypes })) &&
     (operationalProfile.data?.dna?.archetypeHint === 'SALON_MULTI_STAFF' ||
       operationalProfile.data?.dna?.archetypeHint === 'NAIL_TECH_BEAUTY' ||
       profile.primary === 'beautySalon') &&
@@ -462,21 +482,25 @@ export function DashboardContainer() {
         </div>
       ) : null}
 
-      {look.shows('manufacturing') ||
+      {showManufacturing ||
       showLowStockVariants ||
       showTodaySessions ||
       showPackageCreditsLow ||
       showOpenRepairTickets ||
       showSalonOperations ? (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 items-start">
-          {look.shows('manufacturing') ? (
-            <ManufacturingDashboardCard
-              t={t}
-              locale={intlLocale}
-              from={toIsoDay(dateRange.from)}
-              to={toIsoDay(dateRange.to)}
-              onOpen={() => push('/manufacturing')}
-            />
+          {canUseManufacturing ? (
+            <>
+              {look.shows('manufacturing') ? (
+                <ManufacturingDashboardCard
+                  t={t}
+                  locale={intlLocale}
+                  from={toIsoDay(dateRange.from)}
+                  to={toIsoDay(dateRange.to)}
+                  onOpen={() => push('/manufacturing')}
+                />
+              ) : null}
+            </>
           ) : null}
 
           {showLowStockVariants ? (

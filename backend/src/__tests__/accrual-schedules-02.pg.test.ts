@@ -20,15 +20,17 @@ describe('accrual-schedules-02-migration.sql (PG)', () => {
 
   beforeAll(async () => {
     pg = await startPg()
-    const read = (name: string) => readFileSync(resolve(__dirname, '../../docs', name), 'utf8')
+    const read = (name: string) => readFileSync(resolve(__dirname, '../../../docs', name), 'utf8')
     await pg.sql.unsafe(read('base-schema-migration.sql'))
+    await pg.sql.unsafe(read('semantic-null-defaults-migration.sql'))
+    await pg.sql.unsafe(read('accounting-core-migration.sql'))
     await pg.sql.unsafe(read('accrual-schedules-01-migration.sql'))
     await pg.sql.unsafe(read('accrual-schedules-02-migration.sql'))
     await pg.sql.unsafe(read('accrual-schedules-02-migration.sql'))
     const account = async (workspaceId: string, code: string) => {
       const [row] = await pg.sql`
-        INSERT INTO public.accounts (workspace_id, code, name, type)
-        VALUES (${workspaceId}, ${code}, ${code}, 'expense') RETURNING id
+        INSERT INTO public.accounts (workspace_id, user_id, code, name, type)
+        VALUES (${workspaceId}, ${USER}, ${code}, ${code}, 'expense') RETURNING id
       `
       return String(row!.id)
     }

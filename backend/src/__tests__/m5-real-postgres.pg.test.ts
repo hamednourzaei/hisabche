@@ -171,6 +171,15 @@ describe.skipIf(!enabled)(
 
     it('GUARD idempotency: the combined VERIFY passes on the freshly applied chain', async () => {
       const admin = database!.connect(1)
+      await admin.unsafe(`
+        CREATE TABLE IF NOT EXISTS public.invoice_returns (
+          id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+          workspace_id uuid NOT NULL,
+          return_type text,
+          return_date date,
+          return_number text
+        );
+      `)
       await admin.unsafe(doc('m5-forward-fix-01-migration.sql'))
       await admin.unsafe(doc('m5-forward-fix-01-migration.sql'))
       const verify = await admin.unsafe(doc('VERIFY-m5-combined.sql'))

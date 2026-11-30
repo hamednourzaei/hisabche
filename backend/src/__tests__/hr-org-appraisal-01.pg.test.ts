@@ -8,12 +8,16 @@ describe('hr-org-appraisal-01-migration.sql (PG)', () => {
 
   beforeAll(async () => {
     pg = await startPg()
-    const baseSql = readFileSync(resolve(__dirname, '../../docs/base-schema-migration.sql'), 'utf8')
+    const baseSql = readFileSync(
+      resolve(__dirname, '../../../docs/base-schema-migration.sql'),
+      'utf8',
+    )
     const migSql = readFileSync(
-      resolve(__dirname, '../../docs/hr-org-appraisal-01-migration.sql'),
+      resolve(__dirname, '../../../docs/hr-org-appraisal-01-migration.sql'),
       'utf8',
     )
     await pg.sql.unsafe(baseSql)
+    await pg.sql.unsafe('ALTER TABLE public.employees ADD COLUMN IF NOT EXISTS workspace_id uuid;')
     await pg.sql.unsafe(migSql)
     await pg.sql.unsafe(migSql)
   }, 60_000)

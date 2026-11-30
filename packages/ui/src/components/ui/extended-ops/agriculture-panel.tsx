@@ -10,13 +10,12 @@ import {
   useLivestockGroups,
   useRecordLivestockGroup,
 } from '@hisabche/api'
+import { profileAllowsCapability } from '@hisabche/validation'
 import { Button } from '../button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../dialog'
 import { Input } from '../input'
 import { ExpressCard, ExpressResultBox } from './express-card'
 import { useBusinessProfile } from '../../../hooks/use-business-profile'
-
-const AGRI_INDUSTRIES = new Set(['agriculture', 'livestock', 'seedsFertilizer', 'flowers'])
 
 export function AgriculturePanel({
   industryOnly = false,
@@ -25,7 +24,7 @@ export function AgriculturePanel({
   industryOnly?: boolean
   compactTrigger?: boolean
 } = {}) {
-  const { profile } = useBusinessProfile()
+  const { profile, declared, businessTypes } = useBusinessProfile()
   const t = useTranslations('extendedOps')
   const tCommon = useTranslations('common')
   const [open, setOpen] = useState(false)
@@ -41,7 +40,15 @@ export function AgriculturePanel({
   const [category, setCategory] = useState('')
   const [headCount, setHeadCount] = useState('10')
 
-  if (industryOnly && (!profile.primary || !AGRI_INDUSTRIES.has(profile.primary))) {
+  const allowCrops = profileAllowsCapability(profile, 'crop_cycle', { declared, businessTypes })
+  const allowLivestock = profileAllowsCapability(profile, 'livestock_register', {
+    declared,
+    businessTypes,
+  })
+  if (industryOnly && !declared) {
+    return null
+  }
+  if ((industryOnly || declared) && !allowCrops && !allowLivestock) {
     return null
   }
 

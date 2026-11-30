@@ -39,6 +39,7 @@ const run: Run = async <T = Record<string, unknown>>(text: string, params?: read
 describe('Postgres: the returns core (invoice-return-05)', () => {
   beforeAll(async () => {
     try {
+      await pg.initialise()
       await pg.start()
     } catch {
       // Non-elevated Windows (error 1314) or a quarantined binary: the scenarios are skipped here
@@ -49,8 +50,14 @@ describe('Postgres: the returns core (invoice-return-05)', () => {
     const admin = postgres(`postgres://postgres:test@localhost:${PORT}/postgres`)
     await admin`CREATE DATABASE returns05_test;`
     await admin.end()
-    sql = postgres(`postgres://postgres:test@localhost:${PORT}/returns05_test`)
-    await setupReturn05(run)
+    const dbUrl = `postgres://postgres:test@localhost:${PORT}/returns05_test`
+    const setup = postgres(dbUrl, { max: 1, onnotice: () => {} })
+    await setupReturn05(
+      async <T = Record<string, unknown>>(text: string, params?: readonly unknown[]) =>
+        (await setup.unsafe(text, (params ? [...params] : []) as never[])) as unknown as Array<T>,
+    )
+    await setup.end()
+    sql = postgres(dbUrl, { max: 4 })
   }, 120_000)
 
   afterAll(async () => {

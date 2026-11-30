@@ -100,24 +100,28 @@ beforeAll(async () => {
       payment_id uuid NOT NULL,
       amount_minor bigint NOT NULL
     );
-
-    INSERT INTO public.payments (id, workspace_id, status) VALUES
-      ('${PAY_POSTED}', '${W}', 'posted'),
-      ('${PAY_REVERSED}', '${W}', 'reversed');
-
-    INSERT INTO public.order_deposits (id, workspace_id, amount_minor, created_at) VALUES
-      ('${A}', '${W}', 100000, '2026-11-01T00:00:00Z'),
-      ('${B}', '${W}',  20000, '2026-11-02T00:00:00Z'),
-      ('${C}', '${W2}', 90000, '2026-11-03T00:00:00Z');
-
-    INSERT INTO public.order_deposit_applications (workspace_id, deposit_id, payment_id, amount_minor) VALUES
-      ('${W}', '${A}', '${PAY_POSTED}',   40000),
-      ('${W}', '${A}', '${PAY_REVERSED}',  5000),
-      ('${W2}', '${C}', '${PAY_POSTED}',  90000);
-
-    INSERT INTO public.order_deposit_refunds (workspace_id, deposit_id, payment_id, amount_minor) VALUES
-      ('${W}', '${A}', '${PAY_POSTED}', 10000);
   `)
+
+  const PAY_W2 = '77777777-7777-4777-8777-777777777773'
+  await sql.unsafe(`
+      INSERT INTO public.payments (id, workspace_id, status) VALUES
+        ('${PAY_POSTED}', '${W}', 'posted'),
+        ('${PAY_REVERSED}', '${W}', 'reversed'),
+        ('${PAY_W2}', '${W2}', 'posted');
+
+      INSERT INTO public.order_deposits (id, workspace_id, amount_minor, created_at) VALUES
+        ('${A}', '${W}', 100000, '2026-11-01T00:00:00Z'),
+        ('${B}', '${W}',  20000, '2026-11-02T00:00:00Z'),
+        ('${C}', '${W2}', 90000, '2026-11-03T00:00:00Z');
+
+      INSERT INTO public.order_deposit_applications (workspace_id, deposit_id, payment_id, amount_minor) VALUES
+        ('${W}', '${A}', '${PAY_POSTED}',   40000),
+        ('${W}', '${A}', '${PAY_REVERSED}',  5000),
+        ('${W2}', '${C}', '${PAY_W2}',      90000);
+
+      INSERT INTO public.order_deposit_refunds (workspace_id, deposit_id, payment_id, amount_minor) VALUES
+        ('${W}', '${A}', '${PAY_POSTED}', 10000);
+    `)
 
   // Twice: a re-run must be harmless (CREATE OR REPLACE + the same grants).
   await sql.unsafe(read('order-deposit-balances-01-migration.sql'))

@@ -15,19 +15,41 @@ import {
 import { sendFailure } from '../errors/http-failure'
 import { authenticate } from '../middleware/auth.middleware'
 import { requireCapability } from '../middleware/authorize.middleware'
+import { requireAnyProfileCapability } from '../middleware/profile-capability.middleware'
 import { requireWorkspaceContext } from '../middleware/workspace.middleware'
 import { MetalRatesService } from '../services/pricing/metal-rates.service'
 import { readClientRequestId } from '../utils/client-request'
 
 export async function metalRatesRoutes(fastify: FastifyInstance) {
   const service = new MetalRatesService()
-  const read = [authenticate, requireWorkspaceContext, requireCapability('invoice.read')]
-  const write = [authenticate, requireWorkspaceContext, requireCapability('invoice.create')]
+  const goldProfile = requireAnyProfileCapability(['gold_purity', 'gold_trade', 'making_charges'])
+  const read = [
+    authenticate,
+    requireWorkspaceContext,
+    requireCapability('invoice.read'),
+    goldProfile,
+  ]
+  const write = [
+    authenticate,
+    requireWorkspaceContext,
+    requireCapability('invoice.create'),
+    goldProfile,
+  ]
   // The rate board prices every gold piece: changing it is a price change
   // (product.write, manager), not a sale. Melt/scrap and a counted weight move
   // stock value, so they need stock.adjust. A seller still buys second-hand gold.
-  const setPrice = [authenticate, requireWorkspaceContext, requireCapability('product.write')]
-  const adjustStock = [authenticate, requireWorkspaceContext, requireCapability('stock.adjust')]
+  const setPrice = [
+    authenticate,
+    requireWorkspaceContext,
+    requireCapability('product.write'),
+    goldProfile,
+  ]
+  const adjustStock = [
+    authenticate,
+    requireWorkspaceContext,
+    requireCapability('stock.adjust'),
+    goldProfile,
+  ]
 
   const handle =
     (what: string, run: (request: FastifyRequest) => Promise<unknown>, status = 200) =>

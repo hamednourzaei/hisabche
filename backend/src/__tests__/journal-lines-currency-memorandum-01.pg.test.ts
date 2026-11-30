@@ -12,6 +12,10 @@ describe('journal-lines-currency-memorandum-01-migration.sql (PG)', () => {
       resolve(__dirname, '../../../docs/base-schema-migration.sql'),
       'utf8',
     )
+    const semSql = readFileSync(
+      resolve(__dirname, '../../../docs/semantic-null-defaults-migration.sql'),
+      'utf8',
+    )
     const coreSql = readFileSync(
       resolve(__dirname, '../../../docs/accounting-core-migration.sql'),
       'utf8',
@@ -21,6 +25,10 @@ describe('journal-lines-currency-memorandum-01-migration.sql (PG)', () => {
       'utf8',
     )
     await pg.sql.unsafe(baseSql)
+    await pg.sql.unsafe(semSql)
+    await pg.sql.unsafe(
+      'ALTER TABLE public.journal_entries ADD COLUMN IF NOT EXISTS branch_id uuid;',
+    )
     await pg.sql.unsafe(coreSql)
     await pg.sql.unsafe(migSql)
     await pg.sql.unsafe(migSql)

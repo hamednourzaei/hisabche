@@ -1072,6 +1072,8 @@ export {
   primaryIndustryKeyOf,
   resolveBusinessProfile,
   industryKeysWithProfiles,
+  requestedCapabilitiesForTypes,
+  profileAllowsCapability,
   characteristicsFromAnswers,
   operatingCharacteristicsSchema,
   DEFAULT_OPERATING_CHARACTERISTICS,

@@ -245,8 +245,10 @@ const BEFORE = `
   GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated;
   GRANT SELECT ON public.workspace_members TO anon;
   -- The rewritten write policies carry no TO clause (default PUBLIC). anon must
-  -- still read nothing from them, because every expression requires auth.uid().
-  GRANT SELECT ON public.invoice_items, public.member_branches, public.ui_visibility_profiles TO anon;
+  -- still read nothing from them, because every expression requires auth.uid(),
+  -- and invoice_items's policy joins public.invoices so anon needs table GRANT SELECT
+  -- on invoices while invoices_fixture_read keeps 0 rows visible to anon.
+  GRANT SELECT ON public.invoices, public.invoice_items, public.member_branches, public.ui_visibility_profiles TO anon;
 
   -- ---- data ----
   INSERT INTO public.workspace_members (workspace_id, user_id, role) VALUES

@@ -22,7 +22,7 @@
 // machine where `%TEMP%` fails.
 // ============================================
 
-import { mkdirSync, mkdtempSync } from 'node:fs'
+import { chmodSync, mkdirSync, mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
@@ -31,7 +31,13 @@ export function pgTempDir(prefix: string): string {
   const forced = process.env.HISABCHE_PG_TMP
   if (forced) {
     mkdirSync(forced, { recursive: true })
-    return mkdtempSync(join(forced, prefix))
+    const dir = mkdtempSync(join(forced, prefix))
+    try {
+      chmodSync(dir, 0o777)
+    } catch {
+      // Windows ACLs ignore POSIX mode bits
+    }
+    return dir
   }
 
   // `.pgtest/` at the repo root: inside the project, so the process owns it and
@@ -39,7 +45,13 @@ export function pgTempDir(prefix: string): string {
   const inRepo = join(__dirname, '..', '..', '..', '..', '.pgtest')
   try {
     mkdirSync(inRepo, { recursive: true })
-    return mkdtempSync(join(inRepo, prefix))
+    const dir = mkdtempSync(join(inRepo, prefix))
+    try {
+      chmodSync(dir, 0o777)
+    } catch {
+      // Windows ACLs ignore POSIX mode bits
+    }
+    return dir
   } catch {
     // A read-only checkout (some CI images). Fall back, and the caller will see
     // initdb's own error if this environment cannot do it either.

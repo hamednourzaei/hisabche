@@ -59,6 +59,8 @@ describe('Comprehensive Tenant Isolation & RLS (PG)', () => {
     `)
 
     await pg.sql.unsafe(readDoc('base-schema-migration.sql'))
+    await pg.sql.unsafe(readDoc('semantic-null-defaults-migration.sql'))
+    await pg.sql.unsafe(readDoc('base-currency-01-migration.sql'))
     await pg.sql.unsafe(readDoc('tenancy-02-migration.sql'))
 
     await pg.sql`INSERT INTO auth.users (id, email) VALUES (${USER_A}, 'a@test.local'), (${USER_B}, 'b@test.local')`
@@ -136,6 +138,10 @@ describe('Comprehensive Tenant Isolation & RLS (PG)', () => {
       GRANT SELECT, INSERT, UPDATE, DELETE ON public.customers TO authenticated;
       GRANT SELECT, INSERT, UPDATE, DELETE ON public.products TO authenticated;
       GRANT SELECT ON public.workspace_members TO authenticated;
+      DROP POLICY IF EXISTS workspace_members_self_select ON public.workspace_members;
+      CREATE POLICY workspace_members_self_select ON public.workspace_members
+        FOR SELECT TO authenticated
+        USING (user_id = auth.uid());
     `)
   }, 60_000)
 

@@ -24,9 +24,10 @@ export function useOperationalDna(): OperationalDnaState {
   // runs, offline, or while the read is on its way.
   const serverDna = useOperationalProfile().data?.dna ?? null
   const deviceDna = useOnboardingStore((state) => state.operationalDna)
-  const localDna = serverDna ?? deviceDna
   const user = useAuthStore((state) => state.user)
   const workspace = useWorkspaceProfile().data
+  // A declared workspace never inherits another workspace's local onboarding DNA cache.
+  const localDna = serverDna ?? (workspace?.declared ? null : deviceDna)
 
   const resolution = useMemo(() => {
     // 1. Explicit Operational DNA if stored

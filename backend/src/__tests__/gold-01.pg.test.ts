@@ -42,6 +42,11 @@ const P = '33333333-3333-4333-8333-333333333333'
 const INV = '44444444-4444-4444-8444-444444444444'
 
 const BASE = `
+  DO $$ BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF;
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF;
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF;
+  END $$;
   CREATE EXTENSION IF NOT EXISTS pgcrypto;
   CREATE TABLE public.workspaces (id uuid PRIMARY KEY);
   CREATE TABLE public.customers (id uuid PRIMARY KEY, workspace_id uuid);
@@ -68,16 +73,18 @@ beforeAll(async () => {
   await pg.initialise()
   await pg.start()
   await pg.createDatabase('gold01')
-  sql = postgres(url, { max: 4 })
-  await sql.unsafe(BASE)
-  await sql`INSERT INTO public.workspaces (id) VALUES (${W1}), (${W2})`
-  await sql`INSERT INTO public.invoices (id, workspace_id) VALUES (${INV}, ${W1})`
+  const setup = postgres(url, { max: 1, onnotice: () => {} })
+  await setup.unsafe(BASE)
+  await setup`INSERT INTO public.workspaces (id) VALUES (${W1}), (${W2})`
+  await setup`INSERT INTO public.invoices (id, workspace_id) VALUES (${INV}, ${W1})`
 
   const goldSql = readDoc('gold-01-migration.sql')
-  await sql.unsafe(goldSql)
+  await setup.unsafe(goldSql)
   // Idempotent second run
-  await sql.unsafe(goldSql)
-}, 90_000)
+  await setup.unsafe(goldSql)
+  await setup.end()
+  sql = postgres(url, { max: 4 })
+}, 120_000)
 
 afterAll(async () => {
   await sql?.end()
@@ -86,10 +93,15 @@ afterAll(async () => {
 
 describe('gold-01 snapshot & operations', () => {
   it('passes all VERIFY-gold-01 checks', async () => {
-    const [row] = await sql.unsafe(readDoc('VERIFY-gold-01.sql'))
+    const resultSets = (await sql
+      .unsafe(readDoc('VERIFY-gold-01.sql'))
+      .simple()) as unknown as Array<Array<Record<string, unknown>>>
+    const row = resultSets[0]?.[0]
+    expect(row).toBeDefined()
     for (const [k, v] of Object.entries(row ?? {})) {
       expect(v, k).toBe(true)
     }
+    expect(resultSets[1]?.[0]?.ok).toBe(true)
   })
 
   it('persists locked metal rate snapshot columns on invoice_items', async () => {

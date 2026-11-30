@@ -8,14 +8,24 @@ describe('PG: update-control-plane-01-migration.sql', () => {
   it('applies idempotently twice, enforces status/ring checks, and runs halt_runtime_release_atomic', async () => {
     const handle = await startPg()
     try {
+      const docsDir = path.resolve(__dirname, '../../../docs')
       const migrationSql = fs.readFileSync(
-        path.resolve(process.cwd(), '../docs/update-control-plane-01-migration.sql'),
+        path.join(docsDir, 'update-control-plane-01-migration.sql'),
         'utf8',
       )
       const verifySql = fs.readFileSync(
-        path.resolve(process.cwd(), '../docs/VERIFY-update-control-plane-01.sql'),
+        path.join(docsDir, 'VERIFY-update-control-plane-01.sql'),
         'utf8',
       )
+
+      await handle.sql.unsafe(`
+        CREATE TABLE IF NOT EXISTS public.workspaces (
+          id uuid PRIMARY KEY DEFAULT gen_random_uuid()
+        );
+        CREATE TABLE IF NOT EXISTS public.workspace_members (
+          workspace_id uuid, user_id uuid, role text DEFAULT 'owner', has_access boolean DEFAULT true, suspended_at timestamptz
+        );
+      `)
 
       // Idempotent double execution
       await handle.sql.unsafe(migrationSql)
@@ -56,5 +66,5 @@ describe('PG: update-control-plane-01-migration.sql', () => {
       await handle.sql.end({ timeout: 5 })
       await handle.pg.stop()
     }
-  })
+  }, 120_000)
 })

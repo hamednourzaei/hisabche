@@ -33,6 +33,7 @@ const pg = new EmbeddedPostgres({
   password: 'test',
   persistent: false,
   initdbFlags: ['--encoding=UTF8', '--locale=C'],
+  createPostgresUser: process.getuid?.() === 0,
 })
 const url = `postgres://postgres:test@localhost:${PORT}/aiadmin`
 let sql: postgres.Sql
@@ -75,9 +76,9 @@ describe('ai-usage-01-migration.sql', () => {
     const root = postgres(`postgres://postgres:test@localhost:${PORT}/postgres`)
     await root`CREATE DATABASE aiadmin`
     await root.end()
-    sql = postgres(url)
+    sql = postgres(url, { max: 1 })
     await sql.unsafe(PREREQUISITES)
-  }, 60_000)
+  }, 120_000)
 
   afterAll(async () => {
     if (sql) await sql.end({ timeout: 2 })

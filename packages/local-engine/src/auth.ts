@@ -7,11 +7,16 @@
 
 import {
   CANONICAL_ROLE_RANK,
+  canonicalIndustryTypes,
   canonicalRoleAtLeast,
   getCapabilityContract,
+  profileAllowsCapability,
+  resolveBusinessProfile,
   resolveCanonicalRole,
+  type CapabilityKey,
 } from '@hisabche/validation'
 
+import type { LocalDb } from './db'
 import { ForbiddenError } from './errors'
 import type { LocalContext, WorkspaceRole } from './types'
 
@@ -81,4 +86,33 @@ export function requireCapability(ctx: LocalContext, capability: string): void {
       { capability, requiredRole: contract.minRole, role: ctx.role },
     )
   }
+}
+
+export function requireLocalProfileCapability(
+  c: { readonly db: LocalDb; readonly ctx: LocalContext },
+  capabilities: CapabilityKey | readonly CapabilityKey[],
+): void {
+  const row = c.db.get<{ business_types: string | null }>(
+    'SELECT business_types FROM local_workspace WHERE id = ? LIMIT 1',
+    [c.ctx.workspaceId],
+  )
+  if (!row || !row.business_types) return
+  const raw = row.business_types
+    .split(',')
+    .map((id) => id.trim())
+    .filter(Boolean)
+  const { known } = canonicalIndustryTypes(raw)
+  if (known.length === 0) return
+  const profile = resolveBusinessProfile(known)
+  const list = Array.isArray(capabilities) ? capabilities : [capabilities]
+  if (
+    list.some((capability) =>
+      profileAllowsCapability(profile, capability, { declared: true, businessTypes: known }),
+    )
+  ) {
+    return
+  }
+  throw new ForbiddenError('CAPABILITY_NOT_ENABLED', 'CAPABILITY_NOT_ENABLED', {
+    capability: list[0],
+  })
 }

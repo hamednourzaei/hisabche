@@ -93,12 +93,12 @@ function call(run: Run, invoiceId: string, lineId: string, grants: unknown[] | n
   ]
   if (grants === null) {
     return run(
-      `SELECT public.invoice_write_document($1::uuid, $2::uuid, $3::uuid, $4::jsonb, $5::jsonb, '[]'::jsonb, '[]'::jsonb, false, NULL::jsonb, NULL::bigint) AS r`,
+      `SELECT public.invoice_write_document($1::uuid, $2::uuid, $3::uuid, ($4::text)::jsonb, ($5::text)::jsonb, '[]'::jsonb, '[]'::jsonb, false, NULL::jsonb, NULL::bigint) AS r`,
       [WS, invoiceId, USER, JSON.stringify(header), JSON.stringify(items)],
     )
   }
   return run(
-    `SELECT public.invoice_write_document($1::uuid, $2::uuid, $3::uuid, $4::jsonb, $5::jsonb, '[]'::jsonb, '[]'::jsonb, false, NULL::jsonb, NULL::bigint, $6::jsonb) AS r`,
+    `SELECT public.invoice_write_document($1::uuid, $2::uuid, $3::uuid, ($4::text)::jsonb, ($5::text)::jsonb, '[]'::jsonb, '[]'::jsonb, false, NULL::jsonb, NULL::bigint, ($6::text)::jsonb) AS r`,
     [WS, invoiceId, USER, JSON.stringify(header), JSON.stringify(items), JSON.stringify(grants)],
   )
 }

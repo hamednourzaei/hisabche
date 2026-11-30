@@ -25,6 +25,7 @@ import {
 } from '@hisabche/validation'
 import { authenticate } from '../middleware/auth.middleware'
 import { requireCapability } from '../middleware/authorize.middleware'
+import { requireProfileCapability } from '../middleware/profile-capability.middleware'
 import { requireWorkspaceContext } from '../middleware/workspace.middleware'
 import { sendFailure } from '../errors/http-failure'
 import { readClientRequestId } from '../utils/client-request'
@@ -35,9 +36,20 @@ const isUuid = (v: string) => z.string().uuid().safeParse(v).success
 
 export async function exchangeRoutes(fastify: FastifyInstance) {
   const service = new ExchangeService()
-  const read = [authenticate, requireWorkspaceContext, requireCapability('payment.read')]
-  const record = [authenticate, requireWorkspaceContext, requireCapability('payment.record')]
-  const manage = [authenticate, requireWorkspaceContext, requireCapability('workspace.manage')]
+  const fxProfile = requireProfileCapability('currency_exchange')
+  const read = [authenticate, requireWorkspaceContext, requireCapability('payment.read'), fxProfile]
+  const record = [
+    authenticate,
+    requireWorkspaceContext,
+    requireCapability('payment.record'),
+    fxProfile,
+  ]
+  const manage = [
+    authenticate,
+    requireWorkspaceContext,
+    requireCapability('workspace.manage'),
+    fxProfile,
+  ]
 
   const handle =
     (what: string, run: (request: FastifyRequest) => Promise<unknown>, status = 200) =>

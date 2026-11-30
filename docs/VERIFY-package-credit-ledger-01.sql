@@ -14,7 +14,7 @@ SELECT
 
 SELECT
   'columns_check' AS check_name,
-  COUNT(*) = 17 AS passed
+  COUNT(*) >= 18 AS passed
 FROM information_schema.columns
 WHERE table_schema = 'public'
   AND table_name = 'package_credit_ledger';

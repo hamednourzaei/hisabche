@@ -11,7 +11,7 @@
 | نوع | صنف |
 | خانواده | [سلامت](../families/health.md) |
 | پروفایل | `specialized` |
-| archetype | `NAIL_TECH_BEAUTY` |
+| archetype | `APPOINTMENT_SERVICE` |
 
 **وضعیت**
 

@@ -32,10 +32,27 @@ import { BaseError } from '../errors/base.error'
 import { authenticate } from '../middleware/auth.middleware'
 import { requireWorkspaceContext } from '../middleware/workspace.middleware'
 import { requireCapability } from '../middleware/authorize.middleware'
+import { requireAnyProfileCapability } from '../middleware/profile-capability.middleware'
 import { clearCache } from '../middleware/cache.middleware'
 
-const READ = [authenticate, requireWorkspaceContext, requireCapability('inventory.read')]
-const WRITE = [authenticate, requireWorkspaceContext, requireCapability('product.write')]
+const MANUFACTURING_PROFILE = requireAnyProfileCapability([
+  'recipe_bom',
+  'production_batch',
+  'quality_inspection',
+  'cost_allocation',
+])
+const READ = [
+  authenticate,
+  requireWorkspaceContext,
+  requireCapability('inventory.read'),
+  MANUFACTURING_PROFILE,
+]
+const WRITE = [
+  authenticate,
+  requireWorkspaceContext,
+  requireCapability('product.write'),
+  MANUFACTURING_PROFILE,
+]
 
 const uuid = z.string().uuid()
 const isoDay = z.string().regex(/^\d{4}-\d{2}-\d{2}$/)

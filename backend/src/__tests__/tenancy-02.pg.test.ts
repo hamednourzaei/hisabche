@@ -8,8 +8,14 @@ describe('tenancy-02-migration.sql (PG)', () => {
 
   beforeAll(async () => {
     pg = await startPg()
-    const baseSql = readFileSync(resolve(__dirname, '../../docs/base-schema-migration.sql'), 'utf8')
-    const migSql = readFileSync(resolve(__dirname, '../../docs/tenancy-02-migration.sql'), 'utf8')
+    const baseSql = readFileSync(
+      resolve(__dirname, '../../../docs/base-schema-migration.sql'),
+      'utf8',
+    )
+    const migSql = readFileSync(
+      resolve(__dirname, '../../../docs/tenancy-02-migration.sql'),
+      'utf8',
+    )
     await pg.sql.unsafe(baseSql)
 
     // Create a sample tenant table with nullable workspace_id to verify hardening

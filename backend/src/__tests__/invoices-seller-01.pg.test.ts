@@ -12,7 +12,7 @@ const SELLER = '33333333-3333-4333-8333-333333333333'
 
 describe('invoices-seller-01-migration.sql (PG)', () => {
   let pg: PgTestHandle
-  const read = (name: string) => readFileSync(resolve(__dirname, '../../docs', name), 'utf8')
+  const read = (name: string) => readFileSync(resolve(__dirname, '../../../docs', name), 'utf8')
 
   beforeAll(async () => {
     pg = await startPg()

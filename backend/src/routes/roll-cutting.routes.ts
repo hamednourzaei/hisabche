@@ -13,6 +13,7 @@ import { z } from 'zod'
 import { authenticate } from '../middleware/auth.middleware'
 import { requireWorkspaceContext } from '../middleware/workspace.middleware'
 import { requireCapability } from '../middleware/authorize.middleware'
+import { requireAnyProfileCapability } from '../middleware/profile-capability.middleware'
 import { toJsonSchema } from '../utils/json-schema'
 import { rollCuttingService } from '../services/inventory/roll-cutting.service'
 
@@ -39,9 +40,14 @@ function keyOf(request: FastifyRequest, fallback?: string | undefined): string {
 }
 
 export async function rollCuttingRoutes(fastify: FastifyInstance) {
+  const rollProfile = requireAnyProfileCapability([
+    'roll_cutting',
+    'length_pricing',
+    'area_pricing',
+  ])
   fastify.get(
     '/api/rolls',
-    { preHandler: [authenticate, requireWorkspaceContext] },
+    { preHandler: [authenticate, requireWorkspaceContext, rollProfile] },
     async (request: FastifyRequest, reply: FastifyReply) => {
       const rows = await rollCuttingService.list(request.tenancy)
       return reply.send({ data: rows })
@@ -50,7 +56,7 @@ export async function rollCuttingRoutes(fastify: FastifyInstance) {
 
   fastify.get(
     '/api/rolls/report',
-    { preHandler: [authenticate, requireWorkspaceContext] },
+    { preHandler: [authenticate, requireWorkspaceContext, rollProfile] },
     async (request: FastifyRequest, reply: FastifyReply) => {
       const rows = await rollCuttingService.report(request.tenancy)
       return reply.send({ data: rows })
@@ -60,7 +66,7 @@ export async function rollCuttingRoutes(fastify: FastifyInstance) {
   fastify.get(
     '/api/rolls/:id',
     {
-      preHandler: [authenticate, requireWorkspaceContext],
+      preHandler: [authenticate, requireWorkspaceContext, rollProfile],
       schema: { params: toJsonSchema(z.object({ id: z.string().uuid() })) },
     },
     async (request: FastifyRequest, reply: FastifyReply) => {
@@ -72,7 +78,12 @@ export async function rollCuttingRoutes(fastify: FastifyInstance) {
   fastify.post(
     '/api/rolls',
     {
-      preHandler: [authenticate, requireWorkspaceContext, requireCapability('stock.adjust')],
+      preHandler: [
+        authenticate,
+        requireWorkspaceContext,
+        requireCapability('stock.adjust'),
+        rollProfile,
+      ],
       schema: { body: toJsonSchema(createRollSchema) },
     },
     async (request: FastifyRequest, reply: FastifyReply) => {
@@ -102,7 +113,12 @@ export async function rollCuttingRoutes(fastify: FastifyInstance) {
     }
 
   const movementOpts = {
-    preHandler: [authenticate, requireWorkspaceContext, requireCapability('stock.adjust')],
+    preHandler: [
+      authenticate,
+      requireWorkspaceContext,
+      requireCapability('stock.adjust'),
+      rollProfile,
+    ],
     schema: {
       params: toJsonSchema(z.object({ id: z.string().uuid() })),
       body: toJsonSchema(movementSchema),

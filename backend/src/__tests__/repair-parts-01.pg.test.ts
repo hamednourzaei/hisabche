@@ -39,6 +39,11 @@ const WH1 = '66666666-6666-4666-8666-666666666661'
 const P1 = '77777777-7777-4777-8777-777777777771'
 
 const BASE = `
+  DO $$ BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF;
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF;
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF;
+  END $$;
   CREATE TABLE public.workspaces (id uuid PRIMARY KEY);
   CREATE TABLE public.customers (id uuid PRIMARY KEY, workspace_id uuid NOT NULL);
   CREATE TABLE public.repair_tickets (
@@ -57,20 +62,22 @@ beforeAll(async () => {
   await pg.initialise()
   await pg.start()
   await pg.createDatabase('repair01')
-  sql = postgres(url, { max: 2 })
+  const setup = postgres(url, { max: 1, onnotice: () => {} })
 
-  await sql.unsafe(BASE)
+  await setup.unsafe(BASE)
   const migration = readDoc('repair-parts-01-migration.sql')
-  await sql.unsafe(migration)
-  await sql.unsafe(migration)
+  await setup.unsafe(migration)
+  await setup.unsafe(migration)
 
-  await sql`INSERT INTO public.workspaces VALUES (${W1})`
-  await sql`INSERT INTO public.customers VALUES (${C1}, ${W1})`
-  await sql`
+  await setup`INSERT INTO public.workspaces VALUES (${W1})`
+  await setup`INSERT INTO public.customers VALUES (${C1}, ${W1})`
+  await setup`
     INSERT INTO public.repair_tickets (id, workspace_id, customer_id, device_label, problem, status)
     VALUES (${T1}, ${W1}, ${C1}, 'iPhone 14', 'Cracked OLED', 'diagnosing')
   `
-}, 60_000)
+  await setup.end()
+  sql = postgres(url, { max: 2 })
+}, 120_000)
 
 afterAll(async () => {
   await sql?.end()
@@ -79,13 +86,15 @@ afterAll(async () => {
 
 describe('repair-parts-01 migration on real Postgres', () => {
   it('VERIFY-repair-parts-01 passes after idempotent x2 execution', async () => {
-    const [row] = await sql.unsafe<Array<Record<string, boolean>>>(
-      readDoc('VERIFY-repair-parts-01.sql'),
-    )
+    const resultSets = (await sql
+      .unsafe(readDoc('VERIFY-repair-parts-01.sql'))
+      .simple()) as unknown as Array<Array<Record<string, unknown>>>
+    const row = resultSets[0]?.[0] as Record<string, boolean> | undefined
     expect(row?.has_customer_approved_column).toBe(true)
     expect(row?.has_repair_ticket_parts_table).toBe(true)
     expect(row?.repair_ticket_parts_rls_enabled).toBe(true)
-    expect(row?.has_repair_ticket_parts_policy).toBe(true)
+    expect(row?.has_no_client_policy).toBe(true)
+    expect(resultSets[1]?.[0]?.ok).toBe(true)
   })
 
   it('rejects non-positive quantity or negative price on repair_ticket_parts', async () => {

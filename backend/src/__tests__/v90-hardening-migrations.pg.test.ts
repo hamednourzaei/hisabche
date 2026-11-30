@@ -210,10 +210,13 @@ describe('V90 hardening migrations — real Postgres guarantees', () => {
       expect(seenPayments).toHaveLength(0)
 
       await expect(
-        tx`
-          INSERT INTO public.payment_gateway_events (workspace_id, payment_id, to_state)
-          VALUES (${WS_A}, ${PAY_A}, 'declined')
-        `,
+        tx.savepoint(
+          async (sp) =>
+            sp`
+            INSERT INTO public.payment_gateway_events (workspace_id, payment_id, to_state)
+            VALUES (${WS_A}, ${PAY_A}, 'declined')
+          `,
+        ),
       ).rejects.toThrow(/row-level security/i)
     })
   })

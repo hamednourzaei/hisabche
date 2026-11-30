@@ -29,6 +29,7 @@ const pg = new EmbeddedPostgres({
   password: 'test',
   persistent: false,
   initdbFlags: ['--encoding=UTF8', '--locale=C'],
+  createPostgresUser: process.getuid?.() === 0,
 })
 const url = `postgres://postgres:test@localhost:${PORT}/gateways`
 let sql: postgres.Sql
@@ -84,6 +85,7 @@ describe('admin-payment-gateways-01-migration.sql', () => {
        ORDER BY provider, environment
     `
     expect(rows.map((row) => `${row.provider}/${row.environment}`)).toEqual([
+      'LOCAL/LIVE',
       'PAYPAL/LIVE',
       'PAYPAL/TEST',
       'STRIPE/LIVE',

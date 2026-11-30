@@ -51,6 +51,7 @@ const WS_BETA = '22222222-bbbb-4222-8222-222222222222'
 describe('PostgreSQL engine guarantees: sync atomicity, triggers, commit-horizon & tenancy', () => {
   beforeAll(async () => {
     try {
+      await pg.initialise()
       await pg.start()
     } catch {
       // Non-elevated Windows environment: return early; tests will inspect sql and skip
@@ -61,15 +62,19 @@ describe('PostgreSQL engine guarantees: sync atomicity, triggers, commit-horizon
     await admin`CREATE DATABASE sync_guarantees;`
     await admin.end()
 
-    sql = postgres(url)
-    connA = postgres(url)
-    connB = postgres(url)
-    connC = postgres(url)
+    const setup = postgres(url, { max: 1, onnotice: () => {} })
 
-    await sql`CREATE EXTENSION IF NOT EXISTS "pgcrypto";`
+    await setup`CREATE EXTENSION IF NOT EXISTS "pgcrypto";`
+    await setup.unsafe(`
+      DO $$ BEGIN
+        IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF;
+        IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF;
+        IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF;
+      END $$;
+    `)
 
     // Create minimal base tables that sync triggers and functions attach to
-    await sql`
+    await setup.unsafe(`
       CREATE TABLE IF NOT EXISTS products (
         id           UUID PRIMARY KEY DEFAULT gen_random_uuid(),
         workspace_id UUID NOT NULL,
@@ -109,21 +114,27 @@ describe('PostgreSQL engine guarantees: sync atomicity, triggers, commit-horizon
         notes        TEXT,
         created_at   TIMESTAMPTZ NOT NULL DEFAULT now()
       );
-    `
+    `)
 
     // Apply sync-engine-migration.sql TWICE (proves idempotency)
     const syncEngineSql = readDoc('sync-engine-migration.sql')
-    await sql.unsafe(syncEngineSql)
-    await sql.unsafe(syncEngineSql)
+    await setup.unsafe(syncEngineSql)
+    await setup.unsafe(syncEngineSql)
 
     // Apply sync-commit-horizon-migration.sql TWICE (proves idempotency)
     const commitHorizonSql = readDoc('sync-commit-horizon-migration.sql')
-    await sql.unsafe(commitHorizonSql)
-    await sql.unsafe(commitHorizonSql)
+    await setup.unsafe(commitHorizonSql)
+    await setup.unsafe(commitHorizonSql)
 
     // Execute VERIFY queries
     const verifySql = readDoc('VERIFY-sync-commit-horizon.sql')
-    await sql.unsafe(verifySql)
+    await setup.unsafe(verifySql)
+    await setup.end()
+
+    sql = postgres(url, { max: 4 })
+    connA = postgres(url, { max: 1 })
+    connB = postgres(url, { max: 1 })
+    connC = postgres(url, { max: 1 })
   }, 120_000)
 
   afterAll(async () => {
@@ -275,14 +286,14 @@ describe('PostgreSQL engine guarantees: sync atomicity, triggers, commit-horizon
 
     const [resA, resB] = await Promise.all([
       connA`
-        INSERT INTO sync_mutations (mutation_id, workspace_id, device_id, entity_type, entity_id, operation, status)
-        VALUES (${mutId}, ${WS_ALPHA}, 'dev-a', 'product', ${entityId}, 'create', 'applied')
+        INSERT INTO sync_mutations (mutation_id, workspace_id, user_id, device_id, entity_type, entity_id, operation, status)
+        VALUES (${mutId}, ${WS_ALPHA}, ${WS_ALPHA}, 'dev-a', 'product', ${entityId}, 'create', 'applied')
         ON CONFLICT (mutation_id) DO NOTHING
         RETURNING mutation_id
       `,
       connB`
-        INSERT INTO sync_mutations (mutation_id, workspace_id, device_id, entity_type, entity_id, operation, status)
-        VALUES (${mutId}, ${WS_ALPHA}, 'dev-b', 'product', ${entityId}, 'create', 'applied')
+        INSERT INTO sync_mutations (mutation_id, workspace_id, user_id, device_id, entity_type, entity_id, operation, status)
+        VALUES (${mutId}, ${WS_ALPHA}, ${WS_ALPHA}, 'dev-b', 'product', ${entityId}, 'create', 'applied')
         ON CONFLICT (mutation_id) DO NOTHING
         RETURNING mutation_id
       `,

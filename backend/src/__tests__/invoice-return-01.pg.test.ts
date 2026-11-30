@@ -51,6 +51,7 @@ const PRODUCT_1 = '20000000-0000-4000-8000-000000000001'
 describe('Postgres: atomic invoice returns (invoice-return-01)', () => {
   beforeAll(async () => {
     try {
+      await pg.initialise()
       await pg.start()
     } catch {
       // On Windows non-elevated (error 1314), EmbeddedPostgres cannot start.
@@ -61,23 +62,71 @@ describe('Postgres: atomic invoice returns (invoice-return-01)', () => {
     await admin`CREATE DATABASE returns_test;`
     await admin.end()
 
-    sql = postgres(url)
-    sql2 = postgres(url)
+    const setup = postgres(url, { max: 1, onnotice: () => {} })
 
     // Base setups
-    await sql`CREATE EXTENSION IF NOT EXISTS "pgcrypto";`
+    await setup`CREATE EXTENSION IF NOT EXISTS "pgcrypto";`
+    await setup.unsafe(`
+      CREATE SCHEMA IF NOT EXISTS auth;
+      CREATE TABLE IF NOT EXISTS auth.users (
+        id uuid PRIMARY KEY, email text, raw_user_meta_data jsonb, created_at timestamptz DEFAULT now()
+      );
+      CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT NULL::uuid $$;
+      CREATE OR REPLACE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $$ SELECT 'service_role'::text $$;
+      CREATE OR REPLACE FUNCTION auth.jwt() RETURNS jsonb LANGUAGE sql STABLE AS $$ SELECT '{}'::jsonb $$;
+      DO $$ BEGIN
+        IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF;
+        IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF;
+        IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF;
+      END $$;
+      DO $$ BEGIN
+        IF NOT EXISTS (SELECT 1 FROM pg_publication WHERE pubname = 'supabase_realtime') THEN
+          CREATE PUBLICATION supabase_realtime;
+        END IF;
+      END $$;
+    `)
 
     // Run prerequisite migrations if necessary
     try {
-      await sql.file(join(DOCS, 'SETUP-COMPLETE.sql'))
+      await setup.file(join(DOCS, 'SETUP-COMPLETE.sql'))
     } catch {
-      // Fallback minimal stub for testing environment
+      await setup.unsafe('ROLLBACK;').catch(() => {})
+      await setup.unsafe(read('base-schema-migration.sql'))
+      await setup.unsafe(read('semantic-null-defaults-migration.sql'))
+      await setup.unsafe(read('base-currency-01-migration.sql'))
+      await setup.unsafe(read('invoice-exchange-rate-01-migration.sql'))
+      await setup.unsafe(read('accounting-core-migration.sql'))
+      await setup.unsafe(read('inventory-costing-migration.sql'))
     }
+    await setup.unsafe(read('multi-warehouse-migration.sql'))
 
     // Run the migration TWICE to assert idempotency
     const migrationSql = read('invoice-return-01-migration.sql')
-    await sql.unsafe(migrationSql)
-    await sql.unsafe(migrationSql)
+    await setup.unsafe(migrationSql)
+    await setup.unsafe(migrationSql)
+
+    await setup`
+      INSERT INTO public.workspaces (id, name, slug, owner_id)
+      VALUES
+        (${WS_A}, 'Return Test WS A', 'return-ws-a', ${USER}),
+        (${WS_B}, 'Return Test WS B', 'return-ws-b', ${USER}),
+        ('cccccccc-cccc-4ccc-8ccc-cccccccccccc', 'Isolated WS', 'return-ws-c', ${USER})
+      ON CONFLICT (id) DO NOTHING
+    `
+    await setup`
+      INSERT INTO public.products (id, workspace_id, user_id, name, unit)
+      VALUES (${PRODUCT_1}, ${WS_A}, ${USER}, 'Test Product', 'piece')
+      ON CONFLICT (id) DO NOTHING
+    `
+    await setup`
+      INSERT INTO public.warehouses (id, workspace_id, user_id, name, is_active)
+      VALUES ('70000000-0000-4000-8000-000000000001', ${WS_A}, ${USER}, 'Main Warehouse', true)
+      ON CONFLICT (id) DO NOTHING
+    `
+    await setup.end()
+
+    sql = postgres(url, { max: 4 })
+    sql2 = postgres(url, { max: 1 })
 
     // Run VERIFY file
     const verifySql = read('VERIFY-invoice-return-01.sql')
@@ -109,8 +158,8 @@ describe('Postgres: atomic invoice returns (invoice-return-01)', () => {
 
     const invoiceId = '40000000-0000-4000-8000-000000000001'
     await sql`
-      INSERT INTO invoices (id, workspace_id, invoice_number, total, exchange_rate, status)
-      VALUES (${invoiceId}, ${WS_A}, 'INV-001', 1000, 1.0, 'issued')
+      INSERT INTO invoices (id, workspace_id, invoice_number, type, date, total, exchange_rate, status)
+      VALUES (${invoiceId}, ${WS_A}, 'INV-001', 'sale', now(), 1000, 1.0, 'issued')
       ON CONFLICT (id) DO NOTHING;
     `
 
@@ -121,7 +170,7 @@ describe('Postgres: atomic invoice returns (invoice-return-01)', () => {
           ${WS_B}::uuid,
           ${USER}::uuid,
           2,
-          ${JSON.stringify({ originalInvoiceId: invoiceId, returnNumber: 'RET-001' })}::jsonb,
+          (${JSON.stringify({ originalInvoiceId: invoiceId, returnNumber: 'RET-001' })}::text)::jsonb,
           '[]'::jsonb
         );
       `,
@@ -134,13 +183,13 @@ describe('Postgres: atomic invoice returns (invoice-return-01)', () => {
     const invoiceId = '40000000-0000-4000-8000-000000000002'
     const lineId = '50000000-0000-4000-8000-000000000001'
     await sql`
-      INSERT INTO invoices (id, workspace_id, invoice_number, total, exchange_rate, status)
-      VALUES (${invoiceId}, ${WS_A}, 'INV-002', 500, 1.0, 'issued')
+      INSERT INTO invoices (id, workspace_id, invoice_number, type, date, total, exchange_rate, status)
+      VALUES (${invoiceId}, ${WS_A}, 'INV-002', 'sale', now(), 500, 1.0, 'issued')
       ON CONFLICT (id) DO NOTHING;
     `
     await sql`
-      INSERT INTO invoice_items (id, invoice_id, product_id, quantity, unit_price, total_price)
-      VALUES (${lineId}, ${invoiceId}, ${PRODUCT_1}, 5, 100, 500)
+      INSERT INTO invoice_items (id, invoice_id, product_id, quantity, unit_price, total_price, unit)
+      VALUES (${lineId}, ${invoiceId}, ${PRODUCT_1}, 5, 100, 500, 'piece')
       ON CONFLICT (id) DO NOTHING;
     `
 
@@ -151,8 +200,8 @@ describe('Postgres: atomic invoice returns (invoice-return-01)', () => {
           ${WS_A}::uuid,
           ${USER}::uuid,
           2,
-          ${JSON.stringify({ originalInvoiceId: invoiceId, returnNumber: 'RET-OVER' })}::jsonb,
-          ${JSON.stringify([{ originalLineId: lineId, quantity: 6, restockChoice: 'restock' }])}::jsonb
+          (${JSON.stringify({ originalInvoiceId: invoiceId, returnNumber: 'RET-OVER' })}::text)::jsonb,
+          (${JSON.stringify([{ originalLineId: lineId, quantity: 6, restockChoice: 'restock' }])}::text)::jsonb
         );
       `,
     ).rejects.toThrow('RETURN_QUANTITY_EXCEEDS_ORIGINAL')
@@ -164,22 +213,22 @@ describe('Postgres: atomic invoice returns (invoice-return-01)', () => {
     const invoiceId = '40000000-0000-4000-8000-000000000003'
     const lineId = '50000000-0000-4000-8000-000000000002'
     await sql`
-      INSERT INTO invoices (id, workspace_id, invoice_number, total, exchange_rate, status)
-      VALUES (${invoiceId}, ${WS_A}, 'INV-003', 1000, 1.0, 'issued')
+      INSERT INTO invoices (id, workspace_id, invoice_number, type, date, total, exchange_rate, status)
+      VALUES (${invoiceId}, ${WS_A}, 'INV-003', 'sale', now(), 1000, 1.0, 'issued')
       ON CONFLICT (id) DO NOTHING;
     `
     await sql`
-      INSERT INTO invoice_items (id, invoice_id, product_id, quantity, unit_price, total_price)
-      VALUES (${lineId}, ${invoiceId}, ${PRODUCT_1}, 10, 100, 1000)
+      INSERT INTO invoice_items (id, invoice_id, product_id, quantity, unit_price, total_price, unit)
+      VALUES (${lineId}, ${invoiceId}, ${PRODUCT_1}, 10, 100, 1000, 'piece')
       ON CONFLICT (id) DO NOTHING;
     `
 
     // Ensure sales & receivable accounts exist
     await sql`
-      INSERT INTO accounts (id, workspace_id, code, name, role, is_active)
+      INSERT INTO accounts (id, workspace_id, user_id, code, name, type, role, is_active)
       VALUES
-        ('60000000-0000-4000-8000-000000000001', ${WS_A}, '4000', 'Sales Revenue', 'sales', true),
-        ('60000000-0000-4000-8000-000000000002', ${WS_A}, '1200', 'Accounts Receivable', 'receivable', true)
+        ('60000000-0000-4000-8000-000000000001', ${WS_A}, ${USER}, '4000', 'Sales Revenue', 'revenue', 'sales', true),
+        ('60000000-0000-4000-8000-000000000002', ${WS_A}, ${USER}, '1200', 'Accounts Receivable', 'asset', 'receivable', true)
       ON CONFLICT (id) DO NOTHING;
     `
 
@@ -189,8 +238,8 @@ describe('Postgres: atomic invoice returns (invoice-return-01)', () => {
         ${WS_A}::uuid,
         ${USER}::uuid,
         2,
-        ${JSON.stringify({ originalInvoiceId: invoiceId, returnNumber: 'RET-003A' })}::jsonb,
-        ${JSON.stringify([{ originalLineId: lineId, quantity: 4, restockChoice: 'restock' }])}::jsonb
+        (${JSON.stringify({ originalInvoiceId: invoiceId, returnNumber: 'RET-003A' })}::text)::jsonb,
+        (${JSON.stringify([{ originalLineId: lineId, quantity: 4, restockChoice: 'restock' }])}::text)::jsonb
       );
     `
     expect(res1[0]?.invoice_return_create.id).toBeDefined()
@@ -201,8 +250,8 @@ describe('Postgres: atomic invoice returns (invoice-return-01)', () => {
         ${WS_A}::uuid,
         ${USER}::uuid,
         2,
-        ${JSON.stringify({ originalInvoiceId: invoiceId, returnNumber: 'RET-003B' })}::jsonb,
-        ${JSON.stringify([{ originalLineId: lineId, quantity: 6, restockChoice: 'restock' }])}::jsonb
+        (${JSON.stringify({ originalInvoiceId: invoiceId, returnNumber: 'RET-003B' })}::text)::jsonb,
+        (${JSON.stringify([{ originalLineId: lineId, quantity: 6, restockChoice: 'restock' }])}::text)::jsonb
       );
     `
     expect(res2[0]?.invoice_return_create.id).toBeDefined()
@@ -214,8 +263,8 @@ describe('Postgres: atomic invoice returns (invoice-return-01)', () => {
           ${WS_A}::uuid,
           ${USER}::uuid,
           2,
-          ${JSON.stringify({ originalInvoiceId: invoiceId, returnNumber: 'RET-003C' })}::jsonb,
-          ${JSON.stringify([{ originalLineId: lineId, quantity: 1, restockChoice: 'restock' }])}::jsonb
+          (${JSON.stringify({ originalInvoiceId: invoiceId, returnNumber: 'RET-003C' })}::text)::jsonb,
+          (${JSON.stringify([{ originalLineId: lineId, quantity: 1, restockChoice: 'restock' }])}::text)::jsonb
         );
       `,
     ).rejects.toThrow('RETURN_QUANTITY_EXCEEDS_ORIGINAL')
@@ -227,13 +276,13 @@ describe('Postgres: atomic invoice returns (invoice-return-01)', () => {
     const invoiceId = '40000000-0000-4000-8000-000000000004'
     const lineId = '50000000-0000-4000-8000-000000000003'
     await sql`
-      INSERT INTO invoices (id, workspace_id, invoice_number, total, exchange_rate, status)
-      VALUES (${invoiceId}, ${WS_A}, 'INV-004', 200, 1.0, 'issued')
+      INSERT INTO invoices (id, workspace_id, invoice_number, type, date, total, exchange_rate, status)
+      VALUES (${invoiceId}, ${WS_A}, 'INV-004', 'sale', now(), 200, 1.0, 'issued')
       ON CONFLICT (id) DO NOTHING;
     `
     await sql`
-      INSERT INTO invoice_items (id, invoice_id, product_id, quantity, unit_price, total_price)
-      VALUES (${lineId}, ${invoiceId}, ${PRODUCT_1}, 2, 100, 200)
+      INSERT INTO invoice_items (id, invoice_id, product_id, quantity, unit_price, total_price, unit)
+      VALUES (${lineId}, ${invoiceId}, ${PRODUCT_1}, 2, 100, 200, 'piece')
       ON CONFLICT (id) DO NOTHING;
     `
 
@@ -242,8 +291,8 @@ describe('Postgres: atomic invoice returns (invoice-return-01)', () => {
         ${WS_A}::uuid,
         ${USER}::uuid,
         2,
-        ${JSON.stringify({ originalInvoiceId: invoiceId, returnNumber: 'RET-SAME' })}::jsonb,
-        ${JSON.stringify([{ originalLineId: lineId, quantity: 1, restockChoice: 'restock' }])}::jsonb
+        (${JSON.stringify({ originalInvoiceId: invoiceId, returnNumber: 'RET-SAME' })}::text)::jsonb,
+        (${JSON.stringify([{ originalLineId: lineId, quantity: 1, restockChoice: 'restock' }])}::text)::jsonb
       );
     `
     const returnId = res1[0]?.invoice_return_create.id
@@ -254,8 +303,8 @@ describe('Postgres: atomic invoice returns (invoice-return-01)', () => {
         ${WS_A}::uuid,
         ${USER}::uuid,
         2,
-        ${JSON.stringify({ originalInvoiceId: invoiceId, returnNumber: 'RET-SAME' })}::jsonb,
-        ${JSON.stringify([{ originalLineId: lineId, quantity: 1, restockChoice: 'restock' }])}::jsonb
+        (${JSON.stringify({ originalInvoiceId: invoiceId, returnNumber: 'RET-SAME' })}::text)::jsonb,
+        (${JSON.stringify([{ originalLineId: lineId, quantity: 1, restockChoice: 'restock' }])}::text)::jsonb
       );
     `
     expect(res2[0]?.invoice_return_create.id).toBe(returnId)
@@ -267,16 +316,16 @@ describe('Postgres: atomic invoice returns (invoice-return-01)', () => {
 
     // The live site's invoices have no stored rate. The old CASE turned that NULL
     // into a NULL journal amount and the ledger refused it (JOURNAL_ENTRY_EMPTY).
-    const invoiceId = '40000000-0000-4000-8000-000000000006'
-    const lineId = '50000000-0000-4000-8000-000000000005'
+    const invoiceId = '40000000-0000-4000-8000-000000000009'
+    const lineId = '50000000-0000-4000-8000-000000000008'
     await sql`
-      INSERT INTO invoices (id, workspace_id, invoice_number, total, exchange_rate, status)
-      VALUES (${invoiceId}, ${WS_A}, 'INV-NULL-RATE', 100, NULL, 'issued')
+      INSERT INTO invoices (id, workspace_id, invoice_number, type, date, total, exchange_rate, status)
+      VALUES (${invoiceId}, ${WS_A}, 'INV-NULL-RATE', 'sale', now(), 100, NULL, 'issued')
       ON CONFLICT (id) DO NOTHING;
     `
     await sql`
-      INSERT INTO invoice_items (id, invoice_id, product_id, quantity, unit_price, total_price)
-      VALUES (${lineId}, ${invoiceId}, ${PRODUCT_1}, 1, 100, 100)
+      INSERT INTO invoice_items (id, invoice_id, product_id, quantity, unit_price, total_price, unit)
+      VALUES (${lineId}, ${invoiceId}, ${PRODUCT_1}, 1, 100, 100, 'piece')
       ON CONFLICT (id) DO NOTHING;
     `
 
@@ -285,8 +334,8 @@ describe('Postgres: atomic invoice returns (invoice-return-01)', () => {
         ${WS_A}::uuid,
         ${USER}::uuid,
         2,
-        ${JSON.stringify({ originalInvoiceId: invoiceId, returnNumber: 'RET-NULL-RATE' })}::jsonb,
-        ${JSON.stringify([{ originalLineId: lineId, quantity: 1, restockChoice: 'restock' }])}::jsonb
+        (${JSON.stringify({ originalInvoiceId: invoiceId, returnNumber: 'RET-NULL-RATE' })}::text)::jsonb,
+        (${JSON.stringify([{ originalLineId: lineId, quantity: 1, restockChoice: 'restock' }])}::text)::jsonb
       );
     `
     expect(res[0]?.invoice_return_create.id).toBeTruthy()
@@ -300,13 +349,13 @@ describe('Postgres: atomic invoice returns (invoice-return-01)', () => {
     const lineId = '50000000-0000-4000-8000-000000000004'
 
     await sql`
-      INSERT INTO invoices (id, workspace_id, invoice_number, total, exchange_rate, status)
-      VALUES (${invoiceId}, ${isolatedWs}, 'INV-NO-ACCT', 100, 1.0, 'issued')
+      INSERT INTO invoices (id, workspace_id, invoice_number, type, date, total, exchange_rate, status)
+      VALUES (${invoiceId}, ${isolatedWs}, 'INV-NO-ACCT', 'sale', now(), 100, 1.0, 'issued')
       ON CONFLICT (id) DO NOTHING;
     `
     await sql`
-      INSERT INTO invoice_items (id, invoice_id, product_id, quantity, unit_price, total_price)
-      VALUES (${lineId}, ${invoiceId}, ${PRODUCT_1}, 1, 100, 100)
+      INSERT INTO invoice_items (id, invoice_id, product_id, quantity, unit_price, total_price, unit)
+      VALUES (${lineId}, ${invoiceId}, ${PRODUCT_1}, 1, 100, 100, 'piece')
       ON CONFLICT (id) DO NOTHING;
     `
 
@@ -317,8 +366,8 @@ describe('Postgres: atomic invoice returns (invoice-return-01)', () => {
           ${isolatedWs}::uuid,
           ${USER}::uuid,
           2,
-          ${JSON.stringify({ originalInvoiceId: invoiceId, returnNumber: 'RET-FAIL' })}::jsonb,
-          ${JSON.stringify([{ originalLineId: lineId, quantity: 1, restockChoice: 'restock' }])}::jsonb
+          (${JSON.stringify({ originalInvoiceId: invoiceId, returnNumber: 'RET-FAIL' })}::text)::jsonb,
+          (${JSON.stringify([{ originalLineId: lineId, quantity: 1, restockChoice: 'restock' }])}::text)::jsonb
         );
       `,
     ).rejects.toThrow('RETURN_ACCOUNTS_MISSING: sales')
@@ -333,17 +382,17 @@ describe('Postgres: atomic invoice returns (invoice-return-01)', () => {
   it('marks costStatus as unknown when original cost consumption is missing', async () => {
     if (!sql) return
 
-    const invoiceId = '40000000-0000-4000-8000-000000000006'
-    const lineId = '50000000-0000-4000-8000-000000000005'
+    const invoiceId = '40000000-0000-4000-8000-000000000010'
+    const lineId = '50000000-0000-4000-8000-000000000010'
 
     await sql`
-      INSERT INTO invoices (id, workspace_id, invoice_number, total, exchange_rate, status)
-      VALUES (${invoiceId}, ${WS_A}, 'INV-UNCOSTED', 300, 1.0, 'issued')
+      INSERT INTO invoices (id, workspace_id, warehouse_id, invoice_number, type, date, total, exchange_rate, status)
+      VALUES (${invoiceId}, ${WS_A}, '70000000-0000-4000-8000-000000000001', 'INV-UNCOSTED', 'sale', now(), 300, 1.0, 'issued')
       ON CONFLICT (id) DO NOTHING;
     `
     await sql`
-      INSERT INTO invoice_items (id, invoice_id, product_id, quantity, unit_price, total_price)
-      VALUES (${lineId}, ${invoiceId}, ${PRODUCT_1}, 3, 100, 300)
+      INSERT INTO invoice_items (id, invoice_id, product_id, quantity, unit_price, total_price, unit)
+      VALUES (${lineId}, ${invoiceId}, ${PRODUCT_1}, 3, 100, 300, 'piece')
       ON CONFLICT (id) DO NOTHING;
     `
 
@@ -353,8 +402,8 @@ describe('Postgres: atomic invoice returns (invoice-return-01)', () => {
         ${WS_A}::uuid,
         ${USER}::uuid,
         2,
-        ${JSON.stringify({ originalInvoiceId: invoiceId, returnNumber: 'RET-UNCOSTED' })}::jsonb,
-        ${JSON.stringify([{ originalLineId: lineId, quantity: 2, restockChoice: 'restock' }])}::jsonb
+        (${JSON.stringify({ originalInvoiceId: invoiceId, returnNumber: 'RET-UNCOSTED' })}::text)::jsonb,
+        (${JSON.stringify([{ originalLineId: lineId, quantity: 2, restockChoice: 'restock' }])}::text)::jsonb
       );
     `
 
@@ -388,13 +437,13 @@ describe('Postgres: atomic invoice returns (invoice-return-01)', () => {
     const inv0 = '40000000-0000-4000-8000-000000000007'
     const line0 = '50000000-0000-4000-8000-000000000006'
     await sql`
-      INSERT INTO invoices (id, workspace_id, invoice_number, total, exchange_rate, status)
-      VALUES (${inv0}, ${WS_A}, 'INV-0DIGIT', 5000, 1.0, 'issued')
+      INSERT INTO invoices (id, workspace_id, invoice_number, type, date, total, exchange_rate, status)
+      VALUES (${inv0}, ${WS_A}, 'INV-0DIGIT', 'sale', now(), 5000, 1.0, 'issued')
       ON CONFLICT (id) DO NOTHING;
     `
     await sql`
-      INSERT INTO invoice_items (id, invoice_id, product_id, quantity, unit_price, total_price)
-      VALUES (${line0}, ${inv0}, ${PRODUCT_1}, 2, 2500, 5000)
+      INSERT INTO invoice_items (id, invoice_id, product_id, quantity, unit_price, total_price, unit)
+      VALUES (${line0}, ${inv0}, ${PRODUCT_1}, 2, 2500, 5000, 'piece')
       ON CONFLICT (id) DO NOTHING;
     `
 
@@ -403,8 +452,8 @@ describe('Postgres: atomic invoice returns (invoice-return-01)', () => {
         ${WS_A}::uuid,
         ${USER}::uuid,
         0,
-        ${JSON.stringify({ originalInvoiceId: inv0, returnNumber: 'RET-0DIGIT' })}::jsonb,
-        ${JSON.stringify([{ originalLineId: line0, quantity: 2, restockChoice: 'restock' }])}::jsonb
+        (${JSON.stringify({ originalInvoiceId: inv0, returnNumber: 'RET-0DIGIT' })}::text)::jsonb,
+        (${JSON.stringify([{ originalLineId: line0, quantity: 2, restockChoice: 'restock' }])}::text)::jsonb
       );
     `
     // 2 * 2500 * 1 = 5000 minor units
@@ -414,13 +463,13 @@ describe('Postgres: atomic invoice returns (invoice-return-01)', () => {
     const inv3 = '40000000-0000-4000-8000-000000000008'
     const line3 = '50000000-0000-4000-8000-000000000007'
     await sql`
-      INSERT INTO invoices (id, workspace_id, invoice_number, total, exchange_rate, status)
-      VALUES (${inv3}, ${WS_A}, 'INV-3DIGIT', 750, 1.0, 'issued')
+      INSERT INTO invoices (id, workspace_id, invoice_number, type, date, total, exchange_rate, status)
+      VALUES (${inv3}, ${WS_A}, 'INV-3DIGIT', 'sale', now(), 750, 1.0, 'issued')
       ON CONFLICT (id) DO NOTHING;
     `
     await sql`
-      INSERT INTO invoice_items (id, invoice_id, product_id, quantity, unit_price, total_price)
-      VALUES (${line3}, ${inv3}, ${PRODUCT_1}, 3, 250, 750)
+      INSERT INTO invoice_items (id, invoice_id, product_id, quantity, unit_price, total_price, unit)
+      VALUES (${line3}, ${inv3}, ${PRODUCT_1}, 3, 250, 750, 'piece')
       ON CONFLICT (id) DO NOTHING;
     `
 
@@ -429,8 +478,8 @@ describe('Postgres: atomic invoice returns (invoice-return-01)', () => {
         ${WS_A}::uuid,
         ${USER}::uuid,
         3,
-        ${JSON.stringify({ originalInvoiceId: inv3, returnNumber: 'RET-3DIGIT' })}::jsonb,
-        ${JSON.stringify([{ originalLineId: line3, quantity: 1, restockChoice: 'restock' }])}::jsonb
+        (${JSON.stringify({ originalInvoiceId: inv3, returnNumber: 'RET-3DIGIT' })}::text)::jsonb,
+        (${JSON.stringify([{ originalLineId: line3, quantity: 1, restockChoice: 'restock' }])}::text)::jsonb
       );
     `
     // 1 * 250 * 1000 = 250000 minor units

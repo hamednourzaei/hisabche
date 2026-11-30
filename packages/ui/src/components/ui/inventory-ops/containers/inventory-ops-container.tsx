@@ -55,7 +55,7 @@ export function InventoryOpsContainer() {
     <>
       <InventoryOpsView {...useOpsProps()} />
       <div className="mx-auto mt-3 w-full max-w-6xl px-3 pb-20 sm:px-4 lg:px-6 lg:pb-0">
-        <VerticalOpsPanel compactTrigger />
+        <VerticalOpsPanel industryOnly compactTrigger />
       </div>
     </>
   )

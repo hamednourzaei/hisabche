@@ -60,6 +60,7 @@ const run: Run = async (text, params) => {
 describe('Postgres: order deposit apply and refund are one transaction (order-deposit-apply-refund-01)', () => {
   beforeAll(async () => {
     try {
+      await pg.initialise()
       await pg.start()
     } catch {
       return // non-elevated Windows (error 1314) or a quarantined binary: skipped below, run in CI
@@ -68,9 +69,17 @@ describe('Postgres: order deposit apply and refund are one transaction (order-de
     const admin = postgres(`postgres://postgres:test@localhost:${PORT}/postgres`)
     await admin`CREATE DATABASE orderdeposit_test;`
     await admin.end()
+    const dbUrl = `postgres://postgres:test@localhost:${PORT}/orderdeposit_test`
+    const setup = postgres(dbUrl, { max: 1, onnotice: () => {} })
+    await setupOrderDepositApplyRefund(
+      async (text, params) =>
+        (await setup.unsafe(text, (params ? [...params] : []) as never[])) as unknown as Array<
+          Record<string, unknown>
+        >,
+    )
+    await setup.end()
     // max: 4 — the pool is what lets two calls really run on two connections.
-    sql = postgres(`postgres://postgres:test@localhost:${PORT}/orderdeposit_test`, { max: 4 })
-    await setupOrderDepositApplyRefund(run)
+    sql = postgres(dbUrl, { max: 4 })
   }, 120_000)
 
   afterAll(async () => {

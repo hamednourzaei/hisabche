@@ -43,15 +43,16 @@ const WS = '11111111-1111-4111-8111-111111111111'
 describe('Postgres: sync entity coverage (sync-entity-coverage)', () => {
   beforeAll(async () => {
     try {
+      await pg.initialise()
       await pg.start()
       started = true
     } catch {
       return // Non-elevated Windows environment — no live PG witness here.
     }
-    const admin = postgres(`postgres://postgres:test@localhost:${PORT}/postgres`)
+    const admin = postgres(`postgres://postgres:test@localhost:${PORT}/postgres`, { max: 1 })
     await admin`CREATE DATABASE sync_entities_test;`
     await admin.end()
-    sql = postgres(url)
+    sql = postgres(url, { max: 1 })
     await sql`CREATE EXTENSION IF NOT EXISTS "pgcrypto";`
     await sql.unsafe(`
       CREATE TABLE IF NOT EXISTS sync_change_log (
@@ -90,7 +91,7 @@ describe('Postgres: sync entity coverage (sync-entity-coverage)', () => {
     const migration = read('sync-entity-coverage-migration.sql')
     await sql.unsafe(migration)
     await sql.unsafe(migration) // idempotency
-    await sql.unsafe(read('VERIFY-sync-entity-coverage.sql'))
+    await sql.unsafe(read('VERIFY-sync-entity-coverage.sql')).simple()
   }, 120_000)
 
   afterAll(async () => {
@@ -123,7 +124,7 @@ describe('Postgres: sync entity coverage (sync-entity-coverage)', () => {
     await sql.unsafe(`UPDATE ${table} SET workspace_id = workspace_id WHERE id = $1`, [id])
 
     const rows = await sql.unsafe<Array<{ entity_type: string; entity_version: number }>>(
-      `SELECT entity_type, entity_version FROM sync_change_log
+      `SELECT entity_type, entity_version::int AS entity_version FROM sync_change_log
         WHERE workspace_id = $1 AND entity_id = $2 ORDER BY sync_version`,
       [WS, id],
     )
@@ -131,26 +132,21 @@ describe('Postgres: sync entity coverage (sync-entity-coverage)', () => {
     expect(rows[1]?.entity_version).toBe(2)
   })
 
-  it('inventory_settings is routable by its stable id, under the protocol name', async () => {
+  it('inventory_settings is routable by its workspace key, under the protocol name', async () => {
     if (!sql) return
-    const inserted = await sql.unsafe<Array<{ id: string }>>(
-      `INSERT INTO inventory_settings (workspace_id) VALUES ($1) RETURNING id`,
-      [WS],
-    )
-    const id = inserted[0]?.id
-    expect(id).toBeTruthy()
+    await sql.unsafe(`INSERT INTO inventory_settings (workspace_id) VALUES ($1)`, [WS])
     await sql.unsafe(`UPDATE inventory_settings SET version = version WHERE workspace_id = $1`, [
       WS,
     ])
     const rows = await sql.unsafe<
       Array<{ entity_type: string; entity_id: string; entity_version: number }>
     >(
-      `SELECT entity_type, entity_id, entity_version FROM sync_change_log
+      `SELECT entity_type, entity_id, entity_version::int AS entity_version FROM sync_change_log
         WHERE workspace_id = $1 AND entity_type = 'inventory_settings' ORDER BY sync_version`,
       [WS],
     )
     expect(rows).toHaveLength(2)
-    expect(rows[0]?.entity_id).toBe(id)
+    expect(rows[0]?.entity_id).toBe(WS)
     expect(rows[1]?.entity_version).toBe(2)
   })
 

@@ -47,9 +47,15 @@ describe.skipIf(!enabled)(
         CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
           SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid;
         $$;
-        DO $$ BEGIN CREATE ROLE authenticated; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
-        DO $$ BEGIN CREATE ROLE anon; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
-        DO $$ BEGIN CREATE ROLE service_role; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+        DO $$ BEGIN
+          IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated; END IF;
+        EXCEPTION WHEN duplicate_object OR unique_violation THEN NULL; END $$;
+        DO $$ BEGIN
+          IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon; END IF;
+        EXCEPTION WHEN duplicate_object OR unique_violation THEN NULL; END $$;
+        DO $$ BEGIN
+          IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role; END IF;
+        EXCEPTION WHEN duplicate_object OR unique_violation THEN NULL; END $$;
         CREATE TABLE IF NOT EXISTS public.workspaces (
           id uuid PRIMARY KEY,
           owner_id uuid NOT NULL,
@@ -68,6 +74,8 @@ describe.skipIf(!enabled)(
         INSERT INTO public.workspace_members (workspace_id, user_id, role) VALUES
           ('${WS_A}', '${USER_A}', 'owner'),
           ('${WS_B}', '${USER_B}', 'owner');
+        GRANT USAGE ON SCHEMA public, auth TO authenticated;
+        GRANT SELECT ON public.workspace_members TO authenticated;
       `)
       // Idempotency rule: run the migration TWICE on real PostgreSQL
       await db.unsafe(sql)
@@ -85,13 +93,13 @@ describe.skipIf(!enabled)(
           cap === 'health_data_access' ? { accessReason: 'Clinical review' } : { source: 'pg-test' }
         const first = await db.unsafe(
           `SELECT id, capability_key, status FROM public.record_vertical_operation(
-             $1::uuid, $2::text, $3::text, $4::text, NULL, NULL, 1500, 'AFN', 2000, 'open', CURRENT_DATE, $5::jsonb, $6::uuid, $7::text
+             $1::uuid, $2::text, $3::text, $4::text, NULL, NULL, 1500, 'AFN', 2000, 'open', CURRENT_DATE, ($5::text)::jsonb, $6::uuid, $7::text
            )`,
           [WS_A, cap, `REF-${cap}`, `Record ${cap}`, JSON.stringify(meta), USER_A, `req-${cap}-1`],
         )
         const replay = await db.unsafe(
           `SELECT id FROM public.record_vertical_operation(
-             $1::uuid, $2::text, $3::text, $4::text, NULL, NULL, 1500, 'AFN', 2000, 'open', CURRENT_DATE, $5::jsonb, $6::uuid, $7::text
+             $1::uuid, $2::text, $3::text, $4::text, NULL, NULL, 1500, 'AFN', 2000, 'open', CURRENT_DATE, ($5::text)::jsonb, $6::uuid, $7::text
            )`,
           [WS_A, cap, `REF-${cap}`, `Record ${cap}`, JSON.stringify(meta), USER_A, `req-${cap}-1`],
         )
@@ -126,12 +134,13 @@ describe.skipIf(!enabled)(
 
     it('enforces RLS isolation across workspaces', async () => {
       const db = database!.connect(1)
-      await db.unsafe(
-        `SET LOCAL ROLE authenticated; SELECT set_config('request.jwt.claim.sub', '${USER_B}', true);`,
-      )
-      const visibleToB = await db.unsafe(
-        `SELECT count(*)::int AS cnt FROM public.vertical_operation_records WHERE workspace_id = '${WS_A}'`,
-      )
+      const visibleToB = await db.begin(async (tx) => {
+        await tx.unsafe(`SET LOCAL ROLE authenticated`)
+        await tx.unsafe(`SELECT set_config('request.jwt.claim.sub', '${USER_B}', true)`)
+        return tx.unsafe(
+          `SELECT count(*)::int AS cnt FROM public.vertical_operation_records WHERE workspace_id = '${WS_A}'`,
+        )
+      })
       expect(visibleToB[0]?.cnt).toBe(0)
     })
   },

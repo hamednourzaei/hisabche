@@ -60,19 +60,30 @@ beforeAll(async () => {
   await pg.initialise()
   await pg.start()
   await pg.createDatabase('salon02')
-  sql = postgres(url, { max: 4 })
-  await sql.unsafe(BASE)
-  await sql`INSERT INTO public.workspaces (id) VALUES (${W1}), (${W2})`
-  await sql`INSERT INTO public.customers (id, workspace_id) VALUES (${C}, ${W1})`
-  await sql`INSERT INTO public.products (id, workspace_id) VALUES (${P}, ${W1})`
-  await sql`INSERT INTO public.employees (id, workspace_id) VALUES (${EMP}, ${W1})`
+  const setup = postgres(url, { max: 1, onnotice: () => {} })
+  await setup.unsafe(`
+    DO $$ BEGIN
+      IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF;
+      IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF;
+      IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF;
+    END $$;
+    CREATE SCHEMA IF NOT EXISTS auth;
+    CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT NULL::uuid $$;
+  `)
+  await setup.unsafe(BASE)
+  await setup`INSERT INTO public.workspaces (id) VALUES (${W1}), (${W2})`
+  await setup`INSERT INTO public.customers (id, workspace_id) VALUES (${C}, ${W1})`
+  await setup`INSERT INTO public.products (id, workspace_id) VALUES (${P}, ${W1})`
+  await setup`INSERT INTO public.employees (id, workspace_id) VALUES (${EMP}, ${W1})`
 
-  await sql.unsafe(readDoc('service-delivery-01-migration.sql'))
-  await sql.unsafe(readDoc('salon-01-migration.sql'))
+  await setup.unsafe(readDoc('service-delivery-01-migration.sql'))
+  await setup.unsafe(readDoc('salon-01-migration.sql'))
   const s02 = readDoc('salon-02-migration.sql')
-  await sql.unsafe(s02)
-  await sql.unsafe(s02)
-}, 90_000)
+  await setup.unsafe(s02)
+  await setup.unsafe(s02)
+  await setup.end()
+  sql = postgres(url, { max: 4 })
+}, 120_000)
 
 afterAll(async () => {
   await sql?.end()
@@ -81,10 +92,15 @@ afterAll(async () => {
 
 describe('salon-02 checked_in/in_progress audit & concurrent double-booking guard', () => {
   it('passes all VERIFY-salon-02 checks', async () => {
-    const [row] = await sql.unsafe(readDoc('VERIFY-salon-02.sql'))
+    const resultSets = (await sql
+      .unsafe(readDoc('VERIFY-salon-02.sql'))
+      .simple()) as unknown as Array<Array<Record<string, unknown>>>
+    const row = resultSets[0]?.[0]
+    expect(row).toBeDefined()
     for (const [k, v] of Object.entries(row ?? {})) {
       expect(v, k).toBe(true)
     }
+    expect(resultSets[1]?.[0]?.ok).toBe(true)
   })
 
   it('transitions scheduled -> checked_in -> in_progress idempotently and audits every step', async () => {

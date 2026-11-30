@@ -281,7 +281,7 @@ export function createPgMirror(
           const row = await shaped(change.table, original, generated)
           const names = Object.keys(row).map(quote).join(', ')
           let text = `INSERT INTO ${target} (${names})
-            SELECT ${names} FROM json_populate_record(NULL::${target}, $1::json)`
+            SELECT ${names} FROM json_populate_record(NULL::${target}, ($1::text)::json)`
           if (change.kind === 'upsert') {
             const conflict = change.conflict ?? (await primaryKey(change.table))
             const updates = Object.keys(row)
@@ -310,8 +310,8 @@ export function createPgMirror(
         if (names.length === 0) return null
         await runner.query(
           `UPDATE ${target} SET (${names.join(', ')}) =
-             (SELECT ${names.join(', ')} FROM json_populate_record(NULL::${target}, $1::json))
-           WHERE ${quote('id')}::text = ANY(SELECT jsonb_array_elements_text($2::jsonb))`,
+             (SELECT ${names.join(', ')} FROM json_populate_record(NULL::${target}, ($1::text)::json))
+           WHERE ${quote('id')}::text = ANY(SELECT jsonb_array_elements_text(($2::text)::jsonb))`,
           [JSON.stringify(values), idList],
         )
         return null
@@ -319,7 +319,7 @@ export function createPgMirror(
 
       await runner.query(
         `DELETE FROM ${target}
-          WHERE ${quote('id')}::text = ANY(SELECT jsonb_array_elements_text($1::jsonb))`,
+          WHERE ${quote('id')}::text = ANY(SELECT jsonb_array_elements_text(($1::text)::jsonb))`,
         [idList],
       )
       return null
@@ -399,11 +399,11 @@ export function createPgMirror(
         if (value === null) return `${quote(key)} => NULL::${type}`
         if (type === 'json' || type === 'jsonb') {
           params.push(JSON.stringify(value))
-          return `${quote(key)} => $${params.length}::${type}`
+          return `${quote(key)} => ($${params.length}::text)::${type}`
         }
         if (type.endsWith('[]')) {
           params.push(JSON.stringify(value))
-          return `${quote(key)} => ARRAY(SELECT jsonb_array_elements_text($${params.length}::jsonb))::${type}`
+          return `${quote(key)} => ARRAY(SELECT jsonb_array_elements_text(($${params.length}::text)::jsonb))::${type}`
         }
         params.push(typeof value === 'object' ? JSON.stringify(value) : String(value))
         return `${quote(key)} => $${params.length}::${type}`

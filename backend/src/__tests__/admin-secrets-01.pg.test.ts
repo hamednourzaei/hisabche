@@ -30,6 +30,7 @@ const pg = new EmbeddedPostgres({
   password: 'test',
   persistent: false,
   initdbFlags: ['--encoding=UTF8', '--locale=C'],
+  createPostgresUser: process.getuid?.() === 0,
 })
 const url = `postgres://postgres:test@localhost:${PORT}/adminsecrets`
 let sql: postgres.Sql
@@ -109,20 +110,20 @@ describe('admin-secrets-01-migration.sql', () => {
         RETURN v_id;
       END;
       $$;
-      CREATE OR REPLACE FUNCTION vault.update_secret(id uuid, secret text)
+      CREATE OR REPLACE FUNCTION vault.update_secret(secret_id uuid, new_secret text)
       RETURNS uuid LANGUAGE plpgsql AS $$
       BEGIN
-        UPDATE vault.secrets SET secret = $2 WHERE id = $1;
-        DELETE FROM vault.decrypted_secrets WHERE id = $1;
-        INSERT INTO vault.decrypted_secrets (id, decrypted_secret) VALUES ($1, $2);
-        RETURN $1;
+        UPDATE vault.secrets SET secret = new_secret WHERE vault.secrets.id = secret_id;
+        DELETE FROM vault.decrypted_secrets WHERE vault.decrypted_secrets.id = secret_id;
+        INSERT INTO vault.decrypted_secrets (id, decrypted_secret) VALUES (secret_id, new_secret);
+        RETURN secret_id;
       END;
       $$;
-      CREATE OR REPLACE FUNCTION vault.delete_secret(id uuid)
+      CREATE OR REPLACE FUNCTION vault.delete_secret(secret_id uuid)
       RETURNS void LANGUAGE plpgsql AS $$
       BEGIN
-        DELETE FROM vault.decrypted_secrets WHERE id = $1;
-        DELETE FROM vault.secrets WHERE id = $1;
+        DELETE FROM vault.decrypted_secrets WHERE vault.decrypted_secrets.id = secret_id;
+        DELETE FROM vault.secrets WHERE vault.secrets.id = secret_id;
       END;
       $$;
     `)

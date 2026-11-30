@@ -5,7 +5,8 @@
 // Dispatches in-memory requests to SQLite-backed route handlers.
 // ============================================
 
-import { endpointAvailability, isUnsetValue } from '@hisabche/validation'
+import { endpointAvailability, isUnsetValue, type CapabilityKey } from '@hisabche/validation'
+import { requireLocalProfileCapability } from './auth'
 import { resolveContext } from './context'
 import type { LocalDb } from './db'
 import { HttpError, OfflineNotAvailableError } from './errors'
@@ -81,6 +82,34 @@ export * from './router'
 export * from './types'
 export * from './services/repair-transitions'
 export * from './sync'
+
+const LOCAL_ROUTE_PROFILE_GUARDS: ReadonlyArray<readonly [RegExp, readonly CapabilityKey[]]> = [
+  [/^\/local-fx(?:\/|$)/, ['currency_exchange']],
+  [/^\/local-ops\/crop-cycles(?:\/|$)/, ['crop_cycle']],
+  [/^\/local-ops\/livestock-groups(?:\/|$)/, ['livestock_register']],
+  [
+    /^\/local-ops\/manufacturing-defs(?:\/|$)/,
+    ['recipe_bom', 'production_batch', 'quality_inspection', 'cost_allocation'],
+  ],
+  [/^\/products\/[^/]+\/fitments(?:\/|$)/, ['auto_fitments']],
+  [/^\/vehicles(?:\/|$)/, ['auto_fitments']],
+  [/^\/local-auto(?:\/|$)/, ['auto_fitments']],
+  [/^\/products\/[^/]+\/variants(?:\/|$)/, ['variants']],
+  [/^\/warranties(?:\/|$)/, ['serialized_items', 'warranty_claims']],
+  [/^\/local-contracts(?:\/|$)/, ['contracts_recurring']],
+  [/^\/metal-rates(?:\/|$)/, ['gold_purity', 'gold_trade', 'making_charges']],
+  [/^\/local-rolls(?:\/|$)/, ['roll_cutting', 'length_pricing', 'area_pricing']],
+  [/^\/local-tables(?:\/|$)/, ['table_service']],
+  [/^\/deliveries(?:\/|$)/, ['fleet_dispatch', 'delivery_pod']],
+  [/^\/(?:local-)?package-credits(?:\/|$)/, ['package_credits']],
+  [/^\/local-projects(?:\/|$)/, ['project_costing', 'timesheet_billing']],
+  [
+    /^\/service-delivery(?:\/|$)/,
+    ['work_queue_sla', 'resource_capacity', 'package_credits', 'clinical_record'],
+  ],
+  [/^\/resource-bookings(?:\/|$)/, ['resource_capacity', 'clinical_record']],
+  [/^\/operations\/serials(?:\/|$)/, ['serialized_items', 'work_queue_sla']],
+]
 
 export interface LocalEngine {
   request<T = unknown>(req: LocalEngineRequest): Promise<LocalEngineResponse<T>>
@@ -196,6 +225,11 @@ export function createLocalEngine(db: LocalDb): LocalEngine {
           query: queryParams,
           body: req.body,
           headers: req.headers || {},
+        }
+
+        const matchedGuard = LOCAL_ROUTE_PROFILE_GUARDS.find(([pattern]) => pattern.test(req.path))
+        if (matchedGuard) {
+          requireLocalProfileCapability(handlerContext, matchedGuard[1])
         }
 
         const result = await match.handler(handlerContext)

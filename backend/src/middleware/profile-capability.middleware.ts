@@ -17,35 +17,55 @@
 // ============================================
 
 import type { FastifyReply, FastifyRequest } from 'fastify'
-import type { CapabilityKey } from '@hisabche/validation'
+import { profileAllowsCapability, type CapabilityKey } from '@hisabche/validation'
 
 import { workspaceProfileOf } from '../services/workspace-profile'
 
-export function requireProfileCapability(capability: CapabilityKey) {
-  return async function requireCapabilityOn(request: FastifyRequest, reply: FastifyReply) {
-    const tenancy = request.tenancy
-    if (!tenancy) {
-      request.log.error(
-        { capability, url: request.url },
-        'requireProfileCapability ran without a tenancy context',
-      )
-      return reply.status(500).send({ error: 'Internal Server Error' })
-    }
-
-    const workspace = await workspaceProfileOf(tenancy.workspaceId)
-    if (!workspace.declared) return
-    // A generic trade says nothing about optional modules, so it is never
-    // restricted — the SAME rule the screens apply (`profile.isGeneric || …`).
-    // Before this, a generic profile resolved to zero capabilities, so adding a
-    // server-side guard would have locked a generic business out of a screen
-    // its own UI still showed.
-    if (workspace.profile.isGeneric) return
-    if (workspace.profile.capabilities.includes(capability)) return
-
-    return reply.status(403).send({
-      error: 'CAPABILITY_NOT_ENABLED',
-      code: 'CAPABILITY_NOT_ENABLED',
-      capability,
-    })
+export async function verifyWorkspaceProfileCapability(
+  request: FastifyRequest,
+  reply: FastifyReply,
+  capabilities: CapabilityKey | readonly CapabilityKey[],
+): Promise<boolean> {
+  const tenancy = request.tenancy
+  const list = Array.isArray(capabilities) ? capabilities : [capabilities]
+  if (!tenancy) {
+    request.log.error(
+      { capabilities: list, url: request.url },
+      'requireProfileCapability ran without a tenancy context',
+    )
+    await reply.status(500).send({ error: 'Internal Server Error' })
+    return false
   }
+
+  const workspace = await workspaceProfileOf(tenancy.workspaceId)
+  if (!workspace.declared) return true
+  if (
+    list.some((capability) =>
+      profileAllowsCapability(workspace.profile, capability, {
+        declared: workspace.declared,
+        businessTypes: workspace.types,
+      }),
+    )
+  ) {
+    return true
+  }
+
+  await reply.status(403).send({
+    error: 'CAPABILITY_NOT_ENABLED',
+    code: 'CAPABILITY_NOT_ENABLED',
+    capability: list[0],
+  })
+  return false
+}
+
+export function requireAnyProfileCapability(capabilities: readonly CapabilityKey[]) {
+  return async function requireAnyCapabilityOn(request: FastifyRequest, reply: FastifyReply) {
+    const allowed = await verifyWorkspaceProfileCapability(request, reply, capabilities)
+    if (!allowed) return reply
+    return undefined
+  }
+}
+
+export function requireProfileCapability(capability: CapabilityKey) {
+  return requireAnyProfileCapability([capability])
 }

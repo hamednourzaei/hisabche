@@ -51,7 +51,8 @@ BEGIN
   WHERE w.id = p_workspace_id;
 
   IF v_mode = 'off' THEN
-    RETURN QUERY SELECT true, null, 0, 0, null, null, null;
+    RETURN QUERY SELECT true, NULL::text, 0::bigint, 0::bigint, NULL::bigint, NULL::text, NULL::text;
+    RETURN;
   END IF;
 
   -- Customer limit: null = unlimited, 0 = cash only, > 0 = max receivable
@@ -61,7 +62,8 @@ BEGIN
   WHERE c.id = p_customer_id AND c.workspace_id = p_workspace_id;
 
   IF v_limit IS NULL THEN
-    RETURN QUERY SELECT true, null, 0, 0, null, null, null;
+    RETURN QUERY SELECT true, NULL::text, 0::bigint, 0::bigint, NULL::bigint, NULL::text, NULL::text;
+    RETURN;
   END IF;
 
   -- Current receivable (posted, unpaid invoices + allocations not yet settled)
@@ -79,27 +81,29 @@ BEGIN
   IF v_limit = 0 AND p_amount_minor > 0 THEN
     RETURN QUERY SELECT
       false,
-      'CASH_ONLY_CUSTOMER',
-      p_amount_minor,
-      v_projected,
-      0,
-      NULL,
-      'cash only customer cannot owe';
+      'CASH_ONLY_CUSTOMER'::text,
+      p_amount_minor::bigint,
+      v_projected::bigint,
+      0::bigint,
+      NULL::text,
+      'cash only customer cannot owe'::text;
+    RETURN;
   END IF;
 
   -- Over limit
   IF v_projected > v_limit THEN
     RETURN QUERY SELECT
       false,
-      'CREDIT_LIMIT_EXCEEDED',
-      (v_projected - v_limit),
-      v_projected,
-      v_limit,
-      NULL,
-      'credit limit exceeded';
+      'CREDIT_LIMIT_EXCEEDED'::text,
+      (v_projected - v_limit)::bigint,
+      v_projected::bigint,
+      v_limit::bigint,
+      NULL::text,
+      'credit limit exceeded'::text;
+    RETURN;
   END IF;
 
-  RETURN QUERY SELECT true, null, 0, v_projected, v_limit, null, null;
+  RETURN QUERY SELECT true, NULL::text, 0::bigint, v_projected::bigint, v_limit::bigint, NULL::text, NULL::text;
 END;
 $$;
 

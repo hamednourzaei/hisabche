@@ -223,7 +223,7 @@ async function createReturn(
 ) {
   seq += 1
   const rows = await run(
-    `SELECT public.invoice_return_create($1::uuid, $2::uuid, 2, $3::jsonb, $4::jsonb, $5::jsonb) AS result`,
+    `SELECT public.invoice_return_create($1::uuid, $2::uuid, 2, ($3::text)::jsonb, ($4::text)::jsonb, ($5::text)::jsonb) AS result`,
     [
       WS,
       USER,
@@ -370,7 +370,7 @@ export const scenarios: Scenario[] = [
       const inv = await seedInvoice(run, { total: 500, paid: 0, tax: 0, lines: [[5, 100]] })
       seq += 1
       const rows = await run<{ result: { grandTotalMinor: number } }>(
-        `SELECT public.invoice_return_create($1::uuid, $2::uuid, 2, $3::jsonb, $4::jsonb) AS result`,
+        `SELECT public.invoice_return_create($1::uuid, $2::uuid, 2, ($3::text)::jsonb, ($4::text)::jsonb) AS result`,
         [
           WS,
           USER,
@@ -704,7 +704,7 @@ export const scenarios: Scenario[] = [
         )
         seq += 1
         const call = run(
-          `SELECT public.invoice_return_create($1::uuid, $2::uuid, $3, $4::jsonb, $5::jsonb, $6::jsonb) AS result`,
+          `SELECT public.invoice_return_create($1::uuid, $2::uuid, $3, ($4::text)::jsonb, ($5::text)::jsonb, ($6::text)::jsonb) AS result`,
           [
             WS,
             USER,
@@ -915,23 +915,26 @@ export const scenarios: Scenario[] = [
       // and nobody else's invoice can be returned against
       seq += 1
       await expectFailure(
-        run(`SELECT public.invoice_return_create($1::uuid, $2::uuid, 2, $3::jsonb, $4::jsonb)`, [
-          OTHER_WS,
-          USER,
-          JSON.stringify({
-            originalInvoiceId: inv.id,
-            returnType: 'sale_return',
-            returnNumber: `X-${seq}`,
-          }),
-          JSON.stringify([
-            {
-              originalLineId: inv.lineIds[0],
-              quantity: 1,
-              restockChoice: 'scrap',
-              reasonCode: 'other',
-            },
-          ]),
-        ]),
+        run(
+          `SELECT public.invoice_return_create($1::uuid, $2::uuid, 2, ($3::text)::jsonb, ($4::text)::jsonb)`,
+          [
+            OTHER_WS,
+            USER,
+            JSON.stringify({
+              originalInvoiceId: inv.id,
+              returnType: 'sale_return',
+              returnNumber: `X-${seq}`,
+            }),
+            JSON.stringify([
+              {
+                originalLineId: inv.lineIds[0],
+                quantity: 1,
+                restockChoice: 'scrap',
+                reasonCode: 'other',
+              },
+            ]),
+          ],
+        ),
         'INVOICE_NOT_FOUND',
       )
       const [still] = await run(`SELECT status FROM public.invoice_return_refunds WHERE id = $1`, [
@@ -957,7 +960,7 @@ export const scenarios: Scenario[] = [
       ])
       const post = (lines: Array<{ account_id: string; debit: number; credit: number }>) =>
         run(
-          `SELECT public.accounting_post_journal_entry($1::uuid, $2::uuid, '{}'::jsonb, $3::jsonb)`,
+          `SELECT public.accounting_post_journal_entry($1::uuid, $2::uuid, '{}'::jsonb, ($3::text)::jsonb)`,
           [WS, USER, JSON.stringify(lines)],
         )
 

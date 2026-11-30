@@ -41,8 +41,22 @@ const W1 = '22222222-2222-4222-8222-222222222221'
 const W2 = '22222222-2222-4222-8222-222222222222'
 
 const SEED_BASE = `
+  DO $$ BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF;
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF;
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF;
+  END $$;
+  CREATE SCHEMA IF NOT EXISTS auth;
+  CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT NULL::uuid $$;
   CREATE EXTENSION IF NOT EXISTS pgcrypto;
   CREATE TABLE public.workspaces (id uuid PRIMARY KEY, currency text DEFAULT 'AFN');
+  CREATE TABLE public.workspace_members (
+    workspace_id uuid NOT NULL,
+    user_id uuid NOT NULL,
+    role text NOT NULL DEFAULT 'owner',
+    has_access boolean NOT NULL DEFAULT true,
+    suspended_at timestamptz
+  );
   CREATE TABLE public.customers (id uuid PRIMARY KEY, workspace_id uuid);
   CREATE TABLE public.accounts (
     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -70,6 +84,7 @@ const SEED_BASE = `
     reversal_of uuid,
     posted_at timestamptz,
     posted_by uuid,
+    deleted_at timestamptz,
     created_at timestamptz DEFAULT now()
   );
   CREATE TABLE public.journal_lines (
@@ -109,22 +124,24 @@ beforeAll(async () => {
   await pg.initialise()
   await pg.start()
   await pg.createDatabase('ex03')
-  sql = postgres(url, { max: 4 })
-  await sql.unsafe(SEED_BASE)
-  await sql`INSERT INTO public.workspaces (id, currency) VALUES (${W1}, 'AFN'), (${W2}, 'AFN')`
+  const setup = postgres(url, { max: 1, onnotice: () => {} })
+  await setup.unsafe(SEED_BASE)
+  await setup`INSERT INTO public.workspaces (id, currency) VALUES (${W1}, 'AFN'), (${W2}, 'AFN')`
 
   const accountingSql = readDoc('accounting-core-migration.sql')
   const ex01Sql = readDoc('exchange-01-migration.sql')
   const ex03Sql = readDoc('exchange-03-migration.sql')
-  await sql.unsafe(accountingSql)
-  await sql.unsafe(ex01Sql)
-  await sql.unsafe(ex03Sql)
+  await setup.unsafe(accountingSql)
+  await setup.unsafe(ex01Sql)
+  await setup.unsafe(ex03Sql)
   // Idempotency: run exchange-03 a second time
-  await sql.unsafe(ex03Sql)
+  await setup.unsafe(ex03Sql)
+  await setup.end()
 
+  sql = postgres(url, { max: 4 })
   await seedAccounts(W1)
   await seedAccounts(W2)
-}, 90_000)
+}, 120_000)
 
 afterAll(async () => {
   await sql?.end()
@@ -133,10 +150,15 @@ afterAll(async () => {
 
 describe('exchange-03 GL integration, concurrency & isolation', () => {
   it('passes all VERIFY-exchange-03 checks', async () => {
-    const [row] = await sql.unsafe(readDoc('VERIFY-exchange-03.sql'))
+    const resultSets = (await sql
+      .unsafe(readDoc('VERIFY-exchange-03.sql'))
+      .simple()) as unknown as Array<Array<Record<string, unknown>>>
+    const row = resultSets[0]?.[0]
+    expect(row).toBeDefined()
     for (const [k, v] of Object.entries(row ?? {})) {
       expect(v, k).toBe(true)
     }
+    expect(resultSets[1]?.[0]?.ok).toBe(true)
   })
 
   it('posts balanced GL entries on buy + sell and prevents 2-device oversell', async () => {

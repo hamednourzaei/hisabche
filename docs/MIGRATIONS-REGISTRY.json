@@ -3,8 +3,8 @@
   "totalMigrations": 326,
   "withVerifyScript": 197,
   "withoutVerifyScript": 129,
-  "withPgTest": 212,
-  "withoutPgTest": 114,
+  "withPgTest": 213,
+  "withoutPgTest": 113,
   "migrations": [
     {
       "id": "accounting-core",
@@ -3944,7 +3944,7 @@
       ],
       "backfillBehavior": "DDL_ONLY",
       "verificationScript": null,
-      "pgTest": null,
+      "pgTest": "backend/src/__tests__/invoice-return-01.pg.test.ts",
       "rollbackPolicy": "EXPLICIT_ROLLBACK_BLOCK",
       "minBackendVersion": "0.0.1",
       "minClientVersion": "0.0.1",

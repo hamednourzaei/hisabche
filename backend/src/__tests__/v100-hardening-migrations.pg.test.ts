@@ -97,7 +97,8 @@ beforeAll(async () => {
       id uuid PRIMARY KEY,
       workspace_id uuid NOT NULL REFERENCES public.workspaces(id) ON DELETE CASCADE,
       currency text NOT NULL DEFAULT 'USD',
-      amount numeric(18, 2) NOT NULL DEFAULT 0
+      amount numeric(18, 2) NOT NULL DEFAULT 0,
+      method text NOT NULL DEFAULT 'cash'
     );
     CREATE TABLE public.audit_logs (
       id uuid PRIMARY KEY DEFAULT gen_random_uuid(),

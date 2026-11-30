@@ -8,9 +8,12 @@ describe('document-revisions-01-migration.sql (PG)', () => {
 
   beforeAll(async () => {
     pg = await startPg()
-    const baseSql = readFileSync(resolve(__dirname, '../../docs/base-schema-migration.sql'), 'utf8')
+    const baseSql = readFileSync(
+      resolve(__dirname, '../../../docs/base-schema-migration.sql'),
+      'utf8',
+    )
     const migSql = readFileSync(
-      resolve(__dirname, '../../docs/document-revisions-01-migration.sql'),
+      resolve(__dirname, '../../../docs/document-revisions-01-migration.sql'),
       'utf8',
     )
     await pg.sql.unsafe(baseSql)
@@ -30,33 +33,33 @@ describe('document-revisions-01-migration.sql (PG)', () => {
     const cust1 = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc'
 
     await pg.sql`
-      INSERT INTO public.workspaces (id, name, owner_id)
-      VALUES (${ws1}, 'WS1', ${actor}), (${ws2}, 'WS2', ${actor})
+      INSERT INTO public.workspaces (id, name, slug, owner_id)
+      VALUES (${ws1}, 'WS1', 'ws-1', ${actor}), (${ws2}, 'WS2', 'ws-2', ${actor})
       ON CONFLICT DO NOTHING
     `
     await pg.sql`
-      INSERT INTO public.customers (id, workspace_id, user_id, name, phone)
+      INSERT INTO public.customers (id, workspace_id, user_id, full_name, phone)
       VALUES (${cust1}, ${ws1}, ${actor}, 'Old Name', '+93700000001')
     `
 
     // Real edit -> 1 revision
     await pg.sql`
-      UPDATE public.customers SET name = 'New Name' WHERE id = ${cust1} AND workspace_id = ${ws1}
+      UPDATE public.customers SET full_name = 'New Name' WHERE id = ${cust1} AND workspace_id = ${ws1}
     `
     const revs1 = await pg.sql`
-      SELECT version, changed_fields, before_data->>'name' AS old_name, after_data->>'name' AS new_name
+      SELECT version, changed_fields, before_data->>'full_name' AS old_name, after_data->>'full_name' AS new_name
         FROM public.document_revisions
        WHERE workspace_id = ${ws1} AND document_type = 'customer' AND document_id = ${cust1}
     `
     expect(revs1.length).toBe(1)
     expect(revs1[0]?.version).toBe(1)
-    expect(revs1[0]?.changed_fields).toContain('name')
+    expect(revs1[0]?.changed_fields).toContain('full_name')
     expect(revs1[0]?.old_name).toBe('Old Name')
     expect(revs1[0]?.new_name).toBe('New Name')
 
     // No-op edit -> still 1 revision
     await pg.sql`
-      UPDATE public.customers SET name = 'New Name' WHERE id = ${cust1} AND workspace_id = ${ws1}
+      UPDATE public.customers SET full_name = 'New Name' WHERE id = ${cust1} AND workspace_id = ${ws1}
     `
     const revs2 = await pg.sql`
       SELECT count(*)::int AS cnt FROM public.document_revisions

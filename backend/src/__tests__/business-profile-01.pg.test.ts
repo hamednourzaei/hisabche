@@ -36,6 +36,7 @@ const read = (name: string) => readFileSync(join(DOCS, name), 'utf8')
 describe('Postgres: workspace business profile (business-profile-01)', () => {
   beforeAll(async () => {
     try {
+      await pg.initialise()
       await pg.start()
     } catch {
       // Skipped on Windows non-elevated (error 1314) per instructions
@@ -46,10 +47,10 @@ describe('Postgres: workspace business profile (business-profile-01)', () => {
     await admin`CREATE DATABASE biz_profile_test;`
     await admin.end()
 
-    sql = postgres(url)
+    const setup = postgres(url, { max: 1, onnotice: () => {} })
 
-    await sql`CREATE EXTENSION IF NOT EXISTS "pgcrypto";`
-    await sql`
+    await setup`CREATE EXTENSION IF NOT EXISTS "pgcrypto";`
+    await setup`
       CREATE TABLE IF NOT EXISTS public.workspaces (
         id uuid DEFAULT gen_random_uuid() PRIMARY KEY,
         name text NOT NULL,
@@ -63,13 +64,16 @@ describe('Postgres: workspace business profile (business-profile-01)', () => {
 
     // Run migration TWICE to assert idempotency
     const migrationSql = read('business-profile-01-migration.sql')
-    await sql.unsafe(migrationSql)
-    await sql.unsafe(migrationSql)
+    await setup.unsafe(migrationSql)
+    await setup.unsafe(migrationSql)
 
     // Run VERIFY file
     const verifySql = read('VERIFY-business-profile-01.sql')
-    const verifyResult = await sql.unsafe(verifySql)
+    const verifyResult = await setup.unsafe(verifySql)
     expect(verifyResult).toBeDefined()
+    await setup.end()
+
+    sql = postgres(url, { max: 1, onnotice: () => {} })
   }, 120_000)
 
   afterAll(async () => {
@@ -107,7 +111,7 @@ describe('Postgres: workspace business profile (business-profile-01)', () => {
         'test-shop',
         ${ownerId},
         ARRAY['retail', 'grocery']::text[],
-        ${JSON.stringify({ holdsStock: 'yes', hasStaff: 'no' })}::jsonb
+        (${JSON.stringify({ holdsStock: 'yes', hasStaff: 'no' })}::text)::jsonb
       );
     `
 

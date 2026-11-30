@@ -19,7 +19,9 @@ import {
   useScheduleSubscriptionCycle,
   useVatCurrencySummary,
 } from '@hisabche/api'
+import { profileAllowsCapability, type CapabilityKey } from '@hisabche/validation'
 import { useBookCurrency } from '../../../hooks/use-book-currency'
+import { useBusinessProfile } from '../../../hooks/use-business-profile'
 import { Button } from '../button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../dialog'
 import { Input } from '../input'
@@ -33,6 +35,14 @@ export function FinanceCompliancePanel({
   const [open, setOpen] = useState(false)
   const bookCurrency = useBookCurrency()
   const currency = bookCurrency || ''
+  const { profile, declared, businessTypes } = useBusinessProfile()
+  const allows = (capability: CapabilityKey) =>
+    profileAllowsCapability(profile, capability, { declared, businessTypes })
+  const showFxKyc = !declared || allows('currency_exchange')
+  const showChangeOrders = !declared || allows('project_costing')
+  const showContractEsign =
+    !declared || allows('contracts_recurring') || allows('deposits_liability')
+  const showWaitlist = !declared || allows('resource_capacity') || allows('clinical_record')
 
   const vatSummary = useVatCurrencySummary()
   const bankMatch = useMatchBankTransactions()
@@ -137,63 +147,69 @@ export function FinanceCompliancePanel({
         />
       </ExpressCard>
 
-      <ExpressCard title={t('finance.fxKycTitle')}>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          <Input
-            type="number"
-            inputMode="numeric"
-            value={fxReqMinor}
-            onChange={(e) => setFxReqMinor(e.target.value)}
-            placeholder={t('finance.requestedAmount')}
-            className="min-h-[44px]"
+      {showFxKyc ? (
+        <ExpressCard title={t('finance.fxKycTitle')}>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <Input
+              type="number"
+              inputMode="numeric"
+              value={fxReqMinor}
+              onChange={(e) => setFxReqMinor(e.target.value)}
+              placeholder={t('finance.requestedAmount')}
+              className="min-h-[44px]"
+            />
+            <Input
+              type="number"
+              inputMode="numeric"
+              value={dailyCapMinor}
+              onChange={(e) => setDailyCapMinor(e.target.value)}
+              placeholder={t('finance.dailyCap')}
+              className="min-h-[44px]"
+            />
+          </div>
+          <Button
+            type="button"
+            className="min-h-[44px] w-full"
+            disabled={fxKyc.isPending}
+            onClick={() =>
+              fxKyc.mutate({
+                dailyAccumulatedMinor: 0,
+                requestedMinor: Math.max(1, Number(fxReqMinor) || 1),
+                kycThresholdMinor: Math.round((Number(dailyCapMinor) || 500000) / 2),
+                dailyCapMinor: Math.max(1, Number(dailyCapMinor) || 500000),
+                hasVerifiedIdDocument: true,
+              })
+            }
+          >
+            {t('finance.evaluateKyc')}
+          </Button>
+          <ExpressResultBox
+            label={t('common.result')}
+            data={fxKyc.data}
+            error={fxKyc.error ? apiErrorMessage(fxKyc.error, t('common.error')) : null}
           />
-          <Input
-            type="number"
-            inputMode="numeric"
-            value={dailyCapMinor}
-            onChange={(e) => setDailyCapMinor(e.target.value)}
-            placeholder={t('finance.dailyCap')}
-            className="min-h-[44px]"
-          />
-        </div>
-        <Button
-          type="button"
-          className="min-h-[44px] w-full"
-          disabled={fxKyc.isPending}
-          onClick={() =>
-            fxKyc.mutate({
-              dailyAccumulatedMinor: 0,
-              requestedMinor: Math.max(1, Number(fxReqMinor) || 1),
-              kycThresholdMinor: Math.round((Number(dailyCapMinor) || 500000) / 2),
-              dailyCapMinor: Math.max(1, Number(dailyCapMinor) || 500000),
-              hasVerifiedIdDocument: true,
-            })
-          }
-        >
-          {t('finance.evaluateKyc')}
-        </Button>
-        <ExpressResultBox
-          label={t('common.result')}
-          data={fxKyc.data}
-          error={fxKyc.error ? apiErrorMessage(fxKyc.error, t('common.error')) : null}
-        />
-      </ExpressCard>
+        </ExpressCard>
+      ) : null}
 
       <ExpressCard title={t('finance.consolidateTitle')}>
-        <Input
-          value={projectId}
-          onChange={(e) => setProjectId(e.target.value)}
-          placeholder={t('finance.projectId')}
-          className="min-h-[44px]"
-        />
-        <Input
-          type="number"
-          inputMode="numeric"
-          value={changeDelta}
-          onChange={(e) => setChangeDelta(e.target.value)}
-          placeholder={t('finance.changeOrderDelta')}
-          className="min-h-[44px]"
-        />
+        {showChangeOrders ? (
+          <>
+            <Input
+              value={projectId}
+              onChange={(e) => setProjectId(e.target.value)}
+              placeholder={t('finance.projectId')}
+              className="min-h-[44px]"
+            />
+            <Input
+              type="number"
+              inputMode="numeric"
+              value={changeDelta}
+              onChange={(e) => setChangeDelta(e.target.value)}
+              placeholder={t('finance.changeOrderDelta')}
+              className="min-h-[44px]"
+            />
+          </>
+        ) : null}
         <Button
           type="button"
           className="min-h-[44px] w-full"
@@ -287,97 +303,101 @@ export function FinanceCompliancePanel({
         ) : null}
       </ExpressCard>
 
-      <ExpressCard title={t('finance.contractEsignTitle')}>
-        <Input
-          value={contractId}
-          onChange={(e) => setContractId(e.target.value)}
-          placeholder={t('finance.contractId')}
-          className="min-h-[44px]"
-        />
-        <Input
-          value={signerName}
-          onChange={(e) => setSignerName(e.target.value)}
-          placeholder={t('finance.signerName')}
-          className="min-h-[44px]"
-        />
-        <Button
-          type="button"
-          variant="outline"
-          className="min-h-[44px] w-full"
-          disabled={!contractId.trim()}
-          onClick={() => {
-            const cid = contractId.trim()
-            const today = toIsoDay(new Date())
-            subCycle.mutate({
-              contractId: cid,
-              currentPeriodEnd: today,
-              cycleDays: 30,
-              graceDays: 5,
-              amountMinor: 50000,
-            })
-            guarantee.mutate({
-              guaranteeNumber: 'BG-01',
-              amountMinor: 250000,
-              contractValueMinor: 1000000,
-              expiresAt: '2027-12-31',
-              asOfIso: today,
-            })
-            if (signerName.trim().length >= 2) {
-              contractESign.mutate({
+      {showContractEsign ? (
+        <ExpressCard title={t('finance.contractEsignTitle')}>
+          <Input
+            value={contractId}
+            onChange={(e) => setContractId(e.target.value)}
+            placeholder={t('finance.contractId')}
+            className="min-h-[44px]"
+          />
+          <Input
+            value={signerName}
+            onChange={(e) => setSignerName(e.target.value)}
+            placeholder={t('finance.signerName')}
+            className="min-h-[44px]"
+          />
+          <Button
+            type="button"
+            variant="outline"
+            className="min-h-[44px] w-full"
+            disabled={!contractId.trim()}
+            onClick={() => {
+              const cid = contractId.trim()
+              const today = toIsoDay(new Date())
+              subCycle.mutate({
                 contractId: cid,
-                signerName: signerName.trim(),
-                documentSha256: 'a'.repeat(64),
+                currentPeriodEnd: today,
+                cycleDays: 30,
+                graceDays: 5,
+                amountMinor: 50000,
               })
+              guarantee.mutate({
+                guaranteeNumber: 'BG-01',
+                amountMinor: 250000,
+                contractValueMinor: 1000000,
+                expiresAt: '2027-12-31',
+                asOfIso: today,
+              })
+              if (signerName.trim().length >= 2) {
+                contractESign.mutate({
+                  contractId: cid,
+                  signerName: signerName.trim(),
+                  documentSha256: 'a'.repeat(64),
+                })
+              }
+            }}
+          >
+            {t('finance.signContract')}
+          </Button>
+          <ExpressResultBox
+            label={t('common.result')}
+            data={
+              subCycle.data || guarantee.data || contractESign.data
+                ? {
+                    subscription: subCycle.data ?? null,
+                    guarantee: guarantee.data ?? null,
+                    eSign: contractESign.data ?? null,
+                  }
+                : null
             }
-          }}
-        >
-          {t('finance.signContract')}
-        </Button>
-        <ExpressResultBox
-          label={t('common.result')}
-          data={
-            subCycle.data || guarantee.data || contractESign.data
-              ? {
-                  subscription: subCycle.data ?? null,
-                  guarantee: guarantee.data ?? null,
-                  eSign: contractESign.data ?? null,
-                }
-              : null
-          }
-        />
-      </ExpressCard>
+          />
+        </ExpressCard>
+      ) : null}
 
-      <ExpressCard title={t('finance.waitlistTitle')}>
-        <Button
-          type="button"
-          variant="outline"
-          className="min-h-[44px] w-full"
-          onClick={() => {
-            waitlist.mutate({
-              capacity: 5,
-              confirmedIds: ['c1', 'c2'],
-              waitlistIds: [],
-              applicantId: 'c3',
-            })
-            noShow.mutate({
-              depositMinor: 5000,
-              noShowFeeMinor: 2000,
-              hoursBeforeAppointment: 4,
-              freeCancelWindowHours: 24,
-            })
-          }}
-        >
-          {t('finance.evaluateWaitlist')}
-        </Button>
-        <ExpressResultBox
-          label={t('common.result')}
-          data={
-            waitlist.data || noShow.data
-              ? { waitlist: waitlist.data ?? null, noShowFee: noShow.data ?? null }
-              : null
-          }
-        />
-      </ExpressCard>
+      {showWaitlist ? (
+        <ExpressCard title={t('finance.waitlistTitle')}>
+          <Button
+            type="button"
+            variant="outline"
+            className="min-h-[44px] w-full"
+            onClick={() => {
+              waitlist.mutate({
+                capacity: 5,
+                confirmedIds: ['c1', 'c2'],
+                waitlistIds: [],
+                applicantId: 'c3',
+              })
+              noShow.mutate({
+                depositMinor: 5000,
+                noShowFeeMinor: 2000,
+                hoursBeforeAppointment: 4,
+                freeCancelWindowHours: 24,
+              })
+            }}
+          >
+            {t('finance.evaluateWaitlist')}
+          </Button>
+          <ExpressResultBox
+            label={t('common.result')}
+            data={
+              waitlist.data || noShow.data
+                ? { waitlist: waitlist.data ?? null, noShowFee: noShow.data ?? null }
+                : null
+            }
+          />
+        </ExpressCard>
+      ) : null}
 
       <ExpressCard title={t('finance.reconcileTitle')}>
         <Button

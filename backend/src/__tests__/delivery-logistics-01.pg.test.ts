@@ -233,6 +233,7 @@ describe('closing a delivery: proof or evidence, never both', () => {
   })
 
   it('refuses a failed row with no reason', async () => {
+    await insertDelivery({ id: 'd0000000-0000-4000-8000-000000000004', status: 'assigned' })
     await expect(
       sql`UPDATE courier_deliveries SET status = 'failed', failure_reason = '   '
           WHERE id = 'd0000000-0000-4000-8000-000000000004'`,
@@ -425,8 +426,11 @@ describe('the delivery note carries its own proof', () => {
   })
 
   it('refuses a proof with no person on it', async () => {
+    const NOTE_NO_PERSON = 'f0000000-0000-4000-8000-000000000003'
+    await sql`INSERT INTO delivery_notes (id, workspace_id, invoice_id, note_number, delivery_date)
+              VALUES (${NOTE_NO_PERSON}, ${WS}, ${INVOICE}, 'DN-2', '2026-11-18')`
     await expect(
-      sql`UPDATE delivery_notes SET pod_recorded_at = now() WHERE id = ${NOTE}`,
+      sql`UPDATE delivery_notes SET pod_method = 'signature', pod_recorded_at = now() WHERE id = ${NOTE_NO_PERSON}`,
     ).rejects.toThrow(/delivery_notes_pod_shape/)
   })
 })

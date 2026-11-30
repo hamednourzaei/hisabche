@@ -37,7 +37,7 @@ order.** The real order a database saw is the `inserted_at` of the query above. 
 | Gap                                 | Count | Meaning                                                    |
 | ----------------------------------- | ----- | ---------------------------------------------------------- |
 | Migration without a `VERIFY-*` file | 129   | nobody can confirm it landed correctly                     |
-| Migration without a `*.pg.test.ts`  | 114   | it has never been executed on a real Postgres by the suite |
+| Migration without a `*.pg.test.ts`  | 113   | it has never been executed on a real Postgres by the suite |
 
 Files with no verification query:
 
@@ -211,7 +211,6 @@ Files with no PostgreSQL test:
 - `module-auth-session-epoch-migration.sql`
 - `module-created-at-default-migration.sql`
 - `module-desktop-update-feed-migration.sql`
-- `multi-warehouse-migration.sql`
 - `offering-type-01-migration.sql`
 - `offline-idempotency-migration.sql`
 - `onboarding-server-state-migration.sql`
@@ -446,7 +445,7 @@ Files with no PostgreSQL test:
 | 152 | `module-auth-session-epoch-migration.sql`                        | —   | —                                                             | —                                 | —                                                   | PENDING HUMAN CONFIRMATION |
 | 153 | `module-created-at-default-migration.sql`                        | —   | —                                                             | —                                 | —                                                   | PENDING HUMAN CONFIRMATION |
 | 154 | `module-desktop-update-feed-migration.sql`                       | —   | —                                                             | —                                 | —                                                   | PENDING HUMAN CONFIRMATION |
-| 155 | `multi-warehouse-migration.sql`                                  | —   | —                                                             | —                                 | —                                                   | PENDING HUMAN CONFIRMATION |
+| 155 | `multi-warehouse-migration.sql`                                  | —   | —                                                             | —                                 | `invoice-return-01.pg.test.ts`                      | PENDING HUMAN CONFIRMATION |
 | 156 | `offering-type-01-migration.sql`                                 | 01  | `VERIFY-offering-type-01.sql`                                 | —                                 | —                                                   | PENDING HUMAN CONFIRMATION |
 | 157 | `offline-idempotency-migration.sql`                              | —   | `VERIFY-offline-idempotency.sql`                              | —                                 | —                                                   | PENDING HUMAN CONFIRMATION |
 | 158 | `offline-licence-keys-01-migration.sql`                          | 01  | `VERIFY-offline-licence-keys-01.sql`                          | —                                 | `offline-licence-keys-01.pg.test.ts`                | PENDING HUMAN CONFIRMATION |

@@ -91,11 +91,11 @@ beforeAll(async () => {
   await pg.initialise()
   await pg.start()
   await pg.createDatabase('expense_claims')
-  sql = postgres(url, { max: 4, onnotice: () => {} })
+  const setup = postgres(url, { max: 1, onnotice: () => {} })
 
   // Supabase as it really is: the three roles exist, and a table created in
   // `public` is born with ALL granted to anon and authenticated.
-  await sql.unsafe(`
+  await setup.unsafe(`
     DO $$ BEGIN
       IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF;
       IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF;
@@ -108,8 +108,10 @@ beforeAll(async () => {
   // ⚠️ Twice: a migration the owner has to paste into the SQL editor must
   // survive being run again after a lost response.
   const migration = read('expense-claims-migration.sql')
-  await sql.unsafe(migration)
-  await sql.unsafe(migration)
+  await setup.unsafe(migration)
+  await setup.unsafe(migration)
+  await setup.end()
+  sql = postgres(url, { max: 4, onnotice: () => {} })
 }, 120_000)
 
 afterAll(async () => {

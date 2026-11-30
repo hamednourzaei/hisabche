@@ -31,6 +31,7 @@ const pg = new EmbeddedPostgres({
   password: 'test',
   persistent: false,
   initdbFlags: ['--encoding=UTF8', '--locale=C'],
+  createPostgresUser: process.getuid?.() === 0,
 })
 const url = `postgres://postgres:test@localhost:${PORT}/monitoring`
 let sql: postgres.Sql
@@ -130,9 +131,9 @@ describe('admin-monitoring-01-migration.sql', () => {
         (minute, instance_id, route, method, status_class, count, bytes_out,
          duration_sum_ms, duration_max_ms, duration_buckets)
       VALUES
-        (${minute}, 'i-1', '/api/invoices/:id', 'GET', '2xx', 10, 1000, 500, 90, ${sql.array([0, 0, 5, 5, 0, 0])}),
-        (${minute}, 'i-1', '/api/invoices/:id', 'GET', '5xx', 2, NULL, 400, 200, ${sql.array([0, 0, 0, 0, 1, 1])}),
-        (${minute}, 'i-2', '/api/products', 'GET', '2xx', 5, 500, 100, 40, ${sql.array([0, 5, 0, 0, 0, 0])})
+        (${minute}, 'i-1', '/api/invoices/:id', 'GET', '2xx', 10, 1000, 500, 90, ${sql.array([0, 0, 5, 5, 0, 0], 23)}),
+        (${minute}, 'i-1', '/api/invoices/:id', 'GET', '5xx', 2, NULL, 400, 200, ${sql.array([0, 0, 0, 0, 1, 1], 23)}),
+        (${minute}, 'i-2', '/api/products', 'GET', '2xx', 5, 500, 100, 40, ${sql.array([0, 5, 0, 0, 0, 0], 23)})
     `
     const rows = await sql<{ overview: Record<string, unknown> }[]>`
       SELECT public.admin_monitor_overview(NOW() - INTERVAL '1 hour') AS overview

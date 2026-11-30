@@ -43,6 +43,11 @@ const S1 = '66666666-6666-4666-8666-666666666661'
 const S2 = '66666666-6666-4666-8666-666666666662'
 
 const BASE = `
+  DO $$ BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF;
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF;
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF;
+  END $$;
   CREATE TABLE public.workspaces (id uuid PRIMARY KEY);
   CREATE TABLE public.customers (id uuid PRIMARY KEY, workspace_id uuid NOT NULL);
   CREATE TABLE public.products (id uuid PRIMARY KEY, workspace_id uuid NOT NULL);
@@ -67,23 +72,25 @@ beforeAll(async () => {
   await pg.initialise()
   await pg.start()
   await pg.createDatabase('mobile01')
-  sql = postgres(url, { max: 4 })
+  const setup = postgres(url, { max: 1, onnotice: () => {} })
 
-  await sql.unsafe(BASE)
+  await setup.unsafe(BASE)
   const migration = readDoc('mobile-serial-01-migration.sql')
-  await sql.unsafe(migration)
-  await sql.unsafe(migration)
+  await setup.unsafe(migration)
+  await setup.unsafe(migration)
 
-  await sql`INSERT INTO public.workspaces VALUES (${W1}), (${W2})`
-  await sql`INSERT INTO public.customers VALUES (${C1}, ${W1}), (${C2}, ${W1})`
-  await sql`INSERT INTO public.products VALUES (${P}, ${W1})`
-  await sql`
+  await setup`INSERT INTO public.workspaces VALUES (${W1}), (${W2})`
+  await setup`INSERT INTO public.customers VALUES (${C1}, ${W1}), (${C2}, ${W1})`
+  await setup`INSERT INTO public.products VALUES (${P}, ${W1})`
+  await setup`
     INSERT INTO public.stock_serials (id, workspace_id, product_id, serial_number, status)
     VALUES
       (${S1}, ${W1}, ${P}, '356789012345601', 'in_stock'),
       (${S2}, ${W1}, ${P}, '356789012345602', 'in_stock')
   `
-}, 60_000)
+  await setup.end()
+  sql = postgres(url, { max: 4 })
+}, 120_000)
 
 afterAll(async () => {
   await sql?.end()

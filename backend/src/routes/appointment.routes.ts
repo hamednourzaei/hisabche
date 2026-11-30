@@ -9,13 +9,25 @@ import { z } from 'zod'
 import { CrmAppointmentInputSchema, allocateCapacityOrWaitlist } from '@hisabche/validation'
 import { authenticate } from '../middleware/auth.middleware'
 import { requireCapability } from '../middleware/authorize.middleware'
+import { requireAnyProfileCapability } from '../middleware/profile-capability.middleware'
 import { requireWorkspaceContext } from '../middleware/workspace.middleware'
 import { AppointmentService } from '../services/crm/appointment.service'
 
 export async function appointmentRoutes(fastify: FastifyInstance) {
   const service = new AppointmentService()
-  const read = [authenticate, requireWorkspaceContext, requireCapability('invoice.read')]
-  const write = [authenticate, requireWorkspaceContext, requireCapability('invoice.create')]
+  const bookingProfile = requireAnyProfileCapability(['resource_capacity', 'clinical_record'])
+  const read = [
+    authenticate,
+    requireWorkspaceContext,
+    requireCapability('invoice.read'),
+    bookingProfile,
+  ]
+  const write = [
+    authenticate,
+    requireWorkspaceContext,
+    requireCapability('invoice.create'),
+    bookingProfile,
+  ]
 
   fastify.get(
     '/api/appointments',

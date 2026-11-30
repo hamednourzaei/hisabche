@@ -1697,13 +1697,16 @@ export interface ServiceDeliverySessionItem {
   updatedAt?: string | undefined
 }
 
-export function useServiceDeliverySessions(filters?: {
-  date?: string | undefined
-  customerId?: string | undefined
-  employeeId?: string | undefined
-  practitionerId?: string | undefined
-  status?: string | undefined
-}) {
+export function useServiceDeliverySessions(
+  filters?: {
+    date?: string | undefined
+    customerId?: string | undefined
+    employeeId?: string | undefined
+    practitionerId?: string | undefined
+    status?: string | undefined
+  },
+  options?: { enabled?: boolean | undefined },
+) {
   const authReady = useAuthReady()
   return useQuery({
     queryKey: universalCoreKeys.serviceDelivery(filters),
@@ -1714,7 +1717,7 @@ export function useServiceDeliverySessions(filters?: {
       )
       return asList<ServiceDeliverySessionItem>(data.data)
     },
-    enabled: authReady,
+    enabled: authReady && options?.enabled !== false,
   })
 }
 

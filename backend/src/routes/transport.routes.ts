@@ -13,6 +13,7 @@ import { evaluateFleetCompliance, reconcileCodBatch } from '@hisabche/validation
 import { sendFailure } from '../errors/http-failure'
 import { authenticate } from '../middleware/auth.middleware'
 import { requireCapability } from '../middleware/authorize.middleware'
+import { requireAnyProfileCapability } from '../middleware/profile-capability.middleware'
 import { requireWorkspaceContext } from '../middleware/workspace.middleware'
 import { TransportService } from '../services/transport/transport.service'
 import { readClientRequestId } from '../utils/client-request'
@@ -127,8 +128,21 @@ const closeBodySchema = z.discriminatedUnion('outcome', [
 
 export async function transportRoutes(fastify: FastifyInstance) {
   const service = new TransportService()
-  const read = [authenticate, requireWorkspaceContext, requireCapability('invoice.read')]
-  const write = [authenticate, requireWorkspaceContext, requireCapability('invoice.create')]
+  const logisticsProfile = requireAnyProfileCapability(['fleet_dispatch', 'delivery_pod'])
+  const read = [
+    authenticate,
+    requireWorkspaceContext,
+    requireCapability('invoice.read'),
+    logisticsProfile,
+  ]
+  const write = [
+    authenticate,
+    requireWorkspaceContext,
+    requireCapability('invoice.create'),
+    logisticsProfile,
+  ]
+  const noteRead = [authenticate, requireWorkspaceContext, requireCapability('invoice.read')]
+  const noteWrite = [authenticate, requireWorkspaceContext, requireCapability('invoice.create')]
 
   // ─── Freight Trips ──────────────────────────────────────────
   fastify.get(
@@ -309,7 +323,7 @@ export async function transportRoutes(fastify: FastifyInstance) {
   // ─── Delivery Notes & POD ───────────────────────────────────
   fastify.get(
     '/api/deliveries/notes',
-    { preHandler: read },
+    { preHandler: noteRead },
     async (request: FastifyRequest, reply: FastifyReply) => {
       try {
         const query = (request.query || {}) as { invoiceId?: string | undefined }
@@ -323,7 +337,7 @@ export async function transportRoutes(fastify: FastifyInstance) {
 
   fastify.post(
     '/api/deliveries/notes',
-    { preHandler: write },
+    { preHandler: noteWrite },
     async (request: FastifyRequest, reply: FastifyReply) => {
       try {
         const body = deliveryNoteBodySchema.parse(request.body)
@@ -337,7 +351,7 @@ export async function transportRoutes(fastify: FastifyInstance) {
 
   fastify.post(
     '/api/deliveries/notes/:id/pod',
-    { preHandler: write },
+    { preHandler: noteWrite },
     async (request: FastifyRequest, reply: FastifyReply) => {
       try {
         const { id } = uuidParam.parse(request.params)

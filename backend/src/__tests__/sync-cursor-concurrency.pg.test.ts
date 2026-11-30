@@ -46,6 +46,7 @@ const WS_2 = '22222222-2222-4222-8222-222222222222'
 describe('Postgres: sync commit-horizon (sync-commit-horizon)', () => {
   beforeAll(async () => {
     try {
+      await pg.initialise()
       await pg.start()
     } catch {
       return // Non-elevated Windows environment
@@ -55,15 +56,20 @@ describe('Postgres: sync commit-horizon (sync-commit-horizon)', () => {
     await admin`CREATE DATABASE sync_test;`
     await admin.end()
 
-    sql = postgres(url)
-    connA = postgres(url)
-    connB = postgres(url)
+    const setup = postgres(url, { max: 1, onnotice: () => {} })
 
-    await sql`CREATE EXTENSION IF NOT EXISTS "pgcrypto";`
+    await setup`CREATE EXTENSION IF NOT EXISTS "pgcrypto";`
+    await setup.unsafe(`
+      DO $$ BEGIN
+        IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF;
+        IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF;
+        IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF;
+      END $$;
+    `)
 
     // Prerequisite table sync_change_log — the shape sync-engine-migration.sql
     // creates, so the commit-horizon migration is applied to the real table.
-    await sql`
+    await setup.unsafe(`
       CREATE TABLE IF NOT EXISTS sync_change_log (
         sync_version   BIGSERIAL     PRIMARY KEY,
         workspace_id   UUID          NOT NULL,
@@ -74,17 +80,24 @@ describe('Postgres: sync commit-horizon (sync-commit-horizon)', () => {
         origin_device  TEXT,
         created_at     TIMESTAMPTZ   NOT NULL DEFAULT now()
       );
-    `
+      CREATE INDEX IF NOT EXISTS sync_change_log_txid_idx
+        ON sync_change_log (workspace_id, sync_version);
+    `)
 
     // Run the migration TWICE — it must be idempotent.
     const migrationSql = read('sync-commit-horizon-migration.sql')
-    await sql.unsafe(migrationSql)
-    await sql.unsafe(migrationSql)
+    await setup.unsafe(migrationSql)
+    await setup.unsafe(migrationSql)
 
     // Run the VERIFY file; every check must be satisfied.
     const verifySql = read('VERIFY-sync-commit-horizon.sql')
-    const verifyResult = await sql.unsafe(verifySql)
+    const verifyResult = await setup.unsafe(verifySql)
     expect(verifyResult).toBeDefined()
+    await setup.end()
+
+    sql = postgres(url, { max: 4 })
+    connA = postgres(url, { max: 1 })
+    connB = postgres(url, { max: 1 })
   }, 120_000)
 
   afterAll(async () => {

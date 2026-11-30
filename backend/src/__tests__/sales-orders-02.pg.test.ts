@@ -12,6 +12,10 @@ describe('sales-orders-02-migration.sql (PG)', () => {
       resolve(__dirname, '../../../docs/base-schema-migration.sql'),
       'utf8',
     )
+    const costingSql = readFileSync(
+      resolve(__dirname, '../../../docs/inventory-costing-migration.sql'),
+      'utf8',
+    )
     const stockResSql = readFileSync(
       resolve(__dirname, '../../../docs/stock-reservations-01-migration.sql'),
       'utf8',
@@ -29,6 +33,10 @@ describe('sales-orders-02-migration.sql (PG)', () => {
       'utf8',
     )
     await pg.sql.unsafe(baseSql)
+    await pg.sql.unsafe(
+      'ALTER TABLE public.stock_movements ADD COLUMN IF NOT EXISTS workspace_id uuid;',
+    )
+    await pg.sql.unsafe(costingSql)
     await pg.sql.unsafe(stockResSql)
     await pg.sql.unsafe(platformSql)
     await pg.sql.unsafe(commerceSql)
@@ -53,13 +61,13 @@ describe('sales-orders-02-migration.sql (PG)', () => {
     const item2 = '99999999-9999-4999-8999-999999999999'
 
     await pg.sql`
-      INSERT INTO public.workspaces (id, name, owner_id)
-      VALUES (${ws1}, 'WS1', ${actor}), (${ws2}, 'WS2', ${actor})
+      INSERT INTO public.workspaces (id, name, slug, owner_id)
+      VALUES (${ws1}, 'WS1', 'ws-1', ${actor}), (${ws2}, 'WS2', 'ws-2', ${actor})
       ON CONFLICT DO NOTHING
     `
     await pg.sql`
-      INSERT INTO public.warehouse_stock (workspace_id, warehouse_id, product_id, quantity)
-      VALUES (${ws1}, ${wh1}, ${prod1}, 5)
+      INSERT INTO public.warehouse_stock (workspace_id, user_id, warehouse_id, product_id, quantity)
+      VALUES (${ws1}, ${actor}, ${wh1}, ${prod1}, 5)
     `
     await pg.sql`
       INSERT INTO public.sales_orders (id, workspace_id, order_number, status, source, customer_name, customer_phone, total, public_token, warehouse_id)
@@ -91,12 +99,12 @@ describe('sales-orders-02-migration.sql (PG)', () => {
       if (o1!.status === 'confirmed') {
         // Tenant isolation: ws2 cannot deliver ws1 order
         await expect(
-          pg.sql`SELECT public.deliver_sales_order_partial(${ws2}, ${actor}, ${order1}, ${wh1}, ${JSON.stringify([{ orderItemId: item1, quantity: 2 }])}::jsonb, 'del-iso')`,
+          pg.sql`SELECT public.deliver_sales_order_partial(${ws2}, ${actor}, ${order1}, ${wh1}, (${JSON.stringify([{ orderItemId: item1, quantity: 2 }])}::text)::jsonb, 'del-iso')`,
         ).rejects.toThrow('ORDER_NOT_FOUND')
 
         // Partial delivery 2 units, twice with same idempotency key -> no double move
-        await pg.sql`SELECT public.deliver_sales_order_partial(${ws1}, ${actor}, ${order1}, ${wh1}, ${JSON.stringify([{ orderItemId: item1, quantity: 2 }])}::jsonb, 'del-1')`
-        await pg.sql`SELECT public.deliver_sales_order_partial(${ws1}, ${actor}, ${order1}, ${wh1}, ${JSON.stringify([{ orderItemId: item1, quantity: 2 }])}::jsonb, 'del-1')`
+        await pg.sql`SELECT public.deliver_sales_order_partial(${ws1}, ${actor}, ${order1}, ${wh1}, (${JSON.stringify([{ orderItemId: item1, quantity: 2 }])}::text)::jsonb, 'del-1')`
+        await pg.sql`SELECT public.deliver_sales_order_partial(${ws1}, ${actor}, ${order1}, ${wh1}, (${JSON.stringify([{ orderItemId: item1, quantity: 2 }])}::text)::jsonb, 'del-1')`
 
         const [stockAfter] =
           await pg.sql`SELECT quantity FROM public.warehouse_stock WHERE warehouse_id = ${wh1} AND product_id = ${prod1}`

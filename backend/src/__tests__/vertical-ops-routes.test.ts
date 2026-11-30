@@ -11,6 +11,15 @@ const rows: Array<Record<string, unknown>> = []
 vi.mock('../db', () => ({
   supabase: {
     from: (table: string) => {
+      if (table === 'workspaces') {
+        return {
+          select: () => ({
+            eq: () => ({
+              maybeSingle: async () => ({ data: { business_types: null }, error: null }),
+            }),
+          }),
+        }
+      }
       if (table !== 'vertical_operation_records') {
         throw new Error(`unexpected table ${table}`)
       }

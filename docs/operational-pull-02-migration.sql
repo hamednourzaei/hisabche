@@ -147,6 +147,13 @@ $$;
 -- Trigger functions are called by the table, never by a client.
 REVOKE EXECUTE ON FUNCTION sync_bump_version() FROM PUBLIC, anon, authenticated;
 REVOKE EXECUTE ON FUNCTION sync_record_change() FROM PUBLIC, anon, authenticated;
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN
+    GRANT EXECUTE ON FUNCTION sync_bump_version() TO service_role;
+    GRANT EXECUTE ON FUNCTION sync_record_change() TO service_role;
+  END IF;
+END $$;
 
 -- ─── 3. The version bump on every update ───────────────────────────────────
 DROP TRIGGER IF EXISTS product_variants_bump_version_trg ON product_variants;
