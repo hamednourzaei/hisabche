@@ -16,7 +16,7 @@
 **وضعیت**
 
 - سفر پایه (ثبت‌نام → اولین فروش → سود و زیان): `EXISTING_BUT_INCOMPLETE` — `backend/src/__tests__/service-delivery-http.test.ts`، `backend/src/__tests__/financial-flows-e2e.test.ts`، `backend/src/__tests__/journey-industries-3.pg.test.ts`
-- تجربه‌ی اختصاصی صنف: `EXISTING_AND_VERIFIED`
+- تجربه‌ی اختصاصی صنف: `EXISTING_BUT_INCOMPLETE`
 
 **DNA عملیاتی** (از `inferOperationalDna`)
 
@@ -44,6 +44,7 @@
 
 | قابلیت | وضعیت | موتور · آفلاین | شاهد یا محدودیت |
 | --- | --- | --- | --- |
+| `resource_capacity` | `EXISTING_BUT_INCOMPLETE` | `appointments_resources` · partial | `CONCURRENT_SLOT_LOCK_SERVER_ONLY` |
 | `clinical_record` | `EXISTING_AND_VERIFIED` | `vertical_ops` · available | `backend/src/__tests__/vertical-ops-routes.test.ts` |
 | `health_data_access` | `EXISTING_AND_VERIFIED` | `vertical_ops` · available | `backend/src/__tests__/vertical-ops-routes.test.ts` |
 
@@ -51,7 +52,7 @@
 
 ### هویت و مدل کسب‌وکار
 
-پروفایل اختصاصی دارد (2 قابلیت روشن).
+پروفایل اختصاصی دارد (3 قابلیت روشن).
 
 ### گردش کار روزانه
 
@@ -79,4 +80,4 @@
 
 ### شکاف‌ها و نیازمندی‌ها
 
-شکاف اختصاصی ثبت نشده؛ شکاف‌های خانواده در سند خانواده آمده است. سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)
+نیمه‌کاره: `resource_capacity` (`CONCURRENT_SLOT_LOCK_SERVER_ONLY`). سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)

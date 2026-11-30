@@ -25,6 +25,7 @@ import {
 import { ConflictError, NotFoundError } from '../../errors/database.error'
 import { ValidationError } from '../../errors/validation.error'
 import { memoryCache } from '../../utils/pagination'
+import { roundMajor } from '../../utils/money-units'
 import type { TenancyContext } from '../tenancy.service'
 import { baseCurrencyOf } from '../base-currency'
 import { sod } from '../authorization'
@@ -688,6 +689,7 @@ export class AccountingService implements LedgerPort {
     ctx: TenancyContext,
     sources: ReadonlyArray<{ sourceType: LedgerSourceType; sourceId: string }>,
     accountId: string,
+    currency?: string,
   ): Promise<number> {
     let total = 0
     for (const source of sources) {
@@ -701,7 +703,8 @@ export class AccountingService implements LedgerPort {
         if (line.accountId === accountId) total += line.debit - line.credit
       }
     }
-    return Math.round(total * 100) / 100
+    // Round at the books currency's own scale, never at an assumed two decimals.
+    return roundMajor(total, currency ?? (await baseCurrencyOf(ctx.workspaceId)))
   }
 
   // ─── Reports ──────────────────────────────────────────────────────────────

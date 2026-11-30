@@ -37,7 +37,7 @@ export function VerticalOpsPanel({
   const t = useTranslations('extendedOps.verticalOps')
   const tCaps = useTranslations('capabilities')
   const tCommon = useTranslations('common')
-  const { profile, declared, businessTypes } = useBusinessProfile()
+  const { profile, declared, businessTypes, settled } = useBusinessProfile()
   const { date } = useDateFormat()
   const bookCurrency = useBookCurrency()
 
@@ -68,6 +68,7 @@ export function VerticalOpsPanel({
 
   const recordsQuery = useVerticalOps(
     activeCapabilities.length > 0 ? effectiveCapability : undefined,
+    { enabled: settled && activeCapabilities.length > 0 },
   )
   const recordOp = useRecordVerticalOp()
   const updateStatus = useUpdateVerticalOpStatus()

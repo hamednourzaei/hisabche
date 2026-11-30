@@ -9,6 +9,7 @@
 | موتور | قابلیت‌ها | آفلاین |
 | --- | --- | --- |
 | `sales_invoice` | `measurement`، `multi_unit` | روی دستگاه هم اجرا می‌شود · `available` |
+| `projects_time` | `project_costing`، `timesheet_billing` | فقط آنلاین · `partial` |
 
 ## مکان اجرای سه عمل قرارداد
 

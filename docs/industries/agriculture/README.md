@@ -47,12 +47,13 @@
 | `measurement` | `EXISTING_AND_VERIFIED` | `sales_invoice` · available | `packages/validation/src/__tests__/measurement.test.ts` |
 | `multi_unit` | `EXISTING_AND_VERIFIED` | `sales_invoice` · available | `packages/ui/src/__tests__/product-unit-set.test.ts` |
 | `batch_expiry` | `EXISTING_BUT_INCOMPLETE` | `inventory_catalog` · partial | `EXPIRY_REPORT_AND_LOT_TRAIL_ONLINE_ONLY` |
+| `crop_cycle` | `EXISTING_BUT_INCOMPLETE` | `agriculture_livestock` · partial | `HARVEST_SETTLEMENT_ONLINE_ONLY` |
 
 ## تفاوت با خانواده‌ی «تولید»
 
 ### هویت و مدل کسب‌وکار
 
-پروفایل اختصاصی دارد (3 قابلیت روشن).
+پروفایل اختصاصی دارد (4 قابلیت روشن).
 
 ### گردش کار روزانه
 
@@ -76,8 +77,8 @@
 
 ### آفلاین و دستگاه
 
-مانند خانواده‌ی «تولید» — تفاوتی نیست. سند: [OFFLINE-AND-DEVICE.md](./OFFLINE-AND-DEVICE.md)
+موتورهای این صنف که فقط آنلاین کار می‌کنند: `agriculture_livestock`. سند: [OFFLINE-AND-DEVICE.md](./OFFLINE-AND-DEVICE.md)
 
 ### شکاف‌ها و نیازمندی‌ها
 
-نیمه‌کاره: `batch_expiry` (`EXPIRY_REPORT_AND_LOT_TRAIL_ONLINE_ONLY`). سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)
+نیمه‌کاره: `batch_expiry` (`EXPIRY_REPORT_AND_LOT_TRAIL_ONLINE_ONLY`)؛ `crop_cycle` (`HARVEST_SETTLEMENT_ONLINE_ONLY`). سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)

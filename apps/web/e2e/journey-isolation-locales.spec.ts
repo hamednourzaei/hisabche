@@ -1,6 +1,15 @@
 import { mkdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
+// The SAME canonical capability gate the backend enforces
+// (backend/src/middleware/profile-capability.middleware.ts -> profileAllowsCapability):
+// a 403 is «expected» only when this function says the declared trade lacks the capability.
+import {
+  profileAllowsCapability,
+  resolveBusinessProfile,
+  type CapabilityKey,
+  type IndustryKey,
+} from '../../../packages/validation/src/index'
 
 const WEB = process.env.JOURNEY_WEB_URL ?? 'http://localhost:3039'
 const API = process.env.JOURNEY_API_URL ?? 'http://127.0.0.1:4100'
@@ -30,7 +39,27 @@ const GUIDE_STEPS: Array<{ stepId: string; routeId: string }> = (() => {
 const SCREENSHOT_DIR = process.env.JOURNEY_SCREENSHOT_DIR ?? ''
 
 test.use({ actionTimeout: 20_000 })
-test.setTimeout(300_000)
+// Pacing (below) stretches this journey to ~10 minutes of wall clock; 20 min headroom.
+test.setTimeout(1_200_000)
+
+/** A person, not a script: no more than ~50 API calls in any minute (same pacer as
+ *  journey-industries.spec.ts). Signed-in budget is 300/min, anonymous 100/min
+ *  (backend/src/index.ts); staying at 50 keeps BOTH budgets untouched, so any 429
+ *  that still appears is a genuine throttling defect, not test noise. */
+function pacer(page: Page) {
+  const calls: number[] = []
+  page.on('request', (request) => {
+    if (request.url().startsWith(API) && request.method() !== 'OPTIONS') calls.push(Date.now())
+  })
+  return async () => {
+    for (;;) {
+      const now = Date.now()
+      while (calls.length && now - (calls[0] ?? now) > 60_000) calls.shift()
+      if (calls.length < 50) return
+      await page.waitForTimeout(2_000)
+    }
+  }
+}
 
 test.beforeAll(async ({ request }) => {
   const web = await request.get(`${WEB}/fa/signup`).then(
@@ -101,16 +130,78 @@ test('Real Browser Cross-Industry Isolation, Workspace Switch, Reload Persistenc
     route.continue({ headers: { ...route.request().headers(), 'x-forwarded-for': address } }),
   )
 
+  const pace = pacer(page)
+
+  // What the active workspace IS at each moment, recorded by the test itself: a 403 is
+  // checked against the profile the workspace had WHEN THE REQUEST STARTED, so a late
+  // response from a previous industry is judged by that industry, not the current one.
+  const phases: Array<{ since: number; wsId: string | null; types: IndustryKey[] }> = []
+  let onboardingCompletedAt = Number.POSITIVE_INFINITY
+
   const apiErrors: string[] = []
+  const expectedDenials: string[] = []
+  const expectedOnboardingGates: string[] = []
+  // Playwright's APIResponse has no timing(); record when each request was ISSUED so a
+  // late response is judged by the phase that was active when it started.
+  const requestStartedAt = new WeakMap<object, number>()
+  page.on('request', (request) => {
+    if (request.url().startsWith(API)) requestStartedAt.set(request, Date.now())
+  })
   page.on('response', async (res) => {
     if (!res.url().startsWith(API) || res.status() < 400) return
-    // Ignore intentional probe checks triggered explicitly inside tests via page.request
-    apiErrors.push(`${res.status()} ${res.request().method()} ${res.url().slice(API.length)}`)
+    // Probes issued through page.request (the intentional negative checks below) never
+    // reach this listener; everything here is the app's own UI traffic.
+    const label = `${res.status()} ${res.request().method()} ${res.url().slice(API.length)}`
+    const body = (await res.json().catch(() => null)) as {
+      code?: string
+      capability?: string
+    } | null
+    const startedAt = requestStartedAt.get(res.request()) ?? Date.now()
+
+    if (res.status() === 428) {
+      // The hard onboarding gate is CORRECT only before the wizard finishes, and only
+      // with its own code (backend/src/middleware/onboarding.middleware.ts).
+      if (body?.code === 'ONBOARDING_REQUIRED' && startedAt < onboardingCompletedAt) {
+        expectedOnboardingGates.push(label)
+        return
+      }
+      apiErrors.push(label)
+      return
+    }
+
+    if (res.status() === 403 && body?.code === 'CAPABILITY_NOT_ENABLED' && body.capability) {
+      const wsId = res.request().headers()['x-workspace-id'] ?? ''
+      const applicable = phases.filter(
+        (p) => p.since <= startedAt && (!wsId || !p.wsId || p.wsId === wsId),
+      )
+      const types = applicable[applicable.length - 1]?.types ?? []
+      // Expected ONLY when the declared profile genuinely lacks the capability, judged
+      // by the same canonical gate the backend uses. An undeclared workspace (no phase
+      // yet) is never restricted server-side, so a 403 there is a defect.
+      if (
+        types.length > 0 &&
+        !profileAllowsCapability(
+          resolveBusinessProfile(types, types[0]),
+          body.capability as CapabilityKey,
+          { declared: true, businessTypes: types },
+        )
+      ) {
+        expectedDenials.push(`${label} capability=${body.capability} types=${types.join(',')}`)
+        return
+      }
+      apiErrors.push(label)
+      return
+    }
+
+    // 429 is NEVER expected: pacing keeps a person under budget. Anything else >=400
+    // (including a 403/428 with the wrong code) stays a failure.
+    apiErrors.push(label)
   })
 
   // 1. Real signup + onboarding as `mechanic`
   console.log('[ISO] 1. visiting /fa/signup')
   await page.setViewportSize({ width: 1366, height: 768 })
+  await pace()
   await page.goto(`${WEB}/fa/signup`, { waitUntil: 'networkidle', timeout: 120_000 })
   const email = `iso-${Date.now()}@journey.test`
   await page.fill('#signup-fullName', 'مالک ایزوله')
@@ -128,6 +219,16 @@ test('Real Browser Cross-Industry Isolation, Workspace Switch, Reload Persistenc
   console.log('[ISO] 3. signup json parsed, hasToken=' + Boolean(session.token))
   expect(session.token).toBeTruthy()
   const authHeaders = { authorization: `Bearer ${session.token}`, 'x-forwarded-for': address }
+
+  // Onboarding INCOMPLETE: the server must gate the business dashboard with its own code
+  // (onboarding.middleware.ts). This is the only state in which a 428 is acceptable.
+  const gated = await page.request.get(`${API}/api/analytics/dashboard`, {
+    headers: authHeaders,
+    timeout: 15_000,
+  })
+  expect(gated.status(), 'incomplete onboarding must gate the dashboard').toBe(428)
+  expect(await gated.json()).toMatchObject({ code: 'ONBOARDING_REQUIRED' })
+  console.log('[ISO] 3b. incomplete-onboarding gate verified: 428 ONBOARDING_REQUIRED')
 
   // Mark tour seen so overlays never intercept clicks
   if (GUIDE_STEPS.length > 0) {
@@ -157,6 +258,10 @@ test('Real Browser Cross-Industry Isolation, Workspace Switch, Reload Persistenc
   }
 
   await page.waitForURL(/\/fa\/dashboard/, { timeout: 60_000 })
+  // Onboarding COMPLETE from this moment: a 428 after it is a defect, and the mechanic
+  // profile is what every UI 403 is judged against until the test switches industry.
+  onboardingCompletedAt = Date.now()
+  phases.push({ since: onboardingCompletedAt, wsId: null, types: ['mechanic'] })
   await page.waitForLoadState('networkidle')
   await expectHealthy(page, 'mechanic dashboard (initial)', 'rtl')
   await expect(page.locator('[data-dashboard-part="openRepairTickets"]')).toBeVisible({
@@ -168,8 +273,19 @@ test('Real Browser Cross-Industry Isolation, Workspace Switch, Reload Persistenc
   const wsList = (await wsListRes.json()) as Array<{ id: string; name: string }>
   expect(wsList.length).toBeGreaterThanOrEqual(1)
   const wsMechanic = wsList[0]!
+  phases[0]!.wsId = wsMechanic.id
+
+  // Onboarding COMPLETE transition: the same dashboard call that answered 428 above must
+  // now succeed for the finished owner.
+  const ungated = await page.request.get(`${API}/api/analytics/dashboard`, {
+    headers: { ...authHeaders, 'x-workspace-id': wsMechanic.id },
+    timeout: 15_000,
+  })
+  expect(ungated.status(), 'complete onboarding must open the dashboard').toBeLessThan(300)
+  console.log('[ISO] 6b. complete-onboarding transition verified: status=' + ungated.status())
 
   // Reload persistence in mechanic
+  await pace()
   await page.reload({ waitUntil: 'networkidle' })
   await expect(page.locator('[data-dashboard-part="openRepairTickets"]')).toBeVisible({
     timeout: 30_000,
@@ -182,21 +298,25 @@ test('Real Browser Cross-Industry Isolation, Workspace Switch, Reload Persistenc
   }
 
   // Mechanic Till: MUST NOT render exchange tab even on direct ?tab=exchange URL
+  await pace()
   await page.goto(`${WEB}/fa/till?tab=exchange`, { waitUntil: 'networkidle' })
   await expectHealthy(page, 'mechanic till (?tab=exchange)', 'rtl')
   await expect(page.locator('[data-guide-tab="exchange"]')).toHaveCount(0)
 
   // Mechanic direct /manufacturing URL: MUST show NoAccessNotice
+  await pace()
   await page.goto(`${WEB}/fa/manufacturing`, { waitUntil: 'networkidle' })
   await expectHealthy(page, 'mechanic direct /manufacturing', 'rtl')
   await expect(page.locator('[data-no-access]')).toBeVisible({ timeout: 20_000 })
 
   // Mechanic Customers Sessions: repair tickets shown, salon/contracts absent
+  await pace()
   await page.goto(`${WEB}/fa/customers?tab=sessions`, { waitUntil: 'networkidle' })
   await expectHealthy(page, 'mechanic customers?tab=sessions', 'rtl')
   await expect(page.locator('[data-guide-tab="sessions"]')).toBeVisible()
 
   // Mechanic Operations: VerticalOpsPanel absent
+  await pace()
   await page.goto(`${WEB}/fa/operations`, { waitUntil: 'networkidle' })
   await expectHealthy(page, 'mechanic operations', 'rtl')
   await expect(page.locator('[data-extended-panel="vertical-ops"]')).toHaveCount(0)
@@ -224,9 +344,11 @@ test('Real Browser Cross-Industry Isolation, Workspace Switch, Reload Persistenc
     data: { businessTypes: ['currencyExchange'] },
   })
   expect(putFxProf.status()).toBe(200)
+  phases.push({ since: Date.now(), wsId: wsFx.id, types: ['currencyExchange'] })
 
   // Switch active workspace in browser to `currencyExchange` & reload
   await switchActiveWorkspaceInBrowser(page, wsFx.id, wsFx.name)
+  await pace()
   await page.goto(`${WEB}/fa/till`, { waitUntil: 'networkidle' })
   await expectHealthy(page, 'currencyExchange till', 'rtl')
   await expect(page.locator('[data-guide-tab="exchange"]')).toBeVisible({ timeout: 20_000 })
@@ -235,10 +357,12 @@ test('Real Browser Cross-Industry Isolation, Workspace Switch, Reload Persistenc
     await page.screenshot({ path: join(SCREENSHOT_DIR, 'e2e-fx-till-fa.png') })
   }
 
+  await pace()
   await page.goto(`${WEB}/fa/customers?tab=sessions`, { waitUntil: 'networkidle' })
   await expectHealthy(page, 'currencyExchange customers', 'rtl')
   await expect(page.locator('[data-guide-tab="sessions"]')).toHaveCount(0)
 
+  await pace()
   await page.goto(`${WEB}/fa/manufacturing`, { waitUntil: 'networkidle' })
   await expect(page.locator('[data-no-access]')).toBeVisible({ timeout: 20_000 })
 
@@ -253,7 +377,9 @@ test('Real Browser Cross-Industry Isolation, Workspace Switch, Reload Persistenc
 
   // Switch back to Workspace A (`mechanic`) + reload -> verify no stale currencyExchange leak
   await switchActiveWorkspaceInBrowser(page, wsMechanic.id, wsMechanic.name)
+  await pace()
   await page.goto(`${WEB}/fa/till`, { waitUntil: 'networkidle' })
+  await pace()
   await page.reload({ waitUntil: 'networkidle' })
   await expect(page.locator('[data-guide-tab="exchange"]')).toHaveCount(0)
 
@@ -263,8 +389,10 @@ test('Real Browser Cross-Industry Isolation, Workspace Switch, Reload Persistenc
     data: { businessTypes: ['clinic'] },
   })
   expect(putClinic.status()).toBe(200)
+  phases.push({ since: Date.now(), wsId: wsFx.id, types: ['clinic'] })
 
   await switchActiveWorkspaceInBrowser(page, wsFx.id, wsFx.name)
+  await pace()
   await page.goto(`${WEB}/fa/operations`, { waitUntil: 'networkidle' })
   await expectHealthy(page, 'clinic operations (fa)', 'rtl')
   const vertOps = page.locator('[data-extended-panel="vertical-ops"]')
@@ -294,6 +422,7 @@ test('Real Browser Cross-Industry Isolation, Workspace Switch, Reload Persistenc
     ['en', 'ltr'],
   ] as const) {
     await page.setViewportSize({ width: 1366, height: 768 })
+    await pace()
     await page.goto(`${WEB}/${locale}/dashboard`, { waitUntil: 'networkidle' })
     await expectHealthy(page, `clinic desktop ${locale}`, expectedDir)
     if (SCREENSHOT_DIR && locale === 'en') {
@@ -301,6 +430,7 @@ test('Real Browser Cross-Industry Isolation, Workspace Switch, Reload Persistenc
     }
 
     await page.setViewportSize({ width: 375, height: 812 })
+    await pace()
     await page.goto(`${WEB}/${locale}/till`, { waitUntil: 'networkidle' })
     await expectHealthy(page, `clinic mobile ${locale} till`, expectedDir)
     if (SCREENSHOT_DIR && locale === 'af') {
@@ -308,6 +438,13 @@ test('Real Browser Cross-Industry Isolation, Workspace Switch, Reload Persistenc
     }
   }
 
+  // Let the last in-flight response handlers finish classifying before the verdict.
+  await page.waitForTimeout(1_000)
+  console.log(
+    `[ISO] verdict: unexpected=${apiErrors.length} expectedCapabilityDenials=${expectedDenials.length} expectedOnboardingGates=${expectedOnboardingGates.length}`,
+  )
+  for (const denial of expectedDenials) console.log(`[ISO] expected 403: ${denial}`)
+  for (const gate of expectedOnboardingGates) console.log(`[ISO] expected 428: ${gate}`)
   expect(
     apiErrors,
     `Unexpected >=400 API responses during UI browsing: ${apiErrors.join(', ')}`,

@@ -10,13 +10,13 @@
 | نام | ناخن و سالن زیبایی · ناخن و سالون زیبایی · Nails and beauty salon |
 | نوع | صنف |
 | خانواده | [خدمات شخصی](../families/personal_services.md) |
-| پروفایل | `generic` |
+| پروفایل | `specialized` |
 | archetype | `NAIL_TECH_BEAUTY` |
 
 **وضعیت**
 
 - سفر پایه (ثبت‌نام → اولین فروش → سود و زیان): `EXISTING_BUT_INCOMPLETE` — `backend/src/__tests__/service-delivery-http.test.ts`، `backend/src/__tests__/financial-flows-e2e.test.ts`، `backend/src/__tests__/journey-industries-4.pg.test.ts`
-- تجربه‌ی اختصاصی صنف: `EXISTING_BUT_INCOMPLETE` — پروفایل عمومی است؛ چیزی جز هسته‌ی مشترک وعده داده نشده.
+- تجربه‌ی اختصاصی صنف: `EXISTING_BUT_INCOMPLETE`
 
 **DNA عملیاتی** (از `inferOperationalDna`)
 
@@ -40,13 +40,17 @@
 
 **ستون‌های اضافه‌ی فاکتور:** —
 
-**قابلیت‌های روشن:** هیچ قابلیت اختصاصی — فقط هسته‌ی مشترک.
+**قابلیت‌های روشن**
+
+| قابلیت | وضعیت | موتور · آفلاین | شاهد یا محدودیت |
+| --- | --- | --- | --- |
+| `resource_capacity` | `EXISTING_BUT_INCOMPLETE` | `appointments_resources` · partial | `CONCURRENT_SLOT_LOCK_SERVER_ONLY` |
 
 ## تفاوت با خانواده‌ی «خدمات شخصی»
 
 ### هویت و مدل کسب‌وکار
 
-پروفایل عمومی: همان هسته‌ی مشترک با نام این صنف.
+پروفایل اختصاصی دارد (1 قابلیت روشن).
 
 ### گردش کار روزانه
 

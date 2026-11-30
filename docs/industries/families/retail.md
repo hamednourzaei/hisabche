@@ -20,34 +20,34 @@
 | صنف | پروفایل | archetype | قابلیت‌های روشن | ساخته‌نشده |
 | --- | --- | --- | --- | --- |
 | [خرده‌فروشی](../retail/README.md) (`retail`) | `generic` | `RETAIL_STORE` | — | — |
-| [خواروبار و سوپرمارکت](../grocery/README.md) (`grocery`) | `specialized` | `RETAIL_STORE` | `multi_unit` | — |
+| [خواروبار و سوپرمارکت](../grocery/README.md) (`grocery`) | `specialized` | `RETAIL_STORE` | `multi_unit`، `batch_expiry` | — |
 | [قصابی](../butcher/README.md) (`butcher`) | `specialized` | `RETAIL_STORE` | `measurement`، `multi_unit`، `batch_expiry` | — |
-| [میوه و سبزی](../fruitVegetable/README.md) (`fruitVegetable`) | `specialized` | `RETAIL_STORE` | `measurement`، `multi_unit` | — |
+| [میوه و سبزی](../fruitVegetable/README.md) (`fruitVegetable`) | `specialized` | `RETAIL_STORE` | `measurement`، `multi_unit`، `batch_expiry` | — |
 | [لبنیات](../dairy/README.md) (`dairy`) | `specialized` | `RETAIL_STORE` | `multi_unit`، `batch_expiry` | — |
 | [خشکبار و آجیل](../nuts/README.md) (`nuts`) | `specialized` | `RETAIL_STORE` | `measurement`، `multi_unit` | — |
-| [عطاری و ادویه](../spices/README.md) (`spices`) | `specialized` | `GENERIC_BUSINESS` | `measurement`، `multi_unit` | — |
-| [طلا و جواهر](../jewellery/README.md) (`jewellery`) | `specialized` | `GENERIC_BUSINESS` | `measurement`، `weight_pricing`، `multi_unit` | — |
-| [ساعت](../watches/README.md) (`watches`) | `specialized` | `GENERIC_BUSINESS` | `measurement`، `multi_unit` | — |
+| [عطاری و ادویه](../spices/README.md) (`spices`) | `specialized` | `GENERIC_BUSINESS` | `measurement`، `multi_unit`، `batch_expiry` | — |
+| [طلا و جواهر](../jewellery/README.md) (`jewellery`) | `specialized` | `GENERIC_BUSINESS` | `measurement`، `weight_pricing`، `multi_unit`، `gold_purity`، `making_charges`، `gold_trade` | — |
+| [ساعت](../watches/README.md) (`watches`) | `specialized` | `GENERIC_BUSINESS` | `measurement`، `multi_unit`، `serialized_items`، `warranty_claims` | — |
 | [پوشاک](../clothing/README.md) (`clothing`) | `specialized` | `GENERIC_BUSINESS` | `variants` | — |
-| [پارچه متری و خرازی](../fabric/README.md) (`fabric`) | `specialized` | `GENERIC_BUSINESS` | `measurement`، `length_pricing`، `multi_unit` | — |
+| [پارچه متری و خرازی](../fabric/README.md) (`fabric`) | `specialized` | `GENERIC_BUSINESS` | `measurement`، `length_pricing`، `roll_cutting`، `multi_unit` | — |
 | [کفش](../shoes/README.md) (`shoes`) | `specialized` | `GENERIC_BUSINESS` | `variants` | — |
-| [فرش و قالین](../carpet/README.md) (`carpet`) | `specialized` | `RETAIL_STORE` | `measurement`، `multi_unit`، `variants` | — |
-| [موبایل و لوازم جانبی](../mobilePhones/README.md) (`mobilePhones`) | `specialized` | `GENERIC_BUSINESS` | `variants`، `serialized_items` | — |
-| [کامپیوتر و لپ‌تاپ](../computers/README.md) (`computers`) | `specialized` | `GENERIC_BUSINESS` | `variants`، `serialized_items` | — |
-| [قطعات کامپیوتر](../computerComponents/README.md) (`computerComponents`) | `specialized` | `GENERIC_BUSINESS` | `variants`، `serialized_items` | — |
-| [لوازم برقی و الکترونیک](../electronics/README.md) (`electronics`) | `specialized` | `GENERIC_BUSINESS` | `variants`، `serialized_items` | — |
+| [فرش و قالین](../carpet/README.md) (`carpet`) | `specialized` | `RETAIL_STORE` | `measurement`، `roll_cutting`، `multi_unit`، `variants` | — |
+| [موبایل و لوازم جانبی](../mobilePhones/README.md) (`mobilePhones`) | `specialized` | `GENERIC_BUSINESS` | `variants`، `serialized_items`، `work_queue_sla`، `warranty_claims` | — |
+| [کامپیوتر و لپ‌تاپ](../computers/README.md) (`computers`) | `specialized` | `GENERIC_BUSINESS` | `variants`، `serialized_items`، `warranty_claims` | — |
+| [قطعات کامپیوتر](../computerComponents/README.md) (`computerComponents`) | `specialized` | `GENERIC_BUSINESS` | `variants`، `serialized_items`، `warranty_claims` | — |
+| [لوازم برقی و الکترونیک](../electronics/README.md) (`electronics`) | `specialized` | `GENERIC_BUSINESS` | `variants`، `serialized_items`، `warranty_claims` | — |
 | [آهن‌فروشی و ابزار](../hardware/README.md) (`hardware`) | `specialized` | `GENERIC_BUSINESS` | `measurement`، `multi_unit` | — |
 | [رنگ و ابزار نقاشی](../paint/README.md) (`paint`) | `specialized` | `RETAIL_STORE` | `measurement`، `multi_unit`، `variants` | — |
 | [شیشه و آلومینیوم](../glass/README.md) (`glass`) | `specialized` | `RETAIL_STORE` | `measurement`، `multi_unit` | — |
-| [قطعات موتر و یدکی](../autoParts/README.md) (`autoParts`) | `specialized` | `SERVICE_REPAIR` | `auto_fitments` | — |
+| [قطعات موتر و یدکی](../autoParts/README.md) (`autoParts`) | `specialized` | `SERVICE_REPAIR` | `auto_fitments`، `warranty_claims` | — |
 | [مبل و اثاثیه](../furniture/README.md) (`furniture`) | `specialized` | `RETAIL_STORE` | `multi_unit`، `variants` | — |
 | [ظروف و لوازم آشپزخانه](../kitchenware/README.md) (`kitchenware`) | `generic` | `RETAIL_STORE` | — | — |
-| [لوازم خانگی](../homeAppliances/README.md) (`homeAppliances`) | `specialized` | `RETAIL_STORE` | `variants`، `serialized_items` | — |
+| [لوازم خانگی](../homeAppliances/README.md) (`homeAppliances`) | `specialized` | `RETAIL_STORE` | `variants`، `serialized_items`، `warranty_claims` | — |
 | [لوازم‌التحریر و کتاب](../stationery/README.md) (`stationery`) | `specialized` | `RETAIL_STORE` | `multi_unit` | — |
 | [اسباب‌بازی](../toys/README.md) (`toys`) | `specialized` | `RETAIL_STORE` | `multi_unit`، `variants` | — |
 | [کادو و تزئینات](../giftShop/README.md) (`giftShop`) | `specialized` | `RETAIL_STORE` | `multi_unit` | — |
 | [لوازم آرایشی و بهداشتی](../cosmetics/README.md) (`cosmetics`) | `specialized` | `RETAIL_STORE` | `multi_unit`، `batch_expiry`، `variants` | — |
-| [گل و گیاه](../flowers/README.md) (`flowers`) | `specialized` | `RETAIL_STORE` | `multi_unit` | — |
+| [گل و گیاه](../flowers/README.md) (`flowers`) | `specialized` | `RETAIL_STORE` | `multi_unit`، `batch_expiry` | — |
 | [کسب‌وکارت پیدا نشد؟ (سایر)](../other/README.md) (`other`) | `generic` | `GENERIC_BUSINESS` | — | — |
 
 ## پنج گردش کار

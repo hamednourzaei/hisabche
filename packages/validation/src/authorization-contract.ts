@@ -507,6 +507,66 @@ export const CAPABILITY_CONTRACTS = {
     offlinePolicy: 'allow_when_role_holds',
     serverEnforced: true,
   },
+
+  // Protected vertical records (V8 Wave 1). A clinical note, a health-data access
+  // event and a pharmacy prescription/dispensing are NOT ordinary sales records,
+  // so `invoice.read`/`invoice.create` must never authorize them. Each has its
+  // own capability with a manager floor; the audit trail is owner-only and
+  // online-only because it names who looked at whose health data.
+  'clinical.read': {
+    id: 'clinical.read',
+    minRole: 'manager',
+    mode: 'read',
+    tenantScoped: true,
+    sensitive: true,
+    offlinePolicy: 'allow_when_role_holds',
+    serverEnforced: true,
+  },
+  'clinical.write': {
+    id: 'clinical.write',
+    minRole: 'manager',
+    mode: 'write',
+    tenantScoped: true,
+    sensitive: true,
+    offlinePolicy: 'allow_when_role_holds',
+    serverEnforced: true,
+  },
+  'health_data.audit': {
+    id: 'health_data.audit',
+    minRole: 'owner',
+    mode: 'write',
+    tenantScoped: true,
+    sensitive: true,
+    offlinePolicy: 'online_only',
+    serverEnforced: true,
+  },
+  'pharmacy.prescription.read': {
+    id: 'pharmacy.prescription.read',
+    minRole: 'manager',
+    mode: 'read',
+    tenantScoped: true,
+    sensitive: true,
+    offlinePolicy: 'allow_when_role_holds',
+    serverEnforced: true,
+  },
+  'pharmacy.prescription.write': {
+    id: 'pharmacy.prescription.write',
+    minRole: 'manager',
+    mode: 'write',
+    tenantScoped: true,
+    sensitive: true,
+    offlinePolicy: 'allow_when_role_holds',
+    serverEnforced: true,
+  },
+  'pharmacy.dispense': {
+    id: 'pharmacy.dispense',
+    minRole: 'manager',
+    mode: 'write',
+    tenantScoped: true,
+    sensitive: true,
+    offlinePolicy: 'allow_when_role_holds',
+    serverEnforced: true,
+  },
 } as const satisfies Record<string, CapabilityContractEntry>
 
 export type CanonicalCapabilityId = keyof typeof CAPABILITY_CONTRACTS

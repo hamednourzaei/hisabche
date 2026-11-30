@@ -6,7 +6,8 @@
 
 | نیاز | وضعیت |
 | --- | --- |
-| تجربه‌ی اختصاصی صنف (پروفایل عمومی است) | `CONFIGURATION_REQUIRED` |
+| `work_queue_sla`: `SLA_BREACH_ALERT_ONLY` | `EXISTING_BUT_INCOMPLETE` |
+| `warranty_claims`: `CLAIMS_ONLINE_ONLY` | `EXISTING_BUT_INCOMPLETE` |
 | سفر کامل روی Postgres واقعی اجرا نشده | `EXISTING_BUT_INCOMPLETE` |
 | سفر کامل در مرورگر روی یک workspace واقعی اجرا نشده | `EXISTING_BUT_INCOMPLETE` |
 | ACCEPTANCE_EVIDENCE_STALE | `EXISTING_BUT_INCOMPLETE` |

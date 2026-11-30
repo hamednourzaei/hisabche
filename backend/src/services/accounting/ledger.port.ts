@@ -111,6 +111,8 @@ export interface LedgerPort {
     ctx: TenancyContext,
     sources: ReadonlyArray<{ sourceType: LedgerSourceType; sourceId: string }>,
     accountId: string,
+    /** The currency the account is kept in. Omit for the workspace's books currency. */
+    currency?: string,
   ): Promise<number>
 
   /** The account ids behind the roles a caller needs, by role not by code. */

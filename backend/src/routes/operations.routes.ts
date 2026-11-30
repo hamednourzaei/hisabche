@@ -32,6 +32,7 @@ import { BaseError } from '../errors/base.error'
 import { authenticate } from '../middleware/auth.middleware'
 import { requireWorkspaceContext } from '../middleware/workspace.middleware'
 import { requireCapability } from '../middleware/authorize.middleware'
+import { requireProfileCapability } from '../middleware/profile-capability.middleware'
 import { readClientRequestId } from '../utils/client-request'
 import { invalidateMoneyCaches } from '../utils/money-cache'
 import { toJsonSchema } from '../utils/json-schema'
@@ -125,6 +126,26 @@ export async function operationsRoutes(fastify: FastifyInstance) {
   const budgetRead = [authenticate, requireWorkspaceContext, requireCapability('budget.read')]
   const budgetManage = [authenticate, requireWorkspaceContext, requireCapability('budget.manage')]
   const budgetApprove = [authenticate, requireWorkspaceContext, requireCapability('budget.approve')]
+
+  // V8 Wave 1: the traceability and timesheet families were reachable with a
+  // stock/report permission alone, so any trade could read or write records that
+  // belong to another engine (OWASP API5). Each family now carries its own
+  // profile capability. Budgets stay shared core and carry no industry gate.
+  const batchesGate = requireProfileCapability('batch_expiry')
+  const serialsGate = requireProfileCapability('serialized_items')
+  const projectCostingGate = requireProfileCapability('project_costing')
+  const timesheetBillingGate = requireProfileCapability('timesheet_billing')
+  const batchRead = [...stockRead, batchesGate]
+  const batchWrite = [...stockWrite, batchesGate]
+  const serialRead = [...stockRead, serialsGate]
+  const serialWrite = [...stockWrite, serialsGate]
+  const timesheetRead = [
+    authenticate,
+    requireWorkspaceContext,
+    requireCapability('report.operational.read'),
+    projectCostingGate,
+  ]
+  const timesheetBillingRead = [...financeRead, timesheetBillingGate]
 
   // ══════════════════════════════════════════ BUDGETS
 
@@ -300,7 +321,7 @@ export async function operationsRoutes(fastify: FastifyInstance) {
 
   fastify.get(
     '/batches',
-    { preHandler: stockRead, schema: { response: { 200: toJsonSchema(z.any()) } } },
+    { preHandler: batchRead, schema: { response: { 200: toJsonSchema(z.any()) } } },
     async (request: FastifyRequest, reply: FastifyReply) => {
       try {
         const { productId } = request.query as { productId?: string }
@@ -318,7 +339,7 @@ export async function operationsRoutes(fastify: FastifyInstance) {
   fastify.post(
     '/batches',
     {
-      preHandler: stockWrite,
+      preHandler: batchWrite,
       schema: { body: toJsonSchema(receiveBatchSchema), response: { 201: toJsonSchema(z.any()) } },
     },
     async (request: FastifyRequest, reply: FastifyReply) => {
@@ -337,7 +358,7 @@ export async function operationsRoutes(fastify: FastifyInstance) {
   fastify.patch(
     '/batches/:id',
     {
-      preHandler: [authenticate, requireWorkspaceContext, requireCapability('product.write')],
+      preHandler: batchWrite,
       schema: { response: { 200: toJsonSchema(z.any()) } },
     },
     async (request: FastifyRequest, reply: FastifyReply) => {
@@ -371,7 +392,7 @@ export async function operationsRoutes(fastify: FastifyInstance) {
   fastify.post(
     '/batches/:id/recall',
     {
-      preHandler: batchRecall,
+      preHandler: [...batchRecall, batchesGate],
       schema: {
         body: toJsonSchema(batchRecallBodySchema),
         response: { 200: toJsonSchema(z.any()) },
@@ -391,7 +412,7 @@ export async function operationsRoutes(fastify: FastifyInstance) {
   fastify.delete(
     '/batches/:id/recall',
     {
-      preHandler: batchRecall,
+      preHandler: [...batchRecall, batchesGate],
       schema: { response: { 200: toJsonSchema(z.any()) } },
     },
     async (request: FastifyRequest, reply: FastifyReply) => {
@@ -407,7 +428,7 @@ export async function operationsRoutes(fastify: FastifyInstance) {
   fastify.post(
     '/batches/plan-issue',
     {
-      preHandler: stockRead,
+      preHandler: batchRead,
       schema: { body: toJsonSchema(planIssueSchema), response: { 200: toJsonSchema(z.any()) } },
     },
     async (request: FastifyRequest, reply: FastifyReply) => {
@@ -426,7 +447,7 @@ export async function operationsRoutes(fastify: FastifyInstance) {
   fastify.post(
     '/batches/issue',
     {
-      preHandler: stockWrite,
+      preHandler: batchWrite,
       schema: { body: toJsonSchema(issueBatchesSchema), response: { 200: toJsonSchema(z.any()) } },
     },
     async (request: FastifyRequest, reply: FastifyReply) => {
@@ -452,7 +473,7 @@ export async function operationsRoutes(fastify: FastifyInstance) {
   fastify.post(
     '/serials',
     {
-      preHandler: stockWrite,
+      preHandler: serialWrite,
       schema: {
         body: toJsonSchema(receiveSerialsSchema),
         response: { 201: toJsonSchema(z.any()) },
@@ -471,7 +492,7 @@ export async function operationsRoutes(fastify: FastifyInstance) {
   fastify.post(
     '/serials/issue',
     {
-      preHandler: stockWrite,
+      preHandler: serialWrite,
       schema: {
         body: toJsonSchema(assignSerialsSchema),
         response: { 200: toJsonSchema(z.any()) },
@@ -490,7 +511,7 @@ export async function operationsRoutes(fastify: FastifyInstance) {
   // Hold a unit for a customer (with optional expiry) / release it (retail-ops-01 + mobile-serial-01).
   fastify.post(
     '/serials/:id/hold',
-    { preHandler: stockWrite, schema: { response: { 200: toJsonSchema(z.any()) } } },
+    { preHandler: serialWrite, schema: { response: { 200: toJsonSchema(z.any()) } } },
     async (request: FastifyRequest, reply: FastifyReply) => {
       try {
         const { id } = request.params as { id: string }
@@ -511,7 +532,7 @@ export async function operationsRoutes(fastify: FastifyInstance) {
 
   fastify.post(
     '/serials/holds/release-expired',
-    { preHandler: stockWrite, schema: { response: { 200: toJsonSchema(z.any()) } } },
+    { preHandler: serialWrite, schema: { response: { 200: toJsonSchema(z.any()) } } },
     async (request: FastifyRequest, reply: FastifyReply) => {
       try {
         return reply.send(await traceabilityService.releaseExpiredHolds(request.tenancy))
@@ -526,7 +547,12 @@ export async function operationsRoutes(fastify: FastifyInstance) {
   fastify.post(
     '/serials/:id/return',
     {
-      preHandler: [authenticate, requireWorkspaceContext, requireCapability('invoice.create')],
+      preHandler: [
+        authenticate,
+        requireWorkspaceContext,
+        requireCapability('invoice.create'),
+        serialsGate,
+      ],
       schema: { response: { 200: toJsonSchema(z.any()) } },
     },
     async (request: FastifyRequest, reply: FastifyReply) => {
@@ -570,7 +596,7 @@ export async function operationsRoutes(fastify: FastifyInstance) {
 
   fastify.get(
     '/serials/holds',
-    { preHandler: stockRead, schema: { response: { 200: toJsonSchema(z.any()) } } },
+    { preHandler: serialRead, schema: { response: { 200: toJsonSchema(z.any()) } } },
     async (request: FastifyRequest, reply: FastifyReply) => {
       try {
         const { productId } = request.query as { productId?: string }
@@ -586,7 +612,7 @@ export async function operationsRoutes(fastify: FastifyInstance) {
 
   fastify.get(
     '/serials',
-    { preHandler: stockRead, schema: { response: { 200: toJsonSchema(z.any()) } } },
+    { preHandler: serialRead, schema: { response: { 200: toJsonSchema(z.any()) } } },
     async (request: FastifyRequest, reply: FastifyReply) => {
       try {
         const { productId, status, invoiceId } = request.query as {
@@ -611,7 +637,7 @@ export async function operationsRoutes(fastify: FastifyInstance) {
   // is what a write-off decision actually needs.
   fastify.get(
     '/expiry',
-    { preHandler: stockRead, schema: { response: { 200: toJsonSchema(z.any()) } } },
+    { preHandler: batchRead, schema: { response: { 200: toJsonSchema(z.any()) } } },
     async (request: FastifyRequest, reply: FastifyReply) => {
       try {
         const { asOf, nearExpiryDays } = request.query as Record<string, string | undefined>
@@ -631,7 +657,7 @@ export async function operationsRoutes(fastify: FastifyInstance) {
   // The trail from a document back to the exact physical goods.
   fastify.get(
     '/lot-trail/:consumerType/:consumerId',
-    { preHandler: stockRead, schema: { response: { 200: toJsonSchema(z.any()) } } },
+    { preHandler: batchRead, schema: { response: { 200: toJsonSchema(z.any()) } } },
     async (request: FastifyRequest, reply: FastifyReply) => {
       try {
         const { consumerType, consumerId } = request.params as {
@@ -652,11 +678,7 @@ export async function operationsRoutes(fastify: FastifyInstance) {
   fastify.get(
     '/timesheets/:projectId',
     {
-      preHandler: [
-        authenticate,
-        requireWorkspaceContext,
-        requireCapability('report.operational.read'),
-      ],
+      preHandler: timesheetRead,
       schema: { response: { 200: toJsonSchema(z.any()) } },
     },
     async (request: FastifyRequest, reply: FastifyReply) => {
@@ -672,11 +694,7 @@ export async function operationsRoutes(fastify: FastifyInstance) {
   fastify.post(
     '/timesheets',
     {
-      preHandler: [
-        authenticate,
-        requireWorkspaceContext,
-        requireCapability('report.operational.read'),
-      ],
+      preHandler: timesheetRead,
       schema: { body: toJsonSchema(logTimeSchema), response: { 201: toJsonSchema(z.any()) } },
     },
     async (request: FastifyRequest, reply: FastifyReply) => {
@@ -692,7 +710,7 @@ export async function operationsRoutes(fastify: FastifyInstance) {
   fastify.put(
     '/timesheets/config',
     {
-      preHandler: configure,
+      preHandler: [...configure, timesheetBillingGate],
       schema: { body: toJsonSchema(billingConfigSchema), response: { 200: toJsonSchema(z.any()) } },
     },
     async (request: FastifyRequest, reply: FastifyReply) => {
@@ -709,7 +727,7 @@ export async function operationsRoutes(fastify: FastifyInstance) {
   // nothing; `markBilled` is what takes the hours.
   fastify.get(
     '/timesheets/:projectId/billing-preview',
-    { preHandler: financeRead, schema: { response: { 200: toJsonSchema(z.any()) } } },
+    { preHandler: timesheetBillingRead, schema: { response: { 200: toJsonSchema(z.any()) } } },
     async (request: FastifyRequest, reply: FastifyReply) => {
       try {
         const { projectId } = request.params as { projectId: string }
@@ -722,7 +740,7 @@ export async function operationsRoutes(fastify: FastifyInstance) {
 
   fastify.get(
     '/timesheets/:projectId/profitability',
-    { preHandler: financeRead, schema: { response: { 200: toJsonSchema(z.any()) } } },
+    { preHandler: timesheetBillingRead, schema: { response: { 200: toJsonSchema(z.any()) } } },
     async (request: FastifyRequest, reply: FastifyReply) => {
       try {
         const { projectId } = request.params as { projectId: string }

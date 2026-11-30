@@ -20,11 +20,11 @@
 | صنف | پروفایل | archetype | قابلیت‌های روشن | ساخته‌نشده |
 | --- | --- | --- | --- | --- |
 | [خیاطی](../tailoring/README.md) (`tailoring`) | `specialized` | `GENERIC_BUSINESS` | `measurement` | — |
-| [آرایشگاه و سلمانی](../barber/README.md) (`barber`) | `generic` | `NAIL_TECH_BEAUTY` | — | — |
-| [ناخن و سالن زیبایی](../beautySalon/README.md) (`beautySalon`) | `generic` | `NAIL_TECH_BEAUTY` | — | — |
-| [عکاسی و فیلم‌برداری](../photography/README.md) (`photography`) | `specialized` | `APPOINTMENT_SERVICE` | `multi_unit` | — |
-| [خشک‌شویی](../laundry/README.md) (`laundry`) | `specialized` | `GENERIC_BUSINESS` | `multi_unit`، `laundry_item_tracking` | — |
-| [تالار و خدمات عروسی](../wedding/README.md) (`wedding`) | `generic` | `GENERIC_BUSINESS` | — | — |
+| [آرایشگاه و سلمانی](../barber/README.md) (`barber`) | `specialized` | `NAIL_TECH_BEAUTY` | `resource_capacity` | — |
+| [ناخن و سالن زیبایی](../beautySalon/README.md) (`beautySalon`) | `specialized` | `NAIL_TECH_BEAUTY` | `resource_capacity` | — |
+| [عکاسی و فیلم‌برداری](../photography/README.md) (`photography`) | `specialized` | `APPOINTMENT_SERVICE` | `multi_unit`، `resource_capacity` | — |
+| [خشک‌شویی](../laundry/README.md) (`laundry`) | `specialized` | `GENERIC_BUSINESS` | `multi_unit`، `work_queue_sla`، `laundry_item_tracking` | — |
+| [تالار و خدمات عروسی](../wedding/README.md) (`wedding`) | `specialized` | `GENERIC_BUSINESS` | `resource_capacity`، `contracts_recurring` | — |
 
 ## پنج گردش کار
 

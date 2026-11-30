@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | `sales_invoice` | `measurement`، `multi_unit` | روی دستگاه هم اجرا می‌شود · `available` |
 | `inventory_catalog` | `serialized_items` | روی دستگاه هم اجرا می‌شود · `partial` |
+| `agriculture_livestock` | `livestock_register` | فقط آنلاین · `partial` |
 
 ## مکان اجرای سه عمل قرارداد
 

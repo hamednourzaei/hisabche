@@ -46,12 +46,13 @@
 | قابلیت | وضعیت | موتور · آفلاین | شاهد یا محدودیت |
 | --- | --- | --- | --- |
 | `work_queue_sla` | `EXISTING_BUT_INCOMPLETE` | `work_orders_repair` · partial | `SLA_BREACH_ALERT_ONLY` |
+| `warranty_claims` | `EXISTING_BUT_INCOMPLETE` | `quality_claims` · partial | `CLAIMS_ONLINE_ONLY` |
 
 ## تفاوت با خانواده‌ی «تعمیرات»
 
 ### هویت و مدل کسب‌وکار
 
-پروفایل اختصاصی دارد (1 قابلیت روشن).
+پروفایل اختصاصی دارد (2 قابلیت روشن).
 
 ### گردش کار روزانه
 

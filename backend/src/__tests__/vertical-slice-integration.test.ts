@@ -205,10 +205,24 @@ describe('every route declares its guards, in order', () => {
     // literal `requireCapability(` occurrences would punish the cleaner
     // pattern. What matters is that every registration's preHandler resolves
     // to something guarded.
+    // A shared list may be built from another shared list — `const batchRead =
+    // [...stockRead, batchesGate]` — so the capability lives one spread away.
+    // Follow the spreads instead of demanding `requireCapability(` on the same
+    // line, or the cleaner pattern reads as unguarded.
+    const constArrays = new Map<string, string>()
+    for (const match of source.matchAll(/const (\w+) = (\[[^\]]*\])/g)) {
+      constArrays.set(match[1] as string, match[2] as string)
+    }
+    const resolvesToCapability = (name: string, depth = 0): boolean => {
+      const body = constArrays.get(name)
+      if (!body || depth > 5) return false
+      if (body.includes('requireCapability')) return true
+      return [...body.matchAll(/\.\.\.\s*(\w+)/g)].some(([, inner]) =>
+        resolvesToCapability(inner as string, depth + 1),
+      )
+    }
     const guardConsts = new Set(
-      [...source.matchAll(/const (\w+) = \[[^\]]*requireCapability\([^\]]*\]/g)].map(
-        (match) => match[1] as string,
-      ),
+      [...constArrays.keys()].filter((name) => resolvesToCapability(name)),
     )
 
     const registrations = [
@@ -220,11 +234,18 @@ describe('every route declares its guards, in order', () => {
     const total = (source.match(/fastify\.(get|post|put|patch|delete)\(/g) ?? []).length
     expect(registrations.length, `${file}: could not read every preHandler`).toBe(total)
 
+    const resolvesInline = (expr: string): boolean => {
+      if (expr.includes('requireCapability')) return true
+      return [...expr.matchAll(/\.\.\.\s*(\w+)/g)].some(([, name]) =>
+        resolvesToCapability(name as string),
+      )
+    }
+
     const unguarded = registrations
       .filter(([, , preHandler]) => {
-        const handler = preHandler as string
-        if (handler.includes('requireCapability')) return false
-        return !guardConsts.has(handler.trim())
+        const handler = (preHandler as string).trim()
+        if (resolvesInline(handler)) return false
+        return !guardConsts.has(handler)
       })
       .map(([, path]) => path)
 

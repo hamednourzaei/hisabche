@@ -338,8 +338,17 @@ interface ProfileOverride {
  */
 const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
   jewellery: {
-    capabilities: ['measurement', 'weight_pricing', 'multi_unit'],
-    requested: ['gold_purity', 'making_charges', 'gold_trade'],
+    // V8 (30 Nov 2026): the gold chain is proven end to end — `metal-rates.routes.ts`
+    // gates on these three, `gold-01.pg.test.ts` proves the ledger/stock effects, the
+    // rate board is the UI and the local engine prices offline. Enabled, not requested.
+    capabilities: [
+      'measurement',
+      'weight_pricing',
+      'multi_unit',
+      'gold_purity',
+      'making_charges',
+      'gold_trade',
+    ],
     extraVisibleColumns: ['weightGrams'],
     unit: 'gram',
     emphasizedFields: ['unit', 'sellPrice', 'quantity'],
@@ -347,14 +356,13 @@ const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
     vocabulary: { productKey: 'industry.vocabulary.piece' },
   },
   watches: {
-    capabilities: ['measurement', 'multi_unit'],
-    requested: ['serialized_items', 'warranty_claims'],
+    // A watch IS a serial number, and a watch repair IS a warranty claim.
+    capabilities: ['measurement', 'multi_unit', 'serialized_items', 'warranty_claims'],
     unit: 'piece',
     emphasizedFields: ['unit', 'sellPrice'],
   },
   fabric: {
-    capabilities: ['measurement', 'multi_unit', 'length_pricing'],
-    requested: ['length_pricing', 'roll_cutting'],
+    capabilities: ['measurement', 'multi_unit', 'length_pricing', 'roll_cutting'],
     unit: 'meter',
     emphasizedFields: ['unit', 'sellPrice', 'quantity'],
   },
@@ -371,8 +379,7 @@ const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
     emphasizedFields: ['unit', 'quantity'],
   },
   timber: {
-    capabilities: ['measurement', 'multi_unit', 'length_pricing'],
-    requested: ['length_pricing', 'roll_cutting'],
+    capabilities: ['measurement', 'multi_unit', 'length_pricing', 'roll_cutting'],
     unit: 'meter',
     emphasizedFields: ['unit', 'quantity'],
   },
@@ -383,17 +390,16 @@ const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
     emphasizedFields: ['unit', 'quantity'],
   },
   spices: {
-    capabilities: ['measurement', 'multi_unit'],
-    // Sold by weight AND tracked by batch: the review named the missing
-    // requirement; whether expiry is promised is a product decision, but the
-    // trade genuinely needs lot tracking once it is.
-    requested: ['batch_expiry'],
+    // Sold by weight AND tracked by batch; the batch family now has its own
+    // server gate, so lot tracking is switched on.
+    capabilities: ['measurement', 'multi_unit', 'batch_expiry'],
     unit: 'gram',
     emphasizedFields: ['unit', 'quantity'],
   },
   grocery: {
-    capabilities: ['multi_unit'],
-    requested: ['batch_expiry'],
+    // V8 Wave 1: the batch family now carries its own server gate
+    // (`operations.routes.ts`), so the trade that sells perishables can have it on.
+    capabilities: ['multi_unit', 'batch_expiry'],
     unit: 'piece',
     emphasizedFields: ['unit', 'quantity'],
   },
@@ -439,24 +445,22 @@ const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
     ],
   },
   electronics: {
-    capabilities: ['serialized_items', 'variants'],
-    requested: ['warranty_claims'],
+    capabilities: ['serialized_items', 'variants', 'warranty_claims'],
     unit: 'piece',
     emphasizedFields: ['name', 'sellPrice'],
   },
   computers: {
-    capabilities: ['serialized_items', 'variants'],
-    requested: ['warranty_claims'],
+    capabilities: ['serialized_items', 'variants', 'warranty_claims'],
     unit: 'piece',
     emphasizedFields: ['name', 'sellPrice'],
   },
   mobilePhones: {
-    capabilities: ['serialized_items', 'variants'],
     // The dashboard has always shown `openRepairTickets`, and the comment on
     // it says the board is the repairs spec — but the capability the board and
     // the API gate on was missing, so the workflow was hidden from the very
-    // trade it was written for. A phone repair IS a work queue.
-    requested: ['warranty_claims', 'work_queue_sla'],
+    // trade it was written for. A phone repair IS a work queue, and
+    // `repair.routes.ts` gates the board on it — so it is enabled, not requested.
+    capabilities: ['serialized_items', 'variants', 'warranty_claims', 'work_queue_sla'],
     unit: 'piece',
     emphasizedFields: ['name', 'sellPrice'],
     // Reads the repairs spec; the open-ticket board is the same one.
@@ -471,26 +475,22 @@ const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
     ],
   },
   computerComponents: {
-    capabilities: ['serialized_items', 'variants'],
-    requested: ['warranty_claims'],
+    capabilities: ['serialized_items', 'variants', 'warranty_claims'],
     unit: 'piece',
     emphasizedFields: ['name', 'sellPrice'],
   },
   autoParts: {
-    capabilities: ['auto_fitments'],
-    requested: ['warranty_claims'],
+    capabilities: ['auto_fitments', 'warranty_claims'],
     unit: 'piece',
     emphasizedFields: ['name', 'sellPrice'],
   },
   carDealer: {
-    capabilities: ['serialized_items', 'auto_fitments'],
-    requested: ['warranty_claims'],
+    capabilities: ['serialized_items', 'auto_fitments', 'warranty_claims'],
     unit: 'piece',
     emphasizedFields: ['name', 'sellPrice'],
   },
   beautySalon: {
-    capabilities: [],
-    requested: ['resource_capacity'],
+    capabilities: ['resource_capacity'],
     unit: 'piece',
     emphasizedFields: ['name', 'sellPrice'],
     dashboard: [
@@ -508,8 +508,7 @@ const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
     },
   },
   barber: {
-    capabilities: [],
-    requested: ['resource_capacity'],
+    capabilities: ['resource_capacity'],
     unit: 'piece',
     emphasizedFields: ['name', 'sellPrice'],
     dashboard: [
@@ -547,8 +546,7 @@ const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
     },
   },
   repairs: {
-    capabilities: ['work_queue_sla'],
-    requested: ['warranty_claims'],
+    capabilities: ['work_queue_sla', 'warranty_claims'],
     unit: 'piece',
     emphasizedFields: ['name', 'sellPrice'],
     dashboard: [
@@ -565,8 +563,9 @@ const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
   // Auto repair and IT service both read the repairs spec: same open-ticket
   // board, no specialised capability claimed that the engine does not have.
   mechanic: {
-    capabilities: [],
-    requested: ['work_queue_sla', 'warranty_claims'],
+    // `repair.routes.ts` already gated the board on `work_queue_sla`, so the
+    // capability was live while the registry called it «requested». Enabled.
+    capabilities: ['work_queue_sla', 'warranty_claims'],
     dashboard: [
       'openRepairTickets',
       'workQueue',
@@ -578,8 +577,7 @@ const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
     ],
   },
   itServices: {
-    capabilities: [],
-    requested: ['work_queue_sla', 'contracts_recurring'],
+    capabilities: ['work_queue_sla', 'contracts_recurring'],
     dashboard: [
       'openRepairTickets',
       'workQueue',
@@ -607,8 +605,7 @@ const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
     vocabulary: { productKey: 'industry.vocabulary.drink' },
   },
   fabricRoll: {
-    capabilities: ['measurement', 'multi_unit', 'length_pricing'],
-    requested: ['length_pricing', 'roll_cutting'],
+    capabilities: ['measurement', 'multi_unit', 'length_pricing', 'roll_cutting'],
     unit: 'meter',
     emphasizedFields: ['unit', 'sellPrice', 'quantity'],
   },
@@ -619,8 +616,15 @@ const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
     emphasizedFields: ['unit', 'quantity'],
   },
   manufacturing: {
-    capabilities: ['multi_unit'],
-    requested: ['recipe_bom', 'production_batch', 'quality_inspection', 'cost_allocation'],
+    // `manufacturing.routes.ts` gates every route on these four and
+    // `production-batch.pg.test.ts` proves the batch/costing effects.
+    capabilities: [
+      'multi_unit',
+      'recipe_bom',
+      'production_batch',
+      'quality_inspection',
+      'cost_allocation',
+    ],
     unit: 'piece',
     emphasizedFields: ['unit', 'quantity'],
     dashboard: ['manufacturing', 'workQueue', 'kpis', 'chart', 'insights', 'activities'],
@@ -631,8 +635,7 @@ const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
     emphasizedFields: ['unit', 'sellPrice', 'quantity'],
   },
   fruitVegetable: {
-    capabilities: ['measurement', 'multi_unit'],
-    requested: ['batch_expiry'],
+    capabilities: ['measurement', 'multi_unit', 'batch_expiry'],
     unit: 'kg',
     emphasizedFields: ['unit', 'sellPrice', 'quantity'],
   },
@@ -647,8 +650,9 @@ const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
     emphasizedFields: ['unit', 'sellPrice', 'quantity'],
   },
   carpet: {
-    capabilities: ['measurement', 'multi_unit', 'variants'],
-    requested: ['area_pricing', 'roll_cutting'],
+    capabilities: ['measurement', 'multi_unit', 'variants', 'roll_cutting'],
+    // `area_pricing` stays requested: no UI or invoice path consumes it yet.
+    requested: ['area_pricing'],
     unit: 'meter',
     emphasizedFields: ['unit', 'sellPrice', 'quantity'],
   },
@@ -665,10 +669,11 @@ const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
     emphasizedFields: ['unit', 'sellPrice', 'quantity'],
   },
   construction: {
-    capabilities: ['measurement', 'multi_unit'],
-    // A contractor is not a shop that sells by the piece: the project cost,
-    // the hours and the client deposit are the trade, not an add-on.
-    requested: ['project_costing', 'timesheet_billing', 'deposits_liability'],
+    // A contractor is not a shop that sells by the piece: the project cost and
+    // the hours are the trade. V8 Wave 1 gated `/timesheets*` on these two, so
+    // they are enabled; the deposit stays shared core (named as a need).
+    capabilities: ['measurement', 'multi_unit', 'project_costing', 'timesheet_billing'],
+    requested: ['deposits_liability'],
     unit: 'piece',
     emphasizedFields: ['name', 'sellPrice'],
   },
@@ -683,8 +688,7 @@ const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
     emphasizedFields: ['name', 'sellPrice'],
   },
   homeAppliances: {
-    capabilities: ['serialized_items', 'variants'],
-    requested: ['warranty_claims'],
+    capabilities: ['serialized_items', 'variants', 'warranty_claims'],
     unit: 'piece',
     emphasizedFields: ['name', 'sellPrice'],
   },
@@ -721,14 +725,12 @@ const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
     emphasizedFields: ['name', 'sellPrice'],
   },
   agriculture: {
-    capabilities: ['measurement', 'multi_unit', 'batch_expiry'],
-    requested: ['crop_cycle'],
+    capabilities: ['measurement', 'multi_unit', 'batch_expiry', 'crop_cycle'],
     unit: 'kg',
     emphasizedFields: ['unit', 'sellPrice', 'quantity'],
   },
   livestock: {
-    capabilities: ['measurement', 'serialized_items', 'multi_unit'],
-    requested: ['livestock_register'],
+    capabilities: ['measurement', 'serialized_items', 'multi_unit', 'livestock_register'],
     unit: 'piece',
     emphasizedFields: ['name', 'sellPrice'],
   },
@@ -738,40 +740,39 @@ const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
     emphasizedFields: ['unit', 'sellPrice', 'quantity'],
   },
   flowers: {
-    capabilities: ['multi_unit'],
-    // Cut flowers are perishable stock. Until the promised scope says otherwise,
-    // the honest requirement list carries the batch engine.
-    requested: ['batch_expiry'],
+    // Cut flowers are perishable stock; the batch family is now gated and on.
+    capabilities: ['multi_unit', 'batch_expiry'],
     unit: 'piece',
     emphasizedFields: ['name', 'sellPrice'],
   },
   transport: {
-    capabilities: ['multi_unit'],
-    requested: ['fleet_dispatch', 'delivery_pod'],
+    capabilities: ['multi_unit', 'fleet_dispatch', 'delivery_pod'],
     unit: 'piece',
     emphasizedFields: ['name', 'sellPrice'],
   },
   freightTransport: {
-    capabilities: ['measurement', 'multi_unit'],
-    requested: ['fleet_dispatch', 'delivery_pod'],
+    capabilities: ['measurement', 'multi_unit', 'fleet_dispatch', 'delivery_pod'],
     unit: 'kg',
     emphasizedFields: ['unit', 'sellPrice'],
   },
   passengerTransport: {
-    capabilities: ['multi_unit'],
-    requested: ['fleet_dispatch'],
+    capabilities: ['multi_unit', 'fleet_dispatch'],
     unit: 'piece',
     emphasizedFields: ['name', 'sellPrice'],
   },
   travelAgency: {
     capabilities: ['multi_unit', 'travel_booking', 'supplier_settlement'],
-    requested: ['deposits_liability', 'installments', 'travel_booking', 'supplier_settlement'],
+    // `installments` and `deposits_liability` are SHARED CORE (the installment and
+    // order-deposit engines, both ungated): they stay named here as trade needs, not
+    // as a specialized gate. No industry gate may be attached to them.
+    requested: ['deposits_liability', 'installments'],
     unit: 'piece',
     emphasizedFields: ['name', 'sellPrice'],
   },
   realEstate: {
-    capabilities: ['measurement', 'multi_unit'],
-    requested: ['asset_rental', 'contracts_recurring'],
+    capabilities: ['measurement', 'multi_unit', 'contracts_recurring'],
+    // `asset_rental` stays requested: nothing in backend or UI implements it.
+    requested: ['asset_rental'],
     unit: 'piece',
     emphasizedFields: ['name', 'sellPrice'],
   },
@@ -782,20 +783,18 @@ const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
     emphasizedFields: ['unit', 'sellPrice', 'quantity'],
   },
   photography: {
-    capabilities: ['multi_unit'],
-    requested: ['resource_capacity', 'deposits_liability'],
+    capabilities: ['multi_unit', 'resource_capacity'],
+    requested: ['deposits_liability'],
     unit: 'piece',
     emphasizedFields: ['name', 'sellPrice'],
   },
   laundry: {
-    capabilities: ['multi_unit', 'laundry_item_tracking'],
-    requested: ['laundry_item_tracking', 'work_queue_sla'],
+    capabilities: ['multi_unit', 'laundry_item_tracking', 'work_queue_sla'],
     unit: 'piece',
     emphasizedFields: ['name', 'sellPrice'],
   },
   security: {
-    capabilities: ['multi_unit'],
-    requested: ['contracts_recurring'],
+    capabilities: ['multi_unit', 'contracts_recurring'],
     unit: 'piece',
     emphasizedFields: ['name', 'sellPrice'],
   },
@@ -811,20 +810,19 @@ const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
     emphasizedFields: ['name', 'sellPrice'],
   },
   clinic: {
-    capabilities: ['clinical_record', 'health_data_access'],
-    requested: ['resource_capacity', 'clinical_record', 'health_data_access'],
+    capabilities: ['clinical_record', 'health_data_access', 'resource_capacity'],
+    requested: ['clinical_record', 'health_data_access'],
   },
   courier: {
-    capabilities: [],
-    requested: ['fleet_dispatch', 'delivery_pod'],
+    capabilities: ['fleet_dispatch', 'delivery_pod'],
   },
   wedding: {
-    capabilities: [],
-    requested: ['resource_capacity', 'deposits_liability', 'contracts_recurring'],
+    capabilities: ['resource_capacity', 'contracts_recurring'],
+    // Deposits are shared core, named as a need — never gated by trade.
+    requested: ['deposits_liability'],
   },
   consulting: {
-    capabilities: [],
-    requested: ['project_costing', 'timesheet_billing', 'contracts_recurring'],
+    capabilities: ['contracts_recurring', 'project_costing', 'timesheet_billing'],
   },
   other: {
     // The escape hatch: selectable, but it may never claim a specialised
@@ -1190,10 +1188,32 @@ export function industryKeysWithProfiles(): readonly IndustryKey[] {
 }
 
 /**
+ * Union of every enabled capability for a set of declared trades.
+ *
+ * This is the SERVER answer: `capabilities` is what the trade has proven
+ * end-to-end (route gate + service + tests + UI), and it is the ONLY thing that
+ * may authorize an API call. `requestedCapabilities` never grants server access
+ * (V8, 30 Nov 2026).
+ */
+export function enabledCapabilitiesForTypes(
+  types: readonly IndustryKey[],
+): readonly CapabilityKey[] {
+  const out = new Set<CapabilityKey>()
+  for (const key of types) {
+    const def = PROFILES[key]
+    if (!def) continue
+    for (const cap of def.capabilities) out.add(cap)
+  }
+  return [...out]
+}
+
+/**
  * Union of every usable requested/enabled capability for a set of declared trades.
- * Single canonical source used by backend `requireProfileCapability`, local-engine,
- * and UI hubs so `capabilities: []` on trades like `mechanic` or `bakery` is never
- * misread as "unrestricted".
+ *
+ * PRESENTATION ONLY. The screens and the local engine use this so a trade with
+ * `capabilities: []` still sees the parts its own profile names (a mechanic's
+ * open-ticket board, a fabric shop's roll cutting). It must never be used to
+ * authorize a backend route: see `enabledCapabilitiesForTypes()`.
  */
 export function requestedCapabilitiesForTypes(
   types: readonly IndustryKey[],
@@ -1210,14 +1230,20 @@ export function requestedCapabilitiesForTypes(
   return [...out]
 }
 
+export type CapabilitySurface = 'server' | 'presentation'
+
 /**
  * Canonical capability gate shared across Backend, Local-Engine, and UI.
  *
  * - An UNDECLARED workspace (`declared === false`) is never restricted so existing
  *   legacy data and unseeded unit fixtures keep working.
- * - A DECLARED workspace (`declared === true`, including declared generic trades
- *   such as `mechanic`, `restaurant`, `bakery`, `retail`, or `other`) may use ONLY
- *   the usable capabilities belonging to its declared trade(s).
+ * - A DECLARED workspace (`declared === true`) may use ONLY the capabilities
+ *   belonging to its declared trade(s).
+ * - `surface: 'server'` (the backend) authorizes ENABLED capabilities only:
+ *   `requestedCapabilities` is a need list and never a grant. `surface` defaults to
+ *   `'presentation'`, which also shows a usable requested capability, so the local
+ *   engine and the screens keep every workflow they have today while the registry
+ *   classification catches up trade by trade.
  */
 export function profileAllowsCapability(
   profile: BusinessProfile,
@@ -1225,13 +1251,19 @@ export function profileAllowsCapability(
   options?: {
     readonly declared?: boolean | undefined
     readonly businessTypes?: readonly IndustryKey[] | undefined
+    readonly surface?: CapabilitySurface | undefined
   },
 ): boolean {
   if (options?.declared === false) return true
+  const server = options?.surface === 'server'
   if (options?.businessTypes && options.businessTypes.length > 0) {
-    return requestedCapabilitiesForTypes(options.businessTypes).includes(capability)
+    const allowed = server
+      ? enabledCapabilitiesForTypes(options.businessTypes)
+      : requestedCapabilitiesForTypes(options.businessTypes)
+    return allowed.includes(capability)
   }
   if (profile.capabilities.includes(capability)) return true
+  if (server) return false
   return (
     isUsableCapability(capability) &&
     profile.primaryDefinition.requestedCapabilities.includes(capability)

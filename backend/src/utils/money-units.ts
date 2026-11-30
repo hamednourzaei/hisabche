@@ -80,6 +80,19 @@ export function minorToMajor(minor: number, currency: string): number {
   return Number((minor / scale).toFixed(currencyDigits(currency)))
 }
 
+/**
+ * Round a major-unit amount to the currency's own scale. Replaces
+ * `Math.round(value * 100) / 100`, which silently assumed two decimals and so
+ * kept fractions on AFN/IRT/IRR/PKR/JPY (0 digits) and dropped precision on
+ * IQD/XAU/XAG/XPT/XPD (3 digits).
+ */
+export function roundMajor(value: number, currency: string): number {
+  if (!Number.isFinite(value)) {
+    throw new Error(`INVALID_MONEY_VALUE:${String(value)}`)
+  }
+  return minorToMajor(majorToMinor(value, currency), currency)
+}
+
 export function safeCurrencyDigits(currency: string): 0 | 2 | 3 {
   const code = currency.trim().toUpperCase()
   return (FRACTION_DIGITS as Record<string, 0 | 2 | 3 | undefined>)[code] ?? 2

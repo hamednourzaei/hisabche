@@ -10,13 +10,13 @@
 | نام | مشاوره و حسابداری · مشاوره و حسابداری · Consulting and accounting |
 | نوع | صنف |
 | خانواده | [حرفه‌ای و اداری](../families/professional_office.md) |
-| پروفایل | `generic` |
+| پروفایل | `specialized` |
 | archetype | `GENERIC_BUSINESS` |
 
 **وضعیت**
 
 - سفر پایه (ثبت‌نام → اولین فروش → سود و زیان): `EXISTING_BUT_INCOMPLETE` — `backend/src/__tests__/v60-http-families.test.ts`، `backend/src/__tests__/financial-flows-e2e.test.ts`، `backend/src/__tests__/journey-industries-3.pg.test.ts`
-- تجربه‌ی اختصاصی صنف: `CONFIGURATION_REQUIRED` — پروفایل عمومی است؛ چیزی جز هسته‌ی مشترک وعده داده نشده.
+- تجربه‌ی اختصاصی صنف: `EXISTING_BUT_INCOMPLETE`
 
 **DNA عملیاتی** (از `inferOperationalDna`)
 
@@ -40,13 +40,19 @@
 
 **ستون‌های اضافه‌ی فاکتور:** —
 
-**قابلیت‌های روشن:** هیچ قابلیت اختصاصی — فقط هسته‌ی مشترک.
+**قابلیت‌های روشن**
+
+| قابلیت | وضعیت | موتور · آفلاین | شاهد یا محدودیت |
+| --- | --- | --- | --- |
+| `project_costing` | `EXISTING_BUT_INCOMPLETE` | `projects_time` · partial | `NO_OVERHEAD_ALLOCATION` |
+| `timesheet_billing` | `EXISTING_BUT_INCOMPLETE` | `projects_time` · partial | `MILESTONE_INVOICE_WIRING_PARTIAL` |
+| `contracts_recurring` | `EXISTING_BUT_INCOMPLETE` | `contracts_recurring` · partial | `CONTRACT_BILL_INVOICE_SERVER_ONLY` |
 
 ## تفاوت با خانواده‌ی «حرفه‌ای و اداری»
 
 ### هویت و مدل کسب‌وکار
 
-پروفایل عمومی: همان هسته‌ی مشترک با نام این صنف.
+پروفایل اختصاصی دارد (3 قابلیت روشن).
 
 ### گردش کار روزانه
 
@@ -70,8 +76,8 @@
 
 ### آفلاین و دستگاه
 
-مانند خانواده‌ی «حرفه‌ای و اداری» — تفاوتی نیست. سند: [OFFLINE-AND-DEVICE.md](./OFFLINE-AND-DEVICE.md)
+موتورهای این صنف که فقط آنلاین کار می‌کنند: `projects_time`، `contracts_recurring`. سند: [OFFLINE-AND-DEVICE.md](./OFFLINE-AND-DEVICE.md)
 
 ### شکاف‌ها و نیازمندی‌ها
 
-شکاف اختصاصی ثبت نشده؛ شکاف‌های خانواده در سند خانواده آمده است. سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)
+نیمه‌کاره: `project_costing` (`NO_OVERHEAD_ALLOCATION`)؛ `timesheet_billing` (`MILESTONE_INVOICE_WIRING_PARTIAL`)؛ `contracts_recurring` (`CONTRACT_BILL_INVOICE_SERVER_ONLY`). سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)

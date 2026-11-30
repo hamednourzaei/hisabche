@@ -11,8 +11,8 @@ Sources read by the generator: `packages/validation/src/schemas/industry-profile
 | --- | --- |
 | Industry keys in the registry | 67 |
 | Selectable in onboarding | 67 |
-| Specialised profile | 53 |
-| General-purpose baseline | 14 |
+| Specialised profile | 60 |
+| General-purpose baseline | 7 |
 | Exact match with `JOURNEY_INDUSTRIES` | 14 |
 | Available capabilities | 17 |
 | Partial capabilities | 37 |
@@ -24,70 +24,70 @@ Sources read by the generator: `packages/validation/src/schemas/industry-profile
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | خرده‌فروشی | `retail` | بله | بله | پایه (عمومی) | — | `piece` | — | — | — | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | عمده‌فروشی | `wholesale` | بله | بله | پایه (عمومی) | — | `piece` | — | — | — | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| خواروبار و سوپرمارکت | `grocery` | بله | بله | تخصصی | multi_unit | `piece` | — | — | unit، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| خواروبار و سوپرمارکت | `grocery` | بله | بله | تخصصی | multi_unit، batch_expiry | `piece` | — | — | unit، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | نانوایی و قنادی | `bakery` | بله | بله | پایه (عمومی) | — | `piece` | — | — | — | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | قصابی | `butcher` | بله | — | تخصصی | measurement، multi_unit، batch_expiry | `kg` | — | — | unit، sellPrice، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | رستوران | `restaurant` | بله | بله | پایه (عمومی) | — | `piece` | — | — | name، sellPrice | workQueue، kpis، chart، activities، insights، manufacturing | productKey=industry.vocabulary.dish |
 | کافه و قهوه‌خانه | `cafe` | بله | — | پایه (عمومی) | — | `piece` | — | — | name، sellPrice | workQueue، kpis، chart، activities، insights، manufacturing | productKey=industry.vocabulary.drink |
-| میوه و سبزی | `fruitVegetable` | بله | — | تخصصی | measurement، multi_unit | `kg` | — | — | unit، sellPrice، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| میوه و سبزی | `fruitVegetable` | بله | — | تخصصی | measurement، multi_unit، batch_expiry | `kg` | — | — | unit، sellPrice، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | لبنیات | `dairy` | بله | — | تخصصی | batch_expiry، multi_unit | `piece` | — | — | unit، sellPrice، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | خشکبار و آجیل | `nuts` | بله | — | تخصصی | measurement، multi_unit | `kg` | — | — | unit، sellPrice، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| عطاری و ادویه | `spices` | بله | — | تخصصی | measurement، multi_unit | `gram` | — | — | unit، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| طلا و جواهر | `jewellery` | بله | — | تخصصی | measurement، weight_pricing، multi_unit | `gram` | weightGrams | — | unit، sellPrice، quantity | kpis، workQueue، chart، activities، insights، manufacturing | productKey=industry.vocabulary.piece |
-| ساعت | `watches` | بله | — | تخصصی | measurement، multi_unit | `piece` | — | — | unit، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| عطاری و ادویه | `spices` | بله | — | تخصصی | measurement، multi_unit، batch_expiry | `gram` | — | — | unit، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| طلا و جواهر | `jewellery` | بله | — | تخصصی | measurement، weight_pricing، multi_unit، gold_purity، making_charges، gold_trade | `gram` | weightGrams | — | unit، sellPrice، quantity | kpis، workQueue، chart، activities، insights، manufacturing | productKey=industry.vocabulary.piece |
+| ساعت | `watches` | بله | — | تخصصی | measurement، multi_unit، serialized_items، warranty_claims | `piece` | — | — | unit، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | صرافی | `currencyExchange` | بله | — | تخصصی | currency_exchange | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | پوشاک | `clothing` | بله | — | تخصصی | variants | `piece` | — | — | name، sellPrice | lowStockVariants، kpis، workQueue، chart، insights، activities، manufacturing | — |
-| پارچه متری و خرازی | `fabric` | بله | — | تخصصی | measurement، multi_unit، length_pricing | `meter` | — | — | unit، sellPrice، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| رول پارچه (عمده) | `fabricRoll` | بله | — | تخصصی | measurement، multi_unit، length_pricing | `meter` | — | — | unit، sellPrice، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| پارچه متری و خرازی | `fabric` | بله | — | تخصصی | measurement، multi_unit، length_pricing، roll_cutting | `meter` | — | — | unit، sellPrice، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| رول پارچه (عمده) | `fabricRoll` | بله | — | تخصصی | measurement، multi_unit، length_pricing، roll_cutting | `meter` | — | — | unit، sellPrice، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | کفش | `shoes` | بله | — | تخصصی | variants | `piece` | — | — | name، sellPrice | lowStockVariants، kpis، workQueue، chart، insights، activities، manufacturing | — |
-| فرش و قالین | `carpet` | بله | — | تخصصی | measurement، multi_unit، variants | `meter` | — | — | unit، sellPrice، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| فرش و قالین | `carpet` | بله | — | تخصصی | measurement، multi_unit، variants، roll_cutting | `meter` | — | — | unit، sellPrice، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | خیاطی | `tailoring` | بله | — | تخصصی | measurement | `meter` | — | — | unit، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| موبایل و لوازم جانبی | `mobilePhones` | بله | — | تخصصی | serialized_items، variants | `piece` | — | — | name، sellPrice | openRepairTickets، workQueue، kpis، chart، insights، activities، manufacturing | — |
-| کامپیوتر و لپ‌تاپ | `computers` | بله | — | تخصصی | serialized_items، variants | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| قطعات کامپیوتر | `computerComponents` | بله | — | تخصصی | serialized_items، variants | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| لوازم برقی و الکترونیک | `electronics` | بله | بله | تخصصی | serialized_items، variants | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| خدمات کامپیوتری | `itServices` | بله | — | پایه (عمومی) | — | `piece` | — | — | — | openRepairTickets، workQueue، kpis، chart، insights، activities، manufacturing | — |
+| موبایل و لوازم جانبی | `mobilePhones` | بله | — | تخصصی | serialized_items، variants، warranty_claims، work_queue_sla | `piece` | — | — | name، sellPrice | openRepairTickets، workQueue، kpis، chart، insights، activities، manufacturing | — |
+| کامپیوتر و لپ‌تاپ | `computers` | بله | — | تخصصی | serialized_items، variants، warranty_claims | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| قطعات کامپیوتر | `computerComponents` | بله | — | تخصصی | serialized_items، variants، warranty_claims | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| لوازم برقی و الکترونیک | `electronics` | بله | بله | تخصصی | serialized_items، variants، warranty_claims | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| خدمات کامپیوتری | `itServices` | بله | — | تخصصی | work_queue_sla، contracts_recurring | `piece` | — | — | — | openRepairTickets، workQueue، kpis، chart، insights، activities، manufacturing | — |
 | آهن‌فروشی و ابزار | `hardware` | بله | بله | تخصصی | measurement، multi_unit | `kg` | — | — | unit، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | مواد ساختمانی | `buildingMaterials` | بله | — | تخصصی | measurement، multi_unit | `kg` | — | — | unit، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | رنگ و ابزار نقاشی | `paint` | بله | — | تخصصی | measurement، multi_unit، variants | `liter` | — | — | unit، sellPrice، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| چوب و الوار | `timber` | بله | — | تخصصی | measurement، multi_unit، length_pricing | `meter` | — | — | unit، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| چوب و الوار | `timber` | بله | — | تخصصی | measurement، multi_unit، length_pricing، roll_cutting | `meter` | — | — | unit، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | شیشه و آلومینیوم | `glass` | بله | — | تخصصی | measurement، multi_unit | `piece` | — | — | unit، sellPrice، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| ساخت‌وساز و پیمانکاری | `construction` | بله | بله | تخصصی | measurement، multi_unit | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| تولیدی و کارگاه | `manufacturing` | بله | بله | تخصصی | multi_unit | `piece` | — | — | unit، quantity | manufacturing، workQueue، kpis، chart، insights، activities | — |
-| قطعات موتر و یدکی | `autoParts` | بله | بله | تخصصی | auto_fitments | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| نمایشگاه موتر | `carDealer` | بله | — | تخصصی | serialized_items، auto_fitments | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| مکانیکی و سرویس | `mechanic` | بله | — | پایه (عمومی) | — | `piece` | — | — | — | openRepairTickets، workQueue، kpis، chart، insights، activities، manufacturing | — |
+| ساخت‌وساز و پیمانکاری | `construction` | بله | بله | تخصصی | measurement، multi_unit، project_costing، timesheet_billing | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| تولیدی و کارگاه | `manufacturing` | بله | بله | تخصصی | multi_unit، recipe_bom، production_batch، quality_inspection، cost_allocation | `piece` | — | — | unit، quantity | manufacturing، workQueue، kpis، chart، insights، activities | — |
+| قطعات موتر و یدکی | `autoParts` | بله | بله | تخصصی | auto_fitments، warranty_claims | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| نمایشگاه موتر | `carDealer` | بله | — | تخصصی | serialized_items، auto_fitments، warranty_claims | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| مکانیکی و سرویس | `mechanic` | بله | — | تخصصی | work_queue_sla، warranty_claims | `piece` | — | — | — | openRepairTickets، workQueue، kpis، chart، insights، activities، manufacturing | — |
 | تیل‌فروشی و گاز | `fuel` | بله | — | تخصصی | measurement، multi_unit، fuel_tank_reconciliation | `liter` | — | — | unit، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | مبل و اثاثیه | `furniture` | بله | بله | تخصصی | variants، multi_unit | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | ظروف و لوازم آشپزخانه | `kitchenware` | بله | — | پایه (عمومی) | — | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| لوازم خانگی | `homeAppliances` | بله | — | تخصصی | serialized_items، variants | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| لوازم خانگی | `homeAppliances` | بله | — | تخصصی | serialized_items، variants، warranty_claims | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | لوازم‌التحریر و کتاب | `stationery` | بله | بله | تخصصی | multi_unit | `piece` | — | — | unit، sellPrice، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | اسباب‌بازی | `toys` | بله | — | تخصصی | variants، multi_unit | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | کادو و تزئینات | `giftShop` | بله | — | تخصصی | multi_unit | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | دواخانه و داروخانه | `pharmacy` | بله | بله | تخصصی | batch_expiry، multi_unit، pharmacy_prescription، pharmacy_dispensing، insurance_claims | `piece` | — | — | unit، sellPrice، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | لوازم آرایشی و بهداشتی | `cosmetics` | بله | بله | تخصصی | batch_expiry، variants، multi_unit | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| کلینیک و مطب | `clinic` | بله | — | تخصصی | clinical_record، health_data_access | `piece` | — | — | — | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| آرایشگاه و سلمانی | `barber` | بله | — | پایه (عمومی) | — | `piece` | — | — | name، sellPrice | todaySessions، kpis، workQueue، chart، insights، activities، manufacturing | productKey=industry.vocabulary.service، customerKey=industry.vocabulary.client |
-| ناخن و سالن زیبایی | `beautySalon` | بله | — | پایه (عمومی) | — | `piece` | — | — | name، sellPrice | todaySessions، kpis، workQueue، chart، insights، activities، manufacturing | productKey=industry.vocabulary.service، customerKey=industry.vocabulary.client |
+| کلینیک و مطب | `clinic` | بله | — | تخصصی | clinical_record، health_data_access، resource_capacity | `piece` | — | — | — | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| آرایشگاه و سلمانی | `barber` | بله | — | تخصصی | resource_capacity | `piece` | — | — | name، sellPrice | todaySessions، kpis، workQueue، chart، insights، activities، manufacturing | productKey=industry.vocabulary.service، customerKey=industry.vocabulary.client |
+| ناخن و سالن زیبایی | `beautySalon` | بله | — | تخصصی | resource_capacity | `piece` | — | — | name، sellPrice | todaySessions، kpis، workQueue، chart، insights، activities، manufacturing | productKey=industry.vocabulary.service، customerKey=industry.vocabulary.client |
 | عینک‌فروشی | `optician` | بله | — | تخصصی | batch_expiry، serialized_items، multi_unit، optical_prescription، lens_order | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| زراعت و کشاورزی | `agriculture` | بله | — | تخصصی | measurement، multi_unit، batch_expiry | `kg` | — | — | unit، sellPrice، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| مالداری و دامداری | `livestock` | بله | — | تخصصی | measurement، serialized_items، multi_unit | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| زراعت و کشاورزی | `agriculture` | بله | — | تخصصی | measurement، multi_unit، batch_expiry، crop_cycle | `kg` | — | — | unit، sellPrice، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| مالداری و دامداری | `livestock` | بله | — | تخصصی | measurement، serialized_items، multi_unit، livestock_register | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | تخم و کود | `seedsFertilizer` | بله | — | تخصصی | measurement، multi_unit، batch_expiry | `kg` | — | — | unit، sellPrice، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| گل و گیاه | `flowers` | بله | — | تخصصی | multi_unit | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| ترانسپورت و باربری | `transport` | بله | — | تخصصی | multi_unit | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| حمل بار و باربری | `freightTransport` | بله | — | تخصصی | measurement، multi_unit | `kg` | — | — | unit، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| مسافربری | `passengerTransport` | بله | — | تخصصی | multi_unit | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| پیک و تحویل بسته | `courier` | بله | — | پایه (عمومی) | — | `piece` | — | — | — | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| گل و گیاه | `flowers` | بله | — | تخصصی | multi_unit، batch_expiry | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| ترانسپورت و باربری | `transport` | بله | — | تخصصی | multi_unit، fleet_dispatch، delivery_pod | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| حمل بار و باربری | `freightTransport` | بله | — | تخصصی | measurement، multi_unit، fleet_dispatch، delivery_pod | `kg` | — | — | unit، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| مسافربری | `passengerTransport` | بله | — | تخصصی | multi_unit، fleet_dispatch | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| پیک و تحویل بسته | `courier` | بله | — | تخصصی | fleet_dispatch، delivery_pod | `piece` | — | — | — | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | آژانس مسافرتی | `travelAgency` | بله | — | تخصصی | multi_unit، travel_booking، supplier_settlement | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| املاک و مشاورین | `realEstate` | بله | — | تخصصی | measurement، multi_unit | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| املاک و مشاورین | `realEstate` | بله | — | تخصصی | measurement، multi_unit، contracts_recurring | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | چاپ و تبلیغات | `printing` | بله | — | تخصصی | measurement، multi_unit، print_job | `piece` | — | — | unit، sellPrice، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| عکاسی و فیلم‌برداری | `photography` | بله | — | تخصصی | multi_unit | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| عکاسی و فیلم‌برداری | `photography` | بله | — | تخصصی | multi_unit، resource_capacity | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | آموزشگاه و کورس | `education` | بله | — | تخصصی | package_credits | `piece` | — | — | name، sellPrice | packageCreditsLow، todaySessions، kpis، workQueue، chart، insights، activities، manufacturing | customerKey=industry.vocabulary.student، productKey=industry.vocabulary.course |
-| خشک‌شویی | `laundry` | بله | — | تخصصی | multi_unit، laundry_item_tracking | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| تعمیرات | `repairs` | بله | — | تخصصی | work_queue_sla | `piece` | — | — | name، sellPrice | openRepairTickets، workQueue، kpis، chart، insights، activities، manufacturing | productKey=industry.vocabulary.repairItem |
-| تالار و خدمات عروسی | `wedding` | بله | — | پایه (عمومی) | — | `piece` | — | — | — | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| خدمات امنیتی | `security` | بله | — | تخصصی | multi_unit | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| مشاوره و حسابداری | `consulting` | بله | — | پایه (عمومی) | — | `piece` | — | — | — | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| خشک‌شویی | `laundry` | بله | — | تخصصی | multi_unit، laundry_item_tracking، work_queue_sla | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| تعمیرات | `repairs` | بله | — | تخصصی | work_queue_sla، warranty_claims | `piece` | — | — | name، sellPrice | openRepairTickets، workQueue، kpis، chart، insights، activities، manufacturing | productKey=industry.vocabulary.repairItem |
+| تالار و خدمات عروسی | `wedding` | بله | — | تخصصی | resource_capacity، contracts_recurring | `piece` | — | — | — | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| خدمات امنیتی | `security` | بله | — | تخصصی | multi_unit، contracts_recurring | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| مشاوره و حسابداری | `consulting` | بله | — | تخصصی | contracts_recurring، project_costing، timesheet_billing | `piece` | — | — | — | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | کسب‌وکارت پیدا نشد؟ (سایر) | `other` | بله | — | پایه (عمومی) | — | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
 <!-- /industry-registry-table -->
 

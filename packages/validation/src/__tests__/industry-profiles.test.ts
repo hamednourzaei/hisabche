@@ -330,11 +330,16 @@ describe('resolveBusinessProfile', () => {
     expect(profile.invoiceDefaults.extraVisibleColumns).toEqual(['weightGrams'])
   })
 
-  it('a specialised profile only claims capabilities that are available', () => {
+  it('a specialised profile claims only usable capabilities, never a planned one', () => {
     const jewellery = resolveBusinessProfile(['jewellery'])
     expect(jewellery.capabilities).toContain<CapabilityKey>('measurement')
     expect(jewellery.capabilities).toContain<CapabilityKey>('weight_pricing')
-    expect(jewellery.capabilities).not.toContain<CapabilityKey>('gold_purity')
+    // V8 (30 Nov 2026): `metal-rates.routes.ts` gates on the gold chain and
+    // `gold-01.pg.test.ts` proves its ledger/stock effect, so the trade claims it.
+    expect(jewellery.capabilities).toContain<CapabilityKey>('gold_purity')
+    for (const capability of jewellery.capabilities) {
+      expect(CAPABILITIES[capability].status, capability).not.toBe('planned')
+    }
   })
 
   it('the legacy list is not part of the canonical keys', () => {

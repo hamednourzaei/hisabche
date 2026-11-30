@@ -17,7 +17,12 @@
 // ============================================
 
 import type { FastifyReply, FastifyRequest } from 'fastify'
-import { profileAllowsCapability, type CapabilityKey } from '@hisabche/validation'
+import {
+  isUsableCapability,
+  profileAllowsCapability,
+  requestedCapabilitiesForTypes,
+  type CapabilityKey,
+} from '@hisabche/validation'
 
 import { workspaceProfileOf } from '../services/workspace-profile'
 
@@ -44,16 +49,27 @@ export async function verifyWorkspaceProfileCapability(
       profileAllowsCapability(workspace.profile, capability, {
         declared: workspace.declared,
         businessTypes: workspace.types,
+        // V8 (30 Nov 2026): the SERVER never grants from `requestedCapabilities`.
+        // Only a capability the trade has proven end to end (enabled) authorizes
+        // an API call. The screens and the local engine keep the presentation
+        // surface; this is the one place that must stay strict.
+        surface: 'server',
       }),
     )
   ) {
     return true
   }
 
+  const denied = list[0]
+  const requestedOnly =
+    isUsableCapability(denied) && requestedCapabilitiesForTypes(workspace.types).includes(denied)
   await reply.status(403).send({
     error: 'CAPABILITY_NOT_ENABLED',
     code: 'CAPABILITY_NOT_ENABLED',
-    capability: list[0],
+    capability: denied,
+    // REQUESTED: the trade needs it, the chain is not proven (or has no route yet).
+    // DISABLED: the trade never asked for it.
+    state: requestedOnly ? 'REQUESTED' : 'DISABLED',
   })
   return false
 }

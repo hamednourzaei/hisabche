@@ -9,6 +9,8 @@
 | موتور | قابلیت‌ها | آفلاین |
 | --- | --- | --- |
 | `inventory_catalog` | `variants`، `serialized_items` | روی دستگاه هم اجرا می‌شود · `partial` |
+| `work_orders_repair` | `work_queue_sla` | فقط آنلاین · `partial` |
+| `quality_claims` | `warranty_claims` | روی دستگاه هم اجرا می‌شود · `partial` |
 
 ## مکان اجرای سه عمل قرارداد
 

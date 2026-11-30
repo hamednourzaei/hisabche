@@ -20,7 +20,7 @@
 | صنف | پروفایل | archetype | قابلیت‌های روشن | ساخته‌نشده |
 | --- | --- | --- | --- | --- |
 | [دواخانه و داروخانه](../pharmacy/README.md) (`pharmacy`) | `specialized` | `GENERIC_BUSINESS` | `multi_unit`، `batch_expiry`، `pharmacy_prescription`، `pharmacy_dispensing`، `insurance_claims` | — |
-| [کلینیک و مطب](../clinic/README.md) (`clinic`) | `specialized` | `APPOINTMENT_SERVICE` | `clinical_record`، `health_data_access` | — |
+| [کلینیک و مطب](../clinic/README.md) (`clinic`) | `specialized` | `APPOINTMENT_SERVICE` | `resource_capacity`، `clinical_record`، `health_data_access` | — |
 | [عینک‌فروشی](../optician/README.md) (`optician`) | `specialized` | `APPOINTMENT_SERVICE` | `multi_unit`، `batch_expiry`، `serialized_items`، `optical_prescription`، `lens_order` | — |
 
 ## پنج گردش کار

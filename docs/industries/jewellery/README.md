@@ -16,7 +16,7 @@
 **وضعیت**
 
 - سفر پایه (ثبت‌نام → اولین فروش → سود و زیان): `EXISTING_BUT_INCOMPLETE` — `backend/src/__tests__/v59-1-gold-routes-http.test.ts`، `backend/src/__tests__/financial-flows-e2e.test.ts`، `backend/src/__tests__/journey-industries-4.pg.test.ts`
-- تجربه‌ی اختصاصی صنف: `EXISTING_AND_VERIFIED`
+- تجربه‌ی اختصاصی صنف: `EXISTING_BUT_INCOMPLETE`
 
 **DNA عملیاتی** (از `inferOperationalDna`)
 
@@ -47,12 +47,15 @@
 | `measurement` | `EXISTING_AND_VERIFIED` | `sales_invoice` · available | `packages/validation/src/__tests__/measurement.test.ts` |
 | `weight_pricing` | `EXISTING_AND_VERIFIED` | `sales_invoice` · available | `packages/validation/src/__tests__/column-multiplier.test.ts` |
 | `multi_unit` | `EXISTING_AND_VERIFIED` | `sales_invoice` · available | `packages/ui/src/__tests__/product-unit-set.test.ts` |
+| `gold_purity` | `EXISTING_BUT_INCOMPLETE` | `pricing_rates` · available | `GOLD_WEIGHT_VALUE_REPORT_NOT_WIRED` |
+| `making_charges` | `EXISTING_BUT_INCOMPLETE` | `pricing_rates` · available | `GOLD_WEIGHT_VALUE_REPORT_NOT_WIRED` |
+| `gold_trade` | `EXISTING_BUT_INCOMPLETE` | `pricing_rates` · available | `GOLD_WEIGHT_VALUE_REPORT_NOT_WIRED` |
 
 ## تفاوت با خانواده‌ی «خرده‌فروشی»
 
 ### هویت و مدل کسب‌وکار
 
-پروفایل اختصاصی دارد (3 قابلیت روشن).
+پروفایل اختصاصی دارد (6 قابلیت روشن).
 
 ### گردش کار روزانه
 
@@ -80,4 +83,4 @@
 
 ### شکاف‌ها و نیازمندی‌ها
 
-شکاف اختصاصی ثبت نشده؛ شکاف‌های خانواده در سند خانواده آمده است. سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)
+نیمه‌کاره: `gold_purity` (`GOLD_WEIGHT_VALUE_REPORT_NOT_WIRED`)؛ `making_charges` (`GOLD_WEIGHT_VALUE_REPORT_NOT_WIRED`)؛ `gold_trade` (`GOLD_WEIGHT_VALUE_REPORT_NOT_WIRED`). سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)

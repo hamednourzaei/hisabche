@@ -6,7 +6,10 @@
 
 ## موتورهای این صنف
 
-موتور اختصاصی ندارد؛ وضعیت آفلاین همان هسته‌ی مشترک است.
+| موتور | قابلیت‌ها | آفلاین |
+| --- | --- | --- |
+| `appointments_resources` | `resource_capacity` | روی دستگاه هم اجرا می‌شود · `partial` |
+| `contracts_recurring` | `contracts_recurring` | فقط آنلاین · `partial` |
 
 ## مکان اجرای سه عمل قرارداد
 

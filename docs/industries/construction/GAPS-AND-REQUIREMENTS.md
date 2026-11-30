@@ -6,6 +6,8 @@
 
 | نیاز | وضعیت |
 | --- | --- |
+| `project_costing`: `NO_OVERHEAD_ALLOCATION` | `EXISTING_BUT_INCOMPLETE` |
+| `timesheet_billing`: `MILESTONE_INVOICE_WIRING_PARTIAL` | `EXISTING_BUT_INCOMPLETE` |
 | سفر کامل روی Postgres واقعی اجرا نشده | `EXISTING_BUT_INCOMPLETE` |
 | سفر کامل در مرورگر روی یک workspace واقعی اجرا نشده | `EXISTING_BUT_INCOMPLETE` |
 | ACCEPTANCE_EVIDENCE_STALE | `EXISTING_BUT_INCOMPLETE` |

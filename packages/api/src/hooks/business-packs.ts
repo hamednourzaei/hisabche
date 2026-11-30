@@ -699,17 +699,18 @@ function useFxRead<T>(
   load: Load,
   pick: (data: Record<string, unknown> | undefined) => T,
   extra: string,
+  options?: { readonly enabled?: boolean | undefined },
 ) {
   const authReady = useAuthReady()
   return useQuery({
     queryKey: [...businessPackKeys.fx, extra],
     queryFn: async () => pick((await load()).data?.data),
-    enabled: authReady,
+    enabled: authReady && (options?.enabled ?? true),
     staleTime: 0,
   })
 }
 
-export const useFxSettings = () =>
+export const useFxSettings = (options?: { readonly enabled?: boolean | undefined }) =>
   useFxRead<FxSettings>(
     () => apiClient.get<Wrapped>('/fx/settings'),
     (d) => ({
@@ -718,6 +719,7 @@ export const useFxSettings = () =>
       kycThresholdMinor: d?.kycThresholdMinor == null ? null : Number(d.kycThresholdMinor),
     }),
     'settings',
+    options,
   )
 export const useFxRates = () =>
   useFxRead(

@@ -1061,6 +1061,8 @@ export {
 } from './schemas/business-capabilities'
 export {
   INDUSTRY_KEYS,
+  OPERATOR_KEYS,
+  INDUSTRY_OPERATOR,
   LEGACY_INDUSTRY_KEYS,
   SALES_MODEL_KEYS,
   MAX_INDUSTRY_SELECTION,
@@ -1073,7 +1075,9 @@ export {
   resolveBusinessProfile,
   industryKeysWithProfiles,
   requestedCapabilitiesForTypes,
+  enabledCapabilitiesForTypes,
   profileAllowsCapability,
+  type CapabilitySurface,
   characteristicsFromAnswers,
   operatingCharacteristicsSchema,
   DEFAULT_OPERATING_CHARACTERISTICS,
@@ -1082,6 +1086,7 @@ export {
   type CanonicalIndustryInput,
   type DashboardPartId,
   type IndustryKey,
+  type OperatorKey,
   type InvoiceDefaults,
   type ProductDefaults,
   type ProfileDefinition,

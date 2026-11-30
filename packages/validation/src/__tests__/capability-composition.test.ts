@@ -263,10 +263,27 @@ describe('resolveCapabilities', () => {
 
 describe('the effective business profile is built from the resolver', () => {
   it('a trade with only complete capabilities has nothing partial to confess', () => {
-    const profile = resolveBusinessProfile(['jewellery'])
-    expect(profile.capabilities).toEqual(['measurement', 'weight_pricing', 'multi_unit'])
+    // V8 (30 Nov 2026): `jewellery` now claims its gold chain (routes + pg test),
+    // and that chain is partial — so the «nothing partial to confess» fixture is a
+    // trade whose every capability is `available`.
+    const profile = resolveBusinessProfile(['travelAgency'])
+    expect(profile.capabilities).toEqual(['multi_unit', 'travel_booking', 'supplier_settlement'])
     expect(profile.partialCapabilities).toEqual([])
     expect(profile.notes).not.toContain('industry.supportNote.partial')
+  })
+
+  it('the jewellery gold chain is claimed AND confessed as partial, not hidden', () => {
+    const profile = resolveBusinessProfile(['jewellery'])
+    expect(profile.capabilities).toEqual([
+      'measurement',
+      'weight_pricing',
+      'multi_unit',
+      'gold_purity',
+      'making_charges',
+      'gold_trade',
+    ])
+    expect(profile.partialCapabilities).toEqual(['gold_purity', 'making_charges', 'gold_trade'])
+    expect(profile.notes).toContain('industry.supportNote.partial')
   })
 
   it('a trade on a partial capability keeps it on and says it is not complete', () => {

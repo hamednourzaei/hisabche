@@ -54,6 +54,14 @@ export const PERSISTED_CACHE_MAX_AGE_MS = 1000 * 60 * 60 * 24 * 7
 
 export const PERSISTED_CACHE_KEY = 'hisabche-query-cache'
 
+type PersisterQueryClient = Parameters<typeof persistQueryClientRestore>[0]['queryClient']
+type PersisterDehydrateFn = NonNullable<
+  NonNullable<
+    Parameters<typeof persistQueryClientSubscribe>[0]['dehydrateOptions']
+  >['shouldDehydrateQuery']
+>
+type PersisterQuery = Parameters<PersisterDehydrateFn>[0]
+
 /**
  * What may be written to the device.
  *
@@ -63,9 +71,9 @@ export const PERSISTED_CACHE_KEY = 'hisabche-query-cache'
  * `meta: { persist: false }` is never saved and so never restored — on top of
  * the default rule (successful queries only; an error is never persisted).
  */
-export function shouldPersistQuery(query: Query): boolean {
+export function shouldPersistQuery(query: Query | PersisterQuery): boolean {
   if (getAppEdition() === 'offline') return false
-  return defaultShouldDehydrateQuery(query) && query.meta?.persist !== false
+  return defaultShouldDehydrateQuery(query as unknown as Query) && query.meta?.persist !== false
 }
 
 export function createQueryCachePersister(storage: Storage | undefined): Persister {
@@ -124,11 +132,12 @@ export function createPersistedQueryCache(client: QueryClient, persister: Persis
     }
 
     const buster = `${CACHE_VERSION}:${next}`
+    const persisterClient = client as unknown as PersisterQueryClient
 
     // A cache saved by someone else is discarded (and removed) here, never
     // shown: the buster is part of what was saved.
     await persistQueryClientRestore({
-      queryClient: client,
+      queryClient: persisterClient,
       persister,
       buster,
       maxAge: PERSISTED_CACHE_MAX_AGE_MS,
@@ -138,7 +147,7 @@ export function createPersistedQueryCache(client: QueryClient, persister: Persis
     if (mine !== generation) return
 
     unsubscribe = persistQueryClientSubscribe({
-      queryClient: client,
+      queryClient: persisterClient,
       persister,
       buster,
       dehydrateOptions: { shouldDehydrateQuery: shouldPersistQuery },

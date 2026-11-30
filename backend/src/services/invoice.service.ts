@@ -51,7 +51,7 @@ import {
   type GoldLineSnapshot,
   type InvoiceItem,
 } from '@hisabche/validation'
-import { fractionDigits } from '@hisabche/formatting'
+import { roundMajor } from '../utils/money-units'
 import { ledger, type DraftLine } from './accounting'
 import {
   computePackageDeferrals,
@@ -1802,6 +1802,10 @@ export class InvoiceService {
     // `assert_customer_credit`, which takes pg_advisory_xact_lock and releases
     // it at transaction end (a failed posting releases it too). Falls back to
     // the per-process TypeScript path until the function is deployed.
+    // The credit check compares in the shared 1/100 unit (`minor()` in
+    // packages/validation money.ts), not in the currency's own minor unit:
+    // `assert_customer_credit` converts the receivable and the limit to the
+    // same unit. Changing this scale without the SQL function would break it.
     const amountMinor = Math.round(input.owing * 100)
     let verdict: {
       allowed: boolean
@@ -1953,6 +1957,7 @@ export class InvoiceService {
       }
 
     const summary = await this.payments.getPartySummary(ctx, 'customer', customerId)
+    // 1/100 comparison unit — see `assert_customer_credit` (credit-concurrency-03).
     const cents = (value: number) => Math.round(value * 100)
     const verdict = evaluateCreditLimit({
       mode: 'block',
@@ -2606,7 +2611,7 @@ export class InvoiceService {
       (sum, row) => sum + (Number(row.deferred_amount) || 0),
       0,
     )
-    return Math.round(total * 100) / 100
+    return roundMajor(total, await baseCurrencyOf(ctx.workspaceId))
   }
 
   /**
@@ -2873,7 +2878,6 @@ export class InvoiceService {
   }
 
   private withDerivedLineTotals<T extends InvoiceLine>(items: T[], currency: string): T[] {
-    const scale = Math.pow(10, fractionDigits(currency as Parameters<typeof fractionDigits>[0]))
     return items.map((raw) => {
       let item = raw
       const snap = item.goldSnapshot as GoldLineSnapshot | undefined
@@ -2901,7 +2905,7 @@ export class InvoiceService {
           [quote],
         )
         const quotedUnitPrice =
-          applied?.unitPrice != null ? Math.round(applied.unitPrice * 100) / scale : item.unitPrice
+          applied?.unitPrice != null ? roundMajor(applied.unitPrice, currency) : item.unitPrice
         item = {
           ...item,
           unitPrice: quotedUnitPrice,
@@ -4199,7 +4203,7 @@ export class InvoiceService {
       }
     }
 
-    return Math.round(costOfGoodsSold * 100) / 100
+    return roundMajor(costOfGoodsSold, await baseCurrencyOf(ctx.workspaceId))
   }
 
   // ─── Accounting Entries ──────────────────────────────────────────────────
@@ -4554,6 +4558,7 @@ export class InvoiceService {
     }
 
     const key = lateCostKey(id)
+    const booksCurrency = String(invoice?.currency || (await baseCurrencyOf(ctx.workspaceId)))
     const held = await ledger.postedOnAccount(
       ctx,
       [
@@ -4561,8 +4566,9 @@ export class InvoiceService {
         { sourceType: 'cost_repost', sourceId: key },
       ],
       accounts.cogs,
+      booksCurrency,
     )
-    const owed = Math.round((cost - held) * 100) / 100
+    const owed = roundMajor(cost - held, booksCurrency)
     if (owed <= 0) {
       return {
         status: uncostedProducts.length > 0 ? 'still_uncosted' : 'nothing_to_cost',

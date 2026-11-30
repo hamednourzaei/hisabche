@@ -571,7 +571,9 @@ export class RepairTicketService {
     if (issue.status !== 'already_consumed') {
       const { error: smErr } = await supabase.from('stock_movements').insert({
         product_id: part.product_id,
-        warehouse_id: part.warehouse_id,
+        // stock_movements carries from_/to_warehouse_id (base-schema); a consumed
+        // part LEAVES its warehouse, exactly like a manufacturing consumption.
+        from_warehouse_id: part.warehouse_id,
         type: 'adjustment',
         quantity: -Number(part.quantity),
         reference_type: 'repair_ticket',

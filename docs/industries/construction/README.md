@@ -16,7 +16,7 @@
 **وضعیت**
 
 - سفر پایه (ثبت‌نام → اولین فروش → سود و زیان): `EXISTING_BUT_INCOMPLETE` — `backend/src/__tests__/v60-http-families.test.ts`، `backend/src/__tests__/financial-flows-e2e.test.ts`، `backend/src/__tests__/journey-industries-4.pg.test.ts`
-- تجربه‌ی اختصاصی صنف: `EXISTING_AND_VERIFIED`
+- تجربه‌ی اختصاصی صنف: `EXISTING_BUT_INCOMPLETE`
 
 **DNA عملیاتی** (از `inferOperationalDna`)
 
@@ -46,12 +46,14 @@
 | --- | --- | --- | --- |
 | `measurement` | `EXISTING_AND_VERIFIED` | `sales_invoice` · available | `packages/validation/src/__tests__/measurement.test.ts` |
 | `multi_unit` | `EXISTING_AND_VERIFIED` | `sales_invoice` · available | `packages/ui/src/__tests__/product-unit-set.test.ts` |
+| `project_costing` | `EXISTING_BUT_INCOMPLETE` | `projects_time` · partial | `NO_OVERHEAD_ALLOCATION` |
+| `timesheet_billing` | `EXISTING_BUT_INCOMPLETE` | `projects_time` · partial | `MILESTONE_INVOICE_WIRING_PARTIAL` |
 
 ## تفاوت با خانواده‌ی «ساخت‌وساز»
 
 ### هویت و مدل کسب‌وکار
 
-پروفایل اختصاصی دارد (2 قابلیت روشن).
+پروفایل اختصاصی دارد (4 قابلیت روشن).
 
 ### گردش کار روزانه
 
@@ -75,8 +77,8 @@
 
 ### آفلاین و دستگاه
 
-مانند خانواده‌ی «ساخت‌وساز» — تفاوتی نیست. سند: [OFFLINE-AND-DEVICE.md](./OFFLINE-AND-DEVICE.md)
+موتورهای این صنف که فقط آنلاین کار می‌کنند: `projects_time`. سند: [OFFLINE-AND-DEVICE.md](./OFFLINE-AND-DEVICE.md)
 
 ### شکاف‌ها و نیازمندی‌ها
 
-شکاف اختصاصی ثبت نشده؛ شکاف‌های خانواده در سند خانواده آمده است. سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)
+نیمه‌کاره: `project_costing` (`NO_OVERHEAD_ALLOCATION`)؛ `timesheet_billing` (`MILESTONE_INVOICE_WIRING_PARTIAL`). سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)

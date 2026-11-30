@@ -6,6 +6,9 @@
 
 | نیاز | وضعیت |
 | --- | --- |
+| `gold_purity`: `GOLD_WEIGHT_VALUE_REPORT_NOT_WIRED` | `EXISTING_BUT_INCOMPLETE` |
+| `making_charges`: `GOLD_WEIGHT_VALUE_REPORT_NOT_WIRED` | `EXISTING_BUT_INCOMPLETE` |
+| `gold_trade`: `GOLD_WEIGHT_VALUE_REPORT_NOT_WIRED` | `EXISTING_BUT_INCOMPLETE` |
 | سفر کامل روی Postgres واقعی اجرا نشده | `EXISTING_BUT_INCOMPLETE` |
 | سفر کامل در مرورگر روی یک workspace واقعی اجرا نشده | `EXISTING_BUT_INCOMPLETE` |
 | ACCEPTANCE_EVIDENCE_STALE | `EXISTING_BUT_INCOMPLETE` |

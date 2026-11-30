@@ -27,6 +27,26 @@ export interface Route {
  * and must not be reported as a missing guard. So an identifier is looked up
  * rather than treated as empty.
  */
+/**
+ * A guard list with its shared consts expanded, so a route that inherits
+ * `requireWorkspaceContext` through `const read = [...stockRead, gate]` is read
+ * as what it declares. One level was not enough: the Wave 1 gates spread a base
+ * list (`[...stockRead, batchesGate]`), and both guards below then reported 18
+ * endpoints that do declare the guard as if they did not.
+ */
+function resolveGuards(declared: string, shared: Map<string, string>): string {
+  let out = declared.startsWith('[') ? declared : (shared.get(declared) ?? '')
+  for (let pass = 0; pass < 5; pass++) {
+    const next = out.replace(
+      /\.\.\.\s*([A-Za-z_]\w*)/g,
+      (match, name: string) => shared.get(name) ?? match,
+    )
+    if (next === out) break
+    out = next
+  }
+  return out
+}
+
 export function readRoutes(): Route[] {
   const routes: Route[] = []
 
@@ -58,7 +78,7 @@ export function readRoutes(): Route[] {
         file,
         method: match[1]!.toUpperCase(),
         path: match[2]!,
-        guards: declared.startsWith('[') ? declared : (shared.get(declared) ?? ''),
+        guards: resolveGuards(declared, shared),
         body: source.slice(start, end),
       })
     }

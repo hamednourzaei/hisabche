@@ -10,13 +10,13 @@
 | نام | خدمات کامپیوتری · خدمات کامپیوتری · IT services |
 | نوع | صنف |
 | خانواده | [تعمیرات](../families/repairs.md) |
-| پروفایل | `generic` |
+| پروفایل | `specialized` |
 | archetype | `GENERIC_BUSINESS` |
 
 **وضعیت**
 
 - سفر پایه (ثبت‌نام → اولین فروش → سود و زیان): `EXISTING_BUT_INCOMPLETE` — `backend/src/__tests__/v60-http-families.test.ts`، `backend/src/__tests__/financial-flows-e2e.test.ts`، `backend/src/__tests__/journey-industries-2.pg.test.ts`
-- تجربه‌ی اختصاصی صنف: `EXISTING_BUT_INCOMPLETE` — پروفایل عمومی است؛ چیزی جز هسته‌ی مشترک وعده داده نشده.
+- تجربه‌ی اختصاصی صنف: `EXISTING_BUT_INCOMPLETE`
 
 **DNA عملیاتی** (از `inferOperationalDna`)
 
@@ -40,13 +40,18 @@
 
 **ستون‌های اضافه‌ی فاکتور:** —
 
-**قابلیت‌های روشن:** هیچ قابلیت اختصاصی — فقط هسته‌ی مشترک.
+**قابلیت‌های روشن**
+
+| قابلیت | وضعیت | موتور · آفلاین | شاهد یا محدودیت |
+| --- | --- | --- | --- |
+| `work_queue_sla` | `EXISTING_BUT_INCOMPLETE` | `work_orders_repair` · partial | `SLA_BREACH_ALERT_ONLY` |
+| `contracts_recurring` | `EXISTING_BUT_INCOMPLETE` | `contracts_recurring` · partial | `CONTRACT_BILL_INVOICE_SERVER_ONLY` |
 
 ## تفاوت با خانواده‌ی «تعمیرات»
 
 ### هویت و مدل کسب‌وکار
 
-پروفایل عمومی: همان هسته‌ی مشترک با نام این صنف. نزدیک‌ترین سند کامل: [repairs](../repairs/README.md).
+پروفایل اختصاصی دارد (2 قابلیت روشن). نزدیک‌ترین سند کامل: [repairs](../repairs/README.md).
 
 ### گردش کار روزانه
 
@@ -70,8 +75,8 @@
 
 ### آفلاین و دستگاه
 
-مانند خانواده‌ی «تعمیرات» — تفاوتی نیست. سند: [OFFLINE-AND-DEVICE.md](./OFFLINE-AND-DEVICE.md)
+موتورهای این صنف که فقط آنلاین کار می‌کنند: `work_orders_repair`، `contracts_recurring`. سند: [OFFLINE-AND-DEVICE.md](./OFFLINE-AND-DEVICE.md)
 
 ### شکاف‌ها و نیازمندی‌ها
 
-شکاف اختصاصی ثبت نشده؛ شکاف‌های خانواده در سند خانواده آمده است. سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)
+نیمه‌کاره: `work_queue_sla` (`SLA_BREACH_ALERT_ONLY`)؛ `contracts_recurring` (`CONTRACT_BILL_INVOICE_SERVER_ONLY`). سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)

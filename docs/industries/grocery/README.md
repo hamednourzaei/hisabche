@@ -16,7 +16,7 @@
 **وضعیت**
 
 - سفر پایه (ثبت‌نام → اولین فروش → سود و زیان): `EXISTING_BUT_INCOMPLETE` — `backend/src/__tests__/http-e2e-business-day.test.ts`، `backend/src/__tests__/financial-flows-e2e.test.ts`، `backend/src/__tests__/journey-industries-4.pg.test.ts`
-- تجربه‌ی اختصاصی صنف: `EXISTING_AND_VERIFIED`
+- تجربه‌ی اختصاصی صنف: `EXISTING_BUT_INCOMPLETE`
 
 **DNA عملیاتی** (از `inferOperationalDna`)
 
@@ -46,12 +46,13 @@
 | قابلیت | وضعیت | موتور · آفلاین | شاهد یا محدودیت |
 | --- | --- | --- | --- |
 | `multi_unit` | `EXISTING_AND_VERIFIED` | `sales_invoice` · available | `packages/ui/src/__tests__/product-unit-set.test.ts` |
+| `batch_expiry` | `EXISTING_BUT_INCOMPLETE` | `inventory_catalog` · partial | `EXPIRY_REPORT_AND_LOT_TRAIL_ONLINE_ONLY` |
 
 ## تفاوت با خانواده‌ی «خرده‌فروشی»
 
 ### هویت و مدل کسب‌وکار
 
-پروفایل اختصاصی دارد (1 قابلیت روشن).
+پروفایل اختصاصی دارد (2 قابلیت روشن).
 
 ### گردش کار روزانه
 
@@ -79,4 +80,4 @@
 
 ### شکاف‌ها و نیازمندی‌ها
 
-شکاف اختصاصی ثبت نشده؛ شکاف‌های خانواده در سند خانواده آمده است. سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)
+نیمه‌کاره: `batch_expiry` (`EXPIRY_REPORT_AND_LOT_TRAIL_ONLINE_ONLY`). سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)

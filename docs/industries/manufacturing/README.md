@@ -16,7 +16,7 @@
 **وضعیت**
 
 - سفر پایه (ثبت‌نام → اولین فروش → سود و زیان): `EXISTING_BUT_INCOMPLETE` — `backend/src/__tests__/manufacturing-page-500s.test.ts`، `backend/src/__tests__/financial-flows-e2e.test.ts`، `backend/src/__tests__/journey-industries-1.pg.test.ts`
-- تجربه‌ی اختصاصی صنف: `EXISTING_AND_VERIFIED`
+- تجربه‌ی اختصاصی صنف: `EXISTING_BUT_INCOMPLETE`
 
 **DNA عملیاتی** (از `inferOperationalDna`)
 
@@ -45,12 +45,16 @@
 | قابلیت | وضعیت | موتور · آفلاین | شاهد یا محدودیت |
 | --- | --- | --- | --- |
 | `multi_unit` | `EXISTING_AND_VERIFIED` | `sales_invoice` · available | `packages/ui/src/__tests__/product-unit-set.test.ts` |
+| `recipe_bom` | `EXISTING_BUT_INCOMPLETE` | `production_bom` · partial | `MRP_SCHEDULING_SERVER_ONLY` |
+| `quality_inspection` | `EXISTING_BUT_INCOMPLETE` | `quality_claims` · partial | `SERVER_ONLY_QUALITY_LOG` |
+| `cost_allocation` | `EXISTING_BUT_INCOMPLETE` | `costing_ledger` · available | `OVERHEAD_ALLOCATION_NOT_CONFIGURED` |
+| `production_batch` | `EXISTING_BUT_INCOMPLETE` | `production_bom` · partial | `PRODUCTION_BATCH_ONLINE_ONLY` |
 
 ## تفاوت با خانواده‌ی «تولید»
 
 ### هویت و مدل کسب‌وکار
 
-پروفایل اختصاصی دارد (1 قابلیت روشن).
+پروفایل اختصاصی دارد (5 قابلیت روشن).
 
 ### گردش کار روزانه
 
@@ -74,8 +78,8 @@
 
 ### آفلاین و دستگاه
 
-مانند خانواده‌ی «تولید» — تفاوتی نیست. سند: [OFFLINE-AND-DEVICE.md](./OFFLINE-AND-DEVICE.md)
+موتورهای این صنف که فقط آنلاین کار می‌کنند: `production_bom`. سند: [OFFLINE-AND-DEVICE.md](./OFFLINE-AND-DEVICE.md)
 
 ### شکاف‌ها و نیازمندی‌ها
 
-شکاف اختصاصی ثبت نشده؛ شکاف‌های خانواده در سند خانواده آمده است. سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)
+نیمه‌کاره: `recipe_bom` (`MRP_SCHEDULING_SERVER_ONLY`)؛ `quality_inspection` (`SERVER_ONLY_QUALITY_LOG`)؛ `cost_allocation` (`OVERHEAD_ALLOCATION_NOT_CONFIGURED`)؛ `production_batch` (`PRODUCTION_BATCH_ONLINE_ONLY`). سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)

@@ -19,9 +19,9 @@
 
 | صنف | پروفایل | archetype | قابلیت‌های روشن | ساخته‌نشده |
 | --- | --- | --- | --- | --- |
-| [تولیدی و کارگاه](../manufacturing/README.md) (`manufacturing`) | `specialized` | `GENERIC_BUSINESS` | `multi_unit` | — |
-| [زراعت و کشاورزی](../agriculture/README.md) (`agriculture`) | `specialized` | `GENERIC_BUSINESS` | `measurement`، `multi_unit`، `batch_expiry` | — |
-| [مالداری و دامداری](../livestock/README.md) (`livestock`) | `specialized` | `GENERIC_BUSINESS` | `measurement`، `multi_unit`، `serialized_items` | — |
+| [تولیدی و کارگاه](../manufacturing/README.md) (`manufacturing`) | `specialized` | `GENERIC_BUSINESS` | `multi_unit`، `recipe_bom`، `quality_inspection`، `cost_allocation`، `production_batch` | — |
+| [زراعت و کشاورزی](../agriculture/README.md) (`agriculture`) | `specialized` | `GENERIC_BUSINESS` | `measurement`، `multi_unit`، `batch_expiry`، `crop_cycle` | — |
+| [مالداری و دامداری](../livestock/README.md) (`livestock`) | `specialized` | `GENERIC_BUSINESS` | `measurement`، `multi_unit`، `serialized_items`، `livestock_register` | — |
 | [چاپ و تبلیغات](../printing/README.md) (`printing`) | `specialized` | `GENERIC_BUSINESS` | `measurement`، `multi_unit`، `print_job` | — |
 
 ## پنج گردش کار

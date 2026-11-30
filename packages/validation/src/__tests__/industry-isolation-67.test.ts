@@ -18,7 +18,29 @@ describe('67-Industry Registry & Single-Core Capability Isolation', () => {
   })
 
   it.each(INDUSTRY_KEYS)(
-    'industry=%s allows ONLY its declared capabilities and rejects ALL foreign capabilities when declared=true',
+    'industry=%s: the SERVER allows ONLY enabled capabilities and rejects every requested-only one',
+    (key: IndustryKey) => {
+      const profile = resolveBusinessProfile([key], key)
+      // V8 (30 Nov 2026): `requestedCapabilities` is a need list, never a grant.
+      const expectedAllowed = new Set(PROFILES[key].capabilities)
+      const requestedOnly = new Set(
+        PROFILES[key].requestedCapabilities.filter((cap) => !expectedAllowed.has(cap)),
+      )
+
+      for (const cap of CAPABILITY_KEYS) {
+        const actual = profileAllowsCapability(profile, cap, {
+          declared: true,
+          businessTypes: [key],
+          surface: 'server',
+        })
+        expect(actual, `${key} -> server ${cap}`).toBe(expectedAllowed.has(cap))
+        if (requestedOnly.has(cap)) expect(actual, `${key} -> requested ${cap}`).toBe(false)
+      }
+    },
+  )
+
+  it.each(INDUSTRY_KEYS)(
+    'industry=%s: the presentation surface keeps every enabled + usable requested capability',
     (key: IndustryKey) => {
       const profile = resolveBusinessProfile([key], key)
       const expectedAllowed = new Set([
@@ -30,8 +52,9 @@ describe('67-Industry Registry & Single-Core Capability Isolation', () => {
         const actual = profileAllowsCapability(profile, cap, {
           declared: true,
           businessTypes: [key],
+          surface: 'presentation',
         })
-        expect(actual, `${key} -> ${cap}`).toBe(expectedAllowed.has(cap))
+        expect(actual, `${key} -> presentation ${cap}`).toBe(expectedAllowed.has(cap))
       }
     },
   )
@@ -131,6 +154,7 @@ describe('67-Industry Registry & Single-Core Capability Isolation', () => {
       profileAllowsCapability(retail, 'currency_exchange', {
         declared: true,
         businessTypes: ['retail'],
+        surface: 'server',
       }),
     ).toBe(false)
     expect(

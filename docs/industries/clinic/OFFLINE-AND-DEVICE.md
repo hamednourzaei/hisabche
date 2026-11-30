@@ -8,6 +8,7 @@
 
 | موتور | قابلیت‌ها | آفلاین |
 | --- | --- | --- |
+| `appointments_resources` | `resource_capacity` | روی دستگاه هم اجرا می‌شود · `partial` |
 | `vertical_ops` | `clinical_record`، `health_data_access` | روی دستگاه هم اجرا می‌شود · `available` |
 
 ## مکان اجرای سه عمل قرارداد

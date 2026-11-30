@@ -4198,7 +4198,9 @@
       "people": "همکاران",
       "purchasing": "خرید",
       "stocktake": "شمارش انبار",
-      "workspace": "کسب‌وکار و اعضا"
+      "workspace": "کسب‌وکار و اعضا",
+      "clinical": "پرونده بالینی",
+      "pharmacy": "داروخانه"
     },
     "lockedCell": "این خانه قابل تغییر نیست.",
     "noRoleMembers": "هیچ‌کس این نقش را ندارد.",

@@ -16,6 +16,7 @@
 | موتور | قابلیت‌ها | آفلاین |
 | --- | --- | --- |
 | `sales_invoice` | `multi_unit` | روی دستگاه هم اجرا می‌شود · `available` |
+| `appointments_resources` | `resource_capacity` | روی دستگاه هم اجرا می‌شود · `partial` |
 
 ## DNA عملیاتی
 

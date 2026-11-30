@@ -6,6 +6,10 @@
 
 | نیاز | وضعیت |
 | --- | --- |
+| `recipe_bom`: `MRP_SCHEDULING_SERVER_ONLY` | `EXISTING_BUT_INCOMPLETE` |
+| `quality_inspection`: `SERVER_ONLY_QUALITY_LOG` | `EXISTING_BUT_INCOMPLETE` |
+| `cost_allocation`: `OVERHEAD_ALLOCATION_NOT_CONFIGURED` | `EXISTING_BUT_INCOMPLETE` |
+| `production_batch`: `PRODUCTION_BATCH_ONLINE_ONLY` | `EXISTING_BUT_INCOMPLETE` |
 | سفر کامل روی Postgres واقعی اجرا نشده | `EXISTING_BUT_INCOMPLETE` |
 | سفر کامل در مرورگر روی یک workspace واقعی اجرا نشده | `EXISTING_BUT_INCOMPLETE` |
 | ACCEPTANCE_EVIDENCE_STALE | `EXISTING_BUT_INCOMPLETE` |

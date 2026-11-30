@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "totalMigrations": 326,
-  "withVerifyScript": 197,
-  "withoutVerifyScript": 129,
-  "withPgTest": 213,
-  "withoutPgTest": 113,
+  "totalMigrations": 329,
+  "withVerifyScript": 199,
+  "withoutVerifyScript": 130,
+  "withPgTest": 215,
+  "withoutPgTest": 114,
   "migrations": [
     {
       "id": "accounting-core",
@@ -3417,6 +3417,24 @@
       "destructiveClassification": "DESTRUCTIVE_DROP_COLUMN"
     },
     {
+      "id": "journal-line-currency-scale-01",
+      "filename": "docs/journal-line-currency-scale-01-migration.sql",
+      "dependencies": ["base-schema-migration.sql"],
+      "tablesChanged": [],
+      "columnsAdded": [],
+      "functionsChanged": ["accounting_post_journal_entry", "currency_minor_scale"],
+      "triggersChanged": [],
+      "rlsChanges": [],
+      "constraintsAndIndexes": [],
+      "backfillBehavior": "CONTAINS_DML_BACKFILL",
+      "verificationScript": "docs/VERIFY-journal-line-currency-scale-01.sql",
+      "pgTest": "backend/src/__tests__/journal-line-currency-scale-01.pg.test.ts",
+      "rollbackPolicy": "EXPLICIT_ROLLBACK_BLOCK",
+      "minBackendVersion": "0.0.1",
+      "minClientVersion": "0.0.1",
+      "destructiveClassification": "ADDITIVE_OR_IDEMPOTENT"
+    },
+    {
       "id": "journal-lines-currency-memorandum-01",
       "filename": "docs/journal-lines-currency-memorandum-01-migration.sql",
       "dependencies": ["base-schema-migration.sql"],
@@ -5757,6 +5775,35 @@
       "destructiveClassification": "DESTRUCTIVE_DROP_TABLE"
     },
     {
+      "id": "restaurant-tables-01",
+      "filename": "docs/restaurant-tables-01-migration.sql",
+      "dependencies": ["base-schema-migration.sql"],
+      "tablesChanged": ["restaurant_tables", "table_sessions"],
+      "columnsAdded": [],
+      "functionsChanged": [
+        "restaurant_table_create",
+        "table_session_advance",
+        "table_session_close",
+        "table_session_open"
+      ],
+      "triggersChanged": [],
+      "rlsChanges": [],
+      "constraintsAndIndexes": [
+        "idx_restaurant_tables_name",
+        "idx_restaurant_tables_workspace",
+        "idx_table_sessions_history",
+        "idx_table_sessions_open",
+        "idx_table_sessions_request"
+      ],
+      "backfillBehavior": "CONTAINS_DML_BACKFILL",
+      "verificationScript": "docs/VERIFY-restaurant-tables-01.sql",
+      "pgTest": "backend/src/__tests__/restaurant-tables-01.pg.test.ts",
+      "rollbackPolicy": "EXPLICIT_ROLLBACK_BLOCK",
+      "minBackendVersion": "0.0.1",
+      "minClientVersion": "0.0.1",
+      "destructiveClassification": "DESTRUCTIVE_DROP_TABLE"
+    },
+    {
       "id": "restore-defaults",
       "filename": "docs/restore-defaults-migration.sql",
       "dependencies": ["base-schema-migration.sql"],
@@ -7786,6 +7833,24 @@
       "verificationScript": null,
       "pgTest": null,
       "rollbackPolicy": "FORWARD_RECOVERY_ONLY",
+      "minBackendVersion": "0.0.1",
+      "minClientVersion": "0.0.1",
+      "destructiveClassification": "ADDITIVE_OR_IDEMPOTENT"
+    },
+    {
+      "id": "zz-accounts-role-union-01",
+      "filename": "docs/zz-accounts-role-union-01-migration.sql",
+      "dependencies": ["base-schema-migration.sql"],
+      "tablesChanged": ["accounts"],
+      "columnsAdded": [],
+      "functionsChanged": [],
+      "triggersChanged": [],
+      "rlsChanges": [],
+      "constraintsAndIndexes": ["accounts_role_check"],
+      "backfillBehavior": "DDL_ONLY",
+      "verificationScript": null,
+      "pgTest": null,
+      "rollbackPolicy": "EXPLICIT_ROLLBACK_BLOCK",
       "minBackendVersion": "0.0.1",
       "minClientVersion": "0.0.1",
       "destructiveClassification": "ADDITIVE_OR_IDEMPOTENT"

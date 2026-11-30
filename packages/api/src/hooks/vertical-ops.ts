@@ -35,7 +35,10 @@ export const verticalOpsKeys = {
   byCapability: (cap?: SpecializedVerticalCapability) => ['vertical-ops', cap ?? 'all'] as const,
 }
 
-export function useVerticalOps(capabilityKey?: SpecializedVerticalCapability) {
+export function useVerticalOps(
+  capabilityKey?: SpecializedVerticalCapability,
+  options?: { readonly enabled?: boolean | undefined },
+) {
   const authReady = useAuthReady()
   return useQuery({
     queryKey: verticalOpsKeys.byCapability(capabilityKey),
@@ -45,7 +48,7 @@ export function useVerticalOps(capabilityKey?: SpecializedVerticalCapability) {
       })
       return Array.isArray(data?.data) ? data.data : []
     },
-    enabled: authReady,
+    enabled: authReady && (options?.enabled ?? true),
   })
 }
 

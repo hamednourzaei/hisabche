@@ -6,7 +6,9 @@
 
 | نیاز | وضعیت |
 | --- | --- |
-| تجربه‌ی اختصاصی صنف (پروفایل عمومی است) | `CONFIGURATION_REQUIRED` |
+| `project_costing`: `NO_OVERHEAD_ALLOCATION` | `EXISTING_BUT_INCOMPLETE` |
+| `timesheet_billing`: `MILESTONE_INVOICE_WIRING_PARTIAL` | `EXISTING_BUT_INCOMPLETE` |
+| `contracts_recurring`: `CONTRACT_BILL_INVOICE_SERVER_ONLY` | `EXISTING_BUT_INCOMPLETE` |
 | سفر کامل روی Postgres واقعی اجرا نشده | `EXISTING_BUT_INCOMPLETE` |
 | سفر کامل در مرورگر روی یک workspace واقعی اجرا نشده | `EXISTING_BUT_INCOMPLETE` |
 | ACCEPTANCE_EVIDENCE_STALE | `EXISTING_BUT_INCOMPLETE` |

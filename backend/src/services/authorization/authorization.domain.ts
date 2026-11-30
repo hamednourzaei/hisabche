@@ -113,6 +113,15 @@ export const CAPABILITIES = [
   'license.manage',
   // The approval rules themselves: who must sign, in what order
   'workflow.manage',
+  // Protected vertical records: a clinical note, a health-data access event and a
+  // pharmacy prescription/dispensing are not sales documents. Keeping them apart
+  // from invoice.* is what stops a cashier from reading a patient chart.
+  'clinical.read',
+  'clinical.write',
+  'health_data.audit',
+  'pharmacy.prescription.read',
+  'pharmacy.prescription.write',
+  'pharmacy.dispense',
 ] as const
 
 export type Capability = (typeof CAPABILITIES)[number]
@@ -180,6 +189,13 @@ const MIN_ROLE: Record<Capability, WorkspaceRole> = {
   'stocktake.complete': CAPABILITY_CONTRACTS['stocktake.complete'].minRole,
   'license.manage': CAPABILITY_CONTRACTS['license.manage'].minRole,
   'workflow.manage': CAPABILITY_CONTRACTS['workflow.manage'].minRole,
+
+  'clinical.read': CAPABILITY_CONTRACTS['clinical.read'].minRole,
+  'clinical.write': CAPABILITY_CONTRACTS['clinical.write'].minRole,
+  'health_data.audit': CAPABILITY_CONTRACTS['health_data.audit'].minRole,
+  'pharmacy.prescription.read': CAPABILITY_CONTRACTS['pharmacy.prescription.read'].minRole,
+  'pharmacy.prescription.write': CAPABILITY_CONTRACTS['pharmacy.prescription.write'].minRole,
+  'pharmacy.dispense': CAPABILITY_CONTRACTS['pharmacy.dispense'].minRole,
 }
 
 /**
@@ -543,6 +559,25 @@ export const PERMISSION_MODULES: readonly ModuleSpec[] = [
     read: [],
     write: ['data.import', 'license.manage', 'workflow.manage'],
     full: ['member.manage', 'workspace.manage'],
+  },
+  {
+    key: 'clinical',
+    label: 'پرونده بالینی',
+    // A patient chart and its access log. The audit trail sits in the top tier:
+    // granting someone the chart must never also hand them the list of who
+    // looked at it.
+    read: ['clinical.read'],
+    write: ['clinical.write'],
+    full: ['health_data.audit'],
+  },
+  {
+    key: 'pharmacy',
+    label: 'داروخانه',
+    // Reading a prescription and dispensing it are separate rights: a manager
+    // may verify a prescription without being the person who hands over stock.
+    read: ['pharmacy.prescription.read'],
+    write: ['pharmacy.prescription.write', 'pharmacy.dispense'],
+    full: [],
   },
 ] as const
 

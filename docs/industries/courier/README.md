@@ -10,13 +10,13 @@
 | نام | پیک و تحویل بسته · پیک و رساندن بسته · Courier and delivery |
 | نوع | صنف |
 | خانواده | [حمل‌ونقل](../families/transport.md) |
-| پروفایل | `generic` |
+| پروفایل | `specialized` |
 | archetype | `GENERIC_BUSINESS` |
 
 **وضعیت**
 
 - سفر پایه (ثبت‌نام → اولین فروش → سود و زیان): `EXISTING_BUT_INCOMPLETE` — `backend/src/__tests__/v60-http-families.test.ts`، `backend/src/__tests__/financial-flows-e2e.test.ts`، `backend/src/__tests__/journey-industries-2.pg.test.ts`
-- تجربه‌ی اختصاصی صنف: `CONFIGURATION_REQUIRED` — پروفایل عمومی است؛ چیزی جز هسته‌ی مشترک وعده داده نشده.
+- تجربه‌ی اختصاصی صنف: `EXISTING_BUT_INCOMPLETE`
 
 **DNA عملیاتی** (از `inferOperationalDna`)
 
@@ -40,13 +40,18 @@
 
 **ستون‌های اضافه‌ی فاکتور:** —
 
-**قابلیت‌های روشن:** هیچ قابلیت اختصاصی — فقط هسته‌ی مشترک.
+**قابلیت‌های روشن**
+
+| قابلیت | وضعیت | موتور · آفلاین | شاهد یا محدودیت |
+| --- | --- | --- | --- |
+| `delivery_pod` | `EXISTING_BUT_INCOMPLETE` | `delivery_logistics` · partial | `FREIGHT_MANIFEST_SERVER_ONLY` |
+| `fleet_dispatch` | `EXISTING_BUT_INCOMPLETE` | `delivery_logistics` · partial | `FREIGHT_MANIFEST_SERVER_ONLY` |
 
 ## تفاوت با خانواده‌ی «حمل‌ونقل»
 
 ### هویت و مدل کسب‌وکار
 
-پروفایل عمومی: همان هسته‌ی مشترک با نام این صنف.
+پروفایل اختصاصی دارد (2 قابلیت روشن).
 
 ### گردش کار روزانه
 
@@ -70,8 +75,8 @@
 
 ### آفلاین و دستگاه
 
-مانند خانواده‌ی «حمل‌ونقل» — تفاوتی نیست. سند: [OFFLINE-AND-DEVICE.md](./OFFLINE-AND-DEVICE.md)
+موتورهای این صنف که فقط آنلاین کار می‌کنند: `delivery_logistics`. سند: [OFFLINE-AND-DEVICE.md](./OFFLINE-AND-DEVICE.md)
 
 ### شکاف‌ها و نیازمندی‌ها
 
-شکاف اختصاصی ثبت نشده؛ شکاف‌های خانواده در سند خانواده آمده است. سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)
+نیمه‌کاره: `delivery_pod` (`FREIGHT_MANIFEST_SERVER_ONLY`)؛ `fleet_dispatch` (`FREIGHT_MANIFEST_SERVER_ONLY`). سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)

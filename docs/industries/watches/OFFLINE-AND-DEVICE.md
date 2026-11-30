@@ -9,6 +9,8 @@
 | موتور | قابلیت‌ها | آفلاین |
 | --- | --- | --- |
 | `sales_invoice` | `measurement`، `multi_unit` | روی دستگاه هم اجرا می‌شود · `available` |
+| `inventory_catalog` | `serialized_items` | روی دستگاه هم اجرا می‌شود · `partial` |
+| `quality_claims` | `warranty_claims` | روی دستگاه هم اجرا می‌شود · `partial` |
 
 ## مکان اجرای سه عمل قرارداد
 

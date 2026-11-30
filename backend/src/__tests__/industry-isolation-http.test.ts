@@ -1,6 +1,6 @@
 import type { FastifyInstance } from 'fastify'
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
-import { INDUSTRY_KEYS, PROFILES, isUsableCapability, type IndustryKey } from '@hisabche/validation'
+import { INDUSTRY_KEYS, PROFILES, type IndustryKey } from '@hisabche/validation'
 import { FakeDatabase, createFakeDb, fakeId } from './helpers/fake-supabase'
 
 const db = new FakeDatabase()
@@ -184,10 +184,9 @@ describe('67-Industry Backend HTTP Core Isolation & Negative 403 Enforcement', (
     'industry=%s enforces HTTP 403 boundaries on FX, Repair Tickets, Salon, and Contracts',
     async (industryKey: IndustryKey) => {
       seedBaseWorld(industryKey)
-      const caps = new Set([
-        ...PROFILES[industryKey].capabilities,
-        ...PROFILES[industryKey].requestedCapabilities.filter((c) => isUsableCapability(c)),
-      ])
+      // V8 (30 Nov 2026): the backend authorizes ENABLED capabilities only. A
+      // requested-only capability must now be a 403 with `state: 'REQUESTED'`.
+      const caps = new Set(PROFILES[industryKey].capabilities)
 
       const checks = [
         { url: '/api/fx/rates', cap: 'currency_exchange' as const },
@@ -206,7 +205,11 @@ describe('67-Industry Backend HTTP Core Isolation & Negative 403 Enforcement', (
           expect(res.statusCode, `${industryKey} should allow ${chk.url}`).not.toBe(403)
         } else {
           expect(res.statusCode, `${industryKey} MUST reject ${chk.url}`).toBe(403)
-          expect(res.json()).toMatchObject({ code: 'CAPABILITY_NOT_ENABLED', capability: chk.cap })
+          const body = res.json() as { code: string; capability: string; state: string }
+          expect(body).toMatchObject({ code: 'CAPABILITY_NOT_ENABLED', capability: chk.cap })
+          const requestedOnly =
+            PROFILES[industryKey].requestedCapabilities.includes(chk.cap) && !caps.has(chk.cap)
+          expect(body.state).toBe(requestedOnly ? 'REQUESTED' : 'DISABLED')
         }
       }
     },

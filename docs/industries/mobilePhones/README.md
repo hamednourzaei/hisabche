@@ -47,12 +47,14 @@
 | --- | --- | --- | --- |
 | `variants` | `EXISTING_BUT_INCOMPLETE` | `inventory_catalog` · partial | `COST_LAYERS_ARE_PRODUCT_KEYED` |
 | `serialized_items` | `EXISTING_BUT_INCOMPLETE` | `inventory_catalog` · partial | `SERIAL_HOLDS_AND_RETURNS_ONLINE_ONLY` |
+| `work_queue_sla` | `EXISTING_BUT_INCOMPLETE` | `work_orders_repair` · partial | `SLA_BREACH_ALERT_ONLY` |
+| `warranty_claims` | `EXISTING_BUT_INCOMPLETE` | `quality_claims` · partial | `CLAIMS_ONLINE_ONLY` |
 
 ## تفاوت با خانواده‌ی «خرده‌فروشی»
 
 ### هویت و مدل کسب‌وکار
 
-پروفایل اختصاصی دارد (2 قابلیت روشن). نزدیک‌ترین سند کامل: [repairs](../repairs/README.md).
+پروفایل اختصاصی دارد (4 قابلیت روشن). نزدیک‌ترین سند کامل: [repairs](../repairs/README.md).
 
 ### گردش کار روزانه
 
@@ -76,8 +78,8 @@
 
 ### آفلاین و دستگاه
 
-مانند خانواده‌ی «خرده‌فروشی» — تفاوتی نیست. سند: [OFFLINE-AND-DEVICE.md](./OFFLINE-AND-DEVICE.md)
+موتورهای این صنف که فقط آنلاین کار می‌کنند: `work_orders_repair`. سند: [OFFLINE-AND-DEVICE.md](./OFFLINE-AND-DEVICE.md)
 
 ### شکاف‌ها و نیازمندی‌ها
 
-نیمه‌کاره: `variants` (`COST_LAYERS_ARE_PRODUCT_KEYED`)؛ `serialized_items` (`SERIAL_HOLDS_AND_RETURNS_ONLINE_ONLY`). سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)
+نیمه‌کاره: `variants` (`COST_LAYERS_ARE_PRODUCT_KEYED`)؛ `serialized_items` (`SERIAL_HOLDS_AND_RETURNS_ONLINE_ONLY`)؛ `work_queue_sla` (`SLA_BREACH_ALERT_ONLY`)؛ `warranty_claims` (`CLAIMS_ONLINE_ONLY`). سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)

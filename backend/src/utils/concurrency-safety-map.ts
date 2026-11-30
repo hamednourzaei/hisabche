@@ -2434,6 +2434,44 @@ export const CONCURRENCY_SAFETY_MAP: readonly RouteSafety[] = [
       { file: `${SVC}/vertical-ops.service.ts`, text: ".eq('workspace_id', tenancy.workspaceId)" },
     ],
   },
+  // ─── Restaurant table service (V8 Wave 4) ───────────────────────────────
+  // Two waiters, one table: the partial unique index on open sessions is the
+  // final word, and `table_session_open` locks the table row before it decides.
+  {
+    routeFile: 'table-service.routes.ts',
+    route: 'POST /api/table-service/tables',
+    mechanisms: ['unique-constraint'],
+    evidence: [
+      {
+        file: 'docs/restaurant-tables-01-migration.sql',
+        text: 'CREATE UNIQUE INDEX IF NOT EXISTS idx_restaurant_tables_name',
+      },
+    ],
+  },
+  {
+    routeFile: 'table-service.routes.ts',
+    route: 'POST /api/table-service/sessions',
+    mechanisms: ['db-function', 'idempotency-key', 'unique-constraint'],
+    evidence: [
+      { file: `${SVC}/table-service.service.ts`, text: "rpc('table_session_open'" },
+      {
+        file: 'docs/restaurant-tables-01-migration.sql',
+        text: 'CREATE UNIQUE INDEX IF NOT EXISTS idx_table_sessions_open',
+      },
+    ],
+  },
+  {
+    routeFile: 'table-service.routes.ts',
+    route: 'PATCH /api/table-service/sessions/:id',
+    mechanisms: ['db-function', 'conditional-update'],
+    evidence: [{ file: `${SVC}/table-service.service.ts`, text: "rpc('table_session_advance'" }],
+  },
+  {
+    routeFile: 'table-service.routes.ts',
+    route: 'DELETE /api/table-service/sessions/:id',
+    mechanisms: ['db-function', 'state-idempotent'],
+    evidence: [{ file: `${SVC}/table-service.service.ts`, text: "rpc('table_session_close'" }],
+  },
 ]
 
 /** Route files whose every mutating handler must appear above. */

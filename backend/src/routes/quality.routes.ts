@@ -10,12 +10,16 @@ import { qualityEventCreateSchema, warrantyClaimCreateSchema } from '@hisabche/v
 import { sendFailure } from '../errors/http-failure'
 import { authenticate } from '../middleware/auth.middleware'
 import { requireCapability } from '../middleware/authorize.middleware'
+import { requireProfileCapability } from '../middleware/profile-capability.middleware'
 import { requireWorkspaceContext } from '../middleware/workspace.middleware'
 import { qualityService } from '../services/quality/quality.service'
 import { readClientRequestId } from '../utils/client-request'
 import { toJsonSchema } from '../utils/json-schema'
 
 export async function qualityRoutes(fastify: FastifyInstance) {
+  // A warranty claim belongs to a serialized trade: V8 closed the missing gate
+  // (the routes existed with a permission check only, so any trade could post one).
+  const warrantyProfile = requireProfileCapability('warranty_claims')
   fastify.get(
     '/api/quality-events',
     {
@@ -66,7 +70,12 @@ export async function qualityRoutes(fastify: FastifyInstance) {
   fastify.get(
     '/api/warranty-claims',
     {
-      preHandler: [authenticate, requireWorkspaceContext, requireCapability('invoice.read')],
+      preHandler: [
+        authenticate,
+        requireWorkspaceContext,
+        requireCapability('invoice.read'),
+        warrantyProfile,
+      ],
       schema: {
         response: { 200: toJsonSchema(z.array(z.any())) },
       },
@@ -84,7 +93,12 @@ export async function qualityRoutes(fastify: FastifyInstance) {
   fastify.post(
     '/api/warranty-claims',
     {
-      preHandler: [authenticate, requireWorkspaceContext, requireCapability('invoice.create')],
+      preHandler: [
+        authenticate,
+        requireWorkspaceContext,
+        requireCapability('invoice.create'),
+        warrantyProfile,
+      ],
       schema: {
         body: toJsonSchema(warrantyClaimCreateSchema),
         response: { 201: toJsonSchema(z.any()) },

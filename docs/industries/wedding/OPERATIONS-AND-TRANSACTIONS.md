@@ -13,7 +13,10 @@
 
 ## موتورهای اختصاصی که این صنف روشن می‌کند
 
-هیچ — فاکتور، پرداخت، انبار و دفتر کل مشترک.
+| موتور | قابلیت‌ها | آفلاین |
+| --- | --- | --- |
+| `appointments_resources` | `resource_capacity` | روی دستگاه هم اجرا می‌شود · `partial` |
+| `contracts_recurring` | `contracts_recurring` | فقط آنلاین · `partial` |
 
 ## DNA عملیاتی
 

@@ -25,6 +25,7 @@ import { BaseError } from '../errors/base.error'
 import { DatabaseError } from '../errors/database.error'
 import type { TenancyContext } from './tenancy.service'
 import { PLAN_PRICING } from './plan-pricing'
+import { majorToMinor } from '../utils/money-units'
 
 export type UpgradePlan = Extract<Plan, 'pro' | 'enterprise'>
 export type BillingInterval = 'month' | 'year'
@@ -98,7 +99,10 @@ export function priceOf(
 ): { amountMinor: number | null; currency: string } {
   const price = PLAN_PRICING[plan]
   const major = interval === 'year' ? price.yearly : price.monthly
-  return { amountMinor: major === null ? null : Math.round(major * 100), currency: price.currency }
+  return {
+    amountMinor: major === null ? null : majorToMinor(major, price.currency),
+    currency: price.currency,
+  }
 }
 
 export class SubscriptionUpgradeService {

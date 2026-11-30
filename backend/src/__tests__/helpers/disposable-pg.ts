@@ -6,9 +6,10 @@
 // for any production or shared database.
 //
 // Guards (all must hold, otherwise the tests are SKIPPED and say why):
-//   HISABCHE_TEST_PG_URL         a connection string to the server's ADMIN database. Read only from the process environment, never from
-//                                a .env file, and never printed, logged or put in an error message.
-//   HISABCHE_TEST_PG_DISPOSABLE  must be exactly 'yes': the person declares this server throwaway.
+//   HISABCHE_TEST_PG_URL            a connection string to the server's ADMIN database. Read only from the process environment,
+//                                   never from a .env file, and never printed, logged or put in an error message.
+//   HISABCHE_ALLOW_EXTERNAL_TEST_PG must be exactly '1': the person declares this server throwaway.
+//                                   HISABCHE_TEST_PG_DISPOSABLE=yes is kept as an equivalent legacy consent flag.
 //   Looks-like-an-application refusal: if the admin database already holds a public.workspaces table WITH ROWS, or a Supabase-style
 //   application schema with data, the run is refused.
 //   Isolation: every run creates its OWN database (qa_m5_<random>) and DROPS it afterwards; nothing else is touched.
@@ -44,6 +45,18 @@ export interface DisposablePgTarget {
   host: string
   port: string
   protocol: string
+}
+
+/**
+ * The explicit opt-in that says "this server is throwaway". The V8 flag is the
+ * canonical one; the older DISPOSABLE=yes spelling keeps existing local runs and
+ * CI scripts working without a silent behavior change.
+ */
+export function externalDisposableDeclared(): boolean {
+  return (
+    process.env.HISABCHE_ALLOW_EXTERNAL_TEST_PG === '1' ||
+    process.env.HISABCHE_TEST_PG_DISPOSABLE === 'yes'
+  )
 }
 
 /**
@@ -107,7 +120,7 @@ export function assertSafeTestSupabaseUrl(rawUrl: string | undefined): void {
 }
 
 export const disposableEnabled = (): boolean => {
-  if (!process.env.HISABCHE_TEST_PG_URL || process.env.HISABCHE_TEST_PG_DISPOSABLE !== 'yes') {
+  if (!process.env.HISABCHE_TEST_PG_URL || !externalDisposableDeclared()) {
     return false
   }
   try {
@@ -119,11 +132,11 @@ export const disposableEnabled = (): boolean => {
 }
 
 export const SKIP_REASON =
-  'BLOCKED_EXTERNAL: set HISABCHE_TEST_PG_URL (admin database of a throwaway server) and HISABCHE_TEST_PG_DISPOSABLE=yes'
+  'BLOCKED_EXTERNAL: set HISABCHE_TEST_PG_URL (admin database of a throwaway server) and HISABCHE_ALLOW_EXTERNAL_TEST_PG=1'
 
 /** Create an isolated database on the declared-disposable server, or throw WITHOUT revealing the connection string. */
 export async function createDisposableDatabase(): Promise<DisposableDatabase> {
-  if (!process.env.HISABCHE_TEST_PG_URL || process.env.HISABCHE_TEST_PG_DISPOSABLE !== 'yes') {
+  if (!process.env.HISABCHE_TEST_PG_URL || !externalDisposableDeclared()) {
     throw new Error(SKIP_REASON)
   }
   assertDisposablePgTarget(process.env.HISABCHE_TEST_PG_URL)

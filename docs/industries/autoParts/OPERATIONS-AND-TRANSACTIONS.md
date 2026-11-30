@@ -17,6 +17,7 @@
 | موتور | قابلیت‌ها | آفلاین |
 | --- | --- | --- |
 | `inventory_catalog` | `auto_fitments` | روی دستگاه هم اجرا می‌شود · `partial` |
+| `quality_claims` | `warranty_claims` | روی دستگاه هم اجرا می‌شود · `partial` |
 
 ## DNA عملیاتی
 

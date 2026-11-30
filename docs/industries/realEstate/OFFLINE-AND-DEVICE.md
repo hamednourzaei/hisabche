@@ -9,6 +9,7 @@
 | موتور | قابلیت‌ها | آفلاین |
 | --- | --- | --- |
 | `sales_invoice` | `measurement`، `multi_unit` | روی دستگاه هم اجرا می‌شود · `available` |
+| `contracts_recurring` | `contracts_recurring` | فقط آنلاین · `partial` |
 
 ## مکان اجرای سه عمل قرارداد
 

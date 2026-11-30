@@ -45,6 +45,7 @@
 | قابلیت | وضعیت | موتور · آفلاین | شاهد یا محدودیت |
 | --- | --- | --- | --- |
 | `measurement` | `EXISTING_AND_VERIFIED` | `sales_invoice` · available | `packages/validation/src/__tests__/measurement.test.ts` |
+| `roll_cutting` | `EXISTING_BUT_INCOMPLETE` | — | `ROLL_INVOICE_LINE_PICKER_MISSING` |
 | `multi_unit` | `EXISTING_AND_VERIFIED` | `sales_invoice` · available | `packages/ui/src/__tests__/product-unit-set.test.ts` |
 | `variants` | `EXISTING_BUT_INCOMPLETE` | `inventory_catalog` · partial | `COST_LAYERS_ARE_PRODUCT_KEYED` |
 
@@ -52,7 +53,7 @@
 
 ### هویت و مدل کسب‌وکار
 
-پروفایل اختصاصی دارد (3 قابلیت روشن).
+پروفایل اختصاصی دارد (4 قابلیت روشن).
 
 ### گردش کار روزانه
 
@@ -80,4 +81,4 @@
 
 ### شکاف‌ها و نیازمندی‌ها
 
-نیمه‌کاره: `variants` (`COST_LAYERS_ARE_PRODUCT_KEYED`). سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)
+نیمه‌کاره: `roll_cutting` (`ROLL_INVOICE_LINE_PICKER_MISSING`)؛ `variants` (`COST_LAYERS_ARE_PRODUCT_KEYED`). سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)

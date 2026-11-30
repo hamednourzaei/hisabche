@@ -9,6 +9,7 @@
 | موتور | قابلیت‌ها | آفلاین |
 | --- | --- | --- |
 | `inventory_catalog` | `serialized_items`، `auto_fitments` | روی دستگاه هم اجرا می‌شود · `partial` |
+| `quality_claims` | `warranty_claims` | روی دستگاه هم اجرا می‌شود · `partial` |
 
 ## مکان اجرای سه عمل قرارداد
 

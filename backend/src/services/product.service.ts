@@ -25,6 +25,8 @@ import { logBusinessEvent } from './event-log.service'
 import { costing } from './inventory-costing'
 import { ledger } from './accounting'
 import { businessDayOf } from '../utils/local-day'
+import { baseCurrencyOf } from './base-currency'
+import { roundMajor } from '../utils/money-units'
 import { applyKeyset, decodeCursor, encodeCursor } from '../utils/keyset-cursor'
 import {
   asReplay,
@@ -584,7 +586,7 @@ export class ProductService {
     value: number,
     entryDate: string,
   ): Promise<void> {
-    const amount = Math.round(value * 100) / 100
+    const amount = roundMajor(value, await baseCurrencyOf(ctx.workspaceId))
     if (!(amount > 0)) return
     try {
       const { accounts } = await ledger.ensureAccountsForRoles(ctx, ['inventory', 'owner_capital'])

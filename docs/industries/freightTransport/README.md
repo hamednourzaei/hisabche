@@ -16,7 +16,7 @@
 **وضعیت**
 
 - سفر پایه (ثبت‌نام → اولین فروش → سود و زیان): `EXISTING_BUT_INCOMPLETE` — `backend/src/__tests__/v60-http-families.test.ts`، `backend/src/__tests__/financial-flows-e2e.test.ts`، `backend/src/__tests__/journey-industries-3.pg.test.ts`
-- تجربه‌ی اختصاصی صنف: `EXISTING_AND_VERIFIED`
+- تجربه‌ی اختصاصی صنف: `EXISTING_BUT_INCOMPLETE`
 
 **DNA عملیاتی** (از `inferOperationalDna`)
 
@@ -46,12 +46,14 @@
 | --- | --- | --- | --- |
 | `measurement` | `EXISTING_AND_VERIFIED` | `sales_invoice` · available | `packages/validation/src/__tests__/measurement.test.ts` |
 | `multi_unit` | `EXISTING_AND_VERIFIED` | `sales_invoice` · available | `packages/ui/src/__tests__/product-unit-set.test.ts` |
+| `delivery_pod` | `EXISTING_BUT_INCOMPLETE` | `delivery_logistics` · partial | `FREIGHT_MANIFEST_SERVER_ONLY` |
+| `fleet_dispatch` | `EXISTING_BUT_INCOMPLETE` | `delivery_logistics` · partial | `FREIGHT_MANIFEST_SERVER_ONLY` |
 
 ## تفاوت با خانواده‌ی «حمل‌ونقل»
 
 ### هویت و مدل کسب‌وکار
 
-پروفایل اختصاصی دارد (2 قابلیت روشن).
+پروفایل اختصاصی دارد (4 قابلیت روشن).
 
 ### گردش کار روزانه
 
@@ -75,8 +77,8 @@
 
 ### آفلاین و دستگاه
 
-مانند خانواده‌ی «حمل‌ونقل» — تفاوتی نیست. سند: [OFFLINE-AND-DEVICE.md](./OFFLINE-AND-DEVICE.md)
+موتورهای این صنف که فقط آنلاین کار می‌کنند: `delivery_logistics`. سند: [OFFLINE-AND-DEVICE.md](./OFFLINE-AND-DEVICE.md)
 
 ### شکاف‌ها و نیازمندی‌ها
 
-شکاف اختصاصی ثبت نشده؛ شکاف‌های خانواده در سند خانواده آمده است. سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)
+نیمه‌کاره: `delivery_pod` (`FREIGHT_MANIFEST_SERVER_ONLY`)؛ `fleet_dispatch` (`FREIGHT_MANIFEST_SERVER_ONLY`). سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)

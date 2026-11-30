@@ -8,6 +8,8 @@
 | --- | --- |
 | `variants`: `COST_LAYERS_ARE_PRODUCT_KEYED` | `EXISTING_BUT_INCOMPLETE` |
 | `serialized_items`: `SERIAL_HOLDS_AND_RETURNS_ONLINE_ONLY` | `EXISTING_BUT_INCOMPLETE` |
+| `work_queue_sla`: `SLA_BREACH_ALERT_ONLY` | `EXISTING_BUT_INCOMPLETE` |
+| `warranty_claims`: `CLAIMS_ONLINE_ONLY` | `EXISTING_BUT_INCOMPLETE` |
 | سفر کامل روی Postgres واقعی اجرا نشده | `EXISTING_BUT_INCOMPLETE` |
 | سفر کامل در مرورگر روی یک workspace واقعی اجرا نشده | `EXISTING_BUT_INCOMPLETE` |
 | ACCEPTANCE_EVIDENCE_STALE | `EXISTING_BUT_INCOMPLETE` |

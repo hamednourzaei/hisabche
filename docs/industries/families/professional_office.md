@@ -19,9 +19,9 @@
 
 | صنف | پروفایل | archetype | قابلیت‌های روشن | ساخته‌نشده |
 | --- | --- | --- | --- | --- |
-| [املاک و مشاورین](../realEstate/README.md) (`realEstate`) | `specialized` | `GENERIC_BUSINESS` | `measurement`، `multi_unit` | — |
-| [خدمات امنیتی](../security/README.md) (`security`) | `specialized` | `GENERIC_BUSINESS` | `multi_unit` | — |
-| [مشاوره و حسابداری](../consulting/README.md) (`consulting`) | `generic` | `GENERIC_BUSINESS` | — | — |
+| [املاک و مشاورین](../realEstate/README.md) (`realEstate`) | `specialized` | `GENERIC_BUSINESS` | `measurement`، `multi_unit`، `contracts_recurring` | — |
+| [خدمات امنیتی](../security/README.md) (`security`) | `specialized` | `GENERIC_BUSINESS` | `multi_unit`، `contracts_recurring` | — |
+| [مشاوره و حسابداری](../consulting/README.md) (`consulting`) | `specialized` | `GENERIC_BUSINESS` | `project_costing`، `timesheet_billing`، `contracts_recurring` | — |
 
 ## پنج گردش کار
 

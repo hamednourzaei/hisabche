@@ -152,6 +152,29 @@ export class VerticalOpsService {
     return mapped
   }
 
+  /**
+   * The record itself, scoped to the workspace.
+   *
+   * The caller authorizes on the capability the RECORD carries, not on the whole
+   * vertical set: a clinic workspace must not adjudicate a pharmacy record just
+   * because it holds one of the thirteen capabilities. A cross-tenant id resolves
+   * to `null` (the route answers 404), so existence never leaks across workspaces.
+   */
+  async recordById(tenancy: TenancyContext, id: string): Promise<VerticalOpRecord | null> {
+    const { data, error } = await supabase
+      .from('vertical_operation_records')
+      .select('*')
+      .eq('id', id)
+      .eq('workspace_id', tenancy.workspaceId)
+      .is('deleted_at', null)
+      .maybeSingle()
+
+    if (error) {
+      throw new DatabaseError('Failed to load vertical operation record', error)
+    }
+    return data ? mapRow(data as RawRow) : null
+  }
+
   async updateStatus(
     tenancy: TenancyContext,
     id: string,

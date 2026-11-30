@@ -43,6 +43,14 @@ export const ALL_CAPABILITIES = [
   'people.presence.read',
   'member.manage',
   'workspace.manage',
+  // Protected vertical records (V8 Wave 1): offline mode is always the owner,
+  // so these are advertised too; enforcement still comes from the contract.
+  'clinical.read',
+  'clinical.write',
+  'health_data.audit',
+  'pharmacy.prescription.read',
+  'pharmacy.prescription.write',
+  'pharmacy.dispense',
 ] as const
 
 const CLIENT_ROLE: Record<string, string> = {

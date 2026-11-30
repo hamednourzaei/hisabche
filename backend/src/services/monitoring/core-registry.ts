@@ -384,7 +384,7 @@ export const CORES: readonly CoreDefinition[] = [
   {
     id: 'service-delivery',
     group: 'industry',
-    owner: 'services/service-delivery + repair + salon',
+    owner: 'services/service-delivery + repair + salon + table-service',
     prefixes: [
       '/api/service-delivery',
       '/api/repair-tickets',
@@ -393,6 +393,7 @@ export const CORES: readonly CoreDefinition[] = [
       '/api/service-resources',
       '/api/provider-commissions',
       '/api/appointments',
+      '/api/table-service',
     ],
     slo: WRITE_SLO,
   },

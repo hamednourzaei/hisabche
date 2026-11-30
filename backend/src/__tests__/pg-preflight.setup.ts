@@ -21,7 +21,11 @@
 // Postgres at all.
 // ============================================
 
-import { assertDisposablePgTarget, assertSafeTestSupabaseUrl } from './helpers/disposable-pg'
+import {
+  assertDisposablePgTarget,
+  assertSafeTestSupabaseUrl,
+  disposableEnabled,
+} from './helpers/disposable-pg'
 import { assertPostgresCanStart, assertPostgresExecutables } from './helpers/pg-binaries'
 
 assertSafeTestSupabaseUrl(process.env.SUPABASE_URL)
@@ -29,5 +33,9 @@ if (process.env.HISABCHE_TEST_PG_URL) {
   assertDisposablePgTarget(process.env.HISABCHE_TEST_PG_URL)
 }
 
-assertPostgresExecutables()
-assertPostgresCanStart()
+// With a declared-disposable external server the embedded binaries are irrelevant:
+// skip the two embedded-only guards instead of refusing a run that can work.
+if (!disposableEnabled()) {
+  assertPostgresExecutables()
+  assertPostgresCanStart()
+}

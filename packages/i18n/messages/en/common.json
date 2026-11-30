@@ -4187,7 +4187,9 @@
       "people": "Colleagues",
       "purchasing": "Purchasing",
       "stocktake": "Stock counts",
-      "workspace": "Business & members"
+      "workspace": "Business & members",
+      "clinical": "Clinical records",
+      "pharmacy": "Pharmacy"
     },
     "lockedCell": "This cell cannot be changed.",
     "noRoleMembers": "Nobody has this role.",

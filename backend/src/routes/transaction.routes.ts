@@ -6,6 +6,7 @@ import { baseCurrencyOf } from '../services/base-currency'
 import { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify'
 import { supabase } from '../db'
 import { selectAllPages } from '../utils/fetch-all-pages'
+import { majorToMinor, minorToMajor } from '../utils/money-units'
 import { authenticate } from '../middleware/auth.middleware'
 import { requireWorkspaceContext } from '../middleware/workspace.middleware'
 import { cacheMiddleware, clearCache } from '../middleware/cache.middleware'
@@ -106,10 +107,12 @@ export async function transactionRoutes(fastify: FastifyInstance) {
         // `transactions.amount` is stored in MAJOR units. The domain works in
         // minor units so a few hundred rows do not drift by cents — a customer
         // statement that disagrees with the invoice by one afghani is a phone
-        // call. Converted here and converted back at the response edge.
+        // call. Converted with the BOOKS currency, not a hardcoded /100: AFN is
+        // a zero-decimal currency and IQD has three, so ×100 was wrong for both.
+        const currency = await baseCurrencyOf(request.tenancy.workspaceId)
         const transactions: LedgerTxn[] = rowsOf(data).map((row) => ({
           type: row.type as LedgerTxn['type'],
-          amountMinor: Math.round((Number(row.amount) || 0) * 100),
+          amountMinor: majorToMinor(Number(row.amount) || 0, currency),
           at: String(row.created_at ?? ''),
         }))
 
@@ -125,17 +128,17 @@ export async function transactionRoutes(fastify: FastifyInstance) {
             .eq('id', customerId)
             .maybeSingle()
 
-          openingMinor = Math.round((Number(customer?.opening_balance) || 0) * 100)
+          openingMinor = majorToMinor(Number(customer?.opening_balance) || 0, currency)
         }
 
         const summary = summarise(side, openingMinor, transactions)
 
         return reply.send({
           ...(customerId ? { customerId } : { supplierId }),
-          openingBalance: summary.openingBalanceMinor / 100,
-          totalDebit: summary.totalDebitMinor / 100,
-          totalCredit: summary.totalCreditMinor / 100,
-          closingBalance: summary.closingBalanceMinor / 100,
+          openingBalance: minorToMajor(summary.openingBalanceMinor, currency),
+          totalDebit: minorToMajor(summary.totalDebitMinor, currency),
+          totalCredit: minorToMajor(summary.totalCreditMinor, currency),
+          closingBalance: minorToMajor(summary.closingBalanceMinor, currency),
         })
       } catch (err) {
         fastify.log.error(err)

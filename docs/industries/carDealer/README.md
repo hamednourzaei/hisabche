@@ -47,12 +47,13 @@
 | --- | --- | --- | --- |
 | `serialized_items` | `EXISTING_BUT_INCOMPLETE` | `inventory_catalog` · partial | `SERIAL_HOLDS_AND_RETURNS_ONLINE_ONLY` |
 | `auto_fitments` | `EXISTING_BUT_INCOMPLETE` | `inventory_catalog` · partial | `CORE_REFUND_POSTING_SERVER_ONLY` |
+| `warranty_claims` | `EXISTING_BUT_INCOMPLETE` | `quality_claims` · partial | `CLAIMS_ONLINE_ONLY` |
 
 ## تفاوت با خانواده‌ی «مالی و بازرگانی»
 
 ### هویت و مدل کسب‌وکار
 
-پروفایل اختصاصی دارد (2 قابلیت روشن).
+پروفایل اختصاصی دارد (3 قابلیت روشن).
 
 ### گردش کار روزانه
 
@@ -80,4 +81,4 @@
 
 ### شکاف‌ها و نیازمندی‌ها
 
-نیمه‌کاره: `serialized_items` (`SERIAL_HOLDS_AND_RETURNS_ONLINE_ONLY`)؛ `auto_fitments` (`CORE_REFUND_POSTING_SERVER_ONLY`). سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)
+نیمه‌کاره: `serialized_items` (`SERIAL_HOLDS_AND_RETURNS_ONLINE_ONLY`)؛ `auto_fitments` (`CORE_REFUND_POSTING_SERVER_ONLY`)؛ `warranty_claims` (`CLAIMS_ONLINE_ONLY`). سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)

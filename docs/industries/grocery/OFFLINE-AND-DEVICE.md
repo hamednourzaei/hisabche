@@ -9,6 +9,7 @@
 | موتور | قابلیت‌ها | آفلاین |
 | --- | --- | --- |
 | `sales_invoice` | `multi_unit` | روی دستگاه هم اجرا می‌شود · `available` |
+| `inventory_catalog` | `batch_expiry` | روی دستگاه هم اجرا می‌شود · `partial` |
 
 ## مکان اجرای سه عمل قرارداد
 

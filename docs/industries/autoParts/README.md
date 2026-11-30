@@ -45,12 +45,13 @@
 | قابلیت | وضعیت | موتور · آفلاین | شاهد یا محدودیت |
 | --- | --- | --- | --- |
 | `auto_fitments` | `EXISTING_BUT_INCOMPLETE` | `inventory_catalog` · partial | `CORE_REFUND_POSTING_SERVER_ONLY` |
+| `warranty_claims` | `EXISTING_BUT_INCOMPLETE` | `quality_claims` · partial | `CLAIMS_ONLINE_ONLY` |
 
 ## تفاوت با خانواده‌ی «خرده‌فروشی»
 
 ### هویت و مدل کسب‌وکار
 
-پروفایل اختصاصی دارد (1 قابلیت روشن).
+پروفایل اختصاصی دارد (2 قابلیت روشن).
 
 ### گردش کار روزانه
 
@@ -78,4 +79,4 @@
 
 ### شکاف‌ها و نیازمندی‌ها
 
-نیمه‌کاره: `auto_fitments` (`CORE_REFUND_POSTING_SERVER_ONLY`). سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)
+نیمه‌کاره: `auto_fitments` (`CORE_REFUND_POSTING_SERVER_ONLY`)؛ `warranty_claims` (`CLAIMS_ONLINE_ONLY`). سند: [GAPS-AND-REQUIREMENTS.md](./GAPS-AND-REQUIREMENTS.md)

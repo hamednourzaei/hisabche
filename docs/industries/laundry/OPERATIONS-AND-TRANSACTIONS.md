@@ -16,6 +16,7 @@
 | موتور | قابلیت‌ها | آفلاین |
 | --- | --- | --- |
 | `sales_invoice` | `multi_unit` | روی دستگاه هم اجرا می‌شود · `available` |
+| `work_orders_repair` | `work_queue_sla` | فقط آنلاین · `partial` |
 | `vertical_ops` | `laundry_item_tracking` | روی دستگاه هم اجرا می‌شود · `available` |
 
 ## DNA عملیاتی

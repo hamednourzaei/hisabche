@@ -16,6 +16,8 @@ import {
 import { ProjectService } from '../services/project.service'
 import { InvoiceService } from '../services/invoice.service'
 import { TimesheetsService } from '../services/timesheets'
+import { baseCurrencyOf } from '../services/base-currency'
+import { minorToMajor } from '../utils/money-units'
 import { authenticate } from '../middleware/auth.middleware'
 import { requireWorkspaceContext } from '../middleware/workspace.middleware'
 import { requireCapability } from '../middleware/authorize.middleware'
@@ -25,7 +27,6 @@ import { invalidateMoneyCaches } from '../utils/money-cache'
 import { cacheMiddleware, clearCache } from '../middleware/cache.middleware'
 import { sendFailure } from '../errors/http-failure'
 import { requireRole } from '../services/tenancy.service'
-import { baseCurrencyOf } from '../services/base-currency'
 import { FRACTION_DIGITS, type KnownCurrency } from '@hisabche/formatting'
 import { toJsonSchema } from '../utils/json-schema'
 
@@ -494,7 +495,7 @@ export async function projectRoutes(fastify: FastifyInstance) {
         const preview = await timesheets.previewBilling(request.tenancy, id)
         const invoiceService = new InvoiceService()
 
-        const currency = project.currency ?? undefined
+        const currency = project.currency ?? (await baseCurrencyOf(request.tenancy.workspaceId))
         const items: Array<{ productName: string; quantity: number; unitPrice: number }> = []
         const entryIdsToLock: string[] = []
 
@@ -504,7 +505,10 @@ export async function projectRoutes(fastify: FastifyInstance) {
             items.push({
               productName: line.description || project.name || 'Project services',
               quantity: 1,
-              unitPrice: line.amountMinor / 100,
+              // `amountMinor` is integer minor units; the invoice API takes major
+              // units. Dividing by a hardcoded 100 under-billed every AFN book by
+              // 100× and mis-scaled IQD by 10×.
+              unitPrice: minorToMajor(line.amountMinor, currency),
             })
           }
         } else if (body.milestoneAmount && body.milestoneAmount > 0) {

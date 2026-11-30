@@ -85,3 +85,6 @@ graphify-out/
 
 # Build temp folder: esbuild cannot delete its >1MB temp files under AppData\Local\Temp on this machine (7 Nov 2026).
 .esbuild-tmp/
+
+# Freebuff Desktop project skills — installed copies of .claude/skills (source of truth stays .claude/skills)
+/.freebuff/skills/

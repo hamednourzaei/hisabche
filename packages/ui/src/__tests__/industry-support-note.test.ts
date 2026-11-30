@@ -27,11 +27,13 @@ describe('industrySupportNoteKey', () => {
   })
 
   it('says nothing for a specialised profile whose capabilities are all complete', () => {
-    expect(industrySupportNoteKey(['jewellery'])).toBeNull()
+    // `tailoring` enables only capabilities the registry marks `complete`.
+    expect(industrySupportNoteKey(['tailoring'])).toBeNull()
+    expect(industrySupportNoteKey(['hardware'])).toBeNull()
   })
 
   it('uses the generic note for a trade with no capability', () => {
-    expect(industrySupportNoteKey(['courier'])).toBe(INDUSTRY_NOTE_GENERIC_KEY)
+    expect(industrySupportNoteKey(['retail'])).toBe(INDUSTRY_NOTE_GENERIC_KEY)
     expect(industrySupportNoteKey(['other'])).toBe(INDUSTRY_NOTE_GENERIC_KEY)
   })
 
@@ -42,6 +44,16 @@ describe('industrySupportNoteKey', () => {
   it('uses the partial note for a trade that rides on a partial capability', () => {
     expect(industrySupportNoteKey(['clothing'])).toBe(INDUSTRY_NOTE_PARTIAL_KEY)
     expect(industrySupportNoteKey('clothing,jewellery')).toBe(INDUSTRY_NOTE_PARTIAL_KEY)
+  })
+
+  it('says "partial" for the gold and courier chains (V8: enabled, registry marks them partial)', () => {
+    // Wave 1 promoted `gold_purity`/`making_charges`/`gold_trade` and
+    // `fleet_dispatch`/`delivery_pod` from "requested" to enabled because the
+    // server routes and PG tests exist. The registry still marks those
+    // capabilities `partial`, so the note must disclose that — never read as a
+    // finished chain.
+    expect(industrySupportNoteKey(['jewellery'])).toBe(INDUSTRY_NOTE_PARTIAL_KEY)
+    expect(industrySupportNoteKey(['courier'])).toBe(INDUSTRY_NOTE_PARTIAL_KEY)
   })
 })
 

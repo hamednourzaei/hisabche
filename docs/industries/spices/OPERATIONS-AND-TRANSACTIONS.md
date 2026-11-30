@@ -17,6 +17,7 @@
 | موتور | قابلیت‌ها | آفلاین |
 | --- | --- | --- |
 | `sales_invoice` | `measurement`، `multi_unit` | روی دستگاه هم اجرا می‌شود · `available` |
+| `inventory_catalog` | `batch_expiry` | روی دستگاه هم اجرا می‌شود · `partial` |
 
 ## DNA عملیاتی
 

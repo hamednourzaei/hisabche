@@ -73,6 +73,29 @@ const DEFAULT_PERMISSIONS: PermissionRow[] = [
   { code: 'settings.read', name: 'مشاهده تنظیمات', resource: 'settings', action: 'read' },
   { code: 'settings.update', name: 'ویرایش تنظیمات', resource: 'settings', action: 'update' },
   { code: 'user.manage', name: 'مدیریت کاربران', resource: 'user', action: 'manage' },
+  // Protected vertical records (V8 Wave 1): clinical and pharmacy data carry
+  // their own permission codes so `invoice.*` can never grant access to them.
+  { code: 'clinical.read', name: 'مشاهده پرونده بالینی', resource: 'clinical', action: 'read' },
+  { code: 'clinical.write', name: 'ثبت پرونده بالینی', resource: 'clinical', action: 'write' },
+  {
+    code: 'health_data.audit',
+    name: 'ممیزی دسترسی به داده سلامت',
+    resource: 'health_data',
+    action: 'audit',
+  },
+  {
+    code: 'pharmacy.prescription.read',
+    name: 'مشاهده نسخه',
+    resource: 'pharmacy',
+    action: 'prescription.read',
+  },
+  {
+    code: 'pharmacy.prescription.write',
+    name: 'ثبت نسخه',
+    resource: 'pharmacy',
+    action: 'prescription.write',
+  },
+  { code: 'pharmacy.dispense', name: 'تحویل دارو', resource: 'pharmacy', action: 'dispense' },
 ]
 
 export class PermissionService {

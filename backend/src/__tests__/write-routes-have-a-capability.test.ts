@@ -88,6 +88,14 @@ const LEDGER: Readonly<Record<string, Why>> = {
   'project.routes.ts PATCH /api/time-entries/:id': 'MEMBER_USE',
   'project.routes.ts DELETE /api/time-entries/:id': 'MEMBER_USE',
   'snapshots.routes.ts POST /api/snapshots': 'CHECKED_IN_HANDLER',
+  // 30 Nov 2026 (V8 Wave 1): these two used to carry a union of thirteen
+  // capabilities, so an `invoice.*` holder could write a clinical or pharmacy
+  // record. The route now authorizes on the capability the BODY (POST) or the
+  // STORED RECORD (PATCH) carries — `holds(request.tenancy, …)` in the handler,
+  // which a preHandler cannot see. The assertion below proves the `holds(` call
+  // is really in each handler.
+  'vertical-ops.routes.ts POST /api/vertical-ops': 'CHECKED_IN_HANDLER',
+  'vertical-ops.routes.ts PATCH /api/vertical-ops/:id': 'CHECKED_IN_HANDLER',
 }
 
 const NEEDS_OWNER_DECISION_NOW = 0
@@ -138,7 +146,23 @@ describe('write routes and the capability they need', () => {
       }
       const end = at + 1 < starts.length ? starts[at + 1]!.index : text.length
       const body = text.slice(starts[at]!.index, end)
-      if (!/requireRole\(|holds\(/.test(body)) missing.push(key)
+      // A handler may hold the check behind a local helper whose whole job is to
+      // answer it — `requireRecordPermission(request, reply, capability)` calls
+      // `holds()` and sends the 403. Accept a call to such a helper only after
+      // reading its definition in the same file, so this stays a proof and not a
+      // name match.
+      const localChecks = [...text.matchAll(/function (\w+)\(/g)]
+        .filter((match) => {
+          const start = match.index
+          const nextFn = text.indexOf('\nfunction ', start + 1)
+          const definition = text.slice(start, nextFn < 0 ? text.length : nextFn)
+          return /requireRole\(|holds\(/.test(definition)
+        })
+        .map((match) => match[1] as string)
+      const checked = /requireRole\(|holds\(/.test(body)
+      if (!checked && !localChecks.some((name) => body.includes(`${name}(`))) {
+        missing.push(key)
+      }
     }
     expect(missing, 'the ledger says the handler checks; the handler does not').toEqual([])
   })

@@ -6,6 +6,7 @@ const WS_A = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
 const USER_A = '11111111-1111-4111-8111-111111111111'
 
 let activeWorkspace = WS_A
+let activeRole: 'owner' | 'manager' | 'seller' = 'owner'
 const rows: Array<Record<string, unknown>> = []
 
 vi.mock('../db', () => ({
@@ -118,12 +119,8 @@ vi.mock('../middleware/workspace.middleware', () => ({
     userId?: string
     tenancy?: { userId: string; workspaceId: string; role: string }
   }) => {
-    req.tenancy = { userId: USER_A, workspaceId: activeWorkspace, role: 'owner' }
+    req.tenancy = { userId: USER_A, workspaceId: activeWorkspace, role: activeRole }
   },
-}))
-
-vi.mock('../middleware/authorize.middleware', () => ({
-  requireCapability: () => async () => undefined,
 }))
 
 vi.mock('../services/event-log.service', () => ({
@@ -135,6 +132,7 @@ const { verticalOpsRoutes } = await import('../routes/vertical-ops.routes')
 describe('verticalOpsRoutes HTTP contracts (all 13 capabilities)', () => {
   beforeEach(() => {
     activeWorkspace = WS_A
+    activeRole = 'owner'
     rows.length = 0
   })
 
@@ -215,5 +213,73 @@ describe('verticalOpsRoutes HTTP contracts (all 13 capabilities)', () => {
       payload: { status: 'completed' },
     })
     expect(otherPatch.statusCode).toBe(404)
+  })
+
+  it('authorizes protected verticals with their own permission, never invoice.*', async () => {
+    const app = await build()
+
+    activeRole = 'seller'
+    const sellerClinical = await app.inject({
+      method: 'POST',
+      url: '/api/vertical-ops',
+      payload: { capabilityKey: 'clinical_record', referenceCode: 'CL-1', title: 'Note' },
+    })
+    expect(sellerClinical.statusCode).toBe(403)
+    expect(sellerClinical.json().code).toBe('CAPABILITY_REQUIRED')
+    expect(sellerClinical.json().capability).toBe('clinical.write')
+    expect(sellerClinical.json().requiredRole).toBe('manager')
+
+    // The same seller may still record an ordinary sales vertical.
+    const sellerPrint = await app.inject({
+      method: 'POST',
+      url: '/api/vertical-ops',
+      payload: { capabilityKey: 'print_job', referenceCode: 'PJ-2', title: 'Catalog' },
+    })
+    expect(sellerPrint.statusCode).toBe(201)
+
+    // A manager may write a clinical note but may not read the health-data audit trail.
+    activeRole = 'manager'
+    const managerClinical = await app.inject({
+      method: 'POST',
+      url: '/api/vertical-ops',
+      payload: { capabilityKey: 'clinical_record', referenceCode: 'CL-2', title: 'Visit' },
+    })
+    expect(managerClinical.statusCode).toBe(201)
+
+    const managerAudit = await app.inject({
+      method: 'POST',
+      url: '/api/vertical-ops',
+      payload: {
+        capabilityKey: 'health_data_access',
+        referenceCode: 'HDA-2',
+        title: 'View chart',
+        metadata: { accessReason: 'Treatment' },
+      },
+    })
+    expect(managerAudit.statusCode).toBe(403)
+    expect(managerAudit.json().capability).toBe('health_data.audit')
+    expect(managerAudit.json().requiredRole).toBe('owner')
+  })
+
+  it('hides protected rows from an unfiltered list the caller may not read', async () => {
+    const app = await build()
+
+    await app.inject({
+      method: 'POST',
+      url: '/api/vertical-ops',
+      payload: { capabilityKey: 'clinical_record', referenceCode: 'CL-3', title: 'Visit' },
+    })
+    await app.inject({
+      method: 'POST',
+      url: '/api/vertical-ops',
+      payload: { capabilityKey: 'print_job', referenceCode: 'PJ-3', title: 'Catalog' },
+    })
+
+    activeRole = 'seller'
+    const list = await app.inject({ method: 'GET', url: '/api/vertical-ops' })
+    expect(list.statusCode).toBe(200)
+    expect(list.json().data.map((row: { capabilityKey: string }) => row.capabilityKey)).toEqual([
+      'print_job',
+    ])
   })
 })

@@ -19,7 +19,7 @@
 
 | صنف | پروفایل | archetype | قابلیت‌های روشن | ساخته‌نشده |
 | --- | --- | --- | --- | --- |
-| [ساخت‌وساز و پیمانکاری](../construction/README.md) (`construction`) | `specialized` | `GENERIC_BUSINESS` | `measurement`، `multi_unit` | — |
+| [ساخت‌وساز و پیمانکاری](../construction/README.md) (`construction`) | `specialized` | `GENERIC_BUSINESS` | `measurement`، `multi_unit`، `project_costing`، `timesheet_billing` | — |
 
 ## پنج گردش کار
 

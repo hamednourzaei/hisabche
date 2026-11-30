@@ -16,6 +16,9 @@
 | موتور | قابلیت‌ها | آفلاین |
 | --- | --- | --- |
 | `sales_invoice` | `multi_unit` | روی دستگاه هم اجرا می‌شود · `available` |
+| `production_bom` | `recipe_bom`، `production_batch` | فقط آنلاین · `partial` |
+| `quality_claims` | `quality_inspection` | روی دستگاه هم اجرا می‌شود · `partial` |
+| `costing_ledger` | `cost_allocation` | روی دستگاه هم اجرا می‌شود · `available` |
 
 ## DNA عملیاتی
 

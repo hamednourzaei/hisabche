@@ -19,10 +19,10 @@
 
 | صنف | پروفایل | archetype | قابلیت‌های روشن | ساخته‌نشده |
 | --- | --- | --- | --- | --- |
-| [ترانسپورت و باربری](../transport/README.md) (`transport`) | `specialized` | `GENERIC_BUSINESS` | `multi_unit` | — |
-| [حمل بار و باربری](../freightTransport/README.md) (`freightTransport`) | `specialized` | `GENERIC_BUSINESS` | `measurement`، `multi_unit` | — |
-| [مسافربری](../passengerTransport/README.md) (`passengerTransport`) | `specialized` | `GENERIC_BUSINESS` | `multi_unit` | — |
-| [پیک و تحویل بسته](../courier/README.md) (`courier`) | `generic` | `GENERIC_BUSINESS` | — | — |
+| [ترانسپورت و باربری](../transport/README.md) (`transport`) | `specialized` | `GENERIC_BUSINESS` | `multi_unit`، `delivery_pod`، `fleet_dispatch` | — |
+| [حمل بار و باربری](../freightTransport/README.md) (`freightTransport`) | `specialized` | `GENERIC_BUSINESS` | `measurement`، `multi_unit`، `delivery_pod`، `fleet_dispatch` | — |
+| [مسافربری](../passengerTransport/README.md) (`passengerTransport`) | `specialized` | `GENERIC_BUSINESS` | `multi_unit`، `fleet_dispatch` | — |
+| [پیک و تحویل بسته](../courier/README.md) (`courier`) | `specialized` | `GENERIC_BUSINESS` | `delivery_pod`، `fleet_dispatch` | — |
 
 ## پنج گردش کار
 

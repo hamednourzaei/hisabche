@@ -17,6 +17,7 @@
 | موتور | قابلیت‌ها | آفلاین |
 | --- | --- | --- |
 | `sales_invoice` | `measurement`، `weight_pricing`، `multi_unit` | روی دستگاه هم اجرا می‌شود · `available` |
+| `pricing_rates` | `gold_purity`، `making_charges`، `gold_trade` | روی دستگاه هم اجرا می‌شود · `available` |
 
 ## DNA عملیاتی
 

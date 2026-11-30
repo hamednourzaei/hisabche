@@ -19,9 +19,9 @@
 
 | صنف | پروفایل | archetype | قابلیت‌های روشن | ساخته‌نشده |
 | --- | --- | --- | --- | --- |
-| [خدمات کامپیوتری](../itServices/README.md) (`itServices`) | `generic` | `GENERIC_BUSINESS` | — | — |
-| [مکانیکی و سرویس](../mechanic/README.md) (`mechanic`) | `generic` | `SERVICE_REPAIR` | — | — |
-| [تعمیرات](../repairs/README.md) (`repairs`) | `specialized` | `SERVICE_REPAIR` | `work_queue_sla` | — |
+| [خدمات کامپیوتری](../itServices/README.md) (`itServices`) | `specialized` | `GENERIC_BUSINESS` | `work_queue_sla`، `contracts_recurring` | — |
+| [مکانیکی و سرویس](../mechanic/README.md) (`mechanic`) | `specialized` | `SERVICE_REPAIR` | `work_queue_sla`، `warranty_claims` | — |
+| [تعمیرات](../repairs/README.md) (`repairs`) | `specialized` | `SERVICE_REPAIR` | `work_queue_sla`، `warranty_claims` | — |
 
 ## پنج گردش کار
 

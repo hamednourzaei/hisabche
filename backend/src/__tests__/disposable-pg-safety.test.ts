@@ -9,12 +9,15 @@ import {
 describe('R0 production-target protection (disposable-pg)', () => {
   const prevUrl = process.env.HISABCHE_TEST_PG_URL
   const prevFlag = process.env.HISABCHE_TEST_PG_DISPOSABLE
+  const prevAllow = process.env.HISABCHE_ALLOW_EXTERNAL_TEST_PG
 
   afterEach(() => {
     if (prevUrl === undefined) delete process.env.HISABCHE_TEST_PG_URL
     else process.env.HISABCHE_TEST_PG_URL = prevUrl
     if (prevFlag === undefined) delete process.env.HISABCHE_TEST_PG_DISPOSABLE
     else process.env.HISABCHE_TEST_PG_DISPOSABLE = prevFlag
+    if (prevAllow === undefined) delete process.env.HISABCHE_ALLOW_EXTERNAL_TEST_PG
+    else process.env.HISABCHE_ALLOW_EXTERNAL_TEST_PG = prevAllow
   })
 
   it('rejects production-looking Supabase URLs and never leaks credentials', () => {
@@ -68,6 +71,15 @@ describe('R0 production-target protection (disposable-pg)', () => {
     process.env.HISABCHE_TEST_PG_DISPOSABLE = 'yes'
     expect(disposableEnabled()).toBe(false)
     await expect(createDisposableDatabase()).rejects.toThrow(/REFUSED:/)
+  })
+
+  it('accepts the V8 external opt-in flag and refuses when it is absent', () => {
+    process.env.HISABCHE_TEST_PG_URL = 'postgresql://pg:pw@127.0.0.1:5432/postgres'
+    delete process.env.HISABCHE_TEST_PG_DISPOSABLE
+    delete process.env.HISABCHE_ALLOW_EXTERNAL_TEST_PG
+    expect(disposableEnabled()).toBe(false)
+    process.env.HISABCHE_ALLOW_EXTERNAL_TEST_PG = '1'
+    expect(disposableEnabled()).toBe(true)
   })
 
   it('assertSafeTestSupabaseUrl allows placeholder and localhost, rejects real Supabase hosts', () => {

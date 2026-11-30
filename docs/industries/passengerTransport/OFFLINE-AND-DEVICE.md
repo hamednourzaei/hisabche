@@ -9,6 +9,7 @@
 | موتور | قابلیت‌ها | آفلاین |
 | --- | --- | --- |
 | `sales_invoice` | `multi_unit` | روی دستگاه هم اجرا می‌شود · `available` |
+| `delivery_logistics` | `fleet_dispatch` | فقط آنلاین · `partial` |
 
 ## مکان اجرای سه عمل قرارداد
 

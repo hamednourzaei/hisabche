@@ -6,7 +6,10 @@
 
 ## موتورهای این صنف
 
-موتور اختصاصی ندارد؛ وضعیت آفلاین همان هسته‌ی مشترک است.
+| موتور | قابلیت‌ها | آفلاین |
+| --- | --- | --- |
+| `projects_time` | `project_costing`، `timesheet_billing` | فقط آنلاین · `partial` |
+| `contracts_recurring` | `contracts_recurring` | فقط آنلاین · `partial` |
 
 ## مکان اجرای سه عمل قرارداد
 

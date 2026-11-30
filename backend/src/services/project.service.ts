@@ -4,6 +4,7 @@
 // ============================================
 
 import { baseCurrencyOf } from './base-currency'
+import { majorToMinor, minorToMajor } from '../utils/money-units'
 import { supabase } from '../db'
 import {
   CreateProject,
@@ -24,7 +25,7 @@ import type { TimeEntry } from './timesheets/billing.domain'
 
 const timesheetsService = new TimesheetsService()
 
-function toProjectTimeEntryView(entry: TimeEntry, workspaceId: string) {
+function toProjectTimeEntryView(entry: TimeEntry, workspaceId: string, currency: string) {
   return {
     id: entry.id,
     project_id: entry.projectId,
@@ -35,7 +36,9 @@ function toProjectTimeEntryView(entry: TimeEntry, workspaceId: string) {
     description: entry.description || null,
     billable: entry.billable,
     hourly_rate:
-      entry.rateMinor === null || entry.rateMinor === undefined ? null : entry.rateMinor / 100,
+      entry.rateMinor === null || entry.rateMinor === undefined
+        ? null
+        : minorToMajor(entry.rateMinor, currency),
     invoice_id: entry.invoiceId,
     workspace_id: workspaceId,
   }
@@ -423,6 +426,36 @@ export class ProjectService {
   }
 
   // ─── Time Entries (delegated to canonical TimesheetsService / time_entries) ─
+  /**
+   * The currency a project bills in: its own, or the books currency when it has
+   * none. Time-entry rates and billing amounts are held in this currency's minor
+   * units, so a 0- or 3-decimal book is never treated as two.
+   */
+  private async projectCurrencyOf(workspaceId: string, projectId: string): Promise<string> {
+    const { data, error } = await supabase
+      .from('projects')
+      .select('currency')
+      .eq('id', projectId)
+      .eq('workspace_id', workspaceId)
+      .maybeSingle()
+    if (error) throw new DatabaseError('Failed to read the project currency', error)
+    const stored = (data as { currency?: string | null } | null)?.currency
+    return String(stored || (await baseCurrencyOf(workspaceId)))
+  }
+
+  /** The project a time entry belongs to, tenant-scoped. Used before an edit. */
+  private async projectIdOfTimeEntry(workspaceId: string, entryId: string): Promise<string> {
+    const { data, error } = await supabase
+      .from('time_entries')
+      .select('project_id')
+      .eq('id', entryId)
+      .eq('workspace_id', workspaceId)
+      .maybeSingle()
+    if (error) throw new DatabaseError('Failed to read the time entry', error)
+    if (!data) throw new NotFoundError('Time entry')
+    return String((data as { project_id: string }).project_id)
+  }
+
   async listTimeEntries(ctx: TenancyContext, projectId: string) {
     const { workspaceId } = ctx
     await this.assertProjectOwned(workspaceId, projectId)
@@ -431,8 +464,11 @@ export class ProjectService {
     const cached = await memoryCache.get(cacheKey)
     if (cached) return cached
 
-    const entries = await timesheetsService.listEntries(ctx, { projectId })
-    const result = entries.map((entry) => toProjectTimeEntryView(entry, workspaceId))
+    const [entries, currency] = await Promise.all([
+      timesheetsService.listEntries(ctx, { projectId }),
+      this.projectCurrencyOf(workspaceId, projectId),
+    ])
+    const result = entries.map((entry) => toProjectTimeEntryView(entry, workspaceId, currency))
     await memoryCache.set(cacheKey, result, 60) // 1 minute
     return result
   }
@@ -440,6 +476,7 @@ export class ProjectService {
   async createTimeEntry(ctx: TenancyContext, data: CreateTimeEntry) {
     const { workspaceId } = ctx
     await this.assertProjectOwned(workspaceId, data.projectId)
+    const currency = await this.projectCurrencyOf(workspaceId, data.projectId)
     const entry = await timesheetsService.logTime(ctx, {
       projectId: data.projectId,
       taskId: data.taskId || null,
@@ -447,16 +484,18 @@ export class ProjectService {
       onDate: data.date,
       minutes: Math.max(1, Math.round(Number(data.hours) * 60)),
       billable: data.billable,
-      rateMinor: data.hourlyRate == null ? null : Math.round(data.hourlyRate * 100),
+      rateMinor: data.hourlyRate == null ? null : majorToMinor(data.hourlyRate, currency),
       description: data.description || '',
     })
 
     await this.invalidateTimeCache(workspaceId, data.projectId)
-    return toProjectTimeEntryView(entry, workspaceId)
+    return toProjectTimeEntryView(entry, workspaceId, currency)
   }
 
   async updateTimeEntry(ctx: TenancyContext, id: string, data: UpdateTimeEntry) {
     const { workspaceId } = ctx
+    const projectId = await this.projectIdOfTimeEntry(workspaceId, id)
+    const currency = await this.projectCurrencyOf(workspaceId, projectId)
     const entry = await timesheetsService.updateEntry(ctx, id, {
       minutes: data.hours === undefined ? undefined : Math.max(1, Math.round(data.hours * 60)),
       billable: data.billable,
@@ -465,13 +504,13 @@ export class ProjectService {
           ? undefined
           : data.hourlyRate === null
             ? null
-            : Math.round(data.hourlyRate * 100),
+            : majorToMinor(data.hourlyRate, currency),
       description: data.description,
     })
 
     if (entry.projectId) await this.assertProjectOwned(entry.projectId, workspaceId)
     await this.invalidateTimeCache(workspaceId, entry.projectId)
-    return toProjectTimeEntryView(entry, workspaceId)
+    return toProjectTimeEntryView(entry, workspaceId, currency)
   }
 
   async deleteTimeEntry(ctx: TenancyContext, id: string) {

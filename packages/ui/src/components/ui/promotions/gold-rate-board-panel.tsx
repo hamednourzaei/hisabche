@@ -8,6 +8,7 @@ import {
   gramsToMilligrams,
   milligramsToGrams,
   planSecondHandGoldPurchase,
+  profileAllowsCapability,
   reconcileGoldLocationWeights,
   recordGoldMeltScrapMovement,
   type Karat,
@@ -27,6 +28,7 @@ import {
 } from '@hisabche/api'
 
 import { useBookCurrency } from '../../../hooks/use-book-currency'
+import { useBusinessProfile } from '../../../hooks/use-business-profile'
 import { useIntlLocale } from '../../../hooks/use-intl-locale'
 import { useDateFormat } from '../../../hooks/use-date-format'
 import { Button } from '../button'
@@ -50,7 +52,19 @@ export function GoldRateBoardPanel() {
   const { date } = useDateFormat()
   const toast = useToast()
   const currency = useBookCurrency() ?? ''
-  const fxSettings = useFxSettings()
+  const { profile, businessTypes, settled } = useBusinessProfile()
+  // The KYC threshold lives in FX settings. A jewellery workspace without the
+  // currency-exchange capability must not request /api/fx/settings at all (V8
+  // Wave 1). While the profile is still loading, stay disabled; unknown trades
+  // keep the old behaviour rather than hide a setting the user may need.
+  const fxEnabled =
+    settled &&
+    (businessTypes.length === 0 ||
+      profileAllowsCapability(profile, 'currency_exchange', {
+        declared: true,
+        businessTypes,
+      }))
+  const fxSettings = useFxSettings({ enabled: fxEnabled })
 
   const latestRate = useLatestMetalRate()
   const rateHistory = useMetalRateHistory()

@@ -171,6 +171,7 @@ import { orderDepositRoutes } from './routes/order-deposit.routes'
 import { transportRoutes } from './routes/transport.routes'
 import { appointmentRoutes } from './routes/appointment.routes'
 import { agricultureRoutes } from './routes/agriculture.routes'
+import { tableServiceRoutes } from './routes/table-service.routes'
 import { verticalOpsRoutes } from './routes/vertical-ops.routes'
 import { odataRoutes } from './routes/odata.routes'
 import adminRoutes from './routes/admin.routes'
@@ -1095,6 +1096,7 @@ export async function buildServer(options: { testRuntime?: boolean } = {}): Prom
   await server.register(appointmentRoutes)
   await server.register(agricultureRoutes)
   await server.register(verticalOpsRoutes)
+  await server.register(tableServiceRoutes)
   await server.register(odataRoutes)
 
   // ✅ ثبت Route‌های دیباگ (فقط برای دیباگ)
