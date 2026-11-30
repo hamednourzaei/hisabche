@@ -13,9 +13,24 @@ const NAMESPACES: string[] = Object.keys(
 )
 const RAW_KEY = new RegExp(`\\b(?:${NAMESPACES.join('|')})\\.[a-z][a-zA-Z]+(?:\\.[a-zA-Z]+)*\\b`)
 
+const GUIDE_STEPS: Array<{ stepId: string; routeId: string }> = (() => {
+  const source = readFileSync(
+    join(REPO, 'packages', 'ui-contract', 'src', 'guide-catalog.ts'),
+    'utf8',
+  )
+  const steps: Array<{ stepId: string; routeId: string }> = []
+  for (const block of source.matchAll(/steps\('([a-z-]+)', \[([\s\S]*?)\n {2}\]\)/g)) {
+    for (const id of (block[2] ?? '').matchAll(/^ {6}id: '([^']+)'/gm)) {
+      steps.push({ stepId: id[1] ?? '', routeId: block[1] ?? '' })
+    }
+  }
+  return steps
+})()
+
 const SCREENSHOT_DIR = process.env.JOURNEY_SCREENSHOT_DIR ?? ''
 
-test.setTimeout(600_000)
+test.use({ actionTimeout: 20_000 })
+test.setTimeout(300_000)
 
 test.beforeAll(async ({ request }) => {
   const web = await request.get(`${WEB}/fa/signup`).then(
@@ -60,7 +75,7 @@ async function dismissGuideLayer(page: Page) {
 async function switchActiveWorkspaceInBrowser(page: Page, id: string, name: string) {
   await page.evaluate(
     ({ wsId, wsName }) => {
-      const raw = window.localStorage.getItem('hisabche-workspace-storage')
+      const raw = window.localStorage.getItem('hisabche-workspace')
       const parsed = raw
         ? (JSON.parse(raw) as { state?: Record<string, unknown>; version?: number })
         : { state: {}, version: 0 }
@@ -68,9 +83,9 @@ async function switchActiveWorkspaceInBrowser(page: Page, id: string, name: stri
         ...(parsed.state ?? {}),
         workspaceId: wsId,
         workspaceName: wsName,
-        hasNoWorkspace: false,
+        members: [],
       }
-      window.localStorage.setItem('hisabche-workspace-storage', JSON.stringify(parsed))
+      window.localStorage.setItem('hisabche-workspace', JSON.stringify(parsed))
     },
     { wsId: id, wsName: name },
   )
@@ -94,6 +109,7 @@ test('Real Browser Cross-Industry Isolation, Workspace Switch, Reload Persistenc
   })
 
   // 1. Real signup + onboarding as `mechanic`
+  console.log('[ISO] 1. visiting /fa/signup')
   await page.setViewportSize({ width: 1366, height: 768 })
   await page.goto(`${WEB}/fa/signup`, { waitUntil: 'networkidle', timeout: 120_000 })
   const email = `iso-${Date.now()}@journey.test`
@@ -103,19 +119,29 @@ test('Real Browser Cross-Industry Isolation, Workspace Switch, Reload Persistenc
   await page.fill('#signup-password', 'Journey-Pass-1234')
   const signedUp = page.waitForResponse(
     (r) => r.url().endsWith('/api/auth/signup') && r.request().method() === 'POST',
+    { timeout: 30_000 },
   )
   await page.locator('form:has(#signup-email) button[type=submit]').click()
-  const session = (await (await signedUp).json()) as { token?: string; workspace?: { id?: string } }
+  console.log('[ISO] 2. clicked signup submit, awaiting response')
+  const signupResp = await signedUp
+  const session = (await signupResp.json()) as { token?: string; workspace?: { id?: string } }
+  console.log('[ISO] 3. signup json parsed, hasToken=' + Boolean(session.token))
   expect(session.token).toBeTruthy()
   const authHeaders = { authorization: `Bearer ${session.token}`, 'x-forwarded-for': address }
 
   // Mark tour seen so overlays never intercept clicks
-  await page.request.post(`${API}/api/me/guide-progress`, {
-    headers: authHeaders,
-    data: { steps: ['dashboard.welcome'] },
-  })
+  if (GUIDE_STEPS.length > 0) {
+    const gpRes = await page.request.post(`${API}/api/me/guide-progress`, {
+      headers: authHeaders,
+      data: { steps: GUIDE_STEPS.slice(0, 100) },
+      timeout: 15_000,
+    })
+    console.log('[ISO] 4. guide-progress status=' + gpRes.status())
+  }
 
+  console.log('[ISO] 5. current url=' + page.url() + ', waiting for /fa/onboarding')
   await page.waitForURL(/\/fa\/onboarding/, { timeout: 60_000 })
+  console.log('[ISO] 6. arrived /fa/onboarding')
   await page.getByRole('button', { name: 'شروع' }).click()
   await page.locator('[data-option-key="mechanic"]').first().click()
   for (let step = 0; step < 12 && /\/onboarding/.test(page.url()); step++) {
