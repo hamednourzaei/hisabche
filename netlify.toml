@@ -1,5 +1,5 @@
 [build]
-  command = "pnpm install --frozen-lockfile --prod=false && pnpm exec turbo run build --filter=@hisabche/web"
+  command = "([ -e node_modules/turbo/bin/turbo ] && pnpm install --frozen-lockfile --prod=false || pnpm install --frozen-lockfile --prod=false --force) && pnpm exec turbo run build --filter=@hisabche/web"
   publish = "apps/web/.next"
 
 [build.environment]
