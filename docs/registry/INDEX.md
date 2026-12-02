@@ -1,6 +1,6 @@
 # Hisabche Live Product Surface Registry — INDEX
 
-> **Canonical Product Surface Registry** (`last_verified_commit`: `92161667`, `last_verified_date`: `2026-12-02`).
+> **Canonical Product Surface Registry** (`last_verified_commit`: `02dbc668`, `last_verified_date`: `2026-12-02`).
 > Read **only this INDEX** + the **relevant shard(s)** before adding or auditing any feature. Never scan the whole repo.
 > Freshness check: `pnpm registry:check` (`scripts/registry/check.mjs`).
 

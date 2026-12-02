@@ -1,0 +1,9 @@
+[build]
+  command = "pnpm install --frozen-lockfile --prod=false && pnpm exec turbo run build --filter=@hisabche/web"
+  publish = "apps/web/.next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
