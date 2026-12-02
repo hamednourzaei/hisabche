@@ -23,7 +23,13 @@ build
 .next
 out
 .tmp
+.tmp-build/
+.tmp-pw/
 .temp_build/
+*.exe
+*.apk
+*.aab
+*.nsis.7z
 
 # React Native
 android/app/build
