@@ -4,6 +4,7 @@
 import { useNumberFormat } from '../../../hooks/use-number-format'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../dialog'
 import { KpiCard } from '../kpi-card'
+import { PageShellHeader, PageTemplate } from '../page-template'
 import { SelectField } from '../select-field'
 import { cn } from '../../../lib/utils'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../select'
@@ -313,22 +314,21 @@ export const HumanResourcesView = memo(function HumanResourcesView({
   const totalPages = useMemo(() => Math.ceil(total / 20), [total])
 
   return (
-    <div className="space-y-4 pb-20 lg:pb-0">
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <Users className="size-5 text-[hsl(var(--color-primary))]" />
-          <h1 className="text-xl font-bold text-[hsl(var(--fg-primary))] sm:text-2xl">
+    <PageTemplate template="list" className="gap-4 pb-20 lg:pb-0">
+      <PageShellHeader
+        title={
+          <span className="inline-flex items-center gap-2">
+            <Users className="size-5 text-[hsl(var(--color-primary))]" />
             {t('nav.team', 'تیم و حقوق')}
-          </h1>
-        </div>
-        <div className="flex items-center gap-2">
-          {sortedEmployees.length > 0 && (
+          </span>
+        }
+        secondaryActions={
+          sortedEmployees.length > 0 ? (
             <button
               type="button"
               onClick={handleExport}
               className={cn(
-                'inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium',
+                'inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-2 rounded-full px-4 py-2 text-sm font-medium',
                 'border border-[hsl(var(--border-default))] text-[hsl(var(--fg-secondary))]',
                 'hover:bg-[hsl(var(--surface-muted))] hover:text-[hsl(var(--fg-primary))] transition-colors',
               )}
@@ -336,7 +336,9 @@ export const HumanResourcesView = memo(function HumanResourcesView({
               <Download className="size-4" />
               <span className="hidden sm:inline">{t('action.export', 'خروجی')}</span>
             </button>
-          )}
+          ) : undefined
+        }
+        primaryAction={
           <button
             type="button"
             onClick={toggleForm}
@@ -349,8 +351,8 @@ export const HumanResourcesView = memo(function HumanResourcesView({
             <Plus className="size-4" />
             {t('hr.addEmployee', 'کارمند جدید')}
           </button>
-        </div>
-      </div>
+        }
+      />
 
       {/* KPI Cards */}
       <div className="flex gap-4 flex-wrap">
@@ -631,68 +633,111 @@ export const HumanResourcesView = memo(function HumanResourcesView({
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-[hsl(var(--border-default))] bg-[hsl(var(--surface-muted))]">
-                  <th className="px-4 py-3 text-start font-medium whitespace-nowrap">
-                    {t('hr.employeeCode', 'کد کارمند')}
-                  </th>
-                  <th className="px-4 py-3 text-start font-medium whitespace-nowrap">
-                    {t('hr.firstName', 'نام')}
-                  </th>
-                  <th className="px-4 py-3 text-start font-medium whitespace-nowrap">
-                    {t('hr.hireDate', 'تاریخ شروع کار')}
-                  </th>
-                  <th className="px-4 py-3 text-start font-medium whitespace-nowrap">
-                    {t('hr.status', 'وضعیت')}
-                  </th>
-                  <th className="px-4 py-3 text-start font-medium whitespace-nowrap">
-                    {t('hr.totalPayroll', 'جمع حقوق')}
-                  </th>
-                  <th className="px-4 py-3 text-center font-medium w-14 whitespace-nowrap">
-                    {t('action.actions', '...')}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {sortedEmployees.map((emp) => (
-                  <tr
-                    key={emp.id}
-                    onClick={() => onView(emp.id)}
-                    className="border-b border-[hsl(var(--border-default))] hover:bg-[hsl(var(--surface-muted)/0.5)] transition-colors cursor-pointer"
-                  >
-                    <td className="px-4 py-3 font-mono text-xs whitespace-nowrap">
-                      {emp.employee_code}
-                    </td>
-                    <td className="px-4 py-3 font-medium whitespace-nowrap">
-                      {emp.first_name} {emp.last_name}
-                    </td>
-                    <td className="px-4 py-3 text-xs text-[hsl(var(--fg-secondary))] whitespace-nowrap">
-                      {emp.hire_date ? fmtIntlDate(emp.hire_date) : '-'}
-                    </td>
-                    <td className="px-4 py-3 whitespace-nowrap">{getStatusBadge(emp.status, t)}</td>
-                    <td className="px-4 py-3 text-xs font-medium whitespace-nowrap tabular-nums">
-                      {fmtNum(payrollByEmployee[emp.id] || 0)} AFN
-                    </td>
-                    <td className="px-4 py-3">
-                      <div className="flex items-center justify-center gap-1">
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            onDelete(emp.id)
-                          }}
-                          className="p-1.5 rounded-lg hover:bg-[hsl(var(--color-destructive)/0.1)] text-[hsl(var(--color-destructive))]"
-                        >
-                          <Trash2 className="size-4" />
-                        </button>
-                      </div>
-                    </td>
+          <>
+            <div className="space-y-2 p-3 md:hidden">
+              {sortedEmployees.map((emp) => (
+                <div
+                  key={emp.id}
+                  onClick={() => onView(emp.id)}
+                  className="cursor-pointer rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-card))] p-3 space-y-2"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="truncate font-medium text-sm text-[hsl(var(--fg-primary))]">
+                        {emp.first_name} {emp.last_name}
+                      </p>
+                      <p className="font-mono text-xs text-[hsl(var(--fg-secondary))]">
+                        {emp.employee_code}
+                      </p>
+                    </div>
+                    {getStatusBadge(emp.status, t)}
+                  </div>
+                  <div className="flex items-center justify-between text-xs text-[hsl(var(--fg-secondary))]">
+                    <span>{emp.hire_date ? fmtIntlDate(emp.hire_date) : '-'}</span>
+                    <div className="flex items-center gap-2">
+                      <span className="font-medium tabular-nums text-[hsl(var(--fg-primary))]">
+                        {fmtNum(payrollByEmployee[emp.id] || 0)} AFN
+                      </span>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          onDelete(emp.id)
+                        }}
+                        className="p-1.5 rounded-lg hover:bg-[hsl(var(--color-destructive)/0.1)] text-[hsl(var(--color-destructive))]"
+                      >
+                        <Trash2 className="size-4" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="hidden overflow-x-auto md:block">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-[hsl(var(--border-default))] bg-[hsl(var(--surface-muted))]">
+                    <th className="px-4 py-3 text-start font-medium whitespace-nowrap">
+                      {t('hr.employeeCode', 'کد کارمند')}
+                    </th>
+                    <th className="px-4 py-3 text-start font-medium whitespace-nowrap">
+                      {t('hr.firstName', 'نام')}
+                    </th>
+                    <th className="px-4 py-3 text-start font-medium whitespace-nowrap">
+                      {t('hr.hireDate', 'تاریخ شروع کار')}
+                    </th>
+                    <th className="px-4 py-3 text-start font-medium whitespace-nowrap">
+                      {t('hr.status', 'وضعیت')}
+                    </th>
+                    <th className="px-4 py-3 text-start font-medium whitespace-nowrap">
+                      {t('hr.totalPayroll', 'جمع حقوق')}
+                    </th>
+                    <th className="px-4 py-3 text-center font-medium w-14 whitespace-nowrap">
+                      {t('action.actions', '...')}
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {sortedEmployees.map((emp) => (
+                    <tr
+                      key={emp.id}
+                      onClick={() => onView(emp.id)}
+                      className="border-b border-[hsl(var(--border-default))] hover:bg-[hsl(var(--surface-muted)/0.5)] transition-colors cursor-pointer"
+                    >
+                      <td className="px-4 py-3 font-mono text-xs whitespace-nowrap">
+                        {emp.employee_code}
+                      </td>
+                      <td className="px-4 py-3 font-medium whitespace-nowrap">
+                        {emp.first_name} {emp.last_name}
+                      </td>
+                      <td className="px-4 py-3 text-xs text-[hsl(var(--fg-secondary))] whitespace-nowrap">
+                        {emp.hire_date ? fmtIntlDate(emp.hire_date) : '-'}
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap">
+                        {getStatusBadge(emp.status, t)}
+                      </td>
+                      <td className="px-4 py-3 text-xs font-medium whitespace-nowrap tabular-nums">
+                        {fmtNum(payrollByEmployee[emp.id] || 0)} AFN
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="flex items-center justify-center gap-1">
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              onDelete(emp.id)
+                            }}
+                            className="p-1.5 rounded-lg hover:bg-[hsl(var(--color-destructive)/0.1)] text-[hsl(var(--color-destructive))]"
+                          >
+                            <Trash2 className="size-4" />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </div>
 
@@ -721,7 +766,7 @@ export const HumanResourcesView = memo(function HumanResourcesView({
           </button>
         </div>
       )}
-    </div>
+    </PageTemplate>
   )
 })
 

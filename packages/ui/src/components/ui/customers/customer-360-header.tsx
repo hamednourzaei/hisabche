@@ -62,7 +62,7 @@ export function Customer360Header({ t, customer, fmt, onQuickAction }: Customer3
               </h2>
               {customer.tags.includes('vip') && (
                 <Star
-                  className="size-4 shrink-0 text-yellow-500 fill-yellow-500"
+                  className="size-4 shrink-0 text-[hsl(var(--color-warning))] fill-[hsl(var(--color-warning))]"
                   aria-hidden="true"
                 />
               )}

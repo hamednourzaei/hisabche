@@ -160,45 +160,74 @@ export function InvoiceLateFeePanel({ invoiceId }: { invoiceId: string }) {
           ) : data.lines.length === 0 ? (
             <p className="text-[hsl(var(--fg-primary))]">{t('nothingLate')}</p>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full">
-                <thead>
-                  <tr className="text-xs text-[hsl(var(--fg-secondary))]">
-                    <th className="px-2 py-1.5 text-start font-medium">{t('what')}</th>
-                    <th className="px-2 py-1.5 text-start font-medium">{t('dueDate')}</th>
-                    <th className="px-2 py-1.5 text-start font-medium">{t('daysLate')}</th>
-                    <th className="px-2 py-1.5 text-start font-medium">
-                      {t('overdue')} ({data.currency})
-                    </th>
-                    <th className="px-2 py-1.5 text-start font-medium">
-                      {t('charged')} ({data.currency})
-                    </th>
-                    <th className="px-2 py-1.5 text-start font-medium">
-                      {t('chargeable')} ({data.currency})
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {data.lines.map((line) => (
-                    <tr key={line.seq} className="border-t border-[hsl(var(--border-default))]">
-                      <td className="px-2 py-1.5">
+            <>
+              <div className="space-y-2 md:hidden">
+                {data.lines.map((line) => (
+                  <div
+                    key={line.seq}
+                    className="flex flex-col gap-1.5 rounded-[var(--radius-md)] border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-base))] p-3 text-xs"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-[hsl(var(--fg-primary))]">
                         {line.seq === 0
                           ? t('wholeInvoice')
                           : t('installment', { seq: whole(line.seq) })}
-                      </td>
-                      <td className="px-2 py-1.5">{date(line.dueDate)}</td>
-                      <td className="px-2 py-1.5 tabular-nums">{whole(line.daysLate)}</td>
-                      <td className="px-2 py-1.5 tabular-nums">{money(line.overdue)}</td>
-                      <td className="px-2 py-1.5 tabular-nums">{money(line.assessed)}</td>
-                      <td className="px-2 py-1.5 font-medium tabular-nums text-[hsl(var(--fg-primary))]">
-                        {money(line.toAssess)}
-                        {line.capped ? <span className={faint}> · {t('capped')}</span> : null}
-                      </td>
+                      </span>
+                      <span className="text-[hsl(var(--fg-secondary))] tabular-nums">
+                        {date(line.dueDate)} ({whole(line.daysLate)})
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[hsl(var(--fg-secondary))] tabular-nums">
+                      <span>
+                        {t('overdue')}: {money(line.overdue)}
+                      </span>
+                      <span className="font-medium text-[hsl(var(--fg-primary))]">
+                        {t('chargeable')}: {money(line.toAssess)}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="hidden overflow-x-auto md:block">
+                <table className="w-full">
+                  <thead>
+                    <tr className="text-xs text-[hsl(var(--fg-secondary))]">
+                      <th className="px-2 py-1.5 text-start font-medium">{t('what')}</th>
+                      <th className="px-2 py-1.5 text-start font-medium">{t('dueDate')}</th>
+                      <th className="px-2 py-1.5 text-start font-medium">{t('daysLate')}</th>
+                      <th className="px-2 py-1.5 text-start font-medium">
+                        {t('overdue')} ({data.currency})
+                      </th>
+                      <th className="px-2 py-1.5 text-start font-medium">
+                        {t('charged')} ({data.currency})
+                      </th>
+                      <th className="px-2 py-1.5 text-start font-medium">
+                        {t('chargeable')} ({data.currency})
+                      </th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody>
+                    {data.lines.map((line) => (
+                      <tr key={line.seq} className="border-t border-[hsl(var(--border-default))]">
+                        <td className="px-2 py-1.5">
+                          {line.seq === 0
+                            ? t('wholeInvoice')
+                            : t('installment', { seq: whole(line.seq) })}
+                        </td>
+                        <td className="px-2 py-1.5">{date(line.dueDate)}</td>
+                        <td className="px-2 py-1.5 tabular-nums">{whole(line.daysLate)}</td>
+                        <td className="px-2 py-1.5 tabular-nums">{money(line.overdue)}</td>
+                        <td className="px-2 py-1.5 tabular-nums">{money(line.assessed)}</td>
+                        <td className="px-2 py-1.5 font-medium tabular-nums text-[hsl(var(--fg-primary))]">
+                          {money(line.toAssess)}
+                          {line.capped ? <span className={faint}> · {t('capped')}</span> : null}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
           )}
 
           {data.assessments.length > 0 ? (

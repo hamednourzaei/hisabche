@@ -19,6 +19,7 @@
 import { useNumberFormat } from '../../../hooks/use-number-format'
 import { useIntlLocale } from '../../../hooks/use-intl-locale'
 import { SegmentedControl } from '../segmented-control'
+import { PageTemplate } from '../page-template'
 import { INVOICE_STATUS_FILTERS } from '../../../lib/invoices/invoices-format'
 import { memo, useCallback, useEffect, useMemo, type ReactNode } from 'react'
 import { cn } from '../../../lib/utils'
@@ -818,7 +819,7 @@ export const InvoicesView = memo(function InvoicesView({
   const paidStat = stats.find((s) => s.id === 'paid')
 
   return (
-    <div className="space-y-3 sm:space-y-3.5" data-guide="invoices-page">
+    <PageTemplate template="list" className="gap-3 sm:gap-3.5" data-guide="invoices-page">
       <TypeFilter t={t} value={typeFilter} onChange={onTypeFilterChange} />
       <InvoicesHeader t={t} onNewDocument={onNewDocument} />
 
@@ -1184,7 +1185,7 @@ export const InvoicesView = memo(function InvoicesView({
           </p>
         ) : null}
       </div>
-    </div>
+    </PageTemplate>
   )
 })
 

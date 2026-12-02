@@ -82,12 +82,12 @@ function HubTabBar<T extends string>({ label, items, active, onSelect }: HubTabs
                 data-guide-active={selected ? '' : undefined}
                 onClick={() => onSelect(item.id)}
                 className={cn(
-                  'inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-sm)] px-[var(--fit-px,clamp(0.625rem,3vw,1rem))] text-[length:var(--fit-font,clamp(0.75rem,3.2vw,0.875rem))]',
+                  'inline-flex min-h-10 [@media(pointer:coarse)]:min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-sm)] px-[var(--fit-px,clamp(0.625rem,3vw,1rem))] text-[length:var(--fit-font,clamp(0.75rem,3.2vw,0.875rem))]',
                   'transition-colors motion-reduce:transition-none',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--color-primary)/0.5)]',
                   selected
                     ? 'bg-[hsl(var(--surface-elevated))] font-medium text-[hsl(var(--fg-primary))] shadow-sm'
-                    : 'text-[hsl(var(--fg-secondary))] hover:text-[hsl(var(--fg-primary))]',
+                    : 'text-[hsl(var(--fg-secondary))] [@media(hover:hover)]:hover:text-[hsl(var(--fg-primary))]',
                 )}
               >
                 {Icon ? (

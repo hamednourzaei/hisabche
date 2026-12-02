@@ -73,6 +73,7 @@ import { localizePath } from '@hisabche/ui-contract'
 import { useRouteLang } from '../../../hooks/use-locale-push'
 import { useActionAvailability } from '../../../lib/capability'
 import { CloudRequiredNotice } from '../cloud-required-notice'
+import { PageShellHeader, PageTemplate } from '../page-template'
 
 /* ═══════════════════════════════════════════════════════════════════════════
    SettingsPage v3 — Memoized · Performance Optimized
@@ -1380,13 +1381,8 @@ export const SettingsPage = memo(function SettingsPage({
   }
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-8 space-y-6">
-      <div className="mb-4">
-        <h1 className="text-2xl font-bold text-[hsl(var(--fg-primary))] mb-2">
-          {t('settings.title')}
-        </h1>
-        <p className="text-sm text-[hsl(var(--fg-secondary))]">{t('settings.description')}</p>
-      </div>
+    <PageTemplate template="hub" className="max-w-3xl px-4 py-8 gap-6">
+      <PageShellHeader title={t('settings.title')} subtitle={t('settings.description')} />
 
       {accountSlot ?? <AccountSection onLogout={onLogout} />}
       {/* Small settings as titled chips; each opens in the middle of the
@@ -1473,7 +1469,7 @@ export const SettingsPage = memo(function SettingsPage({
         <HardwareSection />
       </SettingsCollapsible>
       {deviceSlot}
-    </div>
+    </PageTemplate>
   )
 })
 

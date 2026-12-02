@@ -16,6 +16,7 @@ import { ChequesTab } from './tabs/ChequesTab'
 import { BranchScopeProvider } from '../branch/branch-scope'
 import { BookOpen, FileBarChart, Landmark } from 'lucide-react'
 import { PageHub } from '../page-hub'
+import { PageShellHeader, PageTemplate } from '../page-template'
 import { useLocaleReplace } from '../../../hooks/use-locale-push'
 import { FinanceCompliancePanel } from '../extended-ops/finance-compliance-panel'
 
@@ -204,19 +205,16 @@ function AccountingHub() {
 
   return (
     <BranchScopeProvider>
-      <div
-        className="flex h-full w-full flex-col gap-2.5 pb-20 lg:pb-0"
+      <PageTemplate
+        template="hub"
+        className="h-full gap-2.5 pb-20 lg:pb-0"
         data-guide="accounting-page"
       >
-        <div>
-          <h1 className="text-lg font-bold text-[hsl(var(--fg-primary))] md:text-xl lg:text-2xl">
-            {t('nav.money')}
-          </h1>
-          <p className="mt-0.5 text-sm text-[hsl(var(--fg-tertiary))] md:mt-1">
-            {t('nav.money_description')}
-          </p>
-          <PostUnpostedAction />
-        </div>
+        <PageShellHeader
+          title={t('nav.money')}
+          subtitle={t('nav.money_description')}
+          primaryAction={<PostUnpostedAction />}
+        />
 
         <PageHub
           lookId="accounting"
@@ -245,7 +243,7 @@ function AccountingHub() {
           ]}
         />
         <FinanceCompliancePanel compactTrigger />
-      </div>
+      </PageTemplate>
     </BranchScopeProvider>
   )
 }

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "brand": {
+    "primary": { "$value": "hsl(165 75% 51%)", "$type": "color" },
+    "primaryHover": { "$value": "hsl(164 74% 47%)", "$type": "color" },
+    "secondary": { "$value": "hsl(174 79% 28%)", "$type": "color" },
+    "accent": { "$value": "hsl(168 78% 56%)", "$type": "color" }
+  },
+  "semantic": {
+    "success": { "$value": "hsl(142 72% 38%)", "$type": "color" },
+    "warning": { "$value": "hsl(38 92% 50%)", "$type": "color" },
+    "destructive": { "$value": "hsl(0 84% 60%)", "$type": "color" },
+    "info": { "$value": "hsl(199 89% 48%)", "$type": "color" }
+  },
+  "density": {
+    "touchMinTarget": { "$value": "44px", "$type": "dimension" },
+    "phoneMinTarget": { "$value": "48px", "$type": "dimension" },
+    "comfortableControl": { "$value": "40px", "$type": "dimension" },
+    "compactControl": { "$value": "34px", "$type": "dimension" }
+  },
+  "radius": {
+    "xs": { "$value": "6px", "$type": "dimension" },
+    "sm": { "$value": "8px", "$type": "dimension" },
+    "md": { "$value": "12px", "$type": "dimension" },
+    "lg": { "$value": "16px", "$type": "dimension" },
+    "xl": { "$value": "20px", "$type": "dimension" }
+  }
+}

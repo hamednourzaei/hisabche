@@ -127,3 +127,4 @@ export { GovernanceHubContainer } from './components/ui/governance/containers/go
 export { AiAssistantContainer } from './components/ui/ai/containers/ai-assistant-container'
 export { CycleCountContainer } from './components/ui/cycle-count/containers/cycle-count-container'
 export { SettingsHubContainer } from './components/ui/settings/settings-hub-container'
+export { UiLabContainer } from './components/ui/ui-lab/ui-lab-container'

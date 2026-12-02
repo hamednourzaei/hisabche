@@ -64,6 +64,7 @@ const TillPage = lazy(() => import('@/features/finance/till-page'))
 const DataAndSyncPage = lazy(() => import('@/features/sync/data-and-sync-page'))
 const EmployeeDetailPage = lazy(() => import('@/features/human-resources/employee-detail-page'))
 const GovernancePage = lazy(() => import('@/features/permissions/governance-page'))
+const UiLabPage = lazy(() => import('@/features/ui-lab/ui-lab-page'))
 const PublicTaskPage = lazy(() => import('@/features/public/public-task-page'))
 const PublicInvoicePage = lazy(() => import('@/features/public/public-invoice-page'))
 const PublicPortalPage = lazy(() => import('@/features/public/public-portal-page'))
@@ -224,6 +225,7 @@ const router = createHashRouter([
       { path: 'till', element: <TillPage /> },
       { path: 'data-and-sync', element: <DataAndSyncPage /> },
       { path: 'governance', element: <GovernancePage /> },
+      { path: 'ui-lab', element: <UiLabPage /> },
 
       { path: 'public-task/:token', element: <PublicTaskPage /> },
       { path: 'public-invoice/:token', element: <PublicInvoicePage /> },

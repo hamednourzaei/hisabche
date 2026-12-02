@@ -1,5 +1,5 @@
 {
-  "count": 472,
+  "count": 474,
   "components": [
     {
       "file": "packages/ui/src/components/ui/accounting/AccountingEmptyState.tsx",
@@ -15,27 +15,27 @@
       "exports": [
         {
           "symbol": "ACCOUNTING_HUB_TABS",
-          "line": 48
-        },
-        {
-          "symbol": "ACCOUNTING_BOOK_SECTIONS",
           "line": 49
         },
         {
-          "symbol": "ACCOUNTING_TREASURY_SECTIONS",
-          "line": 51
+          "symbol": "ACCOUNTING_BOOK_SECTIONS",
+          "line": 50
         },
         {
-          "symbol": "ACCOUNTING_REPORT_SECTIONS",
+          "symbol": "ACCOUNTING_TREASURY_SECTIONS",
           "line": 52
         },
         {
+          "symbol": "ACCOUNTING_REPORT_SECTIONS",
+          "line": 53
+        },
+        {
           "symbol": "ACCOUNTING_SECTION_SOURCE",
-          "line": 60
+          "line": 61
         },
         {
           "symbol": "AccountingPage",
-          "line": 165
+          "line": 166
         }
       ]
     },
@@ -764,7 +764,7 @@
       "exports": [
         {
           "symbol": "BillingContainer",
-          "line": 31
+          "line": 32
         }
       ]
     },
@@ -1175,11 +1175,11 @@
       "exports": [
         {
           "symbol": "OWNER_ASSIGNEE",
-          "line": 36
+          "line": 37
         },
         {
           "symbol": "CrmView",
-          "line": 119
+          "line": 120
         }
       ]
     },
@@ -1600,7 +1600,7 @@
       "exports": [
         {
           "symbol": "DashboardView",
-          "line": 537
+          "line": 538
         }
       ]
     },
@@ -2460,7 +2460,7 @@
       "exports": [
         {
           "symbol": "HumanResourcesView",
-          "line": 190
+          "line": 191
         }
       ]
     },
@@ -3074,7 +3074,7 @@
       "exports": [
         {
           "symbol": "InvoicesView",
-          "line": 673
+          "line": 674
         }
       ]
     },
@@ -3882,7 +3882,7 @@
       "exports": [
         {
           "symbol": "PageHub",
-          "line": 78
+          "line": 79
         }
       ]
     },
@@ -3892,6 +3892,19 @@
         {
           "symbol": "PageSkeleton",
           "line": 28
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/page-template.tsx",
+      "exports": [
+        {
+          "symbol": "PageShellHeader",
+          "line": 19
+        },
+        {
+          "symbol": "PageTemplate",
+          "line": 66
         }
       ]
     },
@@ -4340,15 +4353,15 @@
       "exports": [
         {
           "symbol": "BusinessStampSection",
-          "line": 754
+          "line": 755
         },
         {
           "symbol": "StorageSection",
-          "line": 1101
+          "line": 1102
         },
         {
           "symbol": "SettingsPage",
-          "line": 1371
+          "line": 1372
         }
       ]
     },
@@ -4681,7 +4694,7 @@
       "exports": [
         {
           "symbol": "TeamAndPayrollView",
-          "line": 105
+          "line": 106
         }
       ]
     },
@@ -4772,6 +4785,15 @@
         {
           "symbol": "TrendChart",
           "line": 41
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/ui-lab/ui-lab-container.tsx",
+      "exports": [
+        {
+          "symbol": "UiLabContainer",
+          "line": 33
         }
       ]
     },
@@ -4873,27 +4895,27 @@
       "exports": [
         {
           "symbol": "WAREHOUSE_HUB_TABS",
-          "line": 106
+          "line": 107
         },
         {
           "symbol": "WAREHOUSE_HUB_SOURCE",
-          "line": 110
+          "line": 111
         },
         {
           "symbol": "STOCK_SECTIONS",
-          "line": 115
+          "line": 116
         },
         {
           "symbol": "STOCK_SECTION_BAR_ORDER",
-          "line": 140
+          "line": 141
         },
         {
           "symbol": "STOCK_SECTION_BAR_COUNT",
-          "line": 146
+          "line": 147
         },
         {
           "symbol": "WarehouseTabsContainer",
-          "line": 193
+          "line": 194
         }
       ]
     },
@@ -5407,6 +5429,7 @@
     "packages/app-shell/src/features/sync/sync-page.tsx",
     "packages/app-shell/src/features/sync/use-sync.ts",
     "packages/app-shell/src/features/team-and-payroll/tap-page.tsx",
+    "packages/app-shell/src/features/ui-lab/ui-lab-page.tsx",
     "packages/app-shell/src/main.tsx",
     "packages/app-shell/src/shared/hooks/use-platform.ts",
     "packages/app-shell/src/shared/hooks/use-search-focus.ts",

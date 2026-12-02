@@ -43,11 +43,12 @@ const variantStyles: Record<ButtonVariant, string> = {
 }
 
 const sizeStyles: Record<ButtonSize, string> = {
-  default: 'h-10 px-4 py-2 rounded-full',
-  sm: 'h-9 px-3 rounded-full text-xs',
-  lg: 'h-11 px-8 rounded-full',
-  icon: 'h-10 w-10 rounded-full',
-  'icon-sm': 'h-8 w-8 rounded-full',
+  default: 'h-10 [@media(pointer:coarse)]:min-h-[44px] px-4 py-2 rounded-full',
+  sm: 'h-9 [@media(pointer:coarse)]:min-h-[44px] px-3 rounded-full text-xs',
+  lg: 'h-11 [@media(pointer:coarse)]:min-h-[48px] px-8 rounded-full',
+  icon: 'h-10 w-10 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] rounded-full',
+  'icon-sm':
+    'h-8 w-8 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] rounded-full',
 }
 
 // ─── Component ─────────────────────────────────────────────────────────────

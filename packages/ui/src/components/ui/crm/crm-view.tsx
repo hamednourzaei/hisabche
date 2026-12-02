@@ -3,6 +3,7 @@
 
 import { KpiCard, KpiGrid } from '../kpi-card'
 import { DataTable, TableFilterSelect, matchesSearch, type TableColumn } from '../data-table'
+import { PageShellHeader, PageTemplate } from '../page-template'
 import { SegmentedControl } from '../segmented-control'
 import { memo, useMemo, useState, useCallback } from 'react'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../select'
@@ -335,26 +336,27 @@ export const CrmView = memo(function CrmView({
   )
 
   return (
-    <div className="space-y-3">
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <Handshake className="size-5 text-[hsl(var(--color-primary))]" />
-          <h1 className="text-lg sm:text-xl font-bold text-[hsl(var(--fg-primary))]">
+    <PageTemplate template="hub" className="gap-3">
+      <PageShellHeader
+        title={
+          <span className="inline-flex items-center gap-2">
+            <Handshake className="size-5 text-[hsl(var(--color-primary))]" />
             {t('nav.followUp', 'پیگیری فروش')}
-          </h1>
-        </div>
-        {activeTab === 'interactions' && (
-          <button
-            type="button"
-            onClick={() => setIsFormOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl min-h-[44px] sm:min-h-[36px] px-4 text-sm font-bold text-white bg-[image:var(--gradient-brand)] shadow-sm hover:opacity-95 transition-all"
-          >
-            <Plus className="size-4" />
-            {t('crm.interactions.new', 'وظیفه جدید')}
-          </button>
-        )}
-      </div>
+          </span>
+        }
+        primaryAction={
+          activeTab === 'interactions' ? (
+            <button
+              type="button"
+              onClick={() => setIsFormOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl min-h-[44px] sm:min-h-[36px] px-4 text-sm font-bold text-white bg-[image:var(--gradient-brand)] shadow-sm hover:opacity-95 transition-all"
+            >
+              <Plus className="size-4" />
+              {t('crm.interactions.new', 'وظیفه جدید')}
+            </button>
+          ) : undefined
+        }
+      />
 
       {/* One part on screen at a time — the shared switch, not a second tab bar. */}
       <div className="flex flex-wrap items-center gap-2">
@@ -596,7 +598,7 @@ export const CrmView = memo(function CrmView({
           pendingCustomerId={pendingCustomerId}
         />
       )}
-    </div>
+    </PageTemplate>
   )
 })
 

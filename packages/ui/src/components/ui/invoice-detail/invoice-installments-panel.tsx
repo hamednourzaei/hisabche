@@ -94,7 +94,45 @@ export function InvoiceInstallmentsPanel({ invoiceId }: { invoiceId: string }) {
         <div className="space-y-3 text-sm">
           {plan.data.lines.length > 0 ? (
             <>
-              <div className="overflow-x-auto">
+              <div className="space-y-2 md:hidden">
+                {plan.data.lines.map((line) => (
+                  <div
+                    key={line.seq}
+                    className="flex flex-col gap-1.5 rounded-[var(--radius-md)] border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-base))] p-3 text-xs"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-[hsl(var(--fg-primary))] tabular-nums">
+                        #{formatNumber(line.seq, locale, 0)} · {date(line.dueDate)}
+                      </span>
+                      <span
+                        className={cn(
+                          'font-medium',
+                          line.remaining === 0
+                            ? 'text-[hsl(var(--color-success))]'
+                            : line.daysLate > 0
+                              ? 'text-[hsl(var(--color-destructive))]'
+                              : 'text-[hsl(var(--fg-secondary))]',
+                        )}
+                      >
+                        {line.remaining === 0
+                          ? t('statusPaid')
+                          : line.daysLate > 0
+                            ? t('statusLate', { days: formatNumber(line.daysLate, locale, 0) })
+                            : t('statusDue')}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between text-[hsl(var(--fg-secondary))] tabular-nums">
+                      <span>
+                        {t('amount')}: {money(line.amount)}
+                      </span>
+                      <span>
+                        {t('paid')}: {money(line.paid)}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="hidden overflow-x-auto md:block">
                 <table className="w-full">
                   <thead>
                     <tr className="text-xs text-[hsl(var(--fg-secondary))]">

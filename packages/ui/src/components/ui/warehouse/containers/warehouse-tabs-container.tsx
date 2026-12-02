@@ -35,6 +35,7 @@
 // ============================================
 
 import { Suspense, lazy, useEffect } from 'react'
+import { PageTemplate } from '../../page-template'
 import { useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import {
@@ -232,7 +233,11 @@ function WarehouseHub() {
   }, [oldMapAddress, mapWarehouse, localeReplace])
 
   return (
-    <div className="relative space-y-3 pb-20 lg:pb-0" data-guide="warehouse-page">
+    <PageTemplate
+      template="hub"
+      className="relative gap-3 pb-20 lg:pb-0"
+      data-guide="warehouse-page"
+    >
       <div className="flex flex-col items-center gap-2 border-b border-[hsl(var(--border-default)/0.6)] pb-2.5 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center">
         <div className="hidden md:block" aria-hidden="true" />
         <div className="flex justify-center">
@@ -332,6 +337,6 @@ function WarehouseHub() {
       {active === 'stock' && section === 'warehouses' ? (
         <AgriculturePanel industryOnly compactTrigger />
       ) : null}
-    </div>
+    </PageTemplate>
   )
 }

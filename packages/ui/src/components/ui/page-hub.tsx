@@ -18,6 +18,7 @@
 // ============================================
 
 import { Suspense, type ReactNode } from 'react'
+import { PageTemplate } from './page-template'
 import type { LucideIcon } from 'lucide-react'
 import { useMyCapabilities } from '@hisabche/api'
 import { useTranslations } from 'next-intl'
@@ -97,7 +98,7 @@ export function PageHub({ label, sectionsLabel, loadingLabel, tabs, lookId }: Pa
   const section = sections.find((candidate) => candidate.id === sectionId) ?? sections[0]
 
   return (
-    <div className="relative space-y-3 pb-20 lg:pb-0">
+    <PageTemplate template="hub" className="relative gap-3 pb-20 lg:pb-0">
       {lookId ? (
         <RegisterCustomizer
           groups={[
@@ -147,6 +148,6 @@ export function PageHub({ label, sectionsLabel, loadingLabel, tabs, lookId }: Pa
           {section ? section.render() : null}
         </Suspense>
       </div>
-    </div>
+    </PageTemplate>
   )
 }

@@ -212,6 +212,13 @@
     },
     {
       "surface": "web",
+      "route": "/ui-lab",
+      "file": "apps/web/app/[lang]/(dashboard)/ui-lab/page.tsx",
+      "symbol": "UiLabPage",
+      "line": 9
+    },
+    {
+      "surface": "web",
       "route": "/warehouse",
       "file": "apps/web/app/[lang]/(dashboard)/warehouse/page.tsx",
       "symbol": "WarehousePage",

@@ -60,6 +60,7 @@ Details: `.claude/skills/hisabche-session-rules/SKILL.md`.
 The project owner chose "After". The "Before" switch, `useUxVersion`, `visibleInUx`, and `ux:` fields **have been removed** — do not reintroduce them (Guard: `packages/ui/src/__tests__/one-ux.test.ts`).
 
 - **Every page is a hub:** Tabs on top (`HubTabs`/`PageHub`), underneath only **one** switch (`SegmentedControl`), one section on screen. Tab is in `?tab=` and section is in `?view=`.
+- **Page template contract:** **All future pages MUST use `PageTemplate` (and `PageShellHeader` when a header is needed) from `packages/ui`. No custom page headers allowed.**
 - **A route sharing data with a page becomes a tab or section of that same page** — not a new route, not a menu item.
 - **Legacy URLs do not die:** A page converted to a section receives an entry in `moved` (`apps/web/next.config.js`) and the exact matching `<Navigate>` in `packages/app-shell/src/app/app.tsx`. The two lists must remain identical (Guard: `route-parity.test.ts`). 31 pairs exist; 19 web page directories were deleted.
 - **Section lock = Lock of its legacy page.** Keys like `/bank` and `/expiry` remain in `NAV_MODULE` even though they are no longer in the menu — `isNavLocked(source)` hides the section using them. Removing them = displaying the section to a user whose module is locked. Closed list in `nav-module-locks.test.ts`.

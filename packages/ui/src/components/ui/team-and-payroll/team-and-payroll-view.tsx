@@ -3,6 +3,7 @@
 import { JalaliDatePicker } from '../jalali-datepicker'
 import { SUPPORTED_CURRENCIES } from '@hisabche/store'
 import { SelectField } from '../select-field'
+import { PageTemplate } from '../page-template'
 import { Switch } from '../switch'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../dialog'
 import { Briefcase, Plus } from 'lucide-react'
@@ -316,7 +317,7 @@ export const TeamAndPayrollView = memo(function TeamAndPayrollView({
   }, [employees])
 
   return (
-    <div className="space-y-3">
+    <PageTemplate template="hub" className="gap-3">
       {/*
         ⚠️ NO PAGE TITLE OR KPI CARDS HERE (owner, 18 Oct 2026: «هی تکرار میشه
         تو همه صفحات»). «تیم و حقوق», «جمع کارمندان» and «جمع حقوق پرداختی»
@@ -901,7 +902,7 @@ export const TeamAndPayrollView = memo(function TeamAndPayrollView({
           )}
         </>
       )}
-    </div>
+    </PageTemplate>
   )
 })
 

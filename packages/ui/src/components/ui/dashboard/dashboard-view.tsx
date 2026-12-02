@@ -2,6 +2,7 @@
 'use client'
 
 import { KpiCard, KpiGrid } from '../kpi-card'
+import { PageTemplate } from '../page-template'
 import { CustomKpiCards } from './custom-kpis'
 import { memo, useEffect, useMemo, useState } from 'react'
 import type { ElementType } from 'react'
@@ -604,7 +605,7 @@ export const DashboardView = memo(function DashboardView(props: DashboardViewPro
   const hasGrowth = monthlyGrowth !== undefined && monthlyGrowth !== null
 
   return (
-    <div className="flex flex-col gap-3 sm:gap-3.5" data-guide="dashboard-page">
+    <PageTemplate template="dashboard" className="gap-3 sm:gap-3.5" data-guide="dashboard-page">
       {/* Level 1: Compact Command Header + Quick Operational Actions (~48px laptop budget) */}
       <div
         data-guide="dashboard-overview"
@@ -889,7 +890,7 @@ export const DashboardView = memo(function DashboardView(props: DashboardViewPro
           />
         </div>
       )}
-    </div>
+    </PageTemplate>
   )
 })
 

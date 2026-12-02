@@ -20,6 +20,7 @@ import {
   type UiLanguage,
 } from '@hisabche/formatting'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../card'
+import { PageShellHeader, PageTemplate } from '../../page-template'
 import { Button } from '../../button'
 import { Badge } from '../../badge'
 import { Progress } from '../../progress'
@@ -72,12 +73,8 @@ export function BillingContainer() {
   const expired = subscription.access?.expired === true
 
   return (
-    <div className="space-y-4 sm:space-y-5">
-      {/* The header */}
-      <div>
-        <h1 className="text-xl font-bold sm:text-2xl">{t('billing.title')}</h1>
-        <p className="text-sm text-[hsl(var(--fg-tertiary))]">{t('billing.subtitle')}</p>
-      </div>
+    <PageTemplate template="hub" className="gap-4 sm:gap-5">
+      <PageShellHeader title={t('billing.title')} subtitle={t('billing.subtitle')} />
 
       {/* Expiry is stated by the server, not guessed from the browser clock.
           The plans stay reachable below, so renewing is one click from here. */}
@@ -333,6 +330,6 @@ export function BillingContainer() {
           </CardContent>
         </Card>
       )}
-    </div>
+    </PageTemplate>
   )
 }
