@@ -6,7 +6,17 @@
 //   - engagement.chat_card (TEXT mode draft -> confirmation card)
 // ============================================
 
-import crypto from 'node:crypto'
+function createOfflineId(): string {
+  const webCrypto = globalThis.crypto as { randomUUID?: () => string } | undefined
+  if (typeof webCrypto?.randomUUID === 'function') {
+    return webCrypto.randomUUID()
+  }
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0
+    const v = c === 'x' ? r : (r & 0x3) | 0x8
+    return v.toString(16)
+  })
+}
 
 export interface OfflineNotifyMeDraft {
   id: string
@@ -46,7 +56,7 @@ export function createOfflineNotifyMeDraft(input: {
   isVip?: boolean | undefined
 }): OfflineNotifyMeDraft {
   return {
-    id: crypto.randomUUID(),
+    id: createOfflineId(),
     workspaceId: input.workspaceId,
     itemLabel: input.itemLabel.trim(),
     customerPhone: input.customerPhone.trim(),
@@ -65,7 +75,7 @@ export function createOfflineConfirmationCardDraft(input: {
   totalMinor: number
 }): OfflineConfirmationCardDraft {
   return {
-    id: crypto.randomUUID(),
+    id: createOfflineId(),
     workspaceId: input.workspaceId,
     sourceType: 'TEXT',
     rawMessage: input.rawMessage.trim(),

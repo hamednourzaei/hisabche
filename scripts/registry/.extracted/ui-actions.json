@@ -1,5 +1,5 @@
 {
-  "fileCount": 385,
+  "fileCount": 387,
   "containers": [
     {
       "file": "packages/ui/src/components/ui/accounting/AccountingPage.tsx",
@@ -7090,6 +7090,168 @@
       ]
     },
     {
+      "file": "packages/ui/src/components/ui/engagement/engagement-hub-container.tsx",
+      "actionCount": 18,
+      "apiHooks": [
+        "useTranslations",
+        "useCreateConfirmationCard",
+        "useCreateGroupSession",
+        "useCreateNotifyMe",
+        "useCreatePeerLink",
+        "useCreateVisualApproval",
+        "useEngagementConfirmationCards",
+        "useEngagementGroupSessions",
+        "useEngagementInquiries",
+        "useEngagementNotifyMe",
+        "useEngagementOverview",
+        "useEngagementPeerLinks",
+        "useEngagementVisualApprovals",
+        "useRevokePeerLink",
+        "useUpdateLivePulse"
+      ],
+      "sampleActions": [
+        {
+          "line": 91,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 95,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setActiveTab",
+          "snippet": "onClick={() => setActiveTab(tab.key)}"
+        },
+        {
+          "line": 165,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 169,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "onClick={() => {"
+        },
+        {
+          "line": 202,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 206,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setPulseColor",
+          "snippet": "onClick={() => setPulseColor(c)}"
+        },
+        {
+          "line": 217,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 219,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "onClick={() =>"
+        },
+        {
+          "line": 262,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 264,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "onClick={() => {"
+        },
+        {
+          "line": 283,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 285,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "onClick={() => {"
+        },
+        {
+          "line": 334,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 336,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "onClick={() => {"
+        },
+        {
+          "line": 379,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/engagement/engagement-settings-container.tsx",
+      "actionCount": 3,
+      "apiHooks": [
+        "useTranslations",
+        "useEngagementSettings",
+        "useUpdateEngagementSettings",
+        "useState",
+        "useEffect"
+      ],
+      "sampleActions": [
+        {
+          "line": 61,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 63,
+          "kind": "action",
+          "i18n": null,
+          "handler": "update",
+          "snippet": "onClick={() => update.mutate({ slug, settings: draft })}"
+        },
+        {
+          "line": 81,
+          "kind": "action",
+          "i18n": null,
+          "handler": "toggleEngine",
+          "snippet": "<Button size=\"sm\" variant=\"outline\" onClick={() => toggleEngine(key)}>"
+        }
+      ]
+    },
+    {
       "file": "packages/ui/src/components/ui/entity/entity-360.tsx",
       "actionCount": 1,
       "apiHooks": ["useState"],
@@ -7767,7 +7929,7 @@
     },
     {
       "file": "packages/ui/src/components/ui/extended-ops/finance-compliance-panel.tsx",
-      "actionCount": 20,
+      "actionCount": 30,
       "apiHooks": [
         "useState",
         "useTranslations",
@@ -7780,112 +7942,112 @@
         "useEvaluateFxKyc",
         "useEvaluateNoShowFee",
         "useMatchBankTransactions",
-        "useProjectChangeOrders",
-        "useReconcileCrossCore",
-        "useScheduleSubscriptionCycle",
-        "useVatCurrencySummary"
+        "useOmegaEsgScorecard",
+        "useOmegaFraudScan",
+        "useOmegaIfrs16Schedule",
+        "useOmegaProjectPoc"
       ],
       "sampleActions": [
         {
-          "line": 92,
+          "line": 107,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 96,
+          "line": 111,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() =>"
         },
         {
-          "line": 123,
+          "line": 138,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 127,
+          "line": 142,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 170,
+          "line": 185,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 174,
+          "line": 189,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() =>"
         },
         {
-          "line": 213,
+          "line": 228,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 217,
+          "line": 232,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 269,
+          "line": 284,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 273,
+          "line": 288,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() =>"
         },
         {
-          "line": 283,
+          "line": 298,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 287,
+          "line": 302,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() =>"
         },
         {
-          "line": 320,
+          "line": 335,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 325,
+          "line": 340,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 370,
+          "line": 385,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -12425,7 +12587,7 @@
       ],
       "sampleActions": [
         {
-          "line": 355,
+          "line": 358,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
@@ -12488,84 +12650,84 @@
           "snippet": "onClick={onStart}"
         },
         {
-          "line": 232,
+          "line": 238,
           "kind": "action",
           "i18n": null,
           "handler": "handleToggle",
           "snippet": "onClick={() => handleToggle(item.id)}"
         },
         {
-          "line": 288,
+          "line": 294,
           "kind": "action",
           "i18n": null,
           "handler": "onSetPrimaryTradeKey",
           "snippet": "onClick={() => onSetPrimaryTradeKey?.(id)}"
         },
         {
-          "line": 307,
+          "line": 313,
           "kind": "action",
           "i18n": null,
           "handler": "onBack",
           "snippet": "onClick={onBack}"
         },
         {
-          "line": 322,
+          "line": 328,
           "kind": "action",
           "i18n": null,
           "handler": "onNext",
           "snippet": "onClick={onNext}"
         },
         {
-          "line": 387,
+          "line": 393,
           "kind": "action",
           "i18n": null,
           "handler": "onSetStoreSize",
           "snippet": "onClick={() => onSetStoreSize(item.id)}"
         },
         {
-          "line": 455,
+          "line": 461,
           "kind": "action",
           "i18n": null,
           "handler": "onBack",
           "snippet": "onClick={onBack}"
         },
         {
-          "line": 470,
+          "line": 476,
           "kind": "action",
           "i18n": null,
           "handler": "onNext",
           "snippet": "onClick={onNext}"
         },
         {
-          "line": 526,
+          "line": 532,
           "kind": "action",
           "i18n": null,
           "handler": "onBack",
           "snippet": "onClick={onBack}"
         },
         {
-          "line": 541,
+          "line": 547,
           "kind": "action",
           "i18n": null,
           "handler": "onNext",
           "snippet": "onClick={onNext}"
         },
         {
-          "line": 594,
+          "line": 600,
           "kind": "action",
           "i18n": null,
           "handler": "onBack",
           "snippet": "onClick={onBack}"
         },
         {
-          "line": 608,
+          "line": 614,
           "kind": "action",
           "i18n": null,
           "handler": "onNext",
           "snippet": "onClick={onNext}"
         },
         {
-          "line": 685,
+          "line": 691,
           "kind": "action",
           "i18n": null,
           "handler": "onComplete",
@@ -12600,7 +12762,7 @@
       "apiHooks": ["useCallback", "useMemo", "useState"],
       "sampleActions": [
         {
-          "line": 95,
+          "line": 99,
           "kind": "action",
           "i18n": null,
           "handler": "onToggle",

@@ -86,6 +86,13 @@
     },
     {
       "surface": "web",
+      "route": "/engagement",
+      "file": "apps/web/app/[lang]/(dashboard)/engagement/page.tsx",
+      "symbol": "EngagementPage",
+      "line": 3
+    },
+    {
+      "surface": "web",
       "route": "/governance",
       "file": "apps/web/app/[lang]/(dashboard)/governance/page.tsx",
       "symbol": "GovernancePage",
@@ -153,6 +160,13 @@
       "file": "apps/web/app/[lang]/(dashboard)/operations/page.tsx",
       "symbol": "OperationsPage",
       "line": 29
+    },
+    {
+      "surface": "web",
+      "route": "/settings/engagement",
+      "file": "apps/web/app/[lang]/(dashboard)/settings/engagement/page.tsx",
+      "symbol": "EngagementSettingsPage",
+      "line": 3
     },
     {
       "surface": "web",
@@ -426,6 +440,48 @@
       "file": "apps/web/app/[lang]/oauth/authorize/page.tsx",
       "symbol": "Page",
       "line": 37
+    },
+    {
+      "surface": "web",
+      "route": "/p/[slug]/approve/[token]",
+      "file": "apps/web/app/[lang]/p/[slug]/approve/[token]/page.tsx",
+      "symbol": "PublicPortalApprovePage",
+      "line": 3
+    },
+    {
+      "surface": "web",
+      "route": "/p/[slug]/book",
+      "file": "apps/web/app/[lang]/p/[slug]/book/page.tsx",
+      "symbol": "PublicPortalBookPage",
+      "line": 3
+    },
+    {
+      "surface": "web",
+      "route": "/p/[slug]/group/[token]",
+      "file": "apps/web/app/[lang]/p/[slug]/group/[token]/page.tsx",
+      "symbol": "PublicPortalGroupPage",
+      "line": 3
+    },
+    {
+      "surface": "web",
+      "route": "/p/[slug]/inquire",
+      "file": "apps/web/app/[lang]/p/[slug]/inquire/page.tsx",
+      "symbol": "PublicPortalInquirePage",
+      "line": 3
+    },
+    {
+      "surface": "web",
+      "route": "/p/[slug]",
+      "file": "apps/web/app/[lang]/p/[slug]/page.tsx",
+      "symbol": "PublicPortalHomePage",
+      "line": 3
+    },
+    {
+      "surface": "web",
+      "route": "/p/[slug]/passport/[token]",
+      "file": "apps/web/app/[lang]/p/[slug]/passport/[token]/page.tsx",
+      "symbol": "PublicPortalPassportPage",
+      "line": 3
     },
     {
       "surface": "web",

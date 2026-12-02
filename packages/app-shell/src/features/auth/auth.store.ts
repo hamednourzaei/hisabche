@@ -652,7 +652,10 @@ setRefreshSession(async () => {
 // forever while every other page loaded. Only the person is mirrored — the
 // token stays here and the API client keeps reading it from here.
 function mirrorSignedInUser(user: AuthUser | null): void {
-  if (useSharedAuthStore.getState().user?.id === user?.id) return
+  const current = useSharedAuthStore.getState().user
+  if (current?.id === user?.id && current?.onboardingCompleted === user?.onboardingCompleted) {
+    return
+  }
   useSharedAuthStore.setState({ user })
 }
 mirrorSignedInUser(useAuthStore.getState().session?.user ?? null)

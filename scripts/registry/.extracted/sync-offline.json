@@ -222,11 +222,11 @@
       "exports": [
         {
           "symbol": "LocalEngine",
-          "line": 114
+          "line": 117
         },
         {
           "symbol": "createLocalEngine",
-          "line": 120
+          "line": 123
         }
       ]
     },
@@ -997,6 +997,93 @@
         {
           "symbol": "registerWorkspaceRoutes",
           "line": 94
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/services/core-ops-offline.ts",
+      "exports": [
+        {
+          "symbol": "createOfflineJointCostDraft",
+          "line": 12
+        },
+        {
+          "symbol": "createOfflineColdStorageLogDraft",
+          "line": 20
+        },
+        {
+          "symbol": "createOfflineOperationalChecklistDraft",
+          "line": 37
+        },
+        {
+          "symbol": "buildOfflineShelfLabels",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/services/engagement-offline.ts",
+      "exports": [
+        {
+          "symbol": "OfflineNotifyMeDraft",
+          "line": 21
+        },
+        {
+          "symbol": "OfflineConfirmationCardItem",
+          "line": 32
+        },
+        {
+          "symbol": "OfflineConfirmationCardDraft",
+          "line": 38
+        },
+        {
+          "symbol": "createOfflineNotifyMeDraft",
+          "line": 51
+        },
+        {
+          "symbol": "createOfflineConfirmationCardDraft",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/services/omega-core-offline.ts",
+      "exports": [
+        {
+          "symbol": "runOfflineFraudChecks",
+          "line": 24
+        },
+        {
+          "symbol": "computeOfflineIfrs16Schedule",
+          "line": 35
+        },
+        {
+          "symbol": "computeOfflineCustomsLandedCost",
+          "line": 39
+        },
+        {
+          "symbol": "allocateOfflineSsp",
+          "line": 45
+        },
+        {
+          "symbol": "routeOfflineDropship",
+          "line": 49
+        },
+        {
+          "symbol": "computeOfflineTransferPrice",
+          "line": 53
+        },
+        {
+          "symbol": "validateOfflineUtilityBill",
+          "line": 57
+        },
+        {
+          "symbol": "propagateOfflineAllergens",
+          "line": 61
+        },
+        {
+          "symbol": "computeOfflineScope123",
+          "line": 65
         }
       ]
     },

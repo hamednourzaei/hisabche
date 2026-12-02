@@ -48,17 +48,11 @@ function shellManualChunks(id) {
     if (normalized.endsWith(suffix)) return chunkName
   }
 
-  for (const [packId, matchers] of Object.entries(packMap.packMatchers ?? {})) {
-    for (const prefix of matchers) {
-      if (normalized.includes(prefix)) return `pack-${packId}`
-    }
-  }
-
   if (
     normalized.includes('/node_modules/recharts/') ||
     normalized.includes('/node_modules/victory-')
   ) {
-    return 'pack-intelligence'
+    return 'vendor-charts'
   }
   if (normalized.includes('/node_modules/three/')) {
     return 'vendor-3d'
@@ -69,6 +63,25 @@ function shellManualChunks(id) {
   if (normalized.includes('/node_modules/@zxing/')) {
     return 'vendor-barcode'
   }
+
+  if (normalized.includes('/node_modules/')) {
+    return 'vendor-core'
+  }
+
+  if (
+    normalized.includes('/packages/api/') ||
+    normalized.includes('/packages/validation/') ||
+    normalized.includes('/packages/formatting/') ||
+    normalized.includes('/packages/store/') ||
+    normalized.includes('/packages/auth-core/') ||
+    normalized.includes('/packages/ui-contract/') ||
+    normalized.includes('/packages/app-bridge/') ||
+    normalized.includes('/packages/local-engine/') ||
+    normalized.includes('/packages/i18n/')
+  ) {
+    return 'hisabche-core'
+  }
+
   return undefined
 }
 

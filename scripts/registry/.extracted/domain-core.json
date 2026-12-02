@@ -1,5 +1,5 @@
 {
-  "serviceCount": 383,
+  "serviceCount": 387,
   "services": [
     {
       "file": "backend/src/services/accounting/accounting.domain.ts",
@@ -3206,6 +3206,44 @@
       ]
     },
     {
+      "file": "backend/src/services/engagement/engagement.domain.ts",
+      "exports": [
+        {
+          "symbol": "runDecisionGuideFilter",
+          "line": 33
+        },
+        {
+          "symbol": "computeExpiryIso",
+          "line": 59
+        },
+        {
+          "symbol": "computeDaysExpiryIso",
+          "line": 64
+        },
+        {
+          "symbol": "applyGroupVote",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/engagement/engagement.service.ts",
+      "exports": [
+        {
+          "symbol": "EngagementError",
+          "line": 36
+        },
+        {
+          "symbol": "EngagementService",
+          "line": 141
+        },
+        {
+          "symbol": "engagementService",
+          "line": 991
+        }
+      ]
+    },
+    {
       "file": "backend/src/services/entitlement.service.ts",
       "exports": [
         {
@@ -5036,6 +5074,32 @@
         {
           "symbol": "gateAllowsActivation",
           "line": 123
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/operations/core-ops-extensions.service.ts",
+      "exports": [
+        {
+          "symbol": "CoreOpsExtensionsService",
+          "line": 29
+        },
+        {
+          "symbol": "coreOpsExtensionsService",
+          "line": 217
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/operations/omega-core-engines.service.ts",
+      "exports": [
+        {
+          "symbol": "OmegaCoreEnginesService",
+          "line": 83
+        },
+        {
+          "symbol": "omegaCoreEnginesService",
+          "line": 517
         }
       ]
     },
@@ -6958,6 +7022,7 @@
     "packages/api/src/hooks/compensation.ts",
     "packages/api/src/hooks/conflicts.ts",
     "packages/api/src/hooks/contracts.ts",
+    "packages/api/src/hooks/core-ops-extensions.ts",
     "packages/api/src/hooks/crm.ts",
     "packages/api/src/hooks/currencies.ts",
     "packages/api/src/hooks/currency-rates.ts",
@@ -6970,6 +7035,7 @@
     "packages/api/src/hooks/dashboard.ts",
     "packages/api/src/hooks/developer.ts",
     "packages/api/src/hooks/employees.ts",
+    "packages/api/src/hooks/engagement.ts",
     "packages/api/src/hooks/entity-sync-state.ts",
     "packages/api/src/hooks/erp-registers.ts",
     "packages/api/src/hooks/evidence.ts",
@@ -6996,6 +7062,7 @@
     "packages/api/src/hooks/notes.ts",
     "packages/api/src/hooks/notifications.ts",
     "packages/api/src/hooks/oauth.ts",
+    "packages/api/src/hooks/omega-core-engines.ts",
     "packages/api/src/hooks/orders.ts",
     "packages/api/src/hooks/org-chart.ts",
     "packages/api/src/hooks/payments.ts",
@@ -7125,6 +7192,7 @@
     "packages/validation/src/schemas/divergence-alarm.ts",
     "packages/validation/src/schemas/document-revisions.ts",
     "packages/validation/src/schemas/draft-purchase-order.domain.ts",
+    "packages/validation/src/schemas/engagement-policy.ts",
     "packages/validation/src/schemas/entitlement-resolver.ts",
     "packages/validation/src/schemas/entitlement-usage.ts",
     "packages/validation/src/schemas/event.schema.ts",
@@ -7136,6 +7204,7 @@
     "packages/validation/src/schemas/first-value.ts",
     "packages/validation/src/schemas/hr-org-appraisal.ts",
     "packages/validation/src/schemas/human-resources.schema.ts",
+    "packages/validation/src/schemas/industry-packs.ts",
     "packages/validation/src/schemas/industry-profiles.ts",
     "packages/validation/src/schemas/infrastructure-settings.schema.ts",
     "packages/validation/src/schemas/insight-rules.ts",
@@ -7183,6 +7252,7 @@
     "packages/validation/src/schemas/quality.ts",
     "packages/validation/src/schemas/reorder.domain.ts",
     "packages/validation/src/schemas/repair-tickets.ts",
+    "packages/validation/src/schemas/residency-lifecycle.ts",
     "packages/validation/src/schemas/resource-capacity.ts",
     "packages/validation/src/schemas/revaluation-rules.ts",
     "packages/validation/src/schemas/rfm-segmentation.ts",
@@ -7212,6 +7282,7 @@
     "packages/validation/src/schemas/units-seed.ts",
     "packages/validation/src/schemas/universal-core/area-dimension.domain.ts",
     "packages/validation/src/schemas/universal-core/auto-parts.domain.ts",
+    "packages/validation/src/schemas/universal-core/core-ops-extensions.domain.ts",
     "packages/validation/src/schemas/universal-core/credit-limit.domain.ts",
     "packages/validation/src/schemas/universal-core/delivery-logistics.domain.ts",
     "packages/validation/src/schemas/universal-core/deposit-forfeiture.domain.ts",
@@ -7227,6 +7298,8 @@
     "packages/validation/src/schemas/universal-core/migration-preflight.domain.ts",
     "packages/validation/src/schemas/universal-core/offerings.domain.ts",
     "packages/validation/src/schemas/universal-core/offline-onboarding.domain.ts",
+    "packages/validation/src/schemas/universal-core/omega-core-engines.domain.ts",
+    "packages/validation/src/schemas/universal-core/omega-v2-core-gaps.domain.ts",
     "packages/validation/src/schemas/universal-core/order-deposit.domain.ts",
     "packages/validation/src/schemas/universal-core/pack-barcode.domain.ts",
     "packages/validation/src/schemas/universal-core/package-credit-ledger.domain.ts",

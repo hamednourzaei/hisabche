@@ -2,7 +2,7 @@ import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 import CryptoJS from 'crypto-js'
 import { isSessionUsable, type AuthUser } from '@hisabche/auth-core'
-import { registerTokenGetter } from '@hisabche/api'
+import { apiClient, registerTokenGetter } from '@hisabche/api'
 import { markTokenReady, setOnUnauthorized, setRefreshSession } from '@hisabche/api'
 import { useWorkspaceStore } from './workspace.slice'
 
@@ -273,37 +273,18 @@ export const useAuthStore = create<AuthState>()(
 
       updateProfile: async (input) => {
         const { token, user } = get()
-        if (!token || !user) throw new Error('NOT_AUTHENTICATED')
+        if (!user) throw new Error('NOT_AUTHENTICATED')
 
         set({ isLoading: true, error: null })
         try {
-          const res = await fetch(`${API_BASE}/auth/profile`, {
-            method: 'PATCH',
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: `Bearer ${token}`,
-            },
-            body: JSON.stringify(input),
+          const response = await apiClient.patch<{ user?: User }>('/auth/profile', input, {
+            ...(token ? { headers: { Authorization: `Bearer ${token}` } } : {}),
           })
 
-          if (!res.ok) {
-            const detail = await res.json().catch(() => null)
-            const failure = new Error(detail?.error || 'PROFILE_UPDATE_FAILED')
-            // Keep the activation gate's exact prerequisite list so the wizard
-            // can name what is missing instead of a generic refusal (F-054).
-            if (detail && Array.isArray(detail.missing)) {
-              Object.assign(failure, { missing: detail.missing })
-            }
-            throw failure
-          }
-
           // ⚠️ ONLY THE SERVER'S ANSWER IS ADOPTED (forensic audit F-105).
-          // This used to merge `{ ...user, ...input, ...updated }` — when the
-          // payload was unreadable, `input.onboardingCompleted: true` became the
-          // local truth with no server proof. A 200 without a readable user is
-          // not verification; the caller must treat it as a failed write.
-          const payload = await res.json().catch(() => null)
-          const updated = payload && payload.user ? payload.user : null
+          // A 200 without a readable user is not verification; the caller must
+          // treat it as a failed write.
+          const updated = response.data && response.data.user ? response.data.user : null
           if (!updated) {
             set({ isLoading: false })
             throw new Error('PROFILE_UPDATE_UNVERIFIED')
@@ -313,11 +294,23 @@ export const useAuthStore = create<AuthState>()(
             isLoading: false,
           })
         } catch (err) {
+          const apiErr = err as {
+            message?: string
+            response?: { data?: { error?: string; missing?: unknown } }
+            missing?: unknown
+          }
+          const detail = apiErr?.response?.data
+          const message = detail?.error || apiErr?.message || 'PROFILE_UPDATE_FAILED'
+          const failure = new Error(message)
+          const missing = detail?.missing ?? apiErr?.missing
+          if (Array.isArray(missing)) {
+            Object.assign(failure, { missing })
+          }
           set({
             isLoading: false,
-            error: err instanceof Error ? err.message : 'PROFILE_UPDATE_FAILED',
+            error: failure.message,
           })
-          throw err
+          throw failure
         }
       },
       clearError: () => set({ error: null }),

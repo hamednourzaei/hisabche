@@ -1,5 +1,5 @@
 {
-  "count": 469,
+  "count": 472,
   "components": [
     {
       "file": "packages/ui/src/components/ui/accounting/AccountingEmptyState.tsx",
@@ -2059,6 +2059,33 @@
       ]
     },
     {
+      "file": "packages/ui/src/components/ui/engagement/engagement-hub-container.tsx",
+      "exports": [
+        {
+          "symbol": "EngagementHubContainer",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/engagement/engagement-settings-container.tsx",
+      "exports": [
+        {
+          "symbol": "EngagementSettingsContainer",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/engagement/public-portal-container.tsx",
+      "exports": [
+        {
+          "symbol": "EngagementPublicPortalContainer",
+          "line": 15
+        }
+      ]
+    },
+    {
       "file": "packages/ui/src/components/ui/entity/entity-360.tsx",
       "exports": [
         {
@@ -2233,7 +2260,7 @@
       "exports": [
         {
           "symbol": "FinanceCompliancePanel",
-          "line": 30
+          "line": 36
         }
       ]
     },
@@ -3819,7 +3846,7 @@
       "exports": [
         {
           "symbol": "OnboardingPage",
-          "line": 708
+          "line": 714
         }
       ]
     },
@@ -3837,7 +3864,7 @@
       "exports": [
         {
           "symbol": "SearchableOptionList",
-          "line": 64
+          "line": 66
         }
       ]
     },
@@ -5343,13 +5370,13 @@
     "packages/app-shell/src/features/billing/billing-page.tsx",
     "packages/app-shell/src/features/crm/customer-detail-page.tsx",
     "packages/app-shell/src/features/crm/customers-page.tsx",
-    "packages/app-shell/src/features/customers/customer-list-page.tsx",
     "packages/app-shell/src/features/cycle-count/stock-count-page.tsx",
     "packages/app-shell/src/features/dashboard/dashboard-page.tsx",
     "packages/app-shell/src/features/developers/developers-page.tsx",
+    "packages/app-shell/src/features/engagement/engagement-page.tsx",
+    "packages/app-shell/src/features/engagement/engagement-settings-page.tsx",
     "packages/app-shell/src/features/finance/till-page.tsx",
     "packages/app-shell/src/features/human-resources/employee-detail-page.tsx",
-    "packages/app-shell/src/features/human-resources/hr-page.tsx",
     "packages/app-shell/src/features/inventory/product-detail-page.tsx",
     "packages/app-shell/src/features/inventory/products-page.tsx",
     "packages/app-shell/src/features/inventory-ops/operations-page.tsx",
@@ -5360,7 +5387,6 @@
     "packages/app-shell/src/features/packs/pack-gate.tsx",
     "packages/app-shell/src/features/packs/prefetch.ts",
     "packages/app-shell/src/features/permissions/governance-page.tsx",
-    "packages/app-shell/src/features/products/product-list-page.tsx",
     "packages/app-shell/src/features/public/attendance-self-page.tsx",
     "packages/app-shell/src/features/public/public-invoice-page.tsx",
     "packages/app-shell/src/features/public/public-portal-page.tsx",

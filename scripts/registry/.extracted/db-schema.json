@@ -1,9 +1,9 @@
 {
-  "sqlFileCount": 358,
-  "tableCount": 395,
-  "functionCount": 300,
+  "sqlFileCount": 361,
+  "tableCount": 414,
+  "functionCount": 301,
   "triggerCount": 175,
-  "rlsTableCount": 339,
+  "rlsTableCount": 342,
   "tables": [
     {
       "name": "accounting_period_locks",
@@ -1068,6 +1068,21 @@
       "migrations": ["docs/core-divergence-migration.sql:37"]
     },
     {
+      "name": "cold_storage_logs",
+      "definedIn": "docs/core-ops-extensions-01-migration.sql:14",
+      "migrations": ["docs/core-ops-extensions-01-migration.sql:14"]
+    },
+    {
+      "name": "operational_checklists",
+      "definedIn": "docs/core-ops-extensions-01-migration.sql:34",
+      "migrations": ["docs/core-ops-extensions-01-migration.sql:34"]
+    },
+    {
+      "name": "joint_cost_allocations",
+      "definedIn": "docs/core-ops-extensions-01-migration.sql:53",
+      "migrations": ["docs/core-ops-extensions-01-migration.sql:53"]
+    },
+    {
       "name": "custom_field_definitions",
       "definedIn": "docs/custom-fields-01-migration.sql:23",
       "migrations": ["docs/custom-fields-01-migration.sql:23"]
@@ -1312,6 +1327,46 @@
       "name": "email_outbox",
       "definedIn": "docs/email-outbox-migration.sql:37",
       "migrations": ["docs/email-outbox-migration.sql:37"]
+    },
+    {
+      "name": "workspace_engagement_settings",
+      "definedIn": "docs/engagement-micro-engines-01-migration.sql:24",
+      "migrations": ["docs/engagement-micro-engines-01-migration.sql:24"]
+    },
+    {
+      "name": "engagement_public_links",
+      "definedIn": "docs/engagement-micro-engines-01-migration.sql:36",
+      "migrations": ["docs/engagement-micro-engines-01-migration.sql:36"]
+    },
+    {
+      "name": "engagement_inquiries",
+      "definedIn": "docs/engagement-micro-engines-01-migration.sql:54",
+      "migrations": ["docs/engagement-micro-engines-01-migration.sql:54"]
+    },
+    {
+      "name": "engagement_visual_approvals",
+      "definedIn": "docs/engagement-micro-engines-01-migration.sql:70",
+      "migrations": ["docs/engagement-micro-engines-01-migration.sql:70"]
+    },
+    {
+      "name": "engagement_demand_queue",
+      "definedIn": "docs/engagement-micro-engines-01-migration.sql:94",
+      "migrations": ["docs/engagement-micro-engines-01-migration.sql:94"]
+    },
+    {
+      "name": "engagement_group_sessions",
+      "definedIn": "docs/engagement-micro-engines-01-migration.sql:111",
+      "migrations": ["docs/engagement-micro-engines-01-migration.sql:111"]
+    },
+    {
+      "name": "engagement_chat_confirm_cards",
+      "definedIn": "docs/engagement-micro-engines-01-migration.sql:133",
+      "migrations": ["docs/engagement-micro-engines-01-migration.sql:133"]
+    },
+    {
+      "name": "engagement_peer_links",
+      "definedIn": "docs/engagement-micro-engines-01-migration.sql:155",
+      "migrations": ["docs/engagement-micro-engines-01-migration.sql:155"]
     },
     {
       "name": "offline_licenses",
@@ -1761,6 +1816,46 @@
         "docs/offline-licence-keys-01-migration.sql:14",
         "docs/_combined-59-migrations.sql:8844"
       ]
+    },
+    {
+      "name": "omega_fraud_scans",
+      "definedIn": "docs/omega-core-engines-01-migration.sql:19",
+      "migrations": ["docs/omega-core-engines-01-migration.sql:19"]
+    },
+    {
+      "name": "omega_ifrs16_leases",
+      "definedIn": "docs/omega-core-engines-01-migration.sql:35",
+      "migrations": ["docs/omega-core-engines-01-migration.sql:35"]
+    },
+    {
+      "name": "omega_customs_declarations",
+      "definedIn": "docs/omega-core-engines-01-migration.sql:55",
+      "migrations": ["docs/omega-core-engines-01-migration.sql:55"]
+    },
+    {
+      "name": "omega_ssp_allocations",
+      "definedIn": "docs/omega-core-engines-01-migration.sql:73",
+      "migrations": ["docs/omega-core-engines-01-migration.sql:73"]
+    },
+    {
+      "name": "omega_dropship_orders",
+      "definedIn": "docs/omega-core-engines-01-migration.sql:88",
+      "migrations": ["docs/omega-core-engines-01-migration.sql:88"]
+    },
+    {
+      "name": "omega_transfer_pricing_records",
+      "definedIn": "docs/omega-core-engines-01-migration.sql:108",
+      "migrations": ["docs/omega-core-engines-01-migration.sql:108"]
+    },
+    {
+      "name": "omega_utility_bills",
+      "definedIn": "docs/omega-core-engines-01-migration.sql:124",
+      "migrations": ["docs/omega-core-engines-01-migration.sql:124"]
+    },
+    {
+      "name": "omega_carbon_records",
+      "definedIn": "docs/omega-core-engines-01-migration.sql:143",
+      "migrations": ["docs/omega-core-engines-01-migration.sql:143"]
     },
     {
       "name": "workspace_operational_dna_history",
@@ -3481,6 +3576,11 @@
       "name": "fail_email_outbox",
       "definedIn": "docs/email-outbox-migration.sql:131",
       "migrations": ["docs/email-outbox-migration.sql:131"]
+    },
+    {
+      "name": "engagement_join_group_buy",
+      "definedIn": "docs/engagement-micro-engines-01-migration.sql:171",
+      "migrations": ["docs/engagement-micro-engines-01-migration.sql:171"]
     },
     {
       "name": "prevent_license_logs_mutation",
@@ -5593,6 +5693,9 @@
     "contracts",
     "contract_obligations",
     "core_divergence",
+    "cold_storage_logs",
+    "operational_checklists",
+    "joint_cost_allocations",
     "custom_field_definitions",
     "custom_field_values",
     "custom_unit_rates",
