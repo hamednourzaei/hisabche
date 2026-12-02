@@ -1041,6 +1041,24 @@ export {
   resolveCapabilityPlan,
   evaluateFeatureAccess,
   validateCapabilityRegistry,
+  CORE_IDS,
+  CORE_DEFINITIONS,
+  FEATURE_FLAG_KEYS,
+  FEATURE_FLAG_DEFINITIONS,
+  COUNTRY_PACKS,
+  resolveCountryPack,
+  resolveLayeredCapabilities,
+  evaluateVisibility,
+  planCapabilityChange,
+  type CapabilityChangePlan,
+  type CoreId,
+  type CoreDefinition,
+  type FeatureFlagKey,
+  type FeatureFlagDefinition,
+  type CountryPack,
+  type LayeredCapabilityInput,
+  type LayeredCapabilityResult,
+  type VisibilityInput,
   type EngineDefinition,
   type EngineKey,
   type EngineOfflineStatus,
@@ -1092,6 +1110,13 @@ export {
   type ProfileDefinition,
   type Vocabulary,
 } from './schemas/industry-profiles'
+export {
+  INDUSTRY_PACKS,
+  getIndustryPack,
+  searchIndustryPacks,
+  type IndustryPrimaryAction,
+  type IndustryPackDefinition,
+} from './schemas/industry-packs'
 export {
   INVOICE_UNIT_CHOICES,
   convertQuantity,
@@ -1551,3 +1576,5 @@ export * from './brand-assets'
 export * from './authorization-contract'
 export * from './capacity-intelligence'
 export * from './schemas/specialized-vertical-ops'
+export * from './schemas/engagement-policy'
+export * from './schemas/residency-lifecycle'

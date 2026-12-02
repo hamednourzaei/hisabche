@@ -14,6 +14,12 @@ import {
   useEvaluateFxKyc,
   useEvaluateNoShowFee,
   useMatchBankTransactions,
+  useOmegaEsgScorecard,
+  useOmegaFraudScan,
+  useOmegaIfrs16Schedule,
+  useOmegaProjectPoc,
+  useOmegaRecords,
+  useOmegaReverseChargeVat,
   useProjectChangeOrders,
   useReconcileCrossCore,
   useScheduleSubscriptionCycle,
@@ -56,6 +62,15 @@ export function FinanceCompliancePanel({
   const noShow = useEvaluateNoShowFee()
   const reconcileCrossCore = useReconcileCrossCore()
   const decideChangeOrder = useDecideChangeOrder()
+
+  const omegaFraud = useOmegaFraudScan()
+  const omegaIfrs = useOmegaIfrs16Schedule()
+  const omegaReverseVat = useOmegaReverseChargeVat()
+  const omegaProjectPoc = useOmegaProjectPoc()
+  const omegaEsg = useOmegaEsgScorecard()
+  const omegaEnabled = !compactTrigger || open
+  const omegaFraudRecords = useOmegaRecords('fraud_scans', omegaEnabled)
+  const omegaIfrsRecords = useOmegaRecords('ifrs16_leases', omegaEnabled)
 
   const [netMinor, setNetMinor] = useState('100000')
   const [vatMinor, setVatMinor] = useState('10000')
@@ -416,6 +431,128 @@ export function FinanceCompliancePanel({
               ? apiErrorMessage(reconcileCrossCore.error, t('common.error'))
               : null
           }
+        />
+      </ExpressCard>
+
+      <ExpressCard title={t('omega.fraudTitle')}>
+        <p className="text-xs text-[hsl(var(--fg-secondary))]">
+          {t('omega.savedCount')}:{' '}
+          {(omegaFraudRecords.data as { records?: unknown[] } | undefined)?.records?.length ?? 0}
+        </p>
+        <Button
+          type="button"
+          className="min-h-[44px] w-full"
+          disabled={omegaFraud.isPending}
+          onClick={() => omegaFraud.mutate({ approvalThresholdMinor: 100_000, persist: true })}
+        >
+          {t('omega.fraudBtn')}
+        </Button>
+        <ExpressResultBox
+          label={t('common.result')}
+          data={omegaFraud.data ?? null}
+          error={omegaFraud.error ? apiErrorMessage(omegaFraud.error, t('common.error')) : null}
+        />
+      </ExpressCard>
+
+      <ExpressCard title={t('omega.ifrsTitle')}>
+        <p className="text-xs text-[hsl(var(--fg-secondary))]">
+          {t('omega.savedCount')}:{' '}
+          {(omegaIfrsRecords.data as { records?: unknown[] } | undefined)?.records?.length ?? 0}
+        </p>
+        <Button
+          type="button"
+          className="min-h-[44px] w-full"
+          disabled={omegaIfrs.isPending}
+          onClick={() =>
+            omegaIfrs.mutate({
+              periodicPaymentMinor: Math.max(1000, Number(netMinor) || 50_000),
+              termMonths: 24,
+              annualDiscountRateBps: 500,
+              persist: true,
+            })
+          }
+        >
+          {t('omega.ifrsBtn')}
+        </Button>
+        <ExpressResultBox
+          label={t('common.result')}
+          data={omegaIfrs.data ?? null}
+          error={omegaIfrs.error ? apiErrorMessage(omegaIfrs.error, t('common.error')) : null}
+        />
+      </ExpressCard>
+
+      <ExpressCard title={t('omega.reverseVatTitle')}>
+        <Button
+          type="button"
+          className="min-h-[44px] w-full"
+          disabled={omegaReverseVat.isPending}
+          onClick={() =>
+            omegaReverseVat.mutate({
+              netBaseMinor: Math.max(0, Number(netMinor) || 100_000),
+              vatRateBps: 1500,
+              recoverableBps: 10000,
+            })
+          }
+        >
+          {t('omega.reverseVatBtn')}
+        </Button>
+        <ExpressResultBox
+          label={t('common.result')}
+          data={omegaReverseVat.data ?? null}
+          error={
+            omegaReverseVat.error ? apiErrorMessage(omegaReverseVat.error, t('common.error')) : null
+          }
+        />
+      </ExpressCard>
+
+      {showChangeOrders ? (
+        <ExpressCard title={t('omega.projectPocTitle')}>
+          <Button
+            type="button"
+            className="min-h-[44px] w-full"
+            disabled={omegaProjectPoc.isPending}
+            onClick={() =>
+              omegaProjectPoc.mutate({
+                contractValueMinor: Math.max(1000, Number(netMinor) || 500_000),
+                costsIncurredToDateMinor: Math.max(0, Number(vatMinor) || 100_000),
+                estimatedTotalCostMinor: 400_000,
+                previouslyRecognizedRevenueMinor: 0,
+              })
+            }
+          >
+            {t('omega.projectPocBtn')}
+          </Button>
+          <ExpressResultBox
+            label={t('common.result')}
+            data={omegaProjectPoc.data ?? null}
+            error={
+              omegaProjectPoc.error
+                ? apiErrorMessage(omegaProjectPoc.error, t('common.error'))
+                : null
+            }
+          />
+        </ExpressCard>
+      ) : null}
+
+      <ExpressCard title={t('omega.esgTitle')}>
+        <Button
+          type="button"
+          className="min-h-[44px] w-full"
+          disabled={omegaEsg.isPending}
+          onClick={() =>
+            omegaEsg.mutate({
+              environmentalScoreBps: 8500,
+              socialScoreBps: 8000,
+              governanceScoreBps: 9000,
+            })
+          }
+        >
+          {t('omega.esgBtn')}
+        </Button>
+        <ExpressResultBox
+          label={t('common.result')}
+          data={omegaEsg.data ?? null}
+          error={omegaEsg.error ? apiErrorMessage(omegaEsg.error, t('common.error')) : null}
         />
       </ExpressCard>
     </div>

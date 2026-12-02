@@ -97,3 +97,7 @@ Before completing tasks, run (for the affected app/package):
 Desktop: `apps/desktop` additionally has e2e tests (`apps/desktop/e2e`).
 Don't skip verification of the changed target; a diff that compiles on web
 but breaks the desktop TS build is a failure.
+
+## Living Completion Source of Truth
+
+For current project completion state, always consult `docs/architecture/completion/README.md` (`IMPLEMENTATION-STATUS.md` and `NEXT-ACTIONS.md`) per root `AGENTS.md` before auditing or editing, and update affected records in the same task.

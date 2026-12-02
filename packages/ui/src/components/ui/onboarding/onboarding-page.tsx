@@ -19,7 +19,7 @@ import {
   BUSINESS_TYPE_OTHER,
   filterBusinessTypes,
 } from '@hisabche/ui-contract'
-import { primaryIndustryKeyOf } from '@hisabche/validation'
+import { INDUSTRY_PACKS, primaryIndustryKeyOf, type IndustryKey } from '@hisabche/validation'
 import { industrySupportNoteKey } from '../../../lib/industry-support-note'
 import { CurrencyPicker } from './currency-picker'
 import { SearchableOptionList } from './searchable-option-list'
@@ -167,10 +167,16 @@ const BusinessTypeStep = memo(function BusinessTypeStep({
 
   const trades = useMemo(
     () =>
-      filterBusinessTypes('', t).map((option) => ({
-        id: option.id,
-        label: t(option.labelKey, option.labelFa),
-      })),
+      filterBusinessTypes('', t).map((option) => {
+        const pack = INDUSTRY_PACKS[option.id as IndustryKey]
+        return {
+          id: option.id,
+          label: t(option.labelKey, option.labelFa),
+          keywords: pack
+            ? [...pack.synonyms_fa, ...pack.synonyms_af, ...pack.synonyms_en]
+            : undefined,
+        }
+      }),
     [t],
   )
 

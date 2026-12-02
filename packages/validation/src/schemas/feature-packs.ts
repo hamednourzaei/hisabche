@@ -67,6 +67,8 @@ export const FEATURE_PACKS: Readonly<Record<PackId, FeaturePackDefinition>> = {
       '/activities',
       '/sync-center',
       '/settings',
+      '/settings/engagement',
+      '/engagement',
       '/developers',
       '/billing',
       '/onboarding',

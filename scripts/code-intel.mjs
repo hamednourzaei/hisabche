@@ -17,6 +17,7 @@
 
 import { CodeIntelQueryEngine } from './lib/code-intel-query.mjs'
 import { IncrementalIndexer } from './lib/incremental-indexer.mjs'
+import { syncRegistry } from './registry/sync.mjs'
 
 const args = process.argv.slice(2)
 
@@ -143,7 +144,11 @@ async function run() {
     const updateRes = indexer.update({
       forceFull: currentStatus.status === 'MISSING' || currentStatus.status === 'CORRUPT',
     })
-    if (isJson) printJsonContract('prepare', 'repository', [{ action: 'UPDATED', ...updateRes }])
+    const regRes = syncRegistry({ quiet: isJson })
+    if (isJson)
+      printJsonContract('prepare', 'repository', [
+        { action: 'UPDATED', ...updateRes, registry: regRes },
+      ])
     else console.log(`Prepared index via ${updateRes.mode} (${updateRes.status || 'FRESH'}).`)
     process.exit(0)
   }
@@ -489,8 +494,11 @@ async function run() {
 
     try {
       const res = indexer.update({ forceFull: isFull, dryRun: isDryRun })
+      const regRes = isDryRun
+        ? { skipped: true, reason: 'dry-run' }
+        : syncRegistry({ quiet: isJson })
       if (isJson) {
-        printJsonContract('update', 'repository', [res])
+        printJsonContract('update', 'repository', [{ ...res, registry: regRes }])
       } else {
         console.log(`\nIndex update completed: ${res.mode} (${res.status || 'DONE'})`)
         if (res.reason) console.log(`Reason: ${res.reason}`)

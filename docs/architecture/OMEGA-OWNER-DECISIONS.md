@@ -1,0 +1,7 @@
+# HISABCHE — OMEGA UNRESOLVED OWNER DECISIONS
+
+| ID      | Domain                                                             | Decision Needed                                                                         | Default Applied                                                             | Status                 |
+| :------ | :----------------------------------------------------------------- | :-------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------- | :--------------------- |
+| `OD-01` | Domain 07 & 49 (Tax & Customs)                                     | Statutory country-specific VAT/customs tariff tables for Afghanistan, Iran, UAE, Turkey | Explicit workspace-configured rates only; never hardcoded                   | `NEEDS_OWNER_DECISION` |
+| `OD-02` | Domain 18 (Behavioral Biometrics)                                  | Third-party fraud behavioral biometric vendor selection                                 | Not integrated; marked `BLOCKED_EXTERNAL`                                   | `NEEDS_OWNER_DECISION` |
+| `OD-03` | Domain 12 & 06 (Live GPS Hardware & Direct Bank Open-Banking APIs) | Hardware telematics & bank open-banking credentials                                     | Manual/CSV/webhook ingestion supported; live vendor APIs `BLOCKED_EXTERNAL` | `NEEDS_OWNER_DECISION` |

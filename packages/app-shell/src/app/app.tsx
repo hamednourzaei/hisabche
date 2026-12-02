@@ -33,6 +33,8 @@ const DashboardPage = lazy(() => import('@/features/dashboard/dashboard-page'))
 const AssistantPage = lazy(() => import('@/features/ai/assistant-page'))
 const OperationsPage = lazy(() => import('@/features/inventory-ops/operations-page'))
 const StockCountPage = lazy(() => import('@/features/cycle-count/stock-count-page'))
+const EngagementHubPage = lazy(() => import('@/features/engagement/engagement-page'))
+const EngagementSettingsPage = lazy(() => import('@/features/engagement/engagement-settings-page'))
 const InvoicesPage = lazy(() => import('@/features/sales/invoices-page'))
 const InvoiceDetailPage = lazy(() => import('@/features/sales/invoice-detail-page'))
 const InvoiceBuilderPage = lazy(() => import('@/features/sales/invoice-builder-page'))
@@ -128,6 +130,8 @@ const router = createHashRouter([
       { path: 'activities', element: <ActivitiesPage /> },
       { path: 'sync-center', element: <SyncCenterPage /> },
       { path: 'settings', element: <SettingsPage /> },
+      { path: 'settings/engagement', element: <EngagementSettingsPage /> },
+      { path: 'engagement', element: <EngagementHubPage /> },
       {
         path: 'approvals',
         element: (

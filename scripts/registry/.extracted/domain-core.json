@@ -1,0 +1,7262 @@
+{
+  "serviceCount": 383,
+  "services": [
+    {
+      "file": "backend/src/services/accounting/accounting.domain.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/accounting/accounting.reports.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/accounting/accounting.repository.ts",
+      "exports": [
+        {
+          "symbol": "domainErrorCode",
+          "line": 148
+        },
+        {
+          "symbol": "AccountingRepository",
+          "line": 154
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/accounting/accounting.service.ts",
+      "exports": [
+        {
+          "symbol": "AccountingService",
+          "line": 131
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/accounting/accrual-schedules.service.ts",
+      "exports": [
+        {
+          "symbol": "AccrualCreateNotInstalledError",
+          "line": 11
+        },
+        {
+          "symbol": "AccrualSchedulesService",
+          "line": 26
+        },
+        {
+          "symbol": "accrualSchedulesService",
+          "line": 201
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/accounting/cross-core-reconcile.ts",
+      "exports": [
+        {
+          "symbol": "reconcileWorkspaceCrossCore",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/accounting/evidence.domain.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/accounting/index.ts",
+      "exports": [
+        {
+          "symbol": "ledger",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/accounting/invoice-posting.domain.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/accounting/ledger.port.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/accounting/month-end.domain.ts",
+      "exports": [
+        {
+          "symbol": "MONTH_END_ORDER",
+          "line": 59
+        },
+        {
+          "symbol": "monthEndsFiscalYear",
+          "line": 111
+        },
+        {
+          "symbol": "decideMonthEnd",
+          "line": 143
+        },
+        {
+          "symbol": "summariseMonthEnd",
+          "line": 170
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/accounting/month-end.service.ts",
+      "exports": [
+        {
+          "symbol": "runMonthEnd",
+          "line": 97
+        },
+        {
+          "symbol": "monthEndContext",
+          "line": 250
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/accounting/operational-reports.ts",
+      "exports": [
+        {
+          "symbol": "getCashFlow",
+          "line": 42
+        },
+        {
+          "symbol": "getCustomerDebtReport",
+          "line": 108
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/accounting/overhead-allocation.service.ts",
+      "exports": [
+        {
+          "symbol": "OverheadAllocationService",
+          "line": 32
+        },
+        {
+          "symbol": "overheadAllocationService",
+          "line": 198
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/accounting/party-ledger.domain.ts",
+      "exports": [
+        {
+          "symbol": "directionFor",
+          "line": 56
+        },
+        {
+          "symbol": "summarise",
+          "line": 77
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/accounting/profit-report.domain.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/accounting/year-end.domain.ts",
+      "exports": [
+        {
+          "symbol": "planClosing",
+          "line": 73
+        },
+        {
+          "symbol": "carryForward",
+          "line": 142
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/accounting.service.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/activity.service.ts",
+      "exports": [
+        {
+          "symbol": "ActivityReadsNotConfiguredError",
+          "line": 15
+        },
+        {
+          "symbol": "ACTIVITY_COLUMNS",
+          "line": 60
+        },
+        {
+          "symbol": "toActorRole",
+          "line": 188
+        },
+        {
+          "symbol": "ActivityService",
+          "line": 239
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/admin/admin-ai.service.ts",
+      "exports": [
+        {
+          "symbol": "microsOrNull",
+          "line": 103
+        },
+        {
+          "symbol": "summariseSpend",
+          "line": 136
+        },
+        {
+          "symbol": "usageWindow",
+          "line": 172
+        },
+        {
+          "symbol": "AI_USAGE_RANGES",
+          "line": 181
+        },
+        {
+          "symbol": "AiAdminService",
+          "line": 188
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/admin/admin-billing.service.ts",
+      "exports": [
+        {
+          "symbol": "AdminBillingService",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/admin/admin-control-plane.service.ts",
+      "exports": [
+        {
+          "symbol": "AdminControlPlaneService",
+          "line": 99
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/admin/admin-customers.service.ts",
+      "exports": [
+        {
+          "symbol": "AdminCustomersService",
+          "line": 83
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/admin/admin-deletions.ts",
+      "exports": [
+        {
+          "symbol": "DELETION_ACTIONS",
+          "line": 26
+        },
+        {
+          "symbol": "isDeletionAction",
+          "line": 29
+        },
+        {
+          "symbol": "AdminActionTypeNotInstalledError",
+          "line": 34
+        },
+        {
+          "symbol": "isUnknownActionType",
+          "line": 43
+        },
+        {
+          "symbol": "executeApprovedDeletion",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/admin/admin-infrastructure.service.ts",
+      "exports": [
+        {
+          "symbol": "resolveNginxWebhookSecret",
+          "line": 31
+        },
+        {
+          "symbol": "validateNginxDirectivesSafe",
+          "line": 41
+        },
+        {
+          "symbol": "verifyInfrastructureWebhookRequest",
+          "line": 50
+        },
+        {
+          "symbol": "resetInfraWebhookNoncesForTest",
+          "line": 87
+        },
+        {
+          "symbol": "adminInfrastructureService",
+          "line": 309
+        },
+        {
+          "symbol": "enableInfrastructureRefresh",
+          "line": 310
+        },
+        {
+          "symbol": "noteRequestForInfrastructure",
+          "line": 313
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/admin/admin-insights.domain.ts",
+      "exports": [
+        {
+          "symbol": "LOGIN_FAILED_EVENT",
+          "line": 17
+        },
+        {
+          "symbol": "FAILED_LOGIN_FLAG_THRESHOLD",
+          "line": 20
+        },
+        {
+          "symbol": "aggregateFailedLogins",
+          "line": 55
+        },
+        {
+          "symbol": "accountFingerprint",
+          "line": 114
+        },
+        {
+          "symbol": "maskEmail",
+          "line": 121
+        },
+        {
+          "symbol": "paymentOutcomeRate",
+          "line": 141
+        },
+        {
+          "symbol": "CERT_WARNING_DAYS",
+          "line": 156
+        },
+        {
+          "symbol": "CERT_CRITICAL_DAYS",
+          "line": 157
+        },
+        {
+          "symbol": "certificateState",
+          "line": 160
+        },
+        {
+          "symbol": "httpsHosts",
+          "line": 173
+        },
+        {
+          "symbol": "summarizeApiUsage",
+          "line": 213
+        },
+        {
+          "symbol": "signupFunnel",
+          "line": 260
+        },
+        {
+          "symbol": "migrationStateFromProbe",
+          "line": 295
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/admin/admin-insights.service.ts",
+      "exports": [
+        {
+          "symbol": "monitoredHosts",
+          "line": 695
+        },
+        {
+          "symbol": "AdminInsightsService",
+          "line": 740
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/admin/admin-ip-allowlist.service.ts",
+      "exports": [
+        {
+          "symbol": "decideAdminIpAccess",
+          "line": 49
+        },
+        {
+          "symbol": "adminIpAllowlistService",
+          "line": 212
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/admin/admin-ops.service.ts",
+      "exports": [
+        {
+          "symbol": "AdminOpsService",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/admin/admin-posture.service.ts",
+      "exports": [
+        {
+          "symbol": "AdminPostureService",
+          "line": 201
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/admin/admin-rbac.domain.ts",
+      "exports": [
+        {
+          "symbol": "ADMIN_ROLES",
+          "line": 9
+        },
+        {
+          "symbol": "ADMIN_PERMISSIONS",
+          "line": 21
+        },
+        {
+          "symbol": "hasAdminPermission",
+          "line": 203
+        },
+        {
+          "symbol": "permissionsForRole",
+          "line": 217
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/admin/admin-security.service.ts",
+      "exports": [
+        {
+          "symbol": "verifiedTokenClaims",
+          "line": 67
+        },
+        {
+          "symbol": "AdminSecurityService",
+          "line": 83
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/admin/migration-catalog.ts",
+      "exports": [
+        {
+          "symbol": "MIGRATION_CATALOG",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/admin/platform-gateways.service.ts",
+      "exports": [
+        {
+          "symbol": "GATEWAY_PROVIDERS",
+          "line": 43
+        },
+        {
+          "symbol": "GATEWAY_ENVIRONMENTS",
+          "line": 44
+        },
+        {
+          "symbol": "GATEWAY_ADAPTERS",
+          "line": 50
+        },
+        {
+          "symbol": "assertPublicConfig",
+          "line": 125
+        },
+        {
+          "symbol": "PlatformGatewaysService",
+          "line": 201
+        },
+        {
+          "symbol": "applyApprovedGatewayEnable",
+          "line": 419
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/admin.service.ts",
+      "exports": [
+        {
+          "symbol": "ADMIN_MAX_PAGE_SIZE",
+          "line": 80
+        },
+        {
+          "symbol": "AdminService",
+          "line": 152
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/aggregates/aggregate-rpc.ts",
+      "exports": [
+        {
+          "symbol": "isMissingFunctionError",
+          "line": 39
+        },
+        {
+          "symbol": "callAggregate",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/aggregates/analytics-aggregates.ts",
+      "exports": [
+        {
+          "symbol": "growthPercent",
+          "line": 28
+        },
+        {
+          "symbol": "fetchDashboardAggregate",
+          "line": 67
+        },
+        {
+          "symbol": "dashboardKpisFromAggregate",
+          "line": 90
+        },
+        {
+          "symbol": "fetchSalesAggregate",
+          "line": 207
+        },
+        {
+          "symbol": "salesSummaryFromAggregate",
+          "line": 230
+        },
+        {
+          "symbol": "fetchInventoryAggregate",
+          "line": 281
+        },
+        {
+          "symbol": "inventoryFiguresFromAggregate",
+          "line": 290
+        },
+        {
+          "symbol": "fetchInvoiceSummaryAggregate",
+          "line": 314
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/aggregates/ledger-aggregates.ts",
+      "exports": [
+        {
+          "symbol": "fetchCustomerDebtAggregate",
+          "line": 32
+        },
+        {
+          "symbol": "fetchBudgetConsumptionAggregate",
+          "line": 65
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/ai/ai-chat.service.ts",
+      "exports": [
+        {
+          "symbol": "providerEndpoint",
+          "line": 113
+        },
+        {
+          "symbol": "AiReaderNotConfiguredError",
+          "line": 125
+        },
+        {
+          "symbol": "isReaderConfigured",
+          "line": 133
+        },
+        {
+          "symbol": "AiBusyError",
+          "line": 143
+        },
+        {
+          "symbol": "isProviderFault",
+          "line": 167
+        },
+        {
+          "symbol": "sumReportedTokens",
+          "line": 186
+        },
+        {
+          "symbol": "AiChatService",
+          "line": 196
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/ai/ai-quota.service.ts",
+      "exports": [
+        {
+          "symbol": "AiQuotaService",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/ai/ai-settings.service.ts",
+      "exports": [
+        {
+          "symbol": "AiSettingsService",
+          "line": 93
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/ai/pipeline/pipeline.domain.ts",
+      "exports": [
+        {
+          "symbol": "PIPELINE_OPERATIONS",
+          "line": 35
+        },
+        {
+          "symbol": "OPERATION_SPECS",
+          "line": 53
+        },
+        {
+          "symbol": "PIPELINE_STAGES",
+          "line": 60
+        },
+        {
+          "symbol": "MAX_OPTIONS",
+          "line": 74
+        },
+        {
+          "symbol": "asciiDigits",
+          "line": 82
+        },
+        {
+          "symbol": "toNumber",
+          "line": 98
+        },
+        {
+          "symbol": "parseDraft",
+          "line": 184
+        },
+        {
+          "symbol": "UNDERSTAND_PROMPT",
+          "line": 234
+        },
+        {
+          "symbol": "parseIntent",
+          "line": 262
+        },
+        {
+          "symbol": "sameName",
+          "line": 355
+        },
+        {
+          "symbol": "pickOne",
+          "line": 378
+        },
+        {
+          "symbol": "AUTO_ALLOCATION",
+          "line": 414
+        },
+        {
+          "symbol": "applyAnswers",
+          "line": 459
+        },
+        {
+          "symbol": "plan",
+          "line": 581
+        },
+        {
+          "symbol": "idempotencyKeyOf",
+          "line": 961
+        },
+        {
+          "symbol": "toHttpCall",
+          "line": 967
+        },
+        {
+          "symbol": "readBackCall",
+          "line": 986
+        },
+        {
+          "symbol": "verifyOutcome",
+          "line": 1011
+        },
+        {
+          "symbol": "DEFAULT_PIPELINE_SETTINGS",
+          "line": 1056
+        },
+        {
+          "symbol": "mayAutoApprove",
+          "line": 1069
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/ai/pipeline/pipeline.repository.ts",
+      "exports": [
+        {
+          "symbol": "PipelineNotMigratedError",
+          "line": 77
+        },
+        {
+          "symbol": "PipelineRepository",
+          "line": 142
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/ai/pipeline/pipeline.service.ts",
+      "exports": [
+        {
+          "symbol": "PipelineService",
+          "line": 183
+        },
+        {
+          "symbol": "isPipelineRefusal",
+          "line": 784
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/ai/provider-client.ts",
+      "exports": [
+        {
+          "symbol": "buildProviderEndpoint",
+          "line": 60
+        },
+        {
+          "symbol": "providerUsage",
+          "line": 96
+        },
+        {
+          "symbol": "callProvider",
+          "line": 115
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/ai/reporting-reader.ts",
+      "exports": [
+        {
+          "symbol": "REPORTING_VIEWS",
+          "line": 42
+        },
+        {
+          "symbol": "isReportingView",
+          "line": 51
+        },
+        {
+          "symbol": "ReportingReader",
+          "line": 65
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/ai.service.ts",
+      "exports": [
+        {
+          "symbol": "AIService",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/analysis/analysis.service.ts",
+      "exports": [
+        {
+          "symbol": "AnalysisService",
+          "line": 59
+        },
+        {
+          "symbol": "analysisService",
+          "line": 386
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/analytics/benchmark.domain.ts",
+      "exports": [
+        {
+          "symbol": "MIN_PEERS",
+          "line": 41
+        },
+        {
+          "symbol": "percentileOf",
+          "line": 87
+        },
+        {
+          "symbol": "median",
+          "line": 97
+        },
+        {
+          "symbol": "benchmark",
+          "line": 114
+        },
+        {
+          "symbol": "benchmarkDelta",
+          "line": 193
+        },
+        {
+          "symbol": "peerFactsFrom",
+          "line": 212
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/analytics/benchmark.service.ts",
+      "exports": [
+        {
+          "symbol": "BENCHMARK_PERIOD_DAYS",
+          "line": 34
+        },
+        {
+          "symbol": "BenchmarkNotConfiguredError",
+          "line": 36
+        },
+        {
+          "symbol": "BenchmarkService",
+          "line": 63
+        },
+        {
+          "symbol": "benchmarkService",
+          "line": 105
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/analytics/break-even.domain.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/analytics/cohort.domain.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/analytics/dashboard-visibility.domain.ts",
+      "exports": [
+        {
+          "symbol": "DASHBOARD_FIGURE_GROUPS",
+          "line": 23
+        },
+        {
+          "symbol": "DASHBOARD_GROUP_REQUIRES",
+          "line": 27
+        },
+        {
+          "symbol": "DASHBOARD_GROUP_FIELDS",
+          "line": 39
+        },
+        {
+          "symbol": "hiddenDashboardGroups",
+          "line": 55
+        },
+        {
+          "symbol": "maskDashboardKpis",
+          "line": 69
+        },
+        {
+          "symbol": "filterCommandAlertsByVisibility",
+          "line": 96
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/analytics/industry-dashboard.service.ts",
+      "exports": [
+        {
+          "symbol": "IndustryDashboardService",
+          "line": 145
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/analytics.service.ts",
+      "exports": [
+        {
+          "symbol": "bucketKpisByCurrency",
+          "line": 86
+        },
+        {
+          "symbol": "AnalyticsService",
+          "line": 152
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/assets/assets.service.ts",
+      "exports": [
+        {
+          "symbol": "AssetsService",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/assets/depreciation.domain.ts",
+      "exports": [
+        {
+          "symbol": "validateAsset",
+          "line": 101
+        },
+        {
+          "symbol": "buildSchedule",
+          "line": 132
+        },
+        {
+          "symbol": "duePostings",
+          "line": 217
+        },
+        {
+          "symbol": "bookValueMinor",
+          "line": 229
+        },
+        {
+          "symbol": "disposeAsset",
+          "line": 267
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/assets/index.ts",
+      "exports": [
+        {
+          "symbol": "assets",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/attendance/attendance.domain.ts",
+      "exports": [
+        {
+          "symbol": "AttendanceDeviceType",
+          "line": 3
+        },
+        {
+          "symbol": "AttendanceConnectionType",
+          "line": 14
+        },
+        {
+          "symbol": "AttendanceCredentialType",
+          "line": 26
+        },
+        {
+          "symbol": "AttendanceEventType",
+          "line": 28
+        },
+        {
+          "symbol": "AttendanceVerificationMethod",
+          "line": 40
+        },
+        {
+          "symbol": "AttendanceDayStatus",
+          "line": 54
+        },
+        {
+          "symbol": "PunchEventSchema",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/attendance-devices/attendance-device.service.ts",
+      "exports": [
+        {
+          "symbol": "AttendanceDevicesNotConfiguredError",
+          "line": 47
+        },
+        {
+          "symbol": "AttendanceDeviceService",
+          "line": 166
+        },
+        {
+          "symbol": "attendanceDeviceService",
+          "line": 627
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/attendance-devices/device-adapters.ts",
+      "exports": [
+        {
+          "symbol": "DEVICE_ADAPTERS",
+          "line": 31
+        },
+        {
+          "symbol": "DEVICE_FORMATS",
+          "line": 33
+        },
+        {
+          "symbol": "adapterFor",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/attendance-devices/device-event.domain.ts",
+      "exports": [
+        {
+          "symbol": "DEVICE_METHODS",
+          "line": 32
+        },
+        {
+          "symbol": "DEVICE_DIRECTIONS",
+          "line": 45
+        },
+        {
+          "symbol": "MAX_EVENTS_PER_BATCH",
+          "line": 49
+        },
+        {
+          "symbol": "MAX_EVENT_BYTES",
+          "line": 51
+        },
+        {
+          "symbol": "MAX_DAYS_AHEAD",
+          "line": 53
+        },
+        {
+          "symbol": "DeviceEventError",
+          "line": 68
+        },
+        {
+          "symbol": "wallClockIn",
+          "line": 129
+        },
+        {
+          "symbol": "readEventTime",
+          "line": 156
+        },
+        {
+          "symbol": "normalizeGenericBatch",
+          "line": 207
+        },
+        {
+          "symbol": "DEVICE_KEY_SHAPE",
+          "line": 290
+        },
+        {
+          "symbol": "hashDeviceKey",
+          "line": 291
+        },
+        {
+          "symbol": "DEVICE_SILENT_AFTER_MS",
+          "line": 295
+        },
+        {
+          "symbol": "deviceHealth",
+          "line": 297
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/audit.service.ts",
+      "exports": [
+        {
+          "symbol": "AuditService",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/auth/email-otp.service.ts",
+      "exports": [
+        {
+          "symbol": "EMAIL_OTP_TTL_MINUTES",
+          "line": 25
+        },
+        {
+          "symbol": "EMAIL_OTP_COOLDOWN_SECONDS",
+          "line": 26
+        },
+        {
+          "symbol": "EMAIL_OTP_MAX_ATTEMPTS",
+          "line": 27
+        },
+        {
+          "symbol": "emailOtpEnabled",
+          "line": 32
+        },
+        {
+          "symbol": "newEmailOtpCode",
+          "line": 37
+        },
+        {
+          "symbol": "hashEmailOtp",
+          "line": 42
+        },
+        {
+          "symbol": "normalizeEmailOtp",
+          "line": 47
+        },
+        {
+          "symbol": "requestEmailOtp",
+          "line": 71
+        },
+        {
+          "symbol": "verifyEmailOtp",
+          "line": 110
+        },
+        {
+          "symbol": "emailOtpStatus",
+          "line": 138
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/authorization/authorization.domain.ts",
+      "exports": [
+        {
+          "symbol": "ROLE_RANK",
+          "line": 45
+        },
+        {
+          "symbol": "roleAtLeast",
+          "line": 47
+        },
+        {
+          "symbol": "CAPABILITIES",
+          "line": 53
+        },
+        {
+          "symbol": "minRoleFor",
+          "line": 208
+        },
+        {
+          "symbol": "can",
+          "line": 212
+        },
+        {
+          "symbol": "capabilitiesOf",
+          "line": 216
+        },
+        {
+          "symbol": "OWNER_LOCKED_CAPABILITIES",
+          "line": 237
+        },
+        {
+          "symbol": "effectiveCapabilities",
+          "line": 242
+        },
+        {
+          "symbol": "holds",
+          "line": 261
+        },
+        {
+          "symbol": "recordScope",
+          "line": 291
+        },
+        {
+          "symbol": "mayTouchRecord",
+          "line": 324
+        },
+        {
+          "symbol": "deniedFields",
+          "line": 376
+        },
+        {
+          "symbol": "maskForRead",
+          "line": 390
+        },
+        {
+          "symbol": "maskRowsForRead",
+          "line": 405
+        },
+        {
+          "symbol": "rejectedWriteFields",
+          "line": 419
+        },
+        {
+          "symbol": "ACCESS_LEVELS",
+          "line": 460
+        },
+        {
+          "symbol": "PERMISSION_MODULES",
+          "line": 471
+        },
+        {
+          "symbol": "capabilitiesForLevel",
+          "line": 585
+        },
+        {
+          "symbol": "levelOfCapabilities",
+          "line": 600
+        },
+        {
+          "symbol": "MODULE_READ_DEPENDENCIES",
+          "line": 633
+        },
+        {
+          "symbol": "BLOCK_FLOOR",
+          "line": 645
+        },
+        {
+          "symbol": "customRoleAccess",
+          "line": 679
+        },
+        {
+          "symbol": "BLOCKABLE_MODULES",
+          "line": 702
+        },
+        {
+          "symbol": "restrictByModuleBlocks",
+          "line": 709
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/authorization/explain.domain.ts",
+      "exports": [
+        {
+          "symbol": "roleThatCould",
+          "line": 87
+        },
+        {
+          "symbol": "explain",
+          "line": 94
+        },
+        {
+          "symbol": "wouldAHigherRoleHelp",
+          "line": 122
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/authorization/index.ts",
+      "exports": [
+        {
+          "symbol": "sod",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/authorization/member-module-blocks.service.ts",
+      "exports": [
+        {
+          "symbol": "parseBlocks",
+          "line": 26
+        },
+        {
+          "symbol": "MemberModuleBlocksService",
+          "line": 30
+        },
+        {
+          "symbol": "memberModuleBlocks",
+          "line": 124
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/authorization/permission-matrix.service.ts",
+      "exports": [
+        {
+          "symbol": "PermissionMatrixService",
+          "line": 114
+        },
+        {
+          "symbol": "permissionMatrix",
+          "line": 705
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/authorization/role-capabilities.service.ts",
+      "exports": [
+        {
+          "symbol": "parseOverrides",
+          "line": 36
+        },
+        {
+          "symbol": "RoleCapabilitiesService",
+          "line": 50
+        },
+        {
+          "symbol": "roleCapabilities",
+          "line": 143
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/authorization/scope.domain.ts",
+      "exports": [
+        {
+          "symbol": "scopeOf",
+          "line": 84
+        },
+        {
+          "symbol": "authorize",
+          "line": 96
+        },
+        {
+          "symbol": "branchFilterFor",
+          "line": 143
+        },
+        {
+          "symbol": "mayWriteToBranch",
+          "line": 161
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/authorization/scope.service.ts",
+      "exports": [
+        {
+          "symbol": "ScopeService",
+          "line": 63
+        },
+        {
+          "symbol": "scopes",
+          "line": 159
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/authorization/sod.domain.ts",
+      "exports": [
+        {
+          "symbol": "DEFAULT_SOD_SETTINGS",
+          "line": 46
+        },
+        {
+          "symbol": "SOD_RULES",
+          "line": 85
+        },
+        {
+          "symbol": "checkSoD",
+          "line": 168
+        },
+        {
+          "symbol": "validateOverride",
+          "line": 213
+        },
+        {
+          "symbol": "activeRules",
+          "line": 226
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/authorization/sod.service.ts",
+      "exports": [
+        {
+          "symbol": "SoDService",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/authorization/step-up.domain.ts",
+      "exports": [
+        {
+          "symbol": "STEP_UP_ELIGIBLE",
+          "line": 18
+        },
+        {
+          "symbol": "DEFAULT_STEP_UP_CAPABILITIES",
+          "line": 38
+        },
+        {
+          "symbol": "STEP_UP_MAX_AGE_SECONDS",
+          "line": 46
+        },
+        {
+          "symbol": "isStepUpCapability",
+          "line": 48
+        },
+        {
+          "symbol": "normalizeStepUpCapabilities",
+          "line": 53
+        },
+        {
+          "symbol": "lastTotpAt",
+          "line": 69
+        },
+        {
+          "symbol": "isFreshStepUp",
+          "line": 85
+        },
+        {
+          "symbol": "RECOVERY_CODE_COUNT",
+          "line": 98
+        },
+        {
+          "symbol": "recoveryCodesFrom",
+          "line": 101
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/authorization/workspace-2fa.service.ts",
+      "exports": [
+        {
+          "symbol": "hashRecoveryCode",
+          "line": 37
+        },
+        {
+          "symbol": "Workspace2faService",
+          "line": 73
+        },
+        {
+          "symbol": "workspace2faService",
+          "line": 360
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/authorization/workspace-access.service.ts",
+      "exports": [
+        {
+          "symbol": "readCustomRole",
+          "line": 88
+        },
+        {
+          "symbol": "resolveEffectiveAccess",
+          "line": 133
+        },
+        {
+          "symbol": "resolveWorkspaceAccess",
+          "line": 156
+        },
+        {
+          "symbol": "__resetWorkspaceAccessProbe",
+          "line": 241
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/automation/automation.service.ts",
+      "exports": [
+        {
+          "symbol": "EXECUTABLE_ACTIONS",
+          "line": 74
+        },
+        {
+          "symbol": "MAX_CATCH_UP_DAYS",
+          "line": 81
+        },
+        {
+          "symbol": "AutomationNotConfiguredError",
+          "line": 83
+        },
+        {
+          "symbol": "addDays",
+          "line": 175
+        },
+        {
+          "symbol": "nextRunOn",
+          "line": 196
+        },
+        {
+          "symbol": "journalTemplateLines",
+          "line": 261
+        },
+        {
+          "symbol": "invoiceForSlot",
+          "line": 274
+        },
+        {
+          "symbol": "AutomationService",
+          "line": 299
+        },
+        {
+          "symbol": "automationService",
+          "line": 887
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/automation/schedule.domain.ts",
+      "exports": [
+        {
+          "symbol": "evaluateCondition",
+          "line": 140
+        },
+        {
+          "symbol": "shouldRun",
+          "line": 192
+        },
+        {
+          "symbol": "isTimed",
+          "line": 226
+        },
+        {
+          "symbol": "localClock",
+          "line": 231
+        },
+        {
+          "symbol": "evaluationDay",
+          "line": 262
+        },
+        {
+          "symbol": "isDueOn",
+          "line": 273
+        },
+        {
+          "symbol": "afterFailure",
+          "line": 317
+        },
+        {
+          "symbol": "summariseRuns",
+          "line": 349
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/banking/auto-match.domain.ts",
+      "exports": [
+        {
+          "symbol": "isBankCharge",
+          "line": 70
+        },
+        {
+          "symbol": "DEFAULT_AUTO_MATCH_SETTINGS",
+          "line": 86
+        },
+        {
+          "symbol": "decideAutoMatches",
+          "line": 117
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/banking/banking.service.ts",
+      "exports": [
+        {
+          "symbol": "BankingService",
+          "line": 65
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/banking/categorization.domain.ts",
+      "exports": [
+        {
+          "symbol": "MIN_SAMPLE_SIZE",
+          "line": 90
+        },
+        {
+          "symbol": "AMBIGUITY_MARGIN",
+          "line": 99
+        },
+        {
+          "symbol": "tallyByPattern",
+          "line": 135
+        },
+        {
+          "symbol": "categorize",
+          "line": 173
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/banking/index.ts",
+      "exports": [
+        {
+          "symbol": "banking",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/banking/match-learning.domain.ts",
+      "exports": [
+        {
+          "symbol": "MAX_LEARNED_BONUS",
+          "line": 46
+        },
+        {
+          "symbol": "normaliseDescription",
+          "line": 62
+        },
+        {
+          "symbol": "learnPatterns",
+          "line": 92
+        },
+        {
+          "symbol": "learnedBonus",
+          "line": 139
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/banking/reconciliation.domain.ts",
+      "exports": [
+        {
+          "symbol": "scoreMatch",
+          "line": 92
+        },
+        {
+          "symbol": "suggestMatches",
+          "line": 169
+        },
+        {
+          "symbol": "validateReconcile",
+          "line": 213
+        },
+        {
+          "symbol": "summariseReconciliation",
+          "line": 270
+        },
+        {
+          "symbol": "statementLineKey",
+          "line": 314
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/base-currency.ts",
+      "exports": [
+        {
+          "symbol": "DEFAULT_BASE_CURRENCY",
+          "line": 35
+        },
+        {
+          "symbol": "baseCurrencyOf",
+          "line": 47
+        },
+        {
+          "symbol": "describeBaseCurrency",
+          "line": 78
+        },
+        {
+          "symbol": "setBaseCurrency",
+          "line": 96
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/billing.service.ts",
+      "exports": [
+        {
+          "symbol": "PLANS",
+          "line": 60
+        },
+        {
+          "symbol": "TRIAL_DAYS",
+          "line": 126
+        },
+        {
+          "symbol": "GRACE_PERIOD_DAYS",
+          "line": 127
+        },
+        {
+          "symbol": "mapStripeStatus",
+          "line": 137
+        },
+        {
+          "symbol": "isSubscriptionExpired",
+          "line": 173
+        },
+        {
+          "symbol": "BillingService",
+          "line": 205
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/blog/blog.domain.ts",
+      "exports": [
+        {
+          "symbol": "BlogError",
+          "line": 47
+        },
+        {
+          "symbol": "isMissingSchema",
+          "line": 59
+        },
+        {
+          "symbol": "isBlogLocale",
+          "line": 63
+        },
+        {
+          "symbol": "resolvePublication",
+          "line": 75
+        },
+        {
+          "symbol": "isPubliclyVisible",
+          "line": 98
+        },
+        {
+          "symbol": "readingMinutes",
+          "line": 107
+        },
+        {
+          "symbol": "excerptOf",
+          "line": 112
+        },
+        {
+          "symbol": "headingSlug",
+          "line": 130
+        },
+        {
+          "symbol": "withHeadingIds",
+          "line": 144
+        },
+        {
+          "symbol": "tocOf",
+          "line": 164
+        },
+        {
+          "symbol": "linkDecision",
+          "line": 192
+        },
+        {
+          "symbol": "isHoneypotTripped",
+          "line": 226
+        },
+        {
+          "symbol": "EMPTY_STATS",
+          "line": 243
+        },
+        {
+          "symbol": "statsFromRow",
+          "line": 254
+        },
+        {
+          "symbol": "sniffImageType",
+          "line": 274
+        },
+        {
+          "symbol": "IMAGE_EXTENSION",
+          "line": 297
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/blog/blog.repository.ts",
+      "exports": [
+        {
+          "symbol": "BlogRepository",
+          "line": 129
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/blog/blog.revalidate.ts",
+      "exports": [
+        {
+          "symbol": "revalidateBlogPages",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/blog/blog.sanitize.ts",
+      "exports": [
+        {
+          "symbol": "sanitizeArticleHtml",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/blog/blog.service.ts",
+      "exports": [
+        {
+          "symbol": "BlogService",
+          "line": 153
+        },
+        {
+          "symbol": "MIN_POSTS_FOR_INDEXED_TAG",
+          "line": 662
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/blog/brief.service.ts",
+      "exports": [
+        {
+          "symbol": "PLATFORM_SCOPE",
+          "line": 46
+        },
+        {
+          "symbol": "briefOutputSchema",
+          "line": 56
+        },
+        {
+          "symbol": "extractJson",
+          "line": 86
+        },
+        {
+          "symbol": "createBrief",
+          "line": 137
+        },
+        {
+          "symbol": "getBrief",
+          "line": 207
+        },
+        {
+          "symbol": "generateBrief",
+          "line": 274
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/blog/draft-render.ts",
+      "exports": [
+        {
+          "symbol": "inlineSpans",
+          "line": 83
+        },
+        {
+          "symbol": "renderDraft",
+          "line": 177
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/blog/draft.service.ts",
+      "exports": [
+        {
+          "symbol": "DRAFT_PROMPT_VERSION",
+          "line": 44
+        },
+        {
+          "symbol": "draftOutputSchema",
+          "line": 71
+        },
+        {
+          "symbol": "buildDraftSystem",
+          "line": 134
+        },
+        {
+          "symbol": "generateDraft",
+          "line": 177
+        },
+        {
+          "symbol": "getDraft",
+          "line": 382
+        },
+        {
+          "symbol": "listDrafts",
+          "line": 411
+        },
+        {
+          "symbol": "getContentJob",
+          "line": 437
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/blog/index.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/blog/internal-links.service.ts",
+      "exports": [
+        {
+          "symbol": "LINK_PROMPT_VERSION",
+          "line": 34
+        },
+        {
+          "symbol": "suggestInternalLinks",
+          "line": 81
+        },
+        {
+          "symbol": "decideInternalLink",
+          "line": 230
+        },
+        {
+          "symbol": "listSuggestions",
+          "line": 255
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/blog/quality-gate.service.ts",
+      "exports": [
+        {
+          "symbol": "MAX_PARAGRAPH_WORDS",
+          "line": 110
+        },
+        {
+          "symbol": "TITLE_MAX_CHARS",
+          "line": 111
+        },
+        {
+          "symbol": "META_MIN_CHARS",
+          "line": 112
+        },
+        {
+          "symbol": "META_MAX_CHARS",
+          "line": 113
+        },
+        {
+          "symbol": "CLICHES",
+          "line": 116
+        },
+        {
+          "symbol": "evaluateEditorial",
+          "line": 141
+        },
+        {
+          "symbol": "evaluateDraft",
+          "line": 268
+        },
+        {
+          "symbol": "runQualityGate",
+          "line": 446
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/blog/research.service.ts",
+      "exports": [
+        {
+          "symbol": "normaliseSourceUrl",
+          "line": 81
+        },
+        {
+          "symbol": "researchRunKey",
+          "line": 103
+        },
+        {
+          "symbol": "mergeSources",
+          "line": 217
+        },
+        {
+          "symbol": "researchTopic",
+          "line": 272
+        },
+        {
+          "symbol": "saveResearchRun",
+          "line": 350
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/blog/writer-prompt.ts",
+      "exports": [
+        {
+          "symbol": "WRITER_PROMPT_KEY",
+          "line": 31
+        },
+        {
+          "symbol": "WRITER_PROMPT_MAX",
+          "line": 32
+        },
+        {
+          "symbol": "DEFAULT_WRITER_PROMPT",
+          "line": 34
+        },
+        {
+          "symbol": "getWriterPrompt",
+          "line": 89
+        },
+        {
+          "symbol": "saveWriterPrompt",
+          "line": 109
+        },
+        {
+          "symbol": "resetWriterPrompt",
+          "line": 140
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/branch/branch.domain.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/branch/branch.service.ts",
+      "exports": [
+        {
+          "symbol": "BranchService",
+          "line": 64
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/branch/index.ts",
+      "exports": [
+        {
+          "symbol": "branches",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/brand-asset.service.ts",
+      "exports": [
+        {
+          "symbol": "BRAND_ASSET_BUCKET",
+          "line": 35
+        },
+        {
+          "symbol": "BrandAssetError",
+          "line": 37
+        },
+        {
+          "symbol": "signBrandAssetPath",
+          "line": 108
+        },
+        {
+          "symbol": "verifyBrandAssetSignature",
+          "line": 119
+        },
+        {
+          "symbol": "validateAndInspectBrandAsset",
+          "line": 220
+        },
+        {
+          "symbol": "extractBrandAssetPathFromUrl",
+          "line": 295
+        },
+        {
+          "symbol": "buildSignedBrandAssetContentUrl",
+          "line": 306
+        },
+        {
+          "symbol": "BrandAssetService",
+          "line": 317
+        },
+        {
+          "symbol": "verifyWorkspaceAssetRecordExists",
+          "line": 579
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/budgeting/budget.domain.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/budgeting/budget.service.ts",
+      "exports": [
+        {
+          "symbol": "BudgetService",
+          "line": 96
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/budgeting/index.ts",
+      "exports": [
+        {
+          "symbol": "budgets",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/cache.service.ts",
+      "exports": [
+        {
+          "symbol": "cacheService",
+          "line": 537
+        },
+        {
+          "symbol": "TTL",
+          "line": 540
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/campaigns/campaign.domain.ts",
+      "exports": [
+        {
+          "symbol": "CAMPAIGN_SEGMENTS",
+          "line": 25
+        },
+        {
+          "symbol": "SEGMENTS_WITH_DAYS",
+          "line": 32
+        },
+        {
+          "symbol": "MAX_CAMPAIGN_RECIPIENTS",
+          "line": 39
+        },
+        {
+          "symbol": "NPS_ANSWER_WINDOW_DAYS",
+          "line": 42
+        },
+        {
+          "symbol": "customersInSegment",
+          "line": 73
+        },
+        {
+          "symbol": "isSendableEmail",
+          "line": 113
+        },
+        {
+          "symbol": "resolveAudience",
+          "line": 127
+        },
+        {
+          "symbol": "summariseAudience",
+          "line": 144
+        },
+        {
+          "symbol": "escapeHtml",
+          "line": 157
+        },
+        {
+          "symbol": "renderCampaignEmail",
+          "line": 209
+        },
+        {
+          "symbol": "canStillAnswer",
+          "line": 240
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/campaigns/campaign.service.ts",
+      "exports": [
+        {
+          "symbol": "CampaignsNotConfiguredError",
+          "line": 57
+        },
+        {
+          "symbol": "CampaignService",
+          "line": 142
+        },
+        {
+          "symbol": "campaignService",
+          "line": 558
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/capacity/adaptive-runner.ts",
+      "exports": [
+        {
+          "symbol": "runAdaptiveWorkload",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/capacity/benchmark-suites.service.ts",
+      "exports": [
+        {
+          "symbol": "CapacityIntelligenceService",
+          "line": 46
+        },
+        {
+          "symbol": "capacityIntelligenceService",
+          "line": 206
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/capacity/capacity-estimator.ts",
+      "exports": [
+        {
+          "symbol": "estimateCapacityFromBenchmarks",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/capacity/financial-reconciler.ts",
+      "exports": [
+        {
+          "symbol": "reconcileSyntheticFinancialWorkload",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/capacity/isolation-analyzer.ts",
+      "exports": [
+        {
+          "symbol": "analyzeTenantIsolation",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/capacity/production-discovery.service.ts",
+      "exports": [
+        {
+          "symbol": "ProductionDiscoveryService",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/capacity/safety-guard.ts",
+      "exports": [
+        {
+          "symbol": "BenchmarkSafetyError",
+          "line": 11
+        },
+        {
+          "symbol": "activateBenchmarkKillSwitch",
+          "line": 52
+        },
+        {
+          "symbol": "resetBenchmarkKillSwitch",
+          "line": 56
+        },
+        {
+          "symbol": "isBenchmarkKillSwitchActive",
+          "line": 60
+        },
+        {
+          "symbol": "isProductionLikeHost",
+          "line": 64
+        },
+        {
+          "symbol": "assertIsolatedBenchmarkEnvironment",
+          "line": 75
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/capacity/synthetic-generator.ts",
+      "exports": [
+        {
+          "symbol": "createSeededRng",
+          "line": 24
+        },
+        {
+          "symbol": "syntheticTenantId",
+          "line": 34
+        },
+        {
+          "symbol": "buildMultiTenantProfiles",
+          "line": 39
+        },
+        {
+          "symbol": "generateSyntheticInvoices",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/checkout.service.ts",
+      "exports": [
+        {
+          "symbol": "CheckoutService",
+          "line": 84
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/cloud-migration/cloud-migration.service.ts",
+      "exports": [
+        {
+          "symbol": "MIGRATION_LEASE_MS",
+          "line": 28
+        },
+        {
+          "symbol": "CloudMigrationService",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/cloud-migration/index.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/cloud-migration/reconciliation.service.ts",
+      "exports": [
+        {
+          "symbol": "ReconciliationService",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/cloud-migration/types.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/cms/cms.domain.ts",
+      "exports": [
+        {
+          "symbol": "BLOCK_TYPES",
+          "line": 14
+        },
+        {
+          "symbol": "TYPOGRAPHY_VARIANTS",
+          "line": 43
+        },
+        {
+          "symbol": "BACKGROUND_TYPES",
+          "line": 58
+        },
+        {
+          "symbol": "SURFACE_TOKENS",
+          "line": 63
+        },
+        {
+          "symbol": "TEXT_TOKENS",
+          "line": 71
+        },
+        {
+          "symbol": "ACCENT_TOKENS",
+          "line": 74
+        },
+        {
+          "symbol": "GRADIENT_TOKENS",
+          "line": 84
+        },
+        {
+          "symbol": "ALL_COLOR_TOKENS",
+          "line": 91
+        },
+        {
+          "symbol": "SPACING_TOKENS",
+          "line": 94
+        },
+        {
+          "symbol": "RADIUS_TOKENS",
+          "line": 110
+        },
+        {
+          "symbol": "SHADOW_TOKENS",
+          "line": 121
+        },
+        {
+          "symbol": "PAGE_THEMES",
+          "line": 135
+        },
+        {
+          "symbol": "PAGE_STATUSES",
+          "line": 147
+        },
+        {
+          "symbol": "CMS_LOCALES",
+          "line": 152
+        },
+        {
+          "symbol": "CMS_BREAKPOINTS",
+          "line": 157
+        },
+        {
+          "symbol": "responsiveVisibilitySchema",
+          "line": 173
+        },
+        {
+          "symbol": "responsiveImageSchema",
+          "line": 182
+        },
+        {
+          "symbol": "backgroundConfigSchema",
+          "line": 206
+        },
+        {
+          "symbol": "responsiveSpacingSchema",
+          "line": 234
+        },
+        {
+          "symbol": "responsiveLayoutSchema",
+          "line": 253
+        },
+        {
+          "symbol": "typographyConfigSchema",
+          "line": 262
+        },
+        {
+          "symbol": "sectionDesignSchema",
+          "line": 272
+        },
+        {
+          "symbol": "ctaSchema",
+          "line": 293
+        },
+        {
+          "symbol": "BLOCK_CONTENT_SCHEMAS",
+          "line": 528
+        },
+        {
+          "symbol": "sectionSchema",
+          "line": 554
+        },
+        {
+          "symbol": "pageInputSchema",
+          "line": 572
+        },
+        {
+          "symbol": "CmsError",
+          "line": 599
+        },
+        {
+          "symbol": "validateSectionContent",
+          "line": 611
+        },
+        {
+          "symbol": "validatePageSections",
+          "line": 625
+        },
+        {
+          "symbol": "validateHeadingHierarchy",
+          "line": 641
+        },
+        {
+          "symbol": "resolveResponsive",
+          "line": 668
+        },
+        {
+          "symbol": "sanitizeSlug",
+          "line": 685
+        },
+        {
+          "symbol": "RESERVED_SLUGS",
+          "line": 696
+        },
+        {
+          "symbol": "isSlugReserved",
+          "line": 719
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/cms/cms.repository.ts",
+      "exports": [
+        {
+          "symbol": "CmsRepository",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/cms/cms.sanitize.ts",
+      "exports": [
+        {
+          "symbol": "sanitizeRichHtml",
+          "line": 91
+        },
+        {
+          "symbol": "sanitizeDeep",
+          "line": 102
+        },
+        {
+          "symbol": "sanitizeSectionContent",
+          "line": 119
+        },
+        {
+          "symbol": "sanitizeSections",
+          "line": 124
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/cms/cms.service.ts",
+      "exports": [
+        {
+          "symbol": "CmsService",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/commerce/bundles-consignment-commission.service.ts",
+      "exports": [
+        {
+          "symbol": "BundleSaveNotInstalledError",
+          "line": 27
+        },
+        {
+          "symbol": "BundlesConsignmentCommissionService",
+          "line": 48
+        },
+        {
+          "symbol": "bundlesConsignmentCommissionService",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/commerce/installment.service.ts",
+      "exports": [
+        {
+          "symbol": "INSTALLMENT_ERROR_CODES",
+          "line": 39
+        },
+        {
+          "symbol": "InstallmentsNotConfiguredError",
+          "line": 47
+        },
+        {
+          "symbol": "InstallmentService",
+          "line": 56
+        },
+        {
+          "symbol": "installmentService",
+          "line": 147
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/commerce/late-fee.service.ts",
+      "exports": [
+        {
+          "symbol": "LateFeesNotConfiguredError",
+          "line": 65
+        },
+        {
+          "symbol": "LateFeeService",
+          "line": 88
+        },
+        {
+          "symbol": "lateFeeService",
+          "line": 345
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/commerce/loyalty-credit.service.ts",
+      "exports": [
+        {
+          "symbol": "LoyaltyCreditNotConfiguredError",
+          "line": 25
+        },
+        {
+          "symbol": "LoyaltyCreditService",
+          "line": 40
+        },
+        {
+          "symbol": "loyaltyCreditService",
+          "line": 252
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/commerce/price-list.service.ts",
+      "exports": [
+        {
+          "symbol": "PriceListsNotConfiguredError",
+          "line": 53
+        },
+        {
+          "symbol": "PriceListService",
+          "line": 69
+        },
+        {
+          "symbol": "priceListService",
+          "line": 304
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/commerce/promotion.service.ts",
+      "exports": [
+        {
+          "symbol": "PromotionsNotConfiguredError",
+          "line": 49
+        },
+        {
+          "symbol": "PromotionService",
+          "line": 61
+        },
+        {
+          "symbol": "promotionService",
+          "line": 203
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/conflict/conflict.domain.ts",
+      "exports": [
+        {
+          "symbol": "isFinancialField",
+          "line": 57
+        },
+        {
+          "symbol": "diverging",
+          "line": 76
+        },
+        {
+          "symbol": "classifyConflict",
+          "line": 141
+        },
+        {
+          "symbol": "validateResolution",
+          "line": 177
+        },
+        {
+          "symbol": "applyResolution",
+          "line": 212
+        },
+        {
+          "symbol": "orderMutations",
+          "line": 247
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/conflict/conflict.service.ts",
+      "exports": [
+        {
+          "symbol": "ConflictService",
+          "line": 194
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/conflict/index.ts",
+      "exports": [
+        {
+          "symbol": "conflicts",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/connectors/connector.domain.ts",
+      "exports": [
+        {
+          "symbol": "FORBIDDEN_FINANCIAL_TABLES",
+          "line": 264
+        },
+        {
+          "symbol": "assertNoFinancialTableWrite",
+          "line": 277
+        },
+        {
+          "symbol": "connector",
+          "line": 285
+        },
+        {
+          "symbol": "allConnectors",
+          "line": 289
+        },
+        {
+          "symbol": "acceptInbound",
+          "line": 349
+        },
+        {
+          "symbol": "pollSlot",
+          "line": 447
+        },
+        {
+          "symbol": "shouldPoll",
+          "line": 460
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/contracts/contracts.service.ts",
+      "exports": [
+        {
+          "symbol": "leaseReturnSerialStatus",
+          "line": 66
+        },
+        {
+          "symbol": "ContractsService",
+          "line": 74
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/core-divergence-alarm.service.ts",
+      "exports": [
+        {
+          "symbol": "readDivergenceWindows",
+          "line": 56
+        },
+        {
+          "symbol": "countComparisons",
+          "line": 106
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/core-divergence.service.ts",
+      "exports": [
+        {
+          "symbol": "CoreDivergenceService",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/core-shadow.ts",
+      "exports": [
+        {
+          "symbol": "comparePaymentPosting",
+          "line": 74
+        },
+        {
+          "symbol": "verifyPaymentPosting",
+          "line": 139
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/credit-limit.ts",
+      "exports": [
+        {
+          "symbol": "DEFAULT_CREDIT_LIMIT_MODE",
+          "line": 28
+        },
+        {
+          "symbol": "creditLimitModeOf",
+          "line": 30
+        },
+        {
+          "symbol": "creditLimitOf",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/crm/appointment.service.ts",
+      "exports": [
+        {
+          "symbol": "AppointmentService",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/crm/crm.domain.ts",
+      "exports": [
+        {
+          "symbol": "INTERACTION_STATUSES",
+          "line": 18
+        },
+        {
+          "symbol": "OPPORTUNITY_STAGES",
+          "line": 26
+        },
+        {
+          "symbol": "isOpenStage",
+          "line": 36
+        },
+        {
+          "symbol": "CrmRuleError",
+          "line": 42
+        },
+        {
+          "symbol": "toInteraction",
+          "line": 105
+        },
+        {
+          "symbol": "toOpportunity",
+          "line": 132
+        },
+        {
+          "symbol": "appendStatus",
+          "line": 151
+        },
+        {
+          "symbol": "recordOutcome",
+          "line": 168
+        },
+        {
+          "symbol": "distinctSubjects",
+          "line": 194
+        },
+        {
+          "symbol": "concernsCustomer",
+          "line": 213
+        },
+        {
+          "symbol": "summarizeCustomerCrm",
+          "line": 236
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/crm/crm.port.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/crm/crm.repository.ts",
+      "exports": [
+        {
+          "symbol": "INTERACTION_COLUMNS",
+          "line": 18
+        },
+        {
+          "symbol": "CrmRepository",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/crm/crm.service.ts",
+      "exports": [
+        {
+          "symbol": "CRM_CACHE_PREFIXES",
+          "line": 52
+        },
+        {
+          "symbol": "CrmService",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/crm/index.ts",
+      "exports": [
+        {
+          "symbol": "crm",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/currency/currencies.service.ts",
+      "exports": [
+        {
+          "symbol": "CurrenciesService",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/currency/currency.service.ts",
+      "exports": [
+        {
+          "symbol": "CurrencyService",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/currency/index.ts",
+      "exports": [
+        {
+          "symbol": "currency",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/currency/revaluation.domain.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/customer-portal/customer-portal.service.ts",
+      "exports": [
+        {
+          "symbol": "PortalError",
+          "line": 23
+        },
+        {
+          "symbol": "PORTAL_LIST_LIMIT",
+          "line": 51
+        },
+        {
+          "symbol": "createCustomerPortalService",
+          "line": 86
+        },
+        {
+          "symbol": "customerPortalService",
+          "line": 266
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/customer-profile/customer-profile.domain.ts",
+      "exports": [
+        {
+          "symbol": "CustomerProfileError",
+          "line": 22
+        },
+        {
+          "symbol": "MAX_DOCUMENT_BYTES",
+          "line": 30
+        },
+        {
+          "symbol": "ALLOWED_DOCUMENT_TYPES",
+          "line": 32
+        },
+        {
+          "symbol": "creditControl",
+          "line": 50
+        },
+        {
+          "symbol": "combinedBalance",
+          "line": 70
+        },
+        {
+          "symbol": "validateDocument",
+          "line": 75
+        },
+        {
+          "symbol": "cleanFileName",
+          "line": 94
+        },
+        {
+          "symbol": "isMissingSchema",
+          "line": 104
+        },
+        {
+          "symbol": "toDocument",
+          "line": 117
+        },
+        {
+          "symbol": "customerInsights",
+          "line": 177
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/customer-profile/customer-profile.repository.ts",
+      "exports": [
+        {
+          "symbol": "CustomerProfileRepository",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/customer-profile/customer-profile.service.ts",
+      "exports": [
+        {
+          "symbol": "CustomerProfileService",
+          "line": 73
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/customer-profile/index.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/customer.service.ts",
+      "exports": [
+        {
+          "symbol": "VALID_DECLARED_ROLES",
+          "line": 39
+        },
+        {
+          "symbol": "assertDeclaredRole",
+          "line": 41
+        },
+        {
+          "symbol": "isMissingColumnError",
+          "line": 101
+        },
+        {
+          "symbol": "mapCustomer",
+          "line": 110
+        },
+        {
+          "symbol": "CustomerService",
+          "line": 137
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/customers/attendance.domain.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/customers/nps.domain.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/dashboard-kpis.service.ts",
+      "exports": [
+        {
+          "symbol": "readDashboardKpis",
+          "line": 20
+        },
+        {
+          "symbol": "saveDashboardKpis",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/developer/developer.domain.ts",
+      "exports": [
+        {
+          "symbol": "generateApiKey",
+          "line": 45
+        },
+        {
+          "symbol": "hashApiKey",
+          "line": 50
+        },
+        {
+          "symbol": "displayPrefix",
+          "line": 55
+        },
+        {
+          "symbol": "looksLikeApiKey",
+          "line": 59
+        },
+        {
+          "symbol": "grantForKey",
+          "line": 67
+        },
+        {
+          "symbol": "narrowCapabilities",
+          "line": 75
+        },
+        {
+          "symbol": "API_ROUTE_SCOPES",
+          "line": 98
+        },
+        {
+          "symbol": "decideRoute",
+          "line": 152
+        },
+        {
+          "symbol": "publicEventFor",
+          "line": 178
+        },
+        {
+          "symbol": "buildEnvelope",
+          "line": 195
+        },
+        {
+          "symbol": "webhookRetryDelaySeconds",
+          "line": 213
+        },
+        {
+          "symbol": "isDelivered",
+          "line": 218
+        },
+        {
+          "symbol": "isPrivateAddress",
+          "line": 230
+        },
+        {
+          "symbol": "checkWebhookUrl",
+          "line": 268
+        },
+        {
+          "symbol": "API_KEY_RATE_LIMIT_PER_MINUTE",
+          "line": 288
+        },
+        {
+          "symbol": "rateLimitBucket",
+          "line": 299
+        },
+        {
+          "symbol": "isApiKeyBucket",
+          "line": 305
+        },
+        {
+          "symbol": "generatePublishableKey",
+          "line": 312
+        },
+        {
+          "symbol": "looksLikePublishableKey",
+          "line": 316
+        },
+        {
+          "symbol": "originAllowed",
+          "line": 332
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/developer/developer.repository.ts",
+      "exports": [
+        {
+          "symbol": "NotConfiguredError",
+          "line": 12
+        },
+        {
+          "symbol": "developerRepository",
+          "line": 113
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/developer/developer.service.ts",
+      "exports": [
+        {
+          "symbol": "DeveloperError",
+          "line": 63
+        },
+        {
+          "symbol": "postWebhook",
+          "line": 146
+        },
+        {
+          "symbol": "createDeveloperService",
+          "line": 199
+        },
+        {
+          "symbol": "developerService",
+          "line": 582
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/developer/sandbox.service.ts",
+      "exports": [
+        {
+          "symbol": "SandboxError",
+          "line": 20
+        },
+        {
+          "symbol": "createSandboxService",
+          "line": 56
+        },
+        {
+          "symbol": "sandboxService",
+          "line": 142
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/dimensions/dimension.domain.ts",
+      "exports": [
+        {
+          "symbol": "requirementApplies",
+          "line": 75
+        },
+        {
+          "symbol": "validateLine",
+          "line": 94
+        },
+        {
+          "symbol": "valueAndDescendants",
+          "line": 124
+        },
+        {
+          "symbol": "totalsByDimension",
+          "line": 163
+        },
+        {
+          "symbol": "coverageGapMinor",
+          "line": 198
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/dimensions/dimensions.service.ts",
+      "exports": [
+        {
+          "symbol": "DimensionsService",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/dimensions/index.ts",
+      "exports": [
+        {
+          "symbol": "dimensions",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/distributed-work.ts",
+      "exports": [
+        {
+          "symbol": "WORKER_ID",
+          "line": 21
+        },
+        {
+          "symbol": "JOB_LEASE_SECONDS",
+          "line": 24
+        },
+        {
+          "symbol": "claimJobs",
+          "line": 40
+        },
+        {
+          "symbol": "completeJob",
+          "line": 52
+        },
+        {
+          "symbol": "failJob",
+          "line": 62
+        },
+        {
+          "symbol": "slotOf",
+          "line": 81
+        },
+        {
+          "symbol": "runScheduledOnce",
+          "line": 92
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/email-outbox.ts",
+      "exports": [
+        {
+          "symbol": "EMAIL_LEASE_SECONDS",
+          "line": 26
+        },
+        {
+          "symbol": "enqueueEmail",
+          "line": 62
+        },
+        {
+          "symbol": "claimEmails",
+          "line": 78
+        },
+        {
+          "symbol": "retryDelaySeconds",
+          "line": 94
+        },
+        {
+          "symbol": "deliverClaimed",
+          "line": 112
+        },
+        {
+          "symbol": "drainOutbox",
+          "line": 163
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/email.service.ts",
+      "exports": [
+        {
+          "symbol": "emailService",
+          "line": 436
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/entitlement.service.ts",
+      "exports": [
+        {
+          "symbol": "EntitlementError",
+          "line": 67
+        },
+        {
+          "symbol": "EntitlementService",
+          "line": 77
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/event-log.service.ts",
+      "exports": [
+        {
+          "symbol": "logBusinessEvent",
+          "line": 163
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/event.service.ts",
+      "exports": [
+        {
+          "symbol": "EventService",
+          "line": 39
+        },
+        {
+          "symbol": "eventService",
+          "line": 417
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/exchange/exchange.service.ts",
+      "exports": [
+        {
+          "symbol": "ExchangeService",
+          "line": 115
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/extensions/custom-fields.service.ts",
+      "exports": [
+        {
+          "symbol": "CUSTOM_FIELD_ENTITIES",
+          "line": 33
+        },
+        {
+          "symbol": "CUSTOM_FIELD_TYPES",
+          "line": 39
+        },
+        {
+          "symbol": "MAX_FIELDS_PER_ENTITY",
+          "line": 49
+        },
+        {
+          "symbol": "CustomFieldsNotConfiguredError",
+          "line": 51
+        },
+        {
+          "symbol": "CustomFieldsService",
+          "line": 119
+        },
+        {
+          "symbol": "customFieldsService",
+          "line": 340
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/extensions/extension.domain.ts",
+      "exports": [
+        {
+          "symbol": "NEVER_EXTENSIBLE",
+          "line": 50
+        },
+        {
+          "symbol": "parseFormula",
+          "line": 146
+        },
+        {
+          "symbol": "evaluateFormula",
+          "line": 234
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/financing/financing.service.ts",
+      "exports": [
+        {
+          "symbol": "CHARGE_FREQUENCIES",
+          "line": 38
+        },
+        {
+          "symbol": "FinancingNotConfiguredError",
+          "line": 40
+        },
+        {
+          "symbol": "FinancingService",
+          "line": 172
+        },
+        {
+          "symbol": "financingService",
+          "line": 393
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/financing/working-capital.domain.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/guide-progress.service.ts",
+      "exports": [
+        {
+          "symbol": "readGuideProgress",
+          "line": 26
+        },
+        {
+          "symbol": "markGuideStepsSeen",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/human-resources/expense-claims.service.ts",
+      "exports": [
+        {
+          "symbol": "ExpenseClaimsService",
+          "line": 39
+        },
+        {
+          "symbol": "expenseClaimsService",
+          "line": 239
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/human-resources/hr-org-appraisal.service.ts",
+      "exports": [
+        {
+          "symbol": "HrOrgAppraisalService",
+          "line": 42
+        },
+        {
+          "symbol": "hrOrgAppraisalService",
+          "line": 189
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/human-resources.service.ts",
+      "exports": [
+        {
+          "symbol": "HumanResourcesService",
+          "line": 94
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/ingest/ingest.domain.ts",
+      "exports": [
+        {
+          "symbol": "INGEST_LIMITS",
+          "line": 108
+        },
+        {
+          "symbol": "checkIngestable",
+          "line": 145
+        },
+        {
+          "symbol": "toDraft",
+          "line": 213
+        },
+        {
+          "symbol": "isConfirmable",
+          "line": 249
+        },
+        {
+          "symbol": "safeFileName",
+          "line": 285
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/ingest/ingest.service.ts",
+      "exports": [
+        {
+          "symbol": "READABLE_IMAGE_TYPES",
+          "line": 59
+        },
+        {
+          "symbol": "READABLE_MAX_BYTES",
+          "line": 61
+        },
+        {
+          "symbol": "READING_PROMPT",
+          "line": 71
+        },
+        {
+          "symbol": "printedAmountToMinor",
+          "line": 120
+        },
+        {
+          "symbol": "documentFromReply",
+          "line": 152
+        },
+        {
+          "symbol": "confirmInputSchema",
+          "line": 191
+        },
+        {
+          "symbol": "DocumentIngestService",
+          "line": 217
+        },
+        {
+          "symbol": "documentIngestService",
+          "line": 364
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/ingest/translate.domain.ts",
+      "exports": [
+        {
+          "symbol": "SUPPORTED_LOCALES",
+          "line": 34
+        },
+        {
+          "symbol": "pinFigures",
+          "line": 98
+        },
+        {
+          "symbol": "TRANSLATE_LIMITS",
+          "line": 134
+        },
+        {
+          "symbol": "translateDocument",
+          "line": 166
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/ingest/translate.service.ts",
+      "exports": [
+        {
+          "symbol": "translationPrompt",
+          "line": 49
+        },
+        {
+          "symbol": "DocumentTranslateService",
+          "line": 67
+        },
+        {
+          "symbol": "documentTranslateService",
+          "line": 147
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/insights/index.ts",
+      "exports": [
+        {
+          "symbol": "insights",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/insights/insights.domain.ts",
+      "exports": [
+        {
+          "symbol": "knownGrossProfit",
+          "line": 51
+        },
+        {
+          "symbol": "knownGrossMargin",
+          "line": 55
+        },
+        {
+          "symbol": "periodGrossProfit",
+          "line": 74
+        },
+        {
+          "symbol": "grossMargin",
+          "line": 79
+        },
+        {
+          "symbol": "compare",
+          "line": 96
+        },
+        {
+          "symbol": "explainChange",
+          "line": 134
+        },
+        {
+          "symbol": "detectAnomalies",
+          "line": 207
+        },
+        {
+          "symbol": "buildExplanation",
+          "line": 299
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/insights/insights.service.ts",
+      "exports": [
+        {
+          "symbol": "InsightsService",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/instance-registry.ts",
+      "exports": [
+        {
+          "symbol": "HEARTBEAT_MS",
+          "line": 26
+        },
+        {
+          "symbol": "INSTANCE_LABEL",
+          "line": 39
+        },
+        {
+          "symbol": "startInstanceHeartbeat",
+          "line": 43
+        },
+        {
+          "symbol": "stopInstanceHeartbeat",
+          "line": 62
+        },
+        {
+          "symbol": "listInstances",
+          "line": 68
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/intelligence/forecast.domain.ts",
+      "exports": [
+        {
+          "symbol": "averagePaymentDelay",
+          "line": 63
+        },
+        {
+          "symbol": "MIN_FORECAST_HISTORY_SAMPLES",
+          "line": 82
+        },
+        {
+          "symbol": "forecastCash",
+          "line": 131
+        },
+        {
+          "symbol": "STALE_AFTER_DAYS",
+          "line": 207
+        },
+        {
+          "symbol": "findStaleOpportunities",
+          "line": 238
+        },
+        {
+          "symbol": "forecastMonthlyRevenue",
+          "line": 298
+        },
+        {
+          "symbol": "zeroFilledMonths",
+          "line": 332
+        },
+        {
+          "symbol": "monthKey",
+          "line": 357
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/intelligence/forecast.service.ts",
+      "exports": [
+        {
+          "symbol": "ForecastService",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/inventory/buy-price.domain.ts",
+      "exports": [
+        {
+          "symbol": "latestBuyPrices",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/inventory/cycle-count.service.ts",
+      "exports": [
+        {
+          "symbol": "CycleCountService",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/inventory/fitment.service.ts",
+      "exports": [
+        {
+          "symbol": "FitmentService",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/inventory/product-units.service.ts",
+      "exports": [
+        {
+          "symbol": "ProductUnitsService",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/inventory/reorder.domain.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/inventory/reorder.service.ts",
+      "exports": [
+        {
+          "symbol": "ReorderService",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/inventory/reservation.service.ts",
+      "exports": [
+        {
+          "symbol": "stockReserveSchema",
+          "line": 27
+        },
+        {
+          "symbol": "stockReservationActionSchema",
+          "line": 42
+        },
+        {
+          "symbol": "InventoryReservationService",
+          "line": 88
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/inventory/roll-cutting.service.ts",
+      "exports": [
+        {
+          "symbol": "RollCuttingService",
+          "line": 56
+        },
+        {
+          "symbol": "rollCuttingService",
+          "line": 141
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/inventory/stock-history.service.ts",
+      "exports": [
+        {
+          "symbol": "StockHistoryService",
+          "line": 84
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/inventory/stock-summary.domain.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/inventory/unit-conversion.domain.ts",
+      "exports": [
+        {
+          "symbol": "roundToBaseScale",
+          "line": 65
+        },
+        {
+          "symbol": "toBaseQuantity",
+          "line": 80
+        },
+        {
+          "symbol": "fromBaseQuantity",
+          "line": 134
+        },
+        {
+          "symbol": "defaultUnitFor",
+          "line": 153
+        },
+        {
+          "symbol": "validateUnitSet",
+          "line": 179
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/inventory/units.service.ts",
+      "exports": [
+        {
+          "symbol": "UnitsService",
+          "line": 90
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/inventory/warehouse-access.ts",
+      "exports": [
+        {
+          "symbol": "mayUseWarehouse",
+          "line": 57
+        },
+        {
+          "symbol": "stockPlacement",
+          "line": 92
+        },
+        {
+          "symbol": "assertMayUseWarehouse",
+          "line": 160
+        },
+        {
+          "symbol": "assertWarehouseBranch",
+          "line": 176
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/inventory/warehouse-map.domain.ts",
+      "exports": [
+        {
+          "symbol": "HEAT_BANDS",
+          "line": 51
+        },
+        {
+          "symbol": "INTENSITY_STEPS",
+          "line": 62
+        },
+        {
+          "symbol": "stockValueAtBuyPrice",
+          "line": 270
+        },
+        {
+          "symbol": "intensityClass",
+          "line": 281
+        },
+        {
+          "symbol": "movementBand",
+          "line": 299
+        },
+        {
+          "symbol": "daysSince",
+          "line": 316
+        },
+        {
+          "symbol": "locationPath",
+          "line": 321
+        },
+        {
+          "symbol": "buildWarehouseMap",
+          "line": 355
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/inventory/warehouse-map.service.ts",
+      "exports": [
+        {
+          "symbol": "MAP_MIN_DAYS",
+          "line": 60
+        },
+        {
+          "symbol": "MAP_MAX_DAYS",
+          "line": 61
+        },
+        {
+          "symbol": "WarehouseMapService",
+          "line": 101
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/inventory/warehouse-summary.domain.ts",
+      "exports": [
+        {
+          "symbol": "warehouseProducts",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/inventory-costing/costing.domain.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/inventory-costing/costing.port.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/inventory-costing/costing.repository.ts",
+      "exports": [
+        {
+          "symbol": "domainErrorCode",
+          "line": 51
+        },
+        {
+          "symbol": "CostingRepository",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/inventory-costing/costing.service.ts",
+      "exports": [
+        {
+          "symbol": "CostingService",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/inventory-costing/index.ts",
+      "exports": [
+        {
+          "symbol": "costing",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/inventory-costing/repost.domain.ts",
+      "exports": [
+        {
+          "symbol": "planRepost",
+          "line": 77
+        },
+        {
+          "symbol": "allocateLandedCost",
+          "line": 187
+        },
+        {
+          "symbol": "suggestReorders",
+          "line": 278
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/inventory-costing/repost.service.ts",
+      "exports": [
+        {
+          "symbol": "repostCosts",
+          "line": 86
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/inventory-costing/stock-count.domain.ts",
+      "exports": [
+        {
+          "symbol": "directionOf",
+          "line": 59
+        },
+        {
+          "symbol": "valueShortage",
+          "line": 77
+        },
+        {
+          "symbol": "priceLine",
+          "line": 98
+        },
+        {
+          "symbol": "summariseCount",
+          "line": 139
+        },
+        {
+          "symbol": "varianceEntry",
+          "line": 177
+        },
+        {
+          "symbol": "countAdjustmentMovements",
+          "line": 230
+        },
+        {
+          "symbol": "countAccountRoles",
+          "line": 273
+        },
+        {
+          "symbol": "countJournalLines",
+          "line": 292
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/inventory-costing/transfer.domain.ts",
+      "exports": [
+        {
+          "symbol": "validateDispatch",
+          "line": 48
+        },
+        {
+          "symbol": "canSettle",
+          "line": 81
+        },
+        {
+          "symbol": "dispatchEffects",
+          "line": 99
+        },
+        {
+          "symbol": "receiveEffects",
+          "line": 108
+        },
+        {
+          "symbol": "cancelEffects",
+          "line": 123
+        },
+        {
+          "symbol": "inTransitTotals",
+          "line": 132
+        },
+        {
+          "symbol": "suggestReorders",
+          "line": 183
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/inventory-costing/unvalued-stock.domain.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/invoice-seller.ts",
+      "exports": [
+        {
+          "symbol": "SEES_EVERY_SELLER",
+          "line": 31
+        },
+        {
+          "symbol": "InvoiceSellerNotInstalledError",
+          "line": 34
+        },
+        {
+          "symbol": "isMissingSellerColumn",
+          "line": 45
+        },
+        {
+          "symbol": "resolveSellerOverride",
+          "line": 56
+        },
+        {
+          "symbol": "summarizeSalesBySeller",
+          "line": 98
+        },
+        {
+          "symbol": "salesBySeller",
+          "line": 138
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/invoice.service.ts",
+      "exports": [
+        {
+          "symbol": "lateCostKey",
+          "line": 320
+        },
+        {
+          "symbol": "InvoiceService",
+          "line": 339
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/invoices/invoice-list-summary.domain.ts",
+      "exports": [
+        {
+          "symbol": "SUMMARY_PAID_STATUSES",
+          "line": 18
+        },
+        {
+          "symbol": "summarizeInvoices",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/invoices/invoice-related.service.ts",
+      "exports": [
+        {
+          "symbol": "InvoiceRelatedService",
+          "line": 88
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/invoices/outstanding.domain.ts",
+      "exports": [
+        {
+          "symbol": "FULLY_PAID_STATUS",
+          "line": 38
+        },
+        {
+          "symbol": "isOutstanding",
+          "line": 45
+        },
+        {
+          "symbol": "OUTSTANDING_OR_FILTER",
+          "line": 65
+        },
+        {
+          "symbol": "outstandingPredicateAgrees",
+          "line": 74
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/invoices/stock-reversal.domain.ts",
+      "exports": [
+        {
+          "symbol": "netReversal",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/job.service.ts",
+      "exports": [
+        {
+          "symbol": "JobService",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/manufacturing/agriculture.service.ts",
+      "exports": [
+        {
+          "symbol": "AgricultureService",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/manufacturing/bom-explosion.domain.ts",
+      "exports": [
+        {
+          "symbol": "BomCycleDetectedError",
+          "line": 67
+        },
+        {
+          "symbol": "explodeMultiLevelBom",
+          "line": 78
+        },
+        {
+          "symbol": "computeMrpPlan",
+          "line": 255
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/manufacturing.service.ts",
+      "exports": [
+        {
+          "symbol": "ManufacturingNotConfiguredError",
+          "line": 172
+        },
+        {
+          "symbol": "ManufacturingService",
+          "line": 424
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/market/market.service.ts",
+      "exports": [
+        {
+          "symbol": "MARKET_SWITCH",
+          "line": 29
+        },
+        {
+          "symbol": "MarketError",
+          "line": 31
+        },
+        {
+          "symbol": "marketFailure",
+          "line": 46
+        },
+        {
+          "symbol": "PUBLIC_LISTING_SELECT",
+          "line": 151
+        },
+        {
+          "symbol": "MarketService",
+          "line": 245
+        },
+        {
+          "symbol": "marketService",
+          "line": 575
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/mcp/mcp-request.service.ts",
+      "exports": [
+        {
+          "symbol": "AI_REQUEST_TTL_HOURS",
+          "line": 42
+        },
+        {
+          "symbol": "AiRequestsNotConfiguredError",
+          "line": 44
+        },
+        {
+          "symbol": "mayDecideRequest",
+          "line": 152
+        },
+        {
+          "symbol": "McpRequestService",
+          "line": 162
+        },
+        {
+          "symbol": "mcpRequestService",
+          "line": 354
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/mcp/mcp-tools.ts",
+      "exports": [
+        {
+          "symbol": "MCP_SERVER_NAME",
+          "line": 27
+        },
+        {
+          "symbol": "MCP_CONTRACT_VERSION",
+          "line": 28
+        },
+        {
+          "symbol": "MCP_PROTOCOL_VERSIONS",
+          "line": 30
+        },
+        {
+          "symbol": "RISK_NEEDS_APPROVAL",
+          "line": 34
+        },
+        {
+          "symbol": "MCP_MAX_PAGE_SIZE",
+          "line": 42
+        },
+        {
+          "symbol": "MCP_TOOLS",
+          "line": 91
+        },
+        {
+          "symbol": "REQUEST_STATUS_TOOL",
+          "line": 338
+        },
+        {
+          "symbol": "toolByName",
+          "line": 345
+        },
+        {
+          "symbol": "inputSchemaOf",
+          "line": 399
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/mcp/own-route.ts",
+      "exports": [
+        {
+          "symbol": "runRoute",
+          "line": 33
+        },
+        {
+          "symbol": "isOk",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/mdm/index.ts",
+      "exports": [
+        {
+          "symbol": "mdm",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/mdm/mdm.domain.ts",
+      "exports": [
+        {
+          "symbol": "normaliseDigits",
+          "line": 51
+        },
+        {
+          "symbol": "normaliseName",
+          "line": 66
+        },
+        {
+          "symbol": "normalisePhone",
+          "line": 86
+        },
+        {
+          "symbol": "normaliseIdentifier",
+          "line": 91
+        },
+        {
+          "symbol": "editDistance",
+          "line": 100
+        },
+        {
+          "symbol": "nameSimilarity",
+          "line": 126
+        },
+        {
+          "symbol": "scorePair",
+          "line": 165
+        },
+        {
+          "symbol": "findDuplicates",
+          "line": 231
+        },
+        {
+          "symbol": "validateMerge",
+          "line": 252
+        },
+        {
+          "symbol": "pickSurvivor",
+          "line": 279
+        },
+        {
+          "symbol": "goldenRecord",
+          "line": 299
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/mdm/mdm.service.ts",
+      "exports": [
+        {
+          "symbol": "ENTITY_CONFIG",
+          "line": 39
+        },
+        {
+          "symbol": "MdmService",
+          "line": 81
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/messaging/messaging-outbox.service.ts",
+      "exports": [
+        {
+          "symbol": "MessagingOutboxService",
+          "line": 18
+        },
+        {
+          "symbol": "messagingOutboxService",
+          "line": 136
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/migration/bom-import.domain.ts",
+      "exports": [
+        {
+          "symbol": "hasComponent",
+          "line": 54
+        },
+        {
+          "symbol": "planBoms",
+          "line": 64
+        },
+        {
+          "symbol": "resolveBoms",
+          "line": 134
+        },
+        {
+          "symbol": "toProductionRows",
+          "line": 184
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/migration/column-shape.domain.ts",
+      "exports": [
+        {
+          "symbol": "inferMappingFromContent",
+          "line": 157
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/migration/detect-entity.domain.ts",
+      "exports": [
+        {
+          "symbol": "DETECTABLE_ENTITIES",
+          "line": 30
+        },
+        {
+          "symbol": "detectEntity",
+          "line": 320
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/migration/index.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/migration/inspect.domain.ts",
+      "exports": [
+        {
+          "symbol": "InspectionError",
+          "line": 56
+        },
+        {
+          "symbol": "findHeaderRow",
+          "line": 87
+        },
+        {
+          "symbol": "inspectUpload",
+          "line": 455
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/migration/invoice-import.domain.ts",
+      "exports": [
+        {
+          "symbol": "groupInvoiceRows",
+          "line": 118
+        },
+        {
+          "symbol": "resolveInvoiceParties",
+          "line": 364
+        },
+        {
+          "symbol": "resolveInvoicePlaces",
+          "line": 440
+        },
+        {
+          "symbol": "toInvoiceBody",
+          "line": 502
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/migration/jalali.domain.ts",
+      "exports": [
+        {
+          "symbol": "jalaliToGregorian",
+          "line": 19
+        },
+        {
+          "symbol": "parseJalaliIso",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/migration/migration.domain.ts",
+      "exports": [
+        {
+          "symbol": "MIGRATION_ENTITIES",
+          "line": 40
+        },
+        {
+          "symbol": "MIGRATION_STATUSES",
+          "line": 43
+        },
+        {
+          "symbol": "MIGRATION_SOURCE_TYPES",
+          "line": 60
+        },
+        {
+          "symbol": "checkIntake",
+          "line": 97
+        },
+        {
+          "symbol": "detectDelimiter",
+          "line": 134
+        },
+        {
+          "symbol": "readRecords",
+          "line": 178
+        },
+        {
+          "symbol": "parseDelimited",
+          "line": 253
+        },
+        {
+          "symbol": "checkParsed",
+          "line": 275
+        },
+        {
+          "symbol": "normalizeDigits",
+          "line": 317
+        },
+        {
+          "symbol": "normalizeText",
+          "line": 329
+        },
+        {
+          "symbol": "comparisonKey",
+          "line": 352
+        },
+        {
+          "symbol": "normalizePhone",
+          "line": 362
+        },
+        {
+          "symbol": "normalizeEmail",
+          "line": 374
+        },
+        {
+          "symbol": "parseMoneyMinor",
+          "line": 397
+        },
+        {
+          "symbol": "parseDateIso",
+          "line": 452
+        },
+        {
+          "symbol": "parseBoolean",
+          "line": 488
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/migration/migration.entities.ts",
+      "exports": [
+        {
+          "symbol": "ENTITY_FIELDS",
+          "line": 777
+        },
+        {
+          "symbol": "headerKey",
+          "line": 814
+        },
+        {
+          "symbol": "suggestMapping",
+          "line": 863
+        },
+        {
+          "symbol": "detectSource",
+          "line": 933
+        },
+        {
+          "symbol": "businessKeys",
+          "line": 958
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/migration/migration.presets.ts",
+      "exports": [
+        {
+          "symbol": "MIGRATION_PRESETS",
+          "line": 22
+        },
+        {
+          "symbol": "matchHeaderToPreset",
+          "line": 88
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/migration/migration.recovery.ts",
+      "exports": [
+        {
+          "symbol": "dispositionOf",
+          "line": 48
+        },
+        {
+          "symbol": "planRollback",
+          "line": 64
+        },
+        {
+          "symbol": "toProfile",
+          "line": 113
+        },
+        {
+          "symbol": "applyProfile",
+          "line": 144
+        },
+        {
+          "symbol": "EXPORT_COLUMNS",
+          "line": 180
+        },
+        {
+          "symbol": "isRoundTrippable",
+          "line": 205
+        },
+        {
+          "symbol": "toCsvRow",
+          "line": 210
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/migration/migration.service.ts",
+      "exports": [
+        {
+          "symbol": "IMPORT_LIMITS",
+          "line": 229
+        },
+        {
+          "symbol": "MigrationService",
+          "line": 246
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/migration/migration.validate.ts",
+      "exports": [
+        {
+          "symbol": "columnDayFirst",
+          "line": 283
+        },
+        {
+          "symbol": "validateRows",
+          "line": 296
+        },
+        {
+          "symbol": "dryRun",
+          "line": 591
+        },
+        {
+          "symbol": "reconcile",
+          "line": 663
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/migration/places.domain.ts",
+      "exports": [
+        {
+          "symbol": "matchPlace",
+          "line": 25
+        },
+        {
+          "symbol": "stockWarehouseFor",
+          "line": 42
+        },
+        {
+          "symbol": "currencyCodeOf",
+          "line": 101
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/migration/stock-fields.ts",
+      "exports": [
+        {
+          "symbol": "WAREHOUSE_STOCK_PREFIX",
+          "line": 9
+        },
+        {
+          "symbol": "warehouseStockField",
+          "line": 11
+        },
+        {
+          "symbol": "warehouseOfStockField",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/migration/stock-import.domain.ts",
+      "exports": [
+        {
+          "symbol": "warehouseColumns",
+          "line": 65
+        },
+        {
+          "symbol": "planStock",
+          "line": 85
+        },
+        {
+          "symbol": "stockTotals",
+          "line": 190
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/migration/xlsx.domain.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/monitoring/core-export.domain.ts",
+      "exports": [
+        {
+          "symbol": "CORE_EXPORT_SCHEMA",
+          "line": 29
+        },
+        {
+          "symbol": "buildCoreExportCsv",
+          "line": 209
+        },
+        {
+          "symbol": "coreExportFileName",
+          "line": 221
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/monitoring/core-gauges.ts",
+      "exports": [
+        {
+          "symbol": "sampleCoreGauges",
+          "line": 194
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/monitoring/core-pressure.domain.ts",
+      "exports": [
+        {
+          "symbol": "estimatePercentile",
+          "line": 49
+        },
+        {
+          "symbol": "statusForPressure",
+          "line": 115
+        },
+        {
+          "symbol": "RETRY_TIMEOUT_BUDGET",
+          "line": 123
+        },
+        {
+          "symbol": "computePressure",
+          "line": 125
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/monitoring/core-registry.ts",
+      "exports": [
+        {
+          "symbol": "CORE_GROUPS",
+          "line": 25
+        },
+        {
+          "symbol": "DURATION_BUCKETS_MS",
+          "line": 39
+        },
+        {
+          "symbol": "bucketIndex",
+          "line": 42
+        },
+        {
+          "symbol": "OPERATION_GROUPS",
+          "line": 49
+        },
+        {
+          "symbol": "ACTION_VERBS",
+          "line": 59
+        },
+        {
+          "symbol": "CORES",
+          "line": 221
+        },
+        {
+          "symbol": "coreById",
+          "line": 557
+        },
+        {
+          "symbol": "coreForRoute",
+          "line": 566
+        },
+        {
+          "symbol": "operationGroupFor",
+          "line": 574
+        },
+        {
+          "symbol": "PRESSURE_FORMULA_VERSION",
+          "line": 594
+        },
+        {
+          "symbol": "PRESSURE_WEIGHTS",
+          "line": 596
+        },
+        {
+          "symbol": "PRESSURE_THRESHOLDS",
+          "line": 604
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/monitoring/monitoring.service.ts",
+      "exports": [
+        {
+          "symbol": "rangeWindow",
+          "line": 39
+        },
+        {
+          "symbol": "MonitoringService",
+          "line": 200
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/monitoring/route-metrics.ts",
+      "exports": [
+        {
+          "symbol": "statusClassOf",
+          "line": 38
+        },
+        {
+          "symbol": "hashIdentity",
+          "line": 212
+        },
+        {
+          "symbol": "RouteMetricsCollector",
+          "line": 240
+        },
+        {
+          "symbol": "supabaseMetricsSink",
+          "line": 542
+        },
+        {
+          "symbol": "currentInstanceSample",
+          "line": 588
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/monitoring/wall-token.service.ts",
+      "exports": [
+        {
+          "symbol": "hashWallToken",
+          "line": 59
+        },
+        {
+          "symbol": "WallTokenService",
+          "line": 83
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/notes.service.ts",
+      "exports": [
+        {
+          "symbol": "NOTE_ENTITY_TABLES",
+          "line": 28
+        },
+        {
+          "symbol": "NotesNotConfiguredError",
+          "line": 36
+        },
+        {
+          "symbol": "NotesService",
+          "line": 58
+        },
+        {
+          "symbol": "notesService",
+          "line": 128
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/notification.service.ts",
+      "exports": [
+        {
+          "symbol": "NotificationService",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/oauth/marketplace.service.ts",
+      "exports": [
+        {
+          "symbol": "APP_IMAGE_BUCKET",
+          "line": 36
+        },
+        {
+          "symbol": "APP_IMAGE_MAX_BYTES",
+          "line": 37
+        },
+        {
+          "symbol": "createMarketplaceService",
+          "line": 85
+        },
+        {
+          "symbol": "marketplaceService",
+          "line": 668
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/oauth/oauth.domain.ts",
+      "exports": [
+        {
+          "symbol": "CODE_TTL_MS",
+          "line": 30
+        },
+        {
+          "symbol": "generateClientId",
+          "line": 32
+        },
+        {
+          "symbol": "generateClientSecret",
+          "line": 36
+        },
+        {
+          "symbol": "generateCode",
+          "line": 40
+        },
+        {
+          "symbol": "sha256Hex",
+          "line": 44
+        },
+        {
+          "symbol": "sameDigest",
+          "line": 49
+        },
+        {
+          "symbol": "CHALLENGE",
+          "line": 58
+        },
+        {
+          "symbol": "pkceMatches",
+          "line": 61
+        },
+        {
+          "symbol": "redirectUriValid",
+          "line": 73
+        },
+        {
+          "symbol": "redirectUriRegistered",
+          "line": 85
+        },
+        {
+          "symbol": "parseScope",
+          "line": 90
+        },
+        {
+          "symbol": "mayInstall",
+          "line": 106
+        },
+        {
+          "symbol": "generateWebhookSecret",
+          "line": 116
+        },
+        {
+          "symbol": "isCompatible",
+          "line": 123
+        },
+        {
+          "symbol": "eventsForGrant",
+          "line": 132
+        },
+        {
+          "symbol": "scopeDiff",
+          "line": 144
+        },
+        {
+          "symbol": "permissionDisclosure",
+          "line": 156
+        },
+        {
+          "symbol": "HEALTH_THRESHOLDS",
+          "line": 173
+        },
+        {
+          "symbol": "appHealth",
+          "line": 182
+        },
+        {
+          "symbol": "riskFlags",
+          "line": 207
+        },
+        {
+          "symbol": "ACCESS_TOKEN_SECONDS",
+          "line": 248
+        },
+        {
+          "symbol": "REFRESH_TOKEN_SECONDS",
+          "line": 250
+        },
+        {
+          "symbol": "generateRefreshToken",
+          "line": 253
+        },
+        {
+          "symbol": "looksLikeRefreshToken",
+          "line": 257
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/oauth/oauth.repository.ts",
+      "exports": [
+        {
+          "symbol": "OAuthError",
+          "line": 24
+        },
+        {
+          "symbol": "check",
+          "line": 56
+        },
+        {
+          "symbol": "APP_COLUMNS",
+          "line": 100
+        },
+        {
+          "symbol": "VERSION_COLUMNS",
+          "line": 122
+        },
+        {
+          "symbol": "PUBLISHER_COLUMNS",
+          "line": 135
+        },
+        {
+          "symbol": "appById",
+          "line": 138
+        },
+        {
+          "symbol": "appByClientId",
+          "line": 148
+        },
+        {
+          "symbol": "versionById",
+          "line": 158
+        },
+        {
+          "symbol": "publishersOf",
+          "line": 169
+        },
+        {
+          "symbol": "workspaceNames",
+          "line": 179
+        },
+        {
+          "symbol": "publisherView",
+          "line": 187
+        },
+        {
+          "symbol": "pricingOf",
+          "line": 205
+        },
+        {
+          "symbol": "liveConfig",
+          "line": 220
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/oauth/oauth.service.ts",
+      "exports": [
+        {
+          "symbol": "createOAuthService",
+          "line": 82
+        },
+        {
+          "symbol": "oauthService",
+          "line": 875
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/offline-license.service.ts",
+      "exports": [
+        {
+          "symbol": "LicenseSigningNotConfiguredError",
+          "line": 21
+        },
+        {
+          "symbol": "OfflinePlanRequiredError",
+          "line": 30
+        },
+        {
+          "symbol": "OFFLINE_SEATS_PER_KIND",
+          "line": 44
+        },
+        {
+          "symbol": "nextFreeSlot",
+          "line": 51
+        },
+        {
+          "symbol": "LicenseSeatsFullError",
+          "line": 67
+        },
+        {
+          "symbol": "LicenseTransfersExceededError",
+          "line": 79
+        },
+        {
+          "symbol": "LicenseBannedError",
+          "line": 90
+        },
+        {
+          "symbol": "LicenseRevokedError",
+          "line": 102
+        },
+        {
+          "symbol": "sanitizeLicenseLogEvidence",
+          "line": 197
+        },
+        {
+          "symbol": "OfflineLicenseService",
+          "line": 222
+        },
+        {
+          "symbol": "offlineLicenseService",
+          "line": 1217
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/onboarding/activation-gate.service.ts",
+      "exports": [
+        {
+          "symbol": "evaluateOnboardingGateForUser",
+          "line": 38
+        },
+        {
+          "symbol": "gateAllowsActivation",
+          "line": 123
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/orders/index.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/orders/orders.domain.ts",
+      "exports": [
+        {
+          "symbol": "ORDER_ERROR_STATUS",
+          "line": 14
+        },
+        {
+          "symbol": "OrderError",
+          "line": 42
+        },
+        {
+          "symbol": "orderErrorFrom",
+          "line": 52
+        },
+        {
+          "symbol": "normalizePhone",
+          "line": 62
+        },
+        {
+          "symbol": "publicProductView",
+          "line": 93
+        },
+        {
+          "symbol": "invoiceFromOrder",
+          "line": 125
+        },
+        {
+          "symbol": "invoiceRequestIdFor",
+          "line": 151
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/orders/orders.repository.ts",
+      "exports": [
+        {
+          "symbol": "ordersRepository",
+          "line": 61
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/orders/orders.service.ts",
+      "exports": [
+        {
+          "symbol": "toPublicOrder",
+          "line": 51
+        },
+        {
+          "symbol": "createOrdersService",
+          "line": 74
+        },
+        {
+          "symbol": "ordersService",
+          "line": 318
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/package-credits/package-credits.service.ts",
+      "exports": [
+        {
+          "symbol": "PackageCreditsService",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/package-credits/package-grants.service.ts",
+      "exports": [
+        {
+          "symbol": "PackageGrantsService",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/password-reset.service.ts",
+      "exports": [
+        {
+          "symbol": "passwordResetService",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/payments/cheques.service.ts",
+      "exports": [
+        {
+          "symbol": "ChequesService",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/payments/customer-gateway.service.ts",
+      "exports": [
+        {
+          "symbol": "verifyGatewayHmacSignature",
+          "line": 15
+        },
+        {
+          "symbol": "CustomerGatewayService",
+          "line": 28
+        },
+        {
+          "symbol": "customerGatewayService",
+          "line": 103
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/payments/gateway-webhook.service.ts",
+      "exports": [
+        {
+          "symbol": "providerGatewayWebhookSchema",
+          "line": 16
+        },
+        {
+          "symbol": "CrossTenantPaymentRefusedError",
+          "line": 38
+        },
+        {
+          "symbol": "resolveProviderWebhookSecret",
+          "line": 46
+        },
+        {
+          "symbol": "recordWebhookTelemetryFailure",
+          "line": 56
+        },
+        {
+          "symbol": "applyProviderGatewayWebhook",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/payments/index.ts",
+      "exports": [
+        {
+          "symbol": "payments",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/payments/payments.domain.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/payments/payments.repository.ts",
+      "exports": [
+        {
+          "symbol": "domainErrorCode",
+          "line": 138
+        },
+        {
+          "symbol": "PaymentsRepository",
+          "line": 175
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/payments/payments.service.ts",
+      "exports": [
+        {
+          "symbol": "checkSupplierPaymentMatchGate",
+          "line": 128
+        },
+        {
+          "symbol": "PaymentsService",
+          "line": 149
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/payments/webhook-signature.domain.ts",
+      "exports": [
+        {
+          "symbol": "DEFAULT_TOLERANCE_SECONDS",
+          "line": 29
+        },
+        {
+          "symbol": "verifyWebhookSignature",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/payments-gateway/gateway.port.ts",
+      "exports": [
+        {
+          "symbol": "GATEWAY_KINDS",
+          "line": 20
+        },
+        {
+          "symbol": "missingSecretsResult",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/payments-gateway/index.ts",
+      "exports": [
+        {
+          "symbol": "GATEWAY_ADAPTERS_BY_KIND",
+          "line": 18
+        },
+        {
+          "symbol": "adapterKindFor",
+          "line": 32
+        },
+        {
+          "symbol": "gatewayAdapterFor",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/payments-gateway/local.adapter.ts",
+      "exports": [
+        {
+          "symbol": "localAdapter",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/payments-gateway/manual.adapter.ts",
+      "exports": [
+        {
+          "symbol": "MANUAL_CONFIG_KEYS",
+          "line": 15
+        },
+        {
+          "symbol": "manualConfigComplete",
+          "line": 17
+        },
+        {
+          "symbol": "manualAdapter",
+          "line": 24
+        },
+        {
+          "symbol": "bankManualAdapter",
+          "line": 47
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/payments-gateway/paypal.adapter.ts",
+      "exports": [
+        {
+          "symbol": "paypalAdapter",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/payments-gateway/stripe.adapter.ts",
+      "exports": [
+        {
+          "symbol": "STRIPE_TOLERANCE_SECONDS",
+          "line": 20
+        },
+        {
+          "symbol": "verifyStripeSignature",
+          "line": 22
+        },
+        {
+          "symbol": "stripeAdapter",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/payroll/attendance-link.domain.ts",
+      "exports": [
+        {
+          "symbol": "linkState",
+          "line": 12
+        },
+        {
+          "symbol": "isoDayIn",
+          "line": 23
+        },
+        {
+          "symbol": "addDays",
+          "line": 40
+        },
+        {
+          "symbol": "normalizeClock",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/payroll/attendance-link.service.ts",
+      "exports": [
+        {
+          "symbol": "AttendanceSelfNotConfiguredError",
+          "line": 59
+        },
+        {
+          "symbol": "SELF_STATUSES",
+          "line": 67
+        },
+        {
+          "symbol": "MAX_DAYS_BACK",
+          "line": 70
+        },
+        {
+          "symbol": "AttendanceLinkService",
+          "line": 270
+        },
+        {
+          "symbol": "attendanceLinkService",
+          "line": 800
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/payroll/attendance.service.ts",
+      "exports": [
+        {
+          "symbol": "AttendanceService",
+          "line": 70
+        },
+        {
+          "symbol": "attendanceService",
+          "line": 204
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/payroll/phone-unlock.domain.ts",
+      "exports": [
+        {
+          "symbol": "fromBase64Url",
+          "line": 33
+        },
+        {
+          "symbol": "challengeOf",
+          "line": 41
+        },
+        {
+          "symbol": "isUnlockAlgorithm",
+          "line": 45
+        },
+        {
+          "symbol": "readPublicKey",
+          "line": 50
+        },
+        {
+          "symbol": "verifyEnrollment",
+          "line": 126
+        },
+        {
+          "symbol": "verifyAssertion",
+          "line": 150
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/payroll/shift-assignment.service.ts",
+      "exports": [
+        {
+          "symbol": "SHIFT_ASSIGNMENT_ERROR_CODES",
+          "line": 51
+        },
+        {
+          "symbol": "ShiftAssignmentsNotConfiguredError",
+          "line": 57
+        },
+        {
+          "symbol": "ShiftAssignmentService",
+          "line": 86
+        },
+        {
+          "symbol": "shiftAssignmentService",
+          "line": 223
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/payroll/shift.service.ts",
+      "exports": [
+        {
+          "symbol": "ShiftsNotConfiguredError",
+          "line": 25
+        },
+        {
+          "symbol": "ShiftService",
+          "line": 66
+        },
+        {
+          "symbol": "shiftService",
+          "line": 120
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/permission.service.ts",
+      "exports": [
+        {
+          "symbol": "PermissionService",
+          "line": 101
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/personalization/index.ts",
+      "exports": [
+        {
+          "symbol": "visibility",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/personalization/visibility.domain.ts",
+      "exports": [
+        {
+          "symbol": "emptyProfile",
+          "line": 50
+        },
+        {
+          "symbol": "isVisible",
+          "line": 72
+        },
+        {
+          "symbol": "resolveVisibility",
+          "line": 90
+        },
+        {
+          "symbol": "validatePatch",
+          "line": 105
+        },
+        {
+          "symbol": "applyPatch",
+          "line": 127
+        },
+        {
+          "symbol": "hiddenKeys",
+          "line": 143
+        },
+        {
+          "symbol": "suggestFrom",
+          "line": 187
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/personalization/visibility.service.ts",
+      "exports": [
+        {
+          "symbol": "VisibilityService",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/plan-limit-defaults.ts",
+      "exports": [
+        {
+          "symbol": "LIMIT_KEYS",
+          "line": 32
+        },
+        {
+          "symbol": "ONLINE_DEFAULT_USERS",
+          "line": 45
+        },
+        {
+          "symbol": "PLAN_LIMIT_DEFAULTS",
+          "line": 47
+        },
+        {
+          "symbol": "defaultsFor",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/plan-limits.service.ts",
+      "exports": [
+        {
+          "symbol": "cleanPatch",
+          "line": 31
+        },
+        {
+          "symbol": "mergeLimits",
+          "line": 43
+        },
+        {
+          "symbol": "effectiveLimits",
+          "line": 64
+        },
+        {
+          "symbol": "listPlanSettings",
+          "line": 79
+        },
+        {
+          "symbol": "savePlanSettings",
+          "line": 122
+        },
+        {
+          "symbol": "getWorkspaceOverride",
+          "line": 137
+        },
+        {
+          "symbol": "saveWorkspaceOverride",
+          "line": 153
+        },
+        {
+          "symbol": "PlanLimitError",
+          "line": 181
+        },
+        {
+          "symbol": "assertWithinLimit",
+          "line": 223
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/plan-pricing.ts",
+      "exports": [
+        {
+          "symbol": "tomanToStoredIrr",
+          "line": 33
+        },
+        {
+          "symbol": "storedIrrToToman",
+          "line": 37
+        },
+        {
+          "symbol": "PLAN_PRICES_V1",
+          "line": 42
+        },
+        {
+          "symbol": "PLAN_PRICING",
+          "line": 104
+        },
+        {
+          "symbol": "getPlanPrice",
+          "line": 151
+        },
+        {
+          "symbol": "intervalOfPeriod",
+          "line": 165
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/plugins/plugin.domain.ts",
+      "exports": [
+        {
+          "symbol": "PLUGIN_SCOPES",
+          "line": 37
+        },
+        {
+          "symbol": "capabilityFor",
+          "line": 65
+        },
+        {
+          "symbol": "FORBIDDEN_TO_PLUGINS",
+          "line": 76
+        },
+        {
+          "symbol": "validateManifest",
+          "line": 109
+        },
+        {
+          "symbol": "resolveGrant",
+          "line": 154
+        },
+        {
+          "symbol": "pluginMay",
+          "line": 178
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/portability/snapshot.domain.ts",
+      "exports": [
+        {
+          "symbol": "SNAPSHOT_LIMITATIONS",
+          "line": 65
+        },
+        {
+          "symbol": "SNAPSHOT_TABLES",
+          "line": 73
+        },
+        {
+          "symbol": "buildSnapshot",
+          "line": 94
+        },
+        {
+          "symbol": "checkReadable",
+          "line": 136
+        },
+        {
+          "symbol": "versionNumber",
+          "line": 165
+        },
+        {
+          "symbol": "ARCHIVE_LAYOUT",
+          "line": 188
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/portability/snapshot.service.ts",
+      "exports": [
+        {
+          "symbol": "SNAPSHOT_SCHEMA_VERSION",
+          "line": 35
+        },
+        {
+          "symbol": "SnapshotsNotConfiguredError",
+          "line": 37
+        },
+        {
+          "symbol": "SnapshotService",
+          "line": 75
+        },
+        {
+          "symbol": "snapshotService",
+          "line": 186
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/pos/index.ts",
+      "exports": [
+        {
+          "symbol": "pos",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/pos/negative-stock.domain.ts",
+      "exports": [
+        {
+          "symbol": "detectBreaches",
+          "line": 89
+        },
+        {
+          "symbol": "breachKey",
+          "line": 124
+        },
+        {
+          "symbol": "NEGATIVE_STOCK_RESOLUTIONS",
+          "line": 145
+        },
+        {
+          "symbol": "breachDivergences",
+          "line": 165
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/pos/pos.domain.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/pos/pos.service.ts",
+      "exports": [
+        {
+          "symbol": "PosService",
+          "line": 97
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/pos/till-choice.ts",
+      "exports": [
+        {
+          "symbol": "tillForPayment",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/pricing/metal-rates.service.ts",
+      "exports": [
+        {
+          "symbol": "MetalRatesService",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/product/variant.service.ts",
+      "exports": [
+        {
+          "symbol": "VariantService",
+          "line": 50
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/product-images/product-images.service.ts",
+      "exports": [
+        {
+          "symbol": "PRODUCT_IMAGE_BUCKET",
+          "line": 26
+        },
+        {
+          "symbol": "PRODUCT_IMAGE_MAX_BYTES",
+          "line": 27
+        },
+        {
+          "symbol": "PRODUCT_IMAGE_LIMIT",
+          "line": 28
+        },
+        {
+          "symbol": "ProductImageError",
+          "line": 30
+        },
+        {
+          "symbol": "productImageFailure",
+          "line": 49
+        },
+        {
+          "symbol": "ProductImagesService",
+          "line": 78
+        },
+        {
+          "symbol": "productImagesService",
+          "line": 182
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/product.service.ts",
+      "exports": [
+        {
+          "symbol": "ProductService",
+          "line": 86
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/profile-write.ts",
+      "exports": [
+        {
+          "symbol": "writeProfile",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/project.service.ts",
+      "exports": [
+        {
+          "symbol": "ProjectService",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/purchasing/rfq-contracts.service.ts",
+      "exports": [
+        {
+          "symbol": "RfqChooseNotInstalledError",
+          "line": 27
+        },
+        {
+          "symbol": "RfqContractsService",
+          "line": 42
+        },
+        {
+          "symbol": "rfqContractsService",
+          "line": 224
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/purchasing.service.ts",
+      "exports": [
+        {
+          "symbol": "PurchasingService",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/quality/quality.service.ts",
+      "exports": [
+        {
+          "symbol": "QualityService",
+          "line": 30
+        },
+        {
+          "symbol": "qualityService",
+          "line": 233
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/referral/index.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/referral/referral.domain.ts",
+      "exports": [
+        {
+          "symbol": "REFERRAL_RATE_BPS",
+          "line": 28
+        },
+        {
+          "symbol": "SIGNUP_DISCOUNT_BPS",
+          "line": 31
+        },
+        {
+          "symbol": "COMMISSION_PERIOD_LIMIT",
+          "line": 40
+        },
+        {
+          "symbol": "ATTRIBUTION_WINDOW_DAYS",
+          "line": 43
+        },
+        {
+          "symbol": "PAYOUT_THRESHOLD_MINOR",
+          "line": 46
+        },
+        {
+          "symbol": "eligibility",
+          "line": 62
+        },
+        {
+          "symbol": "commissionMinor",
+          "line": 95
+        },
+        {
+          "symbol": "discountedFirstPaymentMinor",
+          "line": 109
+        },
+        {
+          "symbol": "commissionEndsAt",
+          "line": 119
+        },
+        {
+          "symbol": "isAttributionOpen",
+          "line": 128
+        },
+        {
+          "symbol": "generateReferralCode",
+          "line": 144
+        },
+        {
+          "symbol": "isReferralCodeShape",
+          "line": 152
+        },
+        {
+          "symbol": "buildReferralList",
+          "line": 239
+        },
+        {
+          "symbol": "summarize",
+          "line": 279
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/referral/referral.repository.ts",
+      "exports": [
+        {
+          "symbol": "isMissingReferralSchema",
+          "line": 24
+        },
+        {
+          "symbol": "ReferralRepository",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/referral/referral.service.ts",
+      "exports": [
+        {
+          "symbol": "ReferralService",
+          "line": 59
+        },
+        {
+          "symbol": "referralService",
+          "line": 319
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/render-scaling.ts",
+      "exports": [
+        {
+          "symbol": "MAX_INSTANCES",
+          "line": 20
+        },
+        {
+          "symbol": "ScalingError",
+          "line": 22
+        },
+        {
+          "symbol": "isScalingConfigured",
+          "line": 57
+        },
+        {
+          "symbol": "getInstanceCount",
+          "line": 62
+        },
+        {
+          "symbol": "setInstanceCount",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/repair/repair-ticket.service.ts",
+      "exports": [
+        {
+          "symbol": "RepairTicketService",
+          "line": 130
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/reporting/dashboard.service.ts",
+      "exports": [
+        {
+          "symbol": "MAX_DASHBOARD_TILES",
+          "line": 36
+        },
+        {
+          "symbol": "DashboardsNotConfiguredError",
+          "line": 38
+        },
+        {
+          "symbol": "dashboardInputSchema",
+          "line": 45
+        },
+        {
+          "symbol": "DashboardService",
+          "line": 106
+        },
+        {
+          "symbol": "dashboardService",
+          "line": 176
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/reporting/dataset.domain.ts",
+      "exports": [
+        {
+          "symbol": "MAX_DIMENSIONS",
+          "line": 240
+        },
+        {
+          "symbol": "MIN_ROW_CAP",
+          "line": 241
+        },
+        {
+          "symbol": "validateReport",
+          "line": 243
+        },
+        {
+          "symbol": "saveReport",
+          "line": 331
+        },
+        {
+          "symbol": "validateDashboard",
+          "line": 367
+        },
+        {
+          "symbol": "allMeasures",
+          "line": 393
+        },
+        {
+          "symbol": "datasets",
+          "line": 398
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/reporting/report.service.ts",
+      "exports": [
+        {
+          "symbol": "RUNNABLE_DATASET",
+          "line": 43
+        },
+        {
+          "symbol": "RUNNABLE_DIMENSIONS",
+          "line": 44
+        },
+        {
+          "symbol": "RUNNABLE_MEASURES",
+          "line": 45
+        },
+        {
+          "symbol": "ReportsNotConfiguredError",
+          "line": 50
+        },
+        {
+          "symbol": "ReportService",
+          "line": 118
+        },
+        {
+          "symbol": "reportService",
+          "line": 349
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/reporting/scheduled-reports.service.ts",
+      "exports": [
+        {
+          "symbol": "ScheduledReportsService",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/rules/index.ts",
+      "exports": [
+        {
+          "symbol": "rules",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/rules/rules.domain.ts",
+      "exports": [
+        {
+          "symbol": "readField",
+          "line": 95
+        },
+        {
+          "symbol": "evaluateCondition",
+          "line": 119
+        },
+        {
+          "symbol": "evaluateGroup",
+          "line": 183
+        },
+        {
+          "symbol": "orderRules",
+          "line": 200
+        },
+        {
+          "symbol": "evaluateRules",
+          "line": 213
+        },
+        {
+          "symbol": "summarise",
+          "line": 235
+        },
+        {
+          "symbol": "validateRule",
+          "line": 273
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/rules/rules.service.ts",
+      "exports": [
+        {
+          "symbol": "RulesService",
+          "line": 47
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/sales/invoice-return.service.ts",
+      "exports": [
+        {
+          "symbol": "InvoiceReturnService",
+          "line": 106
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/sales/order-deposit.service.ts",
+      "exports": [
+        {
+          "symbol": "ADVANCE_KINDS",
+          "line": 98
+        },
+        {
+          "symbol": "summarizeOpenAdvances",
+          "line": 311
+        },
+        {
+          "symbol": "OrderDepositService",
+          "line": 337
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/sales/warranty.service.ts",
+      "exports": [
+        {
+          "symbol": "WarrantyService",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/salon/salon.service.ts",
+      "exports": [
+        {
+          "symbol": "SalonService",
+          "line": 65
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/saved-views.service.ts",
+      "exports": [
+        {
+          "symbol": "SavedViewsNotConfiguredError",
+          "line": 36
+        },
+        {
+          "symbol": "SavedViewsService",
+          "line": 58
+        },
+        {
+          "symbol": "savedViewsService",
+          "line": 151
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/secrets/secret-store.ts",
+      "exports": [
+        {
+          "symbol": "PLATFORM_SECRETS",
+          "line": 29
+        },
+        {
+          "symbol": "SecretStoreUnavailableError",
+          "line": 67
+        },
+        {
+          "symbol": "getSecret",
+          "line": 85
+        },
+        {
+          "symbol": "hasSecret",
+          "line": 103
+        },
+        {
+          "symbol": "toSecretMetadata",
+          "line": 125
+        },
+        {
+          "symbol": "listSecrets",
+          "line": 143
+        },
+        {
+          "symbol": "stageSecret",
+          "line": 160
+        },
+        {
+          "symbol": "promoteStagedSecret",
+          "line": 224
+        },
+        {
+          "symbol": "discardStagedSecret",
+          "line": 245
+        },
+        {
+          "symbol": "invalidateSecretCache",
+          "line": 253
+        },
+        {
+          "symbol": "resolveSecret",
+          "line": 265
+        },
+        {
+          "symbol": "secretsStillFromEnv",
+          "line": 290
+        },
+        {
+          "symbol": "resetSecretStoreForTesting",
+          "line": 300
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/service-delivery/service-delivery.service.ts",
+      "exports": [
+        {
+          "symbol": "ServiceDeliveryService",
+          "line": 161
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/subscription-order.service.ts",
+      "exports": [
+        {
+          "symbol": "SubscriptionOrderError",
+          "line": 25
+        },
+        {
+          "symbol": "OrderAlreadyClaimedError",
+          "line": 34
+        },
+        {
+          "symbol": "OrderNotPaidError",
+          "line": 41
+        },
+        {
+          "symbol": "InvalidClaimTokenError",
+          "line": 48
+        },
+        {
+          "symbol": "SubscriptionOrderService",
+          "line": 55
+        },
+        {
+          "symbol": "subscriptionOrderService",
+          "line": 346
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/subscription-upgrade.service.ts",
+      "exports": [
+        {
+          "symbol": "priceOf",
+          "line": 96
+        },
+        {
+          "symbol": "SubscriptionUpgradeService",
+          "line": 108
+        },
+        {
+          "symbol": "subscriptionUpgradeService",
+          "line": 224
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/supplier/index.ts",
+      "exports": [
+        {
+          "symbol": "suppliers",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/supplier/supplier.service.ts",
+      "exports": [
+        {
+          "symbol": "SupplierService",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/sync-overview.domain.ts",
+      "exports": [
+        {
+          "symbol": "summariseSync",
+          "line": 46
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/sync-stream.ts",
+      "exports": [
+        {
+          "symbol": "STREAM_POLL_MS",
+          "line": 21
+        },
+        {
+          "symbol": "MAX_STREAM_SOCKETS",
+          "line": 23
+        },
+        {
+          "symbol": "CursorWatcher",
+          "line": 34
+        },
+        {
+          "symbol": "cursorWatcher",
+          "line": 118
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/sync.service.ts",
+      "exports": [
+        {
+          "symbol": "ENTITIES_WITH_VERSION",
+          "line": 115
+        },
+        {
+          "symbol": "VERSION_GUARDED_UPDATE_SQL",
+          "line": 146
+        },
+        {
+          "symbol": "PULL_COLUMNS",
+          "line": 263
+        },
+        {
+          "symbol": "INVOICE_ITEM_COLUMNS",
+          "line": 580
+        },
+        {
+          "symbol": "SyncService",
+          "line": 873
+        },
+        {
+          "symbol": "syncService",
+          "line": 1520
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/table-service.service.ts",
+      "exports": [
+        {
+          "symbol": "TableServiceService",
+          "line": 70
+        },
+        {
+          "symbol": "tableService",
+          "line": 155
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/tax/index.ts",
+      "exports": [
+        {
+          "symbol": "tax",
+          "line": 55
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/tax/tax.domain.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/tax/tax.service.ts",
+      "exports": [
+        {
+          "symbol": "TaxService",
+          "line": 78
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/tax/tax.snapshot.ts",
+      "exports": [
+        {
+          "symbol": "recomputeFromSnapshot",
+          "line": 77
+        },
+        {
+          "symbol": "detectDrift",
+          "line": 128
+        },
+        {
+          "symbol": "verifyAgainstSnapshot",
+          "line": 181
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/tenancy.service.ts",
+      "exports": [
+        {
+          "symbol": "WORKSPACE_ROLES",
+          "line": 61
+        },
+        {
+          "symbol": "isWorkspaceRole",
+          "line": 64
+        },
+        {
+          "symbol": "resolveWorkspaceRole",
+          "line": 74
+        },
+        {
+          "symbol": "listAuthorizedWorkspaces",
+          "line": 126
+        },
+        {
+          "symbol": "requireWorkspace",
+          "line": 159
+        },
+        {
+          "symbol": "chooseWorkspace",
+          "line": 173
+        },
+        {
+          "symbol": "requireRole",
+          "line": 213
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/timesheets/billing.domain.ts",
+      "exports": [
+        {
+          "symbol": "summarise",
+          "line": 79
+        },
+        {
+          "symbol": "validateBilling",
+          "line": 123
+        },
+        {
+          "symbol": "buildBillableLines",
+          "line": 166
+        },
+        {
+          "symbol": "profitability",
+          "line": 224
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/timesheets/index.ts",
+      "exports": [
+        {
+          "symbol": "timesheets",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/timesheets/timesheets.service.ts",
+      "exports": [
+        {
+          "symbol": "TimesheetsService",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/traceability/index.ts",
+      "exports": [
+        {
+          "symbol": "traceability",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/traceability/lot.domain.ts",
+      "exports": [
+        {
+          "symbol": "validateSerialIssue",
+          "line": 86
+        },
+        {
+          "symbol": "serialCostMinor",
+          "line": 119
+        },
+        {
+          "symbol": "bucketByExpiry",
+          "line": 144
+        },
+        {
+          "symbol": "expiredValueMinor",
+          "line": 188
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/traceability/traceability.service.ts",
+      "exports": [
+        {
+          "symbol": "TraceabilityService",
+          "line": 112
+        },
+        {
+          "symbol": "traceabilityService",
+          "line": 1419
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/transport/transport.service.ts",
+      "exports": [
+        {
+          "symbol": "TransportService",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/updates/control-plane.service.ts",
+      "exports": [
+        {
+          "symbol": "CONTROL_PLANE_MIN_SUPPORTED_CLIENT",
+          "line": 31
+        },
+        {
+          "symbol": "CONTROL_PLANE_SERVER_API_VERSION",
+          "line": 32
+        },
+        {
+          "symbol": "checkCompatibleUpdates",
+          "line": 34
+        },
+        {
+          "symbol": "recordDeviceRolloutTelemetry",
+          "line": 141
+        },
+        {
+          "symbol": "promoteReleaseRing",
+          "line": 195
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/user-state.service.ts",
+      "exports": [
+        {
+          "symbol": "listInvoiceDrafts",
+          "line": 59
+        },
+        {
+          "symbol": "saveInvoiceDraft",
+          "line": 77
+        },
+        {
+          "symbol": "deleteInvoiceDraft",
+          "line": 129
+        },
+        {
+          "symbol": "readUserPreferences",
+          "line": 157
+        },
+        {
+          "symbol": "saveUserPreferences",
+          "line": 174
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/vertical-ops.service.ts",
+      "exports": [
+        {
+          "symbol": "VerticalOpsService",
+          "line": 80
+        },
+        {
+          "symbol": "verticalOpsService",
+          "line": 232
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/wallet/wallet.service.ts",
+      "exports": [
+        {
+          "symbol": "RECEIPT_BUCKET",
+          "line": 21
+        },
+        {
+          "symbol": "RECEIPT_MAX_BYTES",
+          "line": 22
+        },
+        {
+          "symbol": "WalletError",
+          "line": 24
+        },
+        {
+          "symbol": "walletFailure",
+          "line": 73
+        },
+        {
+          "symbol": "sniffReceiptType",
+          "line": 80
+        },
+        {
+          "symbol": "WalletService",
+          "line": 181
+        },
+        {
+          "symbol": "walletService",
+          "line": 496
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/warehouse/transfer.domain.ts",
+      "exports": [
+        {
+          "symbol": "canTransition",
+          "line": 74
+        },
+        {
+          "symbol": "isTerminal",
+          "line": 88
+        },
+        {
+          "symbol": "movesStock",
+          "line": 102
+        },
+        {
+          "symbol": "validateLines",
+          "line": 126
+        },
+        {
+          "symbol": "remainingQuantity",
+          "line": 158
+        },
+        {
+          "symbol": "isFullyReceived",
+          "line": 163
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/warehouse/transfer.service.ts",
+      "exports": [
+        {
+          "symbol": "TransferService",
+          "line": 86
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/warehouse.service.ts",
+      "exports": [
+        {
+          "symbol": "WarehouseService",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/webhook.service.ts",
+      "exports": [
+        {
+          "symbol": "WebhookService",
+          "line": 77
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/workflow/approval-gate.domain.ts",
+      "exports": [
+        {
+          "symbol": "refusesSelfApproval",
+          "line": 46
+        },
+        {
+          "symbol": "decideApproval",
+          "line": 87
+        },
+        {
+          "symbol": "AWAITING_APPROVAL_STATUS",
+          "line": 102
+        },
+        {
+          "symbol": "mayPostDocument",
+          "line": 111
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/workflow/approval.domain.ts",
+      "exports": [
+        {
+          "symbol": "tierFor",
+          "line": 52
+        },
+        {
+          "symbol": "resolveApprovers",
+          "line": 114
+        },
+        {
+          "symbol": "nextStepAfter",
+          "line": 180
+        },
+        {
+          "symbol": "describeProgress",
+          "line": 194
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/workflow/builder.domain.ts",
+      "exports": [
+        {
+          "symbol": "MAX_DELAY_MINUTES",
+          "line": 95
+        },
+        {
+          "symbol": "DRAWABLE_COMMANDS",
+          "line": 104
+        },
+        {
+          "symbol": "validateDefinition",
+          "line": 119
+        },
+        {
+          "symbol": "versionFor",
+          "line": 245
+        },
+        {
+          "symbol": "editAffectsRunningDocuments",
+          "line": 253
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/workflow/compensation.service.ts",
+      "exports": []
+    },
+    {
+      "file": "backend/src/services/workflow/escalation.domain.ts",
+      "exports": [
+        {
+          "symbol": "hoursWaiting",
+          "line": 73
+        },
+        {
+          "symbol": "decideEscalation",
+          "line": 87
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/workflow/escalation.service.ts",
+      "exports": [
+        {
+          "symbol": "EscalationNotConfiguredError",
+          "line": 36
+        },
+        {
+          "symbol": "EscalationService",
+          "line": 94
+        },
+        {
+          "symbol": "escalationService",
+          "line": 424
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/workflow/support-sla.service.ts",
+      "exports": [
+        {
+          "symbol": "sweepSupportTicketSlas",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/workflow.service.ts",
+      "exports": [
+        {
+          "symbol": "templateProblems",
+          "line": 73
+        },
+        {
+          "symbol": "WorkflowService",
+          "line": 104
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/workplace-time-zone.ts",
+      "exports": [
+        {
+          "symbol": "isKnownTimeZone",
+          "line": 32
+        },
+        {
+          "symbol": "describeWorkplaceTimeZones",
+          "line": 51
+        },
+        {
+          "symbol": "workspaceTimeZoneOf",
+          "line": 101
+        },
+        {
+          "symbol": "setWorkspaceTimeZone",
+          "line": 120
+        },
+        {
+          "symbol": "setBranchTimeZone",
+          "line": 141
+        },
+        {
+          "symbol": "timeZoneForEmployee",
+          "line": 174
+        },
+        {
+          "symbol": "timeZoneForDevice",
+          "line": 231
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/workspace/backup-formats.ts",
+      "exports": [
+        {
+          "symbol": "backupToMarkdown",
+          "line": 20
+        },
+        {
+          "symbol": "backupToXlsx",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/workspace/backup.service.ts",
+      "exports": [
+        {
+          "symbol": "BACKUP_TABLE_NAMES",
+          "line": 106
+        },
+        {
+          "symbol": "BackupService",
+          "line": 137
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/workspace/restore-preview.ts",
+      "exports": [
+        {
+          "symbol": "previewWorkspaceRestore",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/workspace-counts.ts",
+      "exports": [
+        {
+          "symbol": "countBusinesses",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/workspace-profile.ts",
+      "exports": [
+        {
+          "symbol": "workspaceProfileOf",
+          "line": 73
+        },
+        {
+          "symbol": "setWorkspaceProfile",
+          "line": 107
+        },
+        {
+          "symbol": "operationalProfileOf",
+          "line": 187
+        },
+        {
+          "symbol": "setOperationalDna",
+          "line": 221
+        },
+        {
+          "symbol": "setOnboardingProgress",
+          "line": 249
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/workspace.service.ts",
+      "exports": [
+        {
+          "symbol": "WorkspaceService",
+          "line": 103
+        }
+      ]
+    }
+  ],
+  "apiHooks": [
+    "packages/api/src/hooks/accounting.ts",
+    "packages/api/src/hooks/activity.ts",
+    "packages/api/src/hooks/admin-infrastructure.ts",
+    "packages/api/src/hooks/agriculture.ts",
+    "packages/api/src/hooks/ai-chat.ts",
+    "packages/api/src/hooks/ai-pipeline.ts",
+    "packages/api/src/hooks/ai-requests.ts",
+    "packages/api/src/hooks/analysis.ts",
+    "packages/api/src/hooks/assets.ts",
+    "packages/api/src/hooks/attendance-devices.ts",
+    "packages/api/src/hooks/attendance-links.ts",
+    "packages/api/src/hooks/attendance.ts",
+    "packages/api/src/hooks/audit-trail.ts",
+    "packages/api/src/hooks/audit.ts",
+    "packages/api/src/hooks/auth.ts",
+    "packages/api/src/hooks/automations.ts",
+    "packages/api/src/hooks/backup.ts",
+    "packages/api/src/hooks/bank.ts",
+    "packages/api/src/hooks/billing.ts",
+    "packages/api/src/hooks/blog.ts",
+    "packages/api/src/hooks/branches.ts",
+    "packages/api/src/hooks/budgets.ts",
+    "packages/api/src/hooks/business-packs.ts",
+    "packages/api/src/hooks/business-rules.ts",
+    "packages/api/src/hooks/campaigns.ts",
+    "packages/api/src/hooks/cms/remote-content.ts",
+    "packages/api/src/hooks/compensation.ts",
+    "packages/api/src/hooks/conflicts.ts",
+    "packages/api/src/hooks/contracts.ts",
+    "packages/api/src/hooks/crm.ts",
+    "packages/api/src/hooks/currencies.ts",
+    "packages/api/src/hooks/currency-rates.ts",
+    "packages/api/src/hooks/custom-fields.ts",
+    "packages/api/src/hooks/custom-reports.ts",
+    "packages/api/src/hooks/customer-portal.ts",
+    "packages/api/src/hooks/customer-profile.ts",
+    "packages/api/src/hooks/customers.ts",
+    "packages/api/src/hooks/dashboard-kpis.ts",
+    "packages/api/src/hooks/dashboard.ts",
+    "packages/api/src/hooks/developer.ts",
+    "packages/api/src/hooks/employees.ts",
+    "packages/api/src/hooks/entity-sync-state.ts",
+    "packages/api/src/hooks/erp-registers.ts",
+    "packages/api/src/hooks/evidence.ts",
+    "packages/api/src/hooks/expense-claims.ts",
+    "packages/api/src/hooks/expiry.ts",
+    "packages/api/src/hooks/extended-capabilities.ts",
+    "packages/api/src/hooks/financing.ts",
+    "packages/api/src/hooks/fx-trade-drafts.ts",
+    "packages/api/src/hooks/governance.ts",
+    "packages/api/src/hooks/guide-progress.ts",
+    "packages/api/src/hooks/index.ts",
+    "packages/api/src/hooks/ingest.ts",
+    "packages/api/src/hooks/installments.ts",
+    "packages/api/src/hooks/inventory-operations.ts",
+    "packages/api/src/hooks/inventory-reservations.ts",
+    "packages/api/src/hooks/invoice-related.ts",
+    "packages/api/src/hooks/invoices.ts",
+    "packages/api/src/hooks/late-fees.ts",
+    "packages/api/src/hooks/leaves.ts",
+    "packages/api/src/hooks/loyalty-credit.ts",
+    "packages/api/src/hooks/manufacturing.ts",
+    "packages/api/src/hooks/market.ts",
+    "packages/api/src/hooks/migrations.ts",
+    "packages/api/src/hooks/notes.ts",
+    "packages/api/src/hooks/notifications.ts",
+    "packages/api/src/hooks/oauth.ts",
+    "packages/api/src/hooks/orders.ts",
+    "packages/api/src/hooks/org-chart.ts",
+    "packages/api/src/hooks/payments.ts",
+    "packages/api/src/hooks/payroll.ts",
+    "packages/api/src/hooks/permission-matrix.ts",
+    "packages/api/src/hooks/permissions.ts",
+    "packages/api/src/hooks/price-lists.ts",
+    "packages/api/src/hooks/products.ts",
+    "packages/api/src/hooks/projects.ts",
+    "packages/api/src/hooks/promotions.ts",
+    "packages/api/src/hooks/purchasing-rfq.ts",
+    "packages/api/src/hooks/purchasing.ts",
+    "packages/api/src/hooks/quality.ts",
+    "packages/api/src/hooks/referrals.ts",
+    "packages/api/src/hooks/rolls.ts",
+    "packages/api/src/hooks/sandbox.ts",
+    "packages/api/src/hooks/saved-views.ts",
+    "packages/api/src/hooks/stock-history.ts",
+    "packages/api/src/hooks/sync-overview.ts",
+    "packages/api/src/hooks/tax.ts",
+    "packages/api/src/hooks/till.ts",
+    "packages/api/src/hooks/timesheets.ts",
+    "packages/api/src/hooks/transactions.ts",
+    "packages/api/src/hooks/two-factor.ts",
+    "packages/api/src/hooks/units.ts",
+    "packages/api/src/hooks/universal-core.ts",
+    "packages/api/src/hooks/use-workflow.ts",
+    "packages/api/src/hooks/useActivities.ts",
+    "packages/api/src/hooks/useAuthReady.ts",
+    "packages/api/src/hooks/useEntityActivities.ts",
+    "packages/api/src/hooks/useInfiniteActivities.ts",
+    "packages/api/src/hooks/useMarkAllActivitiesAsRead.ts",
+    "packages/api/src/hooks/useOfflineActivities.ts",
+    "packages/api/src/hooks/usePresence.ts",
+    "packages/api/src/hooks/user-state.ts",
+    "packages/api/src/hooks/useRealtime.ts",
+    "packages/api/src/hooks/vertical-ops.ts",
+    "packages/api/src/hooks/wallet.ts",
+    "packages/api/src/hooks/warehouse-map.ts",
+    "packages/api/src/hooks/warehouses.ts",
+    "packages/api/src/hooks/workplace-time-zone.ts",
+    "packages/api/src/hooks/workspace-profile.ts",
+    "packages/api/src/hooks/workspace.ts",
+    "packages/api/src/index.ts",
+    "packages/api/src/lib/active-workspace.ts",
+    "packages/api/src/lib/api-error-fields.ts",
+    "packages/api/src/lib/api-error-message.ts",
+    "packages/api/src/lib/as-list.ts",
+    "packages/api/src/lib/client.ts",
+    "packages/api/src/lib/edge-failover.ts",
+    "packages/api/src/lib/entity-sync-state.ts",
+    "packages/api/src/lib/execution-site.ts",
+    "packages/api/src/lib/intent-key.ts",
+    "packages/api/src/lib/local-day.ts",
+    "packages/api/src/lib/notification-refresh.ts",
+    "packages/api/src/lib/offline-queue.ts",
+    "packages/api/src/lib/optimistic.ts",
+    "packages/api/src/lib/persisted-query-cache.ts",
+    "packages/api/src/lib/response-body.ts",
+    "packages/api/src/lib/tokenProvider.ts",
+    "packages/api/src/storage/index.ts",
+    "packages/api/src/storage/web.ts",
+    "packages/api/src/supabase/client.ts",
+    "packages/api/src/supabase/presence.ts",
+    "packages/api/src/supabase/realtime.ts",
+    "packages/api/src/types/activity.types.ts",
+    "packages/api/src/__tests__/helpers/scan-client-endpoints.ts"
+  ],
+  "validationFiles": [
+    "packages/validation/src/authorization-contract.ts",
+    "packages/validation/src/brand-assets.ts",
+    "packages/validation/src/capacity-intelligence.ts",
+    "packages/validation/src/index.ts",
+    "packages/validation/src/schemas/accounting.domain.ts",
+    "packages/validation/src/schemas/accounting.reports.ts",
+    "packages/validation/src/schemas/accounting.schema.ts",
+    "packages/validation/src/schemas/accrual-schedules.ts",
+    "packages/validation/src/schemas/activity.schema.ts",
+    "packages/validation/src/schemas/advance-document.ts",
+    "packages/validation/src/schemas/ai.schema.ts",
+    "packages/validation/src/schemas/analysis-query.schema.ts",
+    "packages/validation/src/schemas/analysis-report.domain.ts",
+    "packages/validation/src/schemas/analytics.schema.ts",
+    "packages/validation/src/schemas/attendance-bodies.ts",
+    "packages/validation/src/schemas/attendance-rules.ts",
+    "packages/validation/src/schemas/attendance-unlock.ts",
+    "packages/validation/src/schemas/audit.schema.ts",
+    "packages/validation/src/schemas/auth.schema.ts",
+    "packages/validation/src/schemas/automation.schema.ts",
+    "packages/validation/src/schemas/barcode.schema.ts",
+    "packages/validation/src/schemas/billing.schema.ts",
+    "packages/validation/src/schemas/blog.schema.ts",
+    "packages/validation/src/schemas/branch.domain.ts",
+    "packages/validation/src/schemas/break-even.domain.ts",
+    "packages/validation/src/schemas/budget-bodies.ts",
+    "packages/validation/src/schemas/budget-plan.ts",
+    "packages/validation/src/schemas/budget-posting-warning.ts",
+    "packages/validation/src/schemas/budget-rules.ts",
+    "packages/validation/src/schemas/bundles-consignment-commission.ts",
+    "packages/validation/src/schemas/business-capabilities.ts",
+    "packages/validation/src/schemas/business-problems.ts",
+    "packages/validation/src/schemas/calendar-day.ts",
+    "packages/validation/src/schemas/capability-claims.domain.ts",
+    "packages/validation/src/schemas/cheques.ts",
+    "packages/validation/src/schemas/coa-templates.ts",
+    "packages/validation/src/schemas/cohort.domain.ts",
+    "packages/validation/src/schemas/collections.domain.ts",
+    "packages/validation/src/schemas/common.schema.ts",
+    "packages/validation/src/schemas/compensation-plan.ts",
+    "packages/validation/src/schemas/compliance-and-banking.ts",
+    "packages/validation/src/schemas/conflict-state.ts",
+    "packages/validation/src/schemas/consolidation.domain.ts",
+    "packages/validation/src/schemas/contracts.ts",
+    "packages/validation/src/schemas/costing.domain.ts",
+    "packages/validation/src/schemas/crm-appointment.schema.ts",
+    "packages/validation/src/schemas/crm.schema.ts",
+    "packages/validation/src/schemas/currency-catalogue.ts",
+    "packages/validation/src/schemas/currency-exchange.ts",
+    "packages/validation/src/schemas/custom-unit.rules.ts",
+    "packages/validation/src/schemas/customer-accounting.ts",
+    "packages/validation/src/schemas/customer-risk.domain.ts",
+    "packages/validation/src/schemas/customer.schema.ts",
+    "packages/validation/src/schemas/dashboard-kpis.ts",
+    "packages/validation/src/schemas/data-translations-and-field-perms.ts",
+    "packages/validation/src/schemas/deferral.domain.ts",
+    "packages/validation/src/schemas/developer.schema.ts",
+    "packages/validation/src/schemas/divergence-alarm.ts",
+    "packages/validation/src/schemas/document-revisions.ts",
+    "packages/validation/src/schemas/draft-purchase-order.domain.ts",
+    "packages/validation/src/schemas/entitlement-resolver.ts",
+    "packages/validation/src/schemas/entitlement-usage.ts",
+    "packages/validation/src/schemas/event.schema.ts",
+    "packages/validation/src/schemas/evidence.domain.ts",
+    "packages/validation/src/schemas/expense-claims.domain.ts",
+    "packages/validation/src/schemas/feature-packs.ts",
+    "packages/validation/src/schemas/feature-registry.ts",
+    "packages/validation/src/schemas/filter-contract.ts",
+    "packages/validation/src/schemas/first-value.ts",
+    "packages/validation/src/schemas/hr-org-appraisal.ts",
+    "packages/validation/src/schemas/human-resources.schema.ts",
+    "packages/validation/src/schemas/industry-profiles.ts",
+    "packages/validation/src/schemas/infrastructure-settings.schema.ts",
+    "packages/validation/src/schemas/insight-rules.ts",
+    "packages/validation/src/schemas/installment-plan.ts",
+    "packages/validation/src/schemas/installment.domain.ts",
+    "packages/validation/src/schemas/inventory-settings.schema.ts",
+    "packages/validation/src/schemas/invoice-exchange.schema.ts",
+    "packages/validation/src/schemas/invoice-grid.ts",
+    "packages/validation/src/schemas/invoice-math.ts",
+    "packages/validation/src/schemas/invoice-number.ts",
+    "packages/validation/src/schemas/invoice-posting.domain.ts",
+    "packages/validation/src/schemas/invoice.schema.ts",
+    "packages/validation/src/schemas/job.schema.ts",
+    "packages/validation/src/schemas/late-fee.domain.ts",
+    "packages/validation/src/schemas/late-fee.ts",
+    "packages/validation/src/schemas/loyalty-and-credit.ts",
+    "packages/validation/src/schemas/manufacturing-cost.ts",
+    "packages/validation/src/schemas/manufacturing.schema.ts",
+    "packages/validation/src/schemas/measurement.domain.ts",
+    "packages/validation/src/schemas/mfa.domain.ts",
+    "packages/validation/src/schemas/money.ts",
+    "packages/validation/src/schemas/note-rules.ts",
+    "packages/validation/src/schemas/notification.schema.ts",
+    "packages/validation/src/schemas/nps.domain.ts",
+    "packages/validation/src/schemas/offline-endpoint-matrix.ts",
+    "packages/validation/src/schemas/offline-license.ts",
+    "packages/validation/src/schemas/onboarding-gate.domain.ts",
+    "packages/validation/src/schemas/operational-dna.ts",
+    "packages/validation/src/schemas/overhead-allocation.ts",
+    "packages/validation/src/schemas/party-statement.ts",
+    "packages/validation/src/schemas/payments.domain.ts",
+    "packages/validation/src/schemas/payroll-rules.ts",
+    "packages/validation/src/schemas/permission.schema.ts",
+    "packages/validation/src/schemas/plugin-manifest.ts",
+    "packages/validation/src/schemas/pos.domain.ts",
+    "packages/validation/src/schemas/price-list-view.ts",
+    "packages/validation/src/schemas/pricing.ts",
+    "packages/validation/src/schemas/procurement-match.ts",
+    "packages/validation/src/schemas/product.schema.ts",
+    "packages/validation/src/schemas/profit-report.domain.ts",
+    "packages/validation/src/schemas/project-rules.ts",
+    "packages/validation/src/schemas/project.schema.ts",
+    "packages/validation/src/schemas/purchasing.domain.ts",
+    "packages/validation/src/schemas/purchasing.schema.ts",
+    "packages/validation/src/schemas/quality.ts",
+    "packages/validation/src/schemas/reorder.domain.ts",
+    "packages/validation/src/schemas/repair-tickets.ts",
+    "packages/validation/src/schemas/resource-capacity.ts",
+    "packages/validation/src/schemas/revaluation-rules.ts",
+    "packages/validation/src/schemas/rfm-segmentation.ts",
+    "packages/validation/src/schemas/rfq-purchase-contracts.ts",
+    "packages/validation/src/schemas/sales-order-lifecycle.ts",
+    "packages/validation/src/schemas/salon.ts",
+    "packages/validation/src/schemas/saved-views.schema.ts",
+    "packages/validation/src/schemas/shift-plan.ts",
+    "packages/validation/src/schemas/specialized-vertical-ops.ts",
+    "packages/validation/src/schemas/standard-accounts.ts",
+    "packages/validation/src/schemas/stock-summary.ts",
+    "packages/validation/src/schemas/stock-waste.ts",
+    "packages/validation/src/schemas/stock.ts",
+    "packages/validation/src/schemas/storage-location.schema.ts",
+    "packages/validation/src/schemas/subscription-order.schema.ts",
+    "packages/validation/src/schemas/supplier-intelligence.domain.ts",
+    "packages/validation/src/schemas/sync-backfill.ts",
+    "packages/validation/src/schemas/sync-identity.ts",
+    "packages/validation/src/schemas/sync-protocol.schema.ts",
+    "packages/validation/src/schemas/sync.schema.ts",
+    "packages/validation/src/schemas/tax-return.domain.ts",
+    "packages/validation/src/schemas/tax-templates-and-gateway.ts",
+    "packages/validation/src/schemas/tax.domain.ts",
+    "packages/validation/src/schemas/till-view.ts",
+    "packages/validation/src/schemas/transaction.schema.ts",
+    "packages/validation/src/schemas/unit-conversion.domain.ts",
+    "packages/validation/src/schemas/units-seed.ts",
+    "packages/validation/src/schemas/universal-core/area-dimension.domain.ts",
+    "packages/validation/src/schemas/universal-core/auto-parts.domain.ts",
+    "packages/validation/src/schemas/universal-core/credit-limit.domain.ts",
+    "packages/validation/src/schemas/universal-core/delivery-logistics.domain.ts",
+    "packages/validation/src/schemas/universal-core/deposit-forfeiture.domain.ts",
+    "packages/validation/src/schemas/universal-core/device-topology.domain.ts",
+    "packages/validation/src/schemas/universal-core/fx-drafts.domain.ts",
+    "packages/validation/src/schemas/universal-core/gold-jewellery.domain.ts",
+    "packages/validation/src/schemas/universal-core/hybrid-activation.domain.ts",
+    "packages/validation/src/schemas/universal-core/imei-rma-vin.domain.ts",
+    "packages/validation/src/schemas/universal-core/index.ts",
+    "packages/validation/src/schemas/universal-core/installment-dunning.domain.ts",
+    "packages/validation/src/schemas/universal-core/logistics-and-fleet.domain.ts",
+    "packages/validation/src/schemas/universal-core/lot-allocation.domain.ts",
+    "packages/validation/src/schemas/universal-core/migration-preflight.domain.ts",
+    "packages/validation/src/schemas/universal-core/offerings.domain.ts",
+    "packages/validation/src/schemas/universal-core/offline-onboarding.domain.ts",
+    "packages/validation/src/schemas/universal-core/order-deposit.domain.ts",
+    "packages/validation/src/schemas/universal-core/pack-barcode.domain.ts",
+    "packages/validation/src/schemas/universal-core/package-credit-ledger.domain.ts",
+    "packages/validation/src/schemas/universal-core/package-grant-allocation.domain.ts",
+    "packages/validation/src/schemas/universal-core/project-costing.domain.ts",
+    "packages/validation/src/schemas/universal-core/return-disposition.domain.ts",
+    "packages/validation/src/schemas/universal-core/returns-document.domain.ts",
+    "packages/validation/src/schemas/universal-core/returns-settlement.domain.ts",
+    "packages/validation/src/schemas/universal-core/returns.domain.ts",
+    "packages/validation/src/schemas/universal-core/roll-batch.domain.ts",
+    "packages/validation/src/schemas/universal-core/roll-cutting.domain.ts",
+    "packages/validation/src/schemas/universal-core/sales-order-draft.domain.ts",
+    "packages/validation/src/schemas/universal-core/serial-batch.domain.ts",
+    "packages/validation/src/schemas/universal-core/service-delivery.domain.ts",
+    "packages/validation/src/schemas/universal-core/specialized-extensions.domain.ts",
+    "packages/validation/src/schemas/universal-core/table-service.domain.ts",
+    "packages/validation/src/schemas/universal-core/tier-pricing.domain.ts",
+    "packages/validation/src/schemas/universal-core/timesheet-billing.domain.ts",
+    "packages/validation/src/schemas/universal-core/variants.domain.ts",
+    "packages/validation/src/schemas/universal-core/vehicles.domain.ts",
+    "packages/validation/src/schemas/universal-core/warranty.domain.ts",
+    "packages/validation/src/schemas/unvalued-stock.domain.ts",
+    "packages/validation/src/schemas/user-state.ts",
+    "packages/validation/src/schemas/variant-stock.ts",
+    "packages/validation/src/schemas/warehouse-overview.ts",
+    "packages/validation/src/schemas/warehouse.schema.ts",
+    "packages/validation/src/schemas/workflow.schema.ts",
+    "packages/validation/src/schemas/working-capital.domain.ts",
+    "packages/validation/src/schemas/workspace.schema.ts",
+    "packages/validation/src/schemas/xlsx-reader.ts",
+    "packages/validation/src/__golden__/run-vectors.ts"
+  ]
+}

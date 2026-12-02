@@ -325,6 +325,67 @@ export async function workflowRoutes(fastify: FastifyInstance) {
     },
   )
 
+  // ── POST /api/v1/workflows/instances/:id/rollback ───────────
+  fastify.post(
+    '/api/v1/workflows/instances/:id/rollback',
+    {
+      preHandler: [authenticate, requireWorkspaceContext],
+      schema: {
+        params: toJsonSchema(z.object({ id: z.string().uuid() })),
+        body: toJsonSchema(z.object({ reason: z.string().max(500).optional() }).optional()),
+        response: { 200: toJsonSchema(z.any()) },
+      },
+    },
+    async (request: FastifyRequest, reply: FastifyReply) => {
+      try {
+        const { id } = request.params as { id: string }
+        const body = z.object({ reason: z.string().max(500).optional() }).parse(request.body ?? {})
+        const result = await workflowService.rollbackInstance(request.tenancy, id, body.reason)
+        await clearCache(`*workflow*${request.tenancy.workspaceId}*`)
+        return reply.send(result)
+      } catch (err) {
+        if (err instanceof BaseError && err.isOperational) {
+          return reply.code(err.statusCode).send({ error: err.message })
+        }
+        fastify.log.error(err)
+        return reply.code(500).send({ error: 'Failed to rollback workflow instance' })
+      }
+    },
+  )
+
+  // ── POST /api/v1/workflows/instances/archive ────────────────
+  fastify.post(
+    '/api/v1/workflows/instances/archive',
+    {
+      preHandler: [authenticate, requireWorkspaceContext],
+      schema: {
+        body: toJsonSchema(
+          z.object({ olderThanDays: z.number().int().min(1).max(3650).optional() }).optional(),
+        ),
+        response: { 200: toJsonSchema(z.any()) },
+      },
+    },
+    async (request: FastifyRequest, reply: FastifyReply) => {
+      try {
+        const body = z
+          .object({ olderThanDays: z.number().int().min(1).max(3650).optional() })
+          .parse(request.body ?? {})
+        const result = await workflowService.archiveCompletedInstances(
+          request.tenancy,
+          body.olderThanDays ?? 90,
+        )
+        await clearCache(`*workflow*${request.tenancy.workspaceId}*`)
+        return reply.send(result)
+      } catch (err) {
+        if (err instanceof BaseError && err.isOperational) {
+          return reply.code(err.statusCode).send({ error: err.message })
+        }
+        fastify.log.error(err)
+        return reply.code(500).send({ error: 'Failed to archive completed workflow instances' })
+      }
+    },
+  )
+
   // V61 B.2.7 «approval policies» was a SECOND approval engine beside this
   // one: no screen used it, no document ever created a request
   // (`createRequestIfRequired` had no caller), and any member could write a

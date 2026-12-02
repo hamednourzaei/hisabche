@@ -1,4 +1,21 @@
+import { fileURLToPath } from 'node:url'
 import { configDefaults, defineConfig } from 'vitest/config'
+
+const useExternalDisposablePg =
+  Boolean(process.env.HISABCHE_TEST_PG_URL) &&
+  (process.env.HISABCHE_ALLOW_EXTERNAL_TEST_PG === '1' ||
+    process.env.HISABCHE_TEST_PG_DISPOSABLE === 'yes')
+
+const pgExternalAliases = useExternalDisposablePg
+  ? {
+      'embedded-postgres': fileURLToPath(
+        new URL('./src/__tests__/helpers/external-pg-bridge.ts', import.meta.url),
+      ),
+      postgres: fileURLToPath(
+        new URL('./src/__tests__/helpers/external-postgres-shim.ts', import.meta.url),
+      ),
+    }
+  : undefined
 
 export default defineConfig({
   test: {
@@ -28,6 +45,7 @@ export default defineConfig({
       },
       {
         extends: true,
+        ...(pgExternalAliases ? { resolve: { alias: pgExternalAliases } } : {}),
         // Two Postgres files at a time (owner, 20 Oct 2026: the full suite took
         // ~10 min). Each pg file starts its OWN embedded Postgres in its own temp
         // dir on its own random port, so two never share state; more than two
@@ -43,8 +61,8 @@ export default defineConfig({
           name: 'pg',
           include: ['src/**/*.pg.test.ts'],
           setupFiles: ['./src/__tests__/setup.ts', './src/__tests__/pg-preflight.setup.ts'],
-          fileParallelism: true,
-          maxWorkers: 2,
+          fileParallelism: !useExternalDisposablePg,
+          maxWorkers: useExternalDisposablePg ? 1 : 2,
           sequence: { groupOrder: 1 },
         },
       },

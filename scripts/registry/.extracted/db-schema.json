@@ -1,0 +1,5774 @@
+{
+  "sqlFileCount": 358,
+  "tableCount": 395,
+  "functionCount": 300,
+  "triggerCount": 175,
+  "rlsTableCount": 339,
+  "tables": [
+    {
+      "name": "accounting_period_locks",
+      "definedIn": "docs/accounting-core-migration.sql:139",
+      "migrations": [
+        "docs/accounting-core-migration.sql:139",
+        "docs/SETUP-COMPLETE.sql:2563",
+        "docs/_bundle.sql:2492",
+        "docs/_combined-59-migrations.sql:1147"
+      ]
+    },
+    {
+      "name": "accrual_schedules",
+      "definedIn": "docs/accrual-schedules-01-migration.sql:11",
+      "migrations": ["docs/accrual-schedules-01-migration.sql:11"]
+    },
+    {
+      "name": "accrual_schedule_periods",
+      "definedIn": "docs/accrual-schedules-01-migration.sql:28",
+      "migrations": ["docs/accrual-schedules-01-migration.sql:28"]
+    },
+    {
+      "name": "activity_reads",
+      "definedIn": "docs/activity-reads-01-migration.sql:23",
+      "migrations": ["docs/activity-reads-01-migration.sql:23"]
+    },
+    {
+      "name": "admin_accounts",
+      "definedIn": "docs/admin-02-security-migration.sql:23",
+      "migrations": ["docs/admin-02-security-migration.sql:23"]
+    },
+    {
+      "name": "admin_permissions",
+      "definedIn": "docs/admin-02-security-migration.sql:34",
+      "migrations": ["docs/admin-02-security-migration.sql:34"]
+    },
+    {
+      "name": "admin_security_events",
+      "definedIn": "docs/admin-02-security-migration.sql:43",
+      "migrations": ["docs/admin-02-security-migration.sql:43"]
+    },
+    {
+      "name": "audit_logs",
+      "definedIn": "docs/admin-02-security-migration.sql:57",
+      "migrations": [
+        "docs/admin-02-security-migration.sql:57",
+        "docs/base-schema-migration.sql:112",
+        "docs/SETUP-COMPLETE.sql:202",
+        "docs/_bundle.sql:131"
+      ]
+    },
+    {
+      "name": "support_sessions",
+      "definedIn": "docs/admin-03-customers-migration.sql:18",
+      "migrations": ["docs/admin-03-customers-migration.sql:18"]
+    },
+    {
+      "name": "admin_notes",
+      "definedIn": "docs/admin-03-customers-migration.sql:36",
+      "migrations": ["docs/admin-03-customers-migration.sql:36"]
+    },
+    {
+      "name": "admin_data_requests",
+      "definedIn": "docs/admin-03-customers-migration.sql:50",
+      "migrations": ["docs/admin-03-customers-migration.sql:50"]
+    },
+    {
+      "name": "trial_abuse_signals",
+      "definedIn": "docs/admin-03-customers-migration.sql:68",
+      "migrations": ["docs/admin-03-customers-migration.sql:68"]
+    },
+    {
+      "name": "plan_prices",
+      "definedIn": "docs/admin-04-billing-migration.sql:19",
+      "migrations": ["docs/admin-04-billing-migration.sql:19"]
+    },
+    {
+      "name": "billing_ledger_entries",
+      "definedIn": "docs/admin-04-billing-migration.sql:33",
+      "migrations": ["docs/admin-04-billing-migration.sql:33"]
+    },
+    {
+      "name": "admin_action_requests",
+      "definedIn": "docs/admin-04-billing-migration.sql:48",
+      "migrations": ["docs/admin-04-billing-migration.sql:48"]
+    },
+    {
+      "name": "subscription_history",
+      "definedIn": "docs/admin-04-billing-migration.sql:67",
+      "migrations": ["docs/admin-04-billing-migration.sql:67"]
+    },
+    {
+      "name": "dunning_logs",
+      "definedIn": "docs/admin-04-billing-migration.sql:81",
+      "migrations": ["docs/admin-04-billing-migration.sql:81"]
+    },
+    {
+      "name": "feature_flags",
+      "definedIn": "docs/admin-06-ops-migration.sql:17",
+      "migrations": ["docs/admin-06-ops-migration.sql:17"]
+    },
+    {
+      "name": "admin_announcements",
+      "definedIn": "docs/admin-06-ops-migration.sql:34",
+      "migrations": ["docs/admin-06-ops-migration.sql:34"]
+    },
+    {
+      "name": "background_jobs",
+      "definedIn": "docs/admin-06-ops-migration.sql:53",
+      "migrations": [
+        "docs/admin-06-ops-migration.sql:53",
+        "docs/base-schema-migration.sql:126",
+        "docs/SETUP-COMPLETE.sql:216",
+        "docs/_bundle.sql:145"
+      ]
+    },
+    {
+      "name": "statement",
+      "definedIn": "docs/admin-action-types-02-migration.sql:26",
+      "migrations": ["docs/admin-action-types-02-migration.sql:26"]
+    },
+    {
+      "name": "core_metrics_minute",
+      "definedIn": "docs/admin-core-monitoring-01-migration.sql:57",
+      "migrations": ["docs/admin-core-monitoring-01-migration.sql:57"]
+    },
+    {
+      "name": "core_metrics_hour",
+      "definedIn": "docs/admin-core-monitoring-01-migration.sql:90",
+      "migrations": ["docs/admin-core-monitoring-01-migration.sql:90"]
+    },
+    {
+      "name": "core_gauges_minute",
+      "definedIn": "docs/admin-core-monitoring-01-migration.sql:120",
+      "migrations": ["docs/admin-core-monitoring-01-migration.sql:120"]
+    },
+    {
+      "name": "db_metrics_minute",
+      "definedIn": "docs/admin-core-monitoring-01-migration.sql:138",
+      "migrations": ["docs/admin-core-monitoring-01-migration.sql:138"]
+    },
+    {
+      "name": "metric_alert_events",
+      "definedIn": "docs/admin-core-monitoring-01-migration.sql:234",
+      "migrations": ["docs/admin-core-monitoring-01-migration.sql:234"]
+    },
+    {
+      "name": "admin_ip_allowlist",
+      "definedIn": "docs/admin-ip-allowlist-01-migration.sql:40",
+      "migrations": ["docs/admin-ip-allowlist-01-migration.sql:40"]
+    },
+    {
+      "name": "request_metrics_minute",
+      "definedIn": "docs/admin-monitoring-01-migration.sql:48",
+      "migrations": ["docs/admin-monitoring-01-migration.sql:48"]
+    },
+    {
+      "name": "instance_metrics_minute",
+      "definedIn": "docs/admin-monitoring-01-migration.sql:75",
+      "migrations": ["docs/admin-monitoring-01-migration.sql:75"]
+    },
+    {
+      "name": "active_users_minute",
+      "definedIn": "docs/admin-monitoring-01-migration.sql:93",
+      "migrations": ["docs/admin-monitoring-01-migration.sql:93"]
+    },
+    {
+      "name": "active_workspaces_minute",
+      "definedIn": "docs/admin-monitoring-01-migration.sql:105",
+      "migrations": ["docs/admin-monitoring-01-migration.sql:105"]
+    },
+    {
+      "name": "request_metrics_hour",
+      "definedIn": "docs/admin-monitoring-01-migration.sql:116",
+      "migrations": ["docs/admin-monitoring-01-migration.sql:116"]
+    },
+    {
+      "name": "metric_alert_rules",
+      "definedIn": "docs/admin-monitoring-01-migration.sql:134",
+      "migrations": ["docs/admin-monitoring-01-migration.sql:134"]
+    },
+    {
+      "name": "admin_wall_tokens",
+      "definedIn": "docs/admin-monitoring-01-migration.sql:167",
+      "migrations": ["docs/admin-monitoring-01-migration.sql:167"]
+    },
+    {
+      "name": "platform_payment_gateways",
+      "definedIn": "docs/admin-payment-gateways-01-migration.sql:33",
+      "migrations": ["docs/admin-payment-gateways-01-migration.sql:33"]
+    },
+    {
+      "name": "platform_secrets",
+      "definedIn": "docs/admin-secrets-01-migration.sql:49",
+      "migrations": ["docs/admin-secrets-01-migration.sql:49"]
+    },
+    {
+      "name": "ai_action_requests",
+      "definedIn": "docs/ai-action-requests-01-migration.sql:25",
+      "migrations": ["docs/ai-action-requests-01-migration.sql:25"]
+    },
+    {
+      "name": "ai_pipeline_settings",
+      "definedIn": "docs/ai-pipeline-01-migration.sql:26",
+      "migrations": ["docs/ai-pipeline-01-migration.sql:26"]
+    },
+    {
+      "name": "ai_pipeline_runs",
+      "definedIn": "docs/ai-pipeline-01-migration.sql:46",
+      "migrations": ["docs/ai-pipeline-01-migration.sql:46"]
+    },
+    {
+      "name": "ai_pipeline_steps",
+      "definedIn": "docs/ai-pipeline-01-migration.sql:160",
+      "migrations": ["docs/ai-pipeline-01-migration.sql:160"]
+    },
+    {
+      "name": "ai_provider_fallbacks",
+      "definedIn": "docs/ai-usage-01-migration.sql:82",
+      "migrations": ["docs/ai-usage-01-migration.sql:82"]
+    },
+    {
+      "name": "ai_model_prices",
+      "definedIn": "docs/ai-usage-01-migration.sql:109",
+      "migrations": ["docs/ai-usage-01-migration.sql:109"]
+    },
+    {
+      "name": "ai_budgets",
+      "definedIn": "docs/ai-usage-01-migration.sql:133",
+      "migrations": ["docs/ai-usage-01-migration.sql:133"]
+    },
+    {
+      "name": "ai_prompt_versions",
+      "definedIn": "docs/ai-usage-01-migration.sql:162",
+      "migrations": ["docs/ai-usage-01-migration.sql:162"]
+    },
+    {
+      "name": "approval_policies",
+      "definedIn": "docs/approval-policy-01-migration.sql:13",
+      "migrations": ["docs/approval-policy-01-migration.sql:13"]
+    },
+    {
+      "name": "approval_policy_requests",
+      "definedIn": "docs/approval-policy-01-migration.sql:29",
+      "migrations": ["docs/approval-policy-01-migration.sql:29"]
+    },
+    {
+      "name": "approval_policy_events",
+      "definedIn": "docs/approval-policy-01-migration.sql:47",
+      "migrations": ["docs/approval-policy-01-migration.sql:47"]
+    },
+    {
+      "name": "attendance_phone_keys",
+      "definedIn": "docs/attendance-02-migration.sql:670",
+      "migrations": ["docs/attendance-02-migration.sql:670"]
+    },
+    {
+      "name": "attendance_terminals",
+      "definedIn": "docs/attendance-devices-01-migration.sql:66",
+      "migrations": ["docs/attendance-devices-01-migration.sql:66"]
+    },
+    {
+      "name": "attendance_terminal_identities",
+      "definedIn": "docs/attendance-devices-01-migration.sql:103",
+      "migrations": ["docs/attendance-devices-01-migration.sql:103"]
+    },
+    {
+      "name": "attendance_terminal_events",
+      "definedIn": "docs/attendance-devices-01-migration.sql:125",
+      "migrations": ["docs/attendance-devices-01-migration.sql:125"]
+    },
+    {
+      "name": "attendance_links",
+      "definedIn": "docs/attendance-self-01-migration.sql:82",
+      "migrations": ["docs/attendance-self-01-migration.sql:82"]
+    },
+    {
+      "name": "attendance_submissions",
+      "definedIn": "docs/attendance-self-01-migration.sql:111",
+      "migrations": ["docs/attendance-self-01-migration.sql:111"]
+    },
+    {
+      "name": "attendance_devices",
+      "definedIn": "docs/attendance-workforce-migration.sql:39",
+      "migrations": ["docs/attendance-workforce-migration.sql:39"]
+    },
+    {
+      "name": "attendance_device_connections",
+      "definedIn": "docs/attendance-workforce-migration.sql:76",
+      "migrations": ["docs/attendance-workforce-migration.sql:76"]
+    },
+    {
+      "name": "attendance_device_sync_state",
+      "definedIn": "docs/attendance-workforce-migration.sql:97",
+      "migrations": ["docs/attendance-workforce-migration.sql:97"]
+    },
+    {
+      "name": "attendance_credentials",
+      "definedIn": "docs/attendance-workforce-migration.sql:118",
+      "migrations": ["docs/attendance-workforce-migration.sql:118"]
+    },
+    {
+      "name": "attendance_device_events",
+      "definedIn": "docs/attendance-workforce-migration.sql:144",
+      "migrations": ["docs/attendance-workforce-migration.sql:144"]
+    },
+    {
+      "name": "attendance_punch_events",
+      "definedIn": "docs/attendance-workforce-migration.sql:165",
+      "migrations": ["docs/attendance-workforce-migration.sql:165"]
+    },
+    {
+      "name": "attendance_shifts",
+      "definedIn": "docs/attendance-workforce-migration.sql:199",
+      "migrations": ["docs/attendance-workforce-migration.sql:199"]
+    },
+    {
+      "name": "employee_work_schedules",
+      "definedIn": "docs/attendance-workforce-migration.sql:223",
+      "migrations": ["docs/attendance-workforce-migration.sql:223"]
+    },
+    {
+      "name": "attendance_days",
+      "definedIn": "docs/attendance-workforce-migration.sql:245",
+      "migrations": ["docs/attendance-workforce-migration.sql:245"]
+    },
+    {
+      "name": "attendance_sessions",
+      "definedIn": "docs/attendance-workforce-migration.sql:274",
+      "migrations": ["docs/attendance-workforce-migration.sql:274"]
+    },
+    {
+      "name": "attendance_calendars",
+      "definedIn": "docs/attendance-workforce-migration.sql:297",
+      "migrations": ["docs/attendance-workforce-migration.sql:297"]
+    },
+    {
+      "name": "attendance_calendar_days",
+      "definedIn": "docs/attendance-workforce-migration.sql:306",
+      "migrations": ["docs/attendance-workforce-migration.sql:306"]
+    },
+    {
+      "name": "leave_types",
+      "definedIn": "docs/attendance-workforce-migration.sql:316",
+      "migrations": ["docs/attendance-workforce-migration.sql:316"]
+    },
+    {
+      "name": "employee_leave_requests",
+      "definedIn": "docs/attendance-workforce-migration.sql:328",
+      "migrations": ["docs/attendance-workforce-migration.sql:328"]
+    },
+    {
+      "name": "attendance_adjustments",
+      "definedIn": "docs/attendance-workforce-migration.sql:352",
+      "migrations": ["docs/attendance-workforce-migration.sql:352"]
+    },
+    {
+      "name": "audit_chain_heads",
+      "definedIn": "docs/audit-hash-01-migration.sql:42",
+      "migrations": ["docs/audit-hash-01-migration.sql:42"]
+    },
+    {
+      "name": "automations",
+      "definedIn": "docs/automation-01-migration.sql:28",
+      "migrations": ["docs/automation-01-migration.sql:28"]
+    },
+    {
+      "name": "automation_runs",
+      "definedIn": "docs/automation-01-migration.sql:75",
+      "migrations": ["docs/automation-01-migration.sql:75"]
+    },
+    {
+      "name": "scheduled_task_runs",
+      "definedIn": "docs/background-jobs-claim-migration.sql:156",
+      "migrations": ["docs/background-jobs-claim-migration.sql:156"]
+    },
+    {
+      "name": "accounts",
+      "definedIn": "docs/base-schema-migration.sql:62",
+      "migrations": [
+        "docs/base-schema-migration.sql:62",
+        "docs/SETUP-COMPLETE.sql:152",
+        "docs/_bundle.sql:81"
+      ]
+    },
+    {
+      "name": "activities",
+      "definedIn": "docs/base-schema-migration.sql:75",
+      "migrations": [
+        "docs/base-schema-migration.sql:75",
+        "docs/SETUP-COMPLETE.sql:165",
+        "docs/_bundle.sql:94"
+      ]
+    },
+    {
+      "name": "attendance",
+      "definedIn": "docs/base-schema-migration.sql:98",
+      "migrations": [
+        "docs/base-schema-migration.sql:98",
+        "docs/SETUP-COMPLETE.sql:188",
+        "docs/_bundle.sql:117"
+      ]
+    },
+    {
+      "name": "billing_plans",
+      "definedIn": "docs/base-schema-migration.sql:141",
+      "migrations": [
+        "docs/base-schema-migration.sql:141",
+        "docs/SETUP-COMPLETE.sql:231",
+        "docs/_bundle.sql:160"
+      ]
+    },
+    {
+      "name": "bom_items",
+      "definedIn": "docs/base-schema-migration.sql:156",
+      "migrations": [
+        "docs/base-schema-migration.sql:156",
+        "docs/phase-t4-manufacturing-fk-migration.sql:13",
+        "docs/SETUP-COMPLETE.sql:246",
+        "docs/_bundle.sql:175"
+      ]
+    },
+    {
+      "name": "boms",
+      "definedIn": "docs/base-schema-migration.sql:166",
+      "migrations": [
+        "docs/base-schema-migration.sql:166",
+        "docs/phase-t4-manufacturing-fk-migration.sql:12",
+        "docs/SETUP-COMPLETE.sql:256",
+        "docs/_bundle.sql:185"
+      ]
+    },
+    {
+      "name": "checkout_sessions",
+      "definedIn": "docs/base-schema-migration.sql:177",
+      "migrations": [
+        "docs/base-schema-migration.sql:177",
+        "docs/SETUP-COMPLETE.sql:267",
+        "docs/_bundle.sql:196"
+      ]
+    },
+    {
+      "name": "customers",
+      "definedIn": "docs/base-schema-migration.sql:190",
+      "migrations": [
+        "docs/base-schema-migration.sql:190",
+        "docs/SETUP-COMPLETE.sql:280",
+        "docs/_bundle.sql:209"
+      ]
+    },
+    {
+      "name": "departments",
+      "definedIn": "docs/base-schema-migration.sql:210",
+      "migrations": [
+        "docs/base-schema-migration.sql:210",
+        "docs/SETUP-COMPLETE.sql:300",
+        "docs/_bundle.sql:229"
+      ]
+    },
+    {
+      "name": "employees",
+      "definedIn": "docs/base-schema-migration.sql:224",
+      "migrations": [
+        "docs/base-schema-migration.sql:224",
+        "docs/SETUP-COMPLETE.sql:314",
+        "docs/_bundle.sql:243"
+      ]
+    },
+    {
+      "name": "event_log",
+      "definedIn": "docs/base-schema-migration.sql:259",
+      "migrations": [
+        "docs/base-schema-migration.sql:259",
+        "docs/SETUP-COMPLETE.sql:349",
+        "docs/_bundle.sql:278"
+      ]
+    },
+    {
+      "name": "event_types",
+      "definedIn": "docs/base-schema-migration.sql:283",
+      "migrations": [
+        "docs/base-schema-migration.sql:283",
+        "docs/SETUP-COMPLETE.sql:373",
+        "docs/_bundle.sql:302"
+      ]
+    },
+    {
+      "name": "interactions",
+      "definedIn": "docs/base-schema-migration.sql:290",
+      "migrations": [
+        "docs/base-schema-migration.sql:290",
+        "docs/SETUP-COMPLETE.sql:380",
+        "docs/_bundle.sql:309"
+      ]
+    },
+    {
+      "name": "invoice_items",
+      "definedIn": "docs/base-schema-migration.sql:309",
+      "migrations": [
+        "docs/base-schema-migration.sql:309",
+        "docs/SETUP-COMPLETE.sql:399",
+        "docs/_bundle.sql:328"
+      ]
+    },
+    {
+      "name": "invoice_pdf_cache",
+      "definedIn": "docs/base-schema-migration.sql:327",
+      "migrations": [
+        "docs/base-schema-migration.sql:327",
+        "docs/SETUP-COMPLETE.sql:417",
+        "docs/_bundle.sql:346"
+      ]
+    },
+    {
+      "name": "invoices",
+      "definedIn": "docs/base-schema-migration.sql:335",
+      "migrations": [
+        "docs/base-schema-migration.sql:335",
+        "docs/SETUP-COMPLETE.sql:425",
+        "docs/_bundle.sql:354"
+      ]
+    },
+    {
+      "name": "journal_entries",
+      "definedIn": "docs/base-schema-migration.sql:370",
+      "migrations": [
+        "docs/base-schema-migration.sql:370",
+        "docs/SETUP-COMPLETE.sql:460",
+        "docs/_bundle.sql:389"
+      ]
+    },
+    {
+      "name": "journal_lines",
+      "definedIn": "docs/base-schema-migration.sql:382",
+      "migrations": [
+        "docs/base-schema-migration.sql:382",
+        "docs/SETUP-COMPLETE.sql:472",
+        "docs/_bundle.sql:401"
+      ]
+    },
+    {
+      "name": "leaves",
+      "definedIn": "docs/base-schema-migration.sql:393",
+      "migrations": [
+        "docs/base-schema-migration.sql:393",
+        "docs/SETUP-COMPLETE.sql:483",
+        "docs/_bundle.sql:412"
+      ]
+    },
+    {
+      "name": "ledger_entries",
+      "definedIn": "docs/base-schema-migration.sql:411",
+      "migrations": [
+        "docs/base-schema-migration.sql:411",
+        "docs/SETUP-COMPLETE.sql:501",
+        "docs/_bundle.sql:430"
+      ]
+    },
+    {
+      "name": "notifications",
+      "definedIn": "docs/base-schema-migration.sql:425",
+      "migrations": [
+        "docs/base-schema-migration.sql:425",
+        "docs/SETUP-COMPLETE.sql:515",
+        "docs/_bundle.sql:444"
+      ]
+    },
+    {
+      "name": "opportunities",
+      "definedIn": "docs/base-schema-migration.sql:443",
+      "migrations": [
+        "docs/base-schema-migration.sql:443",
+        "docs/SETUP-COMPLETE.sql:533",
+        "docs/_bundle.sql:462"
+      ]
+    },
+    {
+      "name": "password_reset_tokens",
+      "definedIn": "docs/base-schema-migration.sql:458",
+      "migrations": [
+        "docs/base-schema-migration.sql:458",
+        "docs/SETUP-COMPLETE.sql:548",
+        "docs/_bundle.sql:477"
+      ]
+    },
+    {
+      "name": "payrolls",
+      "definedIn": "docs/base-schema-migration.sql:474",
+      "migrations": [
+        "docs/base-schema-migration.sql:474",
+        "docs/SETUP-COMPLETE.sql:564",
+        "docs/_bundle.sql:493"
+      ]
+    },
+    {
+      "name": "permissions",
+      "definedIn": "docs/base-schema-migration.sql:497",
+      "migrations": [
+        "docs/base-schema-migration.sql:497",
+        "docs/SETUP-COMPLETE.sql:587",
+        "docs/_bundle.sql:516"
+      ]
+    },
+    {
+      "name": "products",
+      "definedIn": "docs/base-schema-migration.sql:508",
+      "migrations": [
+        "docs/base-schema-migration.sql:508",
+        "docs/SETUP-COMPLETE.sql:598",
+        "docs/_bundle.sql:527"
+      ]
+    },
+    {
+      "name": "profiles",
+      "definedIn": "docs/base-schema-migration.sql:533",
+      "migrations": [
+        "docs/base-schema-migration.sql:533",
+        "docs/SETUP-COMPLETE.sql:623",
+        "docs/_bundle.sql:552"
+      ]
+    },
+    {
+      "name": "project_members",
+      "definedIn": "docs/base-schema-migration.sql:548",
+      "migrations": [
+        "docs/base-schema-migration.sql:548",
+        "docs/SETUP-COMPLETE.sql:638",
+        "docs/_bundle.sql:567"
+      ]
+    },
+    {
+      "name": "project_tasks",
+      "definedIn": "docs/base-schema-migration.sql:560",
+      "migrations": [
+        "docs/base-schema-migration.sql:560",
+        "docs/SETUP-COMPLETE.sql:650",
+        "docs/_bundle.sql:579"
+      ]
+    },
+    {
+      "name": "project_time_entries",
+      "definedIn": "docs/base-schema-migration.sql:581",
+      "migrations": [
+        "docs/base-schema-migration.sql:581",
+        "docs/SETUP-COMPLETE.sql:671",
+        "docs/_bundle.sql:600"
+      ]
+    },
+    {
+      "name": "projects",
+      "definedIn": "docs/base-schema-migration.sql:597",
+      "migrations": [
+        "docs/base-schema-migration.sql:597",
+        "docs/SETUP-COMPLETE.sql:687",
+        "docs/_bundle.sql:616"
+      ]
+    },
+    {
+      "name": "purchase_order_items",
+      "definedIn": "docs/base-schema-migration.sql:616",
+      "migrations": [
+        "docs/base-schema-migration.sql:616",
+        "docs/SETUP-COMPLETE.sql:706",
+        "docs/_bundle.sql:635"
+      ]
+    },
+    {
+      "name": "purchase_orders",
+      "definedIn": "docs/base-schema-migration.sql:628",
+      "migrations": [
+        "docs/base-schema-migration.sql:628",
+        "docs/SETUP-COMPLETE.sql:718",
+        "docs/_bundle.sql:647"
+      ]
+    },
+    {
+      "name": "role_permissions",
+      "definedIn": "docs/base-schema-migration.sql:643",
+      "migrations": [
+        "docs/base-schema-migration.sql:643",
+        "docs/SETUP-COMPLETE.sql:733",
+        "docs/_bundle.sql:662"
+      ]
+    },
+    {
+      "name": "roles",
+      "definedIn": "docs/base-schema-migration.sql:651",
+      "migrations": [
+        "docs/base-schema-migration.sql:651",
+        "docs/SETUP-COMPLETE.sql:741",
+        "docs/_bundle.sql:670"
+      ]
+    },
+    {
+      "name": "stock_movements",
+      "definedIn": "docs/base-schema-migration.sql:661",
+      "migrations": [
+        "docs/base-schema-migration.sql:661",
+        "docs/SETUP-COMPLETE.sql:751",
+        "docs/_bundle.sql:680"
+      ]
+    },
+    {
+      "name": "subscriptions",
+      "definedIn": "docs/base-schema-migration.sql:676",
+      "migrations": [
+        "docs/base-schema-migration.sql:676",
+        "docs/SETUP-COMPLETE.sql:766",
+        "docs/_bundle.sql:695"
+      ]
+    },
+    {
+      "name": "suppliers",
+      "definedIn": "docs/base-schema-migration.sql:696",
+      "migrations": [
+        "docs/base-schema-migration.sql:696",
+        "docs/SETUP-COMPLETE.sql:786",
+        "docs/_bundle.sql:715"
+      ]
+    },
+    {
+      "name": "sync_logs",
+      "definedIn": "docs/base-schema-migration.sql:709",
+      "migrations": [
+        "docs/base-schema-migration.sql:709",
+        "docs/SETUP-COMPLETE.sql:799",
+        "docs/_bundle.sql:728"
+      ]
+    },
+    {
+      "name": "sync_queue",
+      "definedIn": "docs/base-schema-migration.sql:723",
+      "migrations": [
+        "docs/base-schema-migration.sql:723",
+        "docs/SETUP-COMPLETE.sql:813",
+        "docs/_bundle.sql:742"
+      ]
+    },
+    {
+      "name": "transactions",
+      "definedIn": "docs/base-schema-migration.sql:740",
+      "migrations": [
+        "docs/base-schema-migration.sql:740",
+        "docs/SETUP-COMPLETE.sql:830",
+        "docs/_bundle.sql:759"
+      ]
+    },
+    {
+      "name": "user_roles",
+      "definedIn": "docs/base-schema-migration.sql:758",
+      "migrations": [
+        "docs/base-schema-migration.sql:758",
+        "docs/SETUP-COMPLETE.sql:848",
+        "docs/_bundle.sql:777"
+      ]
+    },
+    {
+      "name": "warehouse_stock",
+      "definedIn": "docs/base-schema-migration.sql:767",
+      "migrations": [
+        "docs/base-schema-migration.sql:767",
+        "docs/SETUP-COMPLETE.sql:857",
+        "docs/_bundle.sql:786"
+      ]
+    },
+    {
+      "name": "warehouses",
+      "definedIn": "docs/base-schema-migration.sql:778",
+      "migrations": [
+        "docs/base-schema-migration.sql:778",
+        "docs/SETUP-COMPLETE.sql:868",
+        "docs/_bundle.sql:797"
+      ]
+    },
+    {
+      "name": "webhook_events",
+      "definedIn": "docs/base-schema-migration.sql:790",
+      "migrations": [
+        "docs/base-schema-migration.sql:790",
+        "docs/SETUP-COMPLETE.sql:880",
+        "docs/_bundle.sql:809"
+      ]
+    },
+    {
+      "name": "work_orders",
+      "definedIn": "docs/base-schema-migration.sql:798",
+      "migrations": [
+        "docs/base-schema-migration.sql:798",
+        "docs/phase-t4-manufacturing-fk-migration.sql:11",
+        "docs/SETUP-COMPLETE.sql:888",
+        "docs/_bundle.sql:817"
+      ]
+    },
+    {
+      "name": "workflow_actions",
+      "definedIn": "docs/base-schema-migration.sql:812",
+      "migrations": [
+        "docs/base-schema-migration.sql:812",
+        "docs/SETUP-COMPLETE.sql:902",
+        "docs/_bundle.sql:831"
+      ]
+    },
+    {
+      "name": "workflow_instances",
+      "definedIn": "docs/base-schema-migration.sql:824",
+      "migrations": [
+        "docs/base-schema-migration.sql:824",
+        "docs/SETUP-COMPLETE.sql:914",
+        "docs/_bundle.sql:843"
+      ]
+    },
+    {
+      "name": "workflow_steps",
+      "definedIn": "docs/base-schema-migration.sql:840",
+      "migrations": [
+        "docs/base-schema-migration.sql:840",
+        "docs/SETUP-COMPLETE.sql:930",
+        "docs/_bundle.sql:859"
+      ]
+    },
+    {
+      "name": "workflows",
+      "definedIn": "docs/base-schema-migration.sql:851",
+      "migrations": [
+        "docs/base-schema-migration.sql:851",
+        "docs/SETUP-COMPLETE.sql:941",
+        "docs/_bundle.sql:870"
+      ]
+    },
+    {
+      "name": "workspace_invites",
+      "definedIn": "docs/base-schema-migration.sql:864",
+      "migrations": [
+        "docs/base-schema-migration.sql:864",
+        "docs/SETUP-COMPLETE.sql:954",
+        "docs/_bundle.sql:883"
+      ]
+    },
+    {
+      "name": "workspace_members",
+      "definedIn": "docs/base-schema-migration.sql:880",
+      "migrations": [
+        "docs/base-schema-migration.sql:880",
+        "docs/SETUP-COMPLETE.sql:970",
+        "docs/_bundle.sql:899"
+      ]
+    },
+    {
+      "name": "workspaces",
+      "definedIn": "docs/base-schema-migration.sql:894",
+      "migrations": [
+        "docs/base-schema-migration.sql:894",
+        "docs/SETUP-COMPLETE.sql:984",
+        "docs/_bundle.sql:913"
+      ]
+    },
+    {
+      "name": "blog_categories",
+      "definedIn": "docs/blog-migration.sql:59",
+      "migrations": ["docs/blog-migration.sql:59", "docs/_combined-59-migrations.sql:10628"]
+    },
+    {
+      "name": "blog_tags",
+      "definedIn": "docs/blog-migration.sql:70",
+      "migrations": ["docs/blog-migration.sql:70", "docs/_combined-59-migrations.sql:10639"]
+    },
+    {
+      "name": "blog_posts",
+      "definedIn": "docs/blog-migration.sql:82",
+      "migrations": ["docs/blog-migration.sql:82", "docs/_combined-59-migrations.sql:10651"]
+    },
+    {
+      "name": "blog_post_tags",
+      "definedIn": "docs/blog-migration.sql:130",
+      "migrations": ["docs/blog-migration.sql:130", "docs/_combined-59-migrations.sql:10699"]
+    },
+    {
+      "name": "blog_comments",
+      "definedIn": "docs/blog-migration.sql:151",
+      "migrations": ["docs/blog-migration.sql:151", "docs/_combined-59-migrations.sql:10720"]
+    },
+    {
+      "name": "blog_reactions",
+      "definedIn": "docs/blog-migration.sql:196",
+      "migrations": ["docs/blog-migration.sql:196", "docs/_combined-59-migrations.sql:10765"]
+    },
+    {
+      "name": "blog_ratings",
+      "definedIn": "docs/blog-migration.sql:205",
+      "migrations": ["docs/blog-migration.sql:205", "docs/_combined-59-migrations.sql:10774"]
+    },
+    {
+      "name": "blog_post_view_days",
+      "definedIn": "docs/blog-migration.sql:216",
+      "migrations": ["docs/blog-migration.sql:216", "docs/_combined-59-migrations.sql:10785"]
+    },
+    {
+      "name": "branches",
+      "definedIn": "docs/branch-migration.sql:23",
+      "migrations": [
+        "docs/branch-migration.sql:23",
+        "docs/SETUP-COMPLETE.sql:3953",
+        "docs/_bundle.sql:3882",
+        "docs/_combined-59-migrations.sql:2542"
+      ]
+    },
+    {
+      "name": "member_branches",
+      "definedIn": "docs/branch-migration.sql:48",
+      "migrations": [
+        "docs/branch-migration.sql:48",
+        "docs/SETUP-COMPLETE.sql:3978",
+        "docs/_bundle.sql:3907",
+        "docs/_combined-59-migrations.sql:2567"
+      ]
+    },
+    {
+      "name": "budget_revisions",
+      "definedIn": "docs/budget-planning-migration.sql:100",
+      "migrations": [
+        "docs/budget-planning-migration.sql:100",
+        "docs/_combined-59-migrations.sql:11273"
+      ]
+    },
+    {
+      "name": "bundle_items",
+      "definedIn": "docs/bundles-consignment-commission-01-migration.sql:23",
+      "migrations": ["docs/bundles-consignment-commission-01-migration.sql:23"]
+    },
+    {
+      "name": "consignment_lots",
+      "definedIn": "docs/bundles-consignment-commission-01-migration.sql:48",
+      "migrations": ["docs/bundles-consignment-commission-01-migration.sql:48"]
+    },
+    {
+      "name": "customer_campaigns",
+      "definedIn": "docs/campaigns-01-migration.sql:34",
+      "migrations": ["docs/campaigns-01-migration.sql:34"]
+    },
+    {
+      "name": "campaign_recipients",
+      "definedIn": "docs/campaigns-01-migration.sql:63",
+      "migrations": ["docs/campaigns-01-migration.sql:63"]
+    },
+    {
+      "name": "customer_contact_optouts",
+      "definedIn": "docs/campaigns-01-migration.sql:102",
+      "migrations": ["docs/campaigns-01-migration.sql:102"]
+    },
+    {
+      "name": "capacity_benchmark_runs",
+      "definedIn": "docs/capacity-intelligence-01-migration.sql:11",
+      "migrations": ["docs/capacity-intelligence-01-migration.sql:11"]
+    },
+    {
+      "name": "cheques",
+      "definedIn": "docs/cheques-01-migration.sql:11",
+      "migrations": ["docs/cheques-01-migration.sql:11"]
+    },
+    {
+      "name": "cloud_migration_jobs",
+      "definedIn": "docs/cloud-migration-01-migration.sql:20",
+      "migrations": [
+        "docs/cloud-migration-01-migration.sql:20",
+        "docs/_combined-59-migrations.sql:11514"
+      ]
+    },
+    {
+      "name": "cloud_migration_map",
+      "definedIn": "docs/cloud-migration-01-migration.sql:80",
+      "migrations": [
+        "docs/cloud-migration-01-migration.sql:80",
+        "docs/_combined-59-migrations.sql:11574"
+      ]
+    },
+    {
+      "name": "cloud_migration_records",
+      "definedIn": "docs/cloud-migration-01-migration.sql:95",
+      "migrations": [
+        "docs/cloud-migration-01-migration.sql:95",
+        "docs/_combined-59-migrations.sql:11589"
+      ]
+    },
+    {
+      "name": "cms_media",
+      "definedIn": "docs/cms-foundation-migration.sql:14",
+      "migrations": ["docs/cms-foundation-migration.sql:14"]
+    },
+    {
+      "name": "cms_pages",
+      "definedIn": "docs/cms-foundation-migration.sql:40",
+      "migrations": ["docs/cms-foundation-migration.sql:40"]
+    },
+    {
+      "name": "cms_page_versions",
+      "definedIn": "docs/cms-foundation-migration.sql:68",
+      "migrations": ["docs/cms-foundation-migration.sql:68"]
+    },
+    {
+      "name": "cms_navigation",
+      "definedIn": "docs/cms-foundation-migration.sql:100",
+      "migrations": ["docs/cms-foundation-migration.sql:100"]
+    },
+    {
+      "name": "cms_globals",
+      "definedIn": "docs/cms-foundation-migration.sql:114",
+      "migrations": ["docs/cms-foundation-migration.sql:114"]
+    },
+    {
+      "name": "blog_content_briefs",
+      "definedIn": "docs/content-intelligence-01-migration.sql:51",
+      "migrations": ["docs/content-intelligence-01-migration.sql:51"]
+    },
+    {
+      "name": "blog_research_runs",
+      "definedIn": "docs/content-intelligence-01-migration.sql:115",
+      "migrations": ["docs/content-intelligence-01-migration.sql:115"]
+    },
+    {
+      "name": "blog_sources",
+      "definedIn": "docs/content-intelligence-01-migration.sql:169",
+      "migrations": ["docs/content-intelligence-01-migration.sql:169"]
+    },
+    {
+      "name": "blog_article_sources",
+      "definedIn": "docs/content-intelligence-01-migration.sql:209",
+      "migrations": ["docs/content-intelligence-01-migration.sql:209"]
+    },
+    {
+      "name": "blog_article_versions",
+      "definedIn": "docs/content-intelligence-02-migration.sql:23",
+      "migrations": ["docs/content-intelligence-02-migration.sql:23"]
+    },
+    {
+      "name": "blog_quality_reports",
+      "definedIn": "docs/content-intelligence-03-migration.sql:19",
+      "migrations": ["docs/content-intelligence-03-migration.sql:19"]
+    },
+    {
+      "name": "blog_internal_links",
+      "definedIn": "docs/content-intelligence-04-migration.sql:18",
+      "migrations": ["docs/content-intelligence-04-migration.sql:18"]
+    },
+    {
+      "name": "blog_prompt_settings",
+      "definedIn": "docs/content-intelligence-05-migration.sql:22",
+      "migrations": ["docs/content-intelligence-05-migration.sql:22"]
+    },
+    {
+      "name": "contracts",
+      "definedIn": "docs/contracts-01-migration.sql:17",
+      "migrations": ["docs/contracts-01-migration.sql:17"]
+    },
+    {
+      "name": "contract_obligations",
+      "definedIn": "docs/contracts-01-migration.sql:44",
+      "migrations": ["docs/contracts-01-migration.sql:44"]
+    },
+    {
+      "name": "core_divergence",
+      "definedIn": "docs/core-divergence-migration.sql:37",
+      "migrations": ["docs/core-divergence-migration.sql:37"]
+    },
+    {
+      "name": "custom_field_definitions",
+      "definedIn": "docs/custom-fields-01-migration.sql:23",
+      "migrations": ["docs/custom-fields-01-migration.sql:23"]
+    },
+    {
+      "name": "custom_field_values",
+      "definedIn": "docs/custom-fields-01-migration.sql:62",
+      "migrations": ["docs/custom-fields-01-migration.sql:62"]
+    },
+    {
+      "name": "custom_unit_rates",
+      "definedIn": "docs/custom-units-01-migration.sql:30",
+      "migrations": ["docs/custom-units-01-migration.sql:30"]
+    },
+    {
+      "name": "customer_documents",
+      "definedIn": "docs/customer-360-phase3-migration.sql:67",
+      "migrations": [
+        "docs/customer-360-phase3-migration.sql:67",
+        "docs/_combined-59-migrations.sql:11762"
+      ]
+    },
+    {
+      "name": "payment_gateway_events",
+      "definedIn": "docs/customer-payment-gateway-01-migration.sql:11",
+      "migrations": [
+        "docs/customer-payment-gateway-01-migration.sql:11",
+        "docs/payment-gateway-events-01-migration.sql:11",
+        "docs/payment-gateway-events-02-rpc-migration.sql:48"
+      ]
+    },
+    {
+      "name": "migration_jobs",
+      "definedIn": "docs/data-migration-center-migration.sql:42",
+      "migrations": [
+        "docs/data-migration-center-migration.sql:42",
+        "docs/SETUP-COMPLETE.sql:6075",
+        "docs/_bundle.sql:6004",
+        "docs/_combined-59-migrations.sql:4332"
+      ]
+    },
+    {
+      "name": "migration_records",
+      "definedIn": "docs/data-migration-center-migration.sql:109",
+      "migrations": [
+        "docs/data-migration-center-migration.sql:109",
+        "docs/SETUP-COMPLETE.sql:6142",
+        "docs/_bundle.sql:6071",
+        "docs/_combined-59-migrations.sql:4423"
+      ]
+    },
+    {
+      "name": "migration_profiles",
+      "definedIn": "docs/data-migration-center-migration.sql:191",
+      "migrations": [
+        "docs/data-migration-center-migration.sql:191",
+        "docs/SETUP-COMPLETE.sql:6224",
+        "docs/_bundle.sql:6153",
+        "docs/_combined-59-migrations.sql:4513"
+      ]
+    },
+    {
+      "name": "data_snapshots",
+      "definedIn": "docs/data-snapshots-01-migration.sql:21",
+      "migrations": ["docs/data-snapshots-01-migration.sql:21"]
+    },
+    {
+      "name": "deferral_schedules",
+      "definedIn": "docs/deferral-schedules-migration.sql:12",
+      "migrations": ["docs/deferral-schedules-migration.sql:12"]
+    },
+    {
+      "name": "deferral_schedule_lines",
+      "definedIn": "docs/deferral-schedules-migration.sql:23",
+      "migrations": ["docs/deferral-schedules-migration.sql:23"]
+    },
+    {
+      "name": "delivery_vehicles",
+      "definedIn": "docs/delivery-logistics-01-migration.sql:70",
+      "migrations": ["docs/delivery-logistics-01-migration.sql:70"]
+    },
+    {
+      "name": "api_request_logs",
+      "definedIn": "docs/developer-platform-02-migration.sql:51",
+      "migrations": [
+        "docs/developer-platform-02-migration.sql:51",
+        "docs/_combined-59-migrations.sql:5931"
+      ]
+    },
+    {
+      "name": "storefront_settings",
+      "definedIn": "docs/developer-platform-03-commerce-migration.sql:70",
+      "migrations": [
+        "docs/developer-platform-03-commerce-migration.sql:70",
+        "docs/_combined-59-migrations.sql:6207"
+      ]
+    },
+    {
+      "name": "sales_orders",
+      "definedIn": "docs/developer-platform-03-commerce-migration.sql:84",
+      "migrations": [
+        "docs/developer-platform-03-commerce-migration.sql:84",
+        "docs/_combined-59-migrations.sql:6221"
+      ]
+    },
+    {
+      "name": "sales_order_items",
+      "definedIn": "docs/developer-platform-03-commerce-migration.sql:122",
+      "migrations": [
+        "docs/developer-platform-03-commerce-migration.sql:122",
+        "docs/_combined-59-migrations.sql:6259"
+      ]
+    },
+    {
+      "name": "customer_portal_links",
+      "definedIn": "docs/developer-platform-04-portal-migration.sql:24",
+      "migrations": [
+        "docs/developer-platform-04-portal-migration.sql:24",
+        "docs/_combined-59-migrations.sql:6657"
+      ]
+    },
+    {
+      "name": "oauth_apps",
+      "definedIn": "docs/developer-platform-05-oauth-migration.sql:39",
+      "migrations": [
+        "docs/developer-platform-05-oauth-migration.sql:39",
+        "docs/_combined-59-migrations.sql:6745"
+      ]
+    },
+    {
+      "name": "oauth_authorization_codes",
+      "definedIn": "docs/developer-platform-05-oauth-migration.sql:62",
+      "migrations": [
+        "docs/developer-platform-05-oauth-migration.sql:62",
+        "docs/_combined-59-migrations.sql:6768"
+      ]
+    },
+    {
+      "name": "app_publishers",
+      "definedIn": "docs/developer-platform-07-marketplace-migration.sql:105",
+      "migrations": [
+        "docs/developer-platform-07-marketplace-migration.sql:105",
+        "docs/_combined-59-migrations.sql:6964"
+      ]
+    },
+    {
+      "name": "app_screenshots",
+      "definedIn": "docs/developer-platform-07-marketplace-migration.sql:142",
+      "migrations": [
+        "docs/developer-platform-07-marketplace-migration.sql:142",
+        "docs/_combined-59-migrations.sql:7001"
+      ]
+    },
+    {
+      "name": "oauth_app_webhook_secrets",
+      "definedIn": "docs/developer-platform-07-marketplace-migration.sql:156",
+      "migrations": [
+        "docs/developer-platform-07-marketplace-migration.sql:156",
+        "docs/_combined-59-migrations.sql:7015"
+      ]
+    },
+    {
+      "name": "app_versions",
+      "definedIn": "docs/developer-platform-07-marketplace-migration.sql:164",
+      "migrations": [
+        "docs/developer-platform-07-marketplace-migration.sql:164",
+        "docs/_combined-59-migrations.sql:7023"
+      ]
+    },
+    {
+      "name": "app_installations",
+      "definedIn": "docs/developer-platform-07-marketplace-migration.sql:200",
+      "migrations": [
+        "docs/developer-platform-07-marketplace-migration.sql:200",
+        "docs/_combined-59-migrations.sql:7059"
+      ]
+    },
+    {
+      "name": "app_reviews",
+      "definedIn": "docs/developer-platform-07-marketplace-migration.sql:224",
+      "migrations": [
+        "docs/developer-platform-07-marketplace-migration.sql:224",
+        "docs/_combined-59-migrations.sql:7083"
+      ]
+    },
+    {
+      "name": "app_reports",
+      "definedIn": "docs/developer-platform-07-marketplace-migration.sql:241",
+      "migrations": [
+        "docs/developer-platform-07-marketplace-migration.sql:241",
+        "docs/_combined-59-migrations.sql:7100"
+      ]
+    },
+    {
+      "name": "oauth_refresh_tokens",
+      "definedIn": "docs/developer-platform-08-migration.sql:58",
+      "migrations": ["docs/developer-platform-08-migration.sql:58"]
+    },
+    {
+      "name": "api_keys",
+      "definedIn": "docs/developer-platform-migration.sql:43",
+      "migrations": [
+        "docs/developer-platform-migration.sql:43",
+        "docs/_combined-59-migrations.sql:5566"
+      ]
+    },
+    {
+      "name": "webhook_endpoints",
+      "definedIn": "docs/developer-platform-migration.sql:62",
+      "migrations": [
+        "docs/developer-platform-migration.sql:62",
+        "docs/_combined-59-migrations.sql:5585"
+      ]
+    },
+    {
+      "name": "webhook_endpoint_secrets",
+      "definedIn": "docs/developer-platform-migration.sql:79",
+      "migrations": [
+        "docs/developer-platform-migration.sql:79",
+        "docs/_combined-59-migrations.sql:5602"
+      ]
+    },
+    {
+      "name": "webhook_deliveries",
+      "definedIn": "docs/developer-platform-migration.sql:87",
+      "migrations": [
+        "docs/developer-platform-migration.sql:87",
+        "docs/_combined-59-migrations.sql:5610"
+      ]
+    },
+    {
+      "name": "document_revisions",
+      "definedIn": "docs/document-revisions-01-migration.sql:13",
+      "migrations": ["docs/document-revisions-01-migration.sql:13"]
+    },
+    {
+      "name": "email_otp_codes",
+      "definedIn": "docs/email-otp-01-migration.sql:27",
+      "migrations": ["docs/email-otp-01-migration.sql:27"]
+    },
+    {
+      "name": "email_outbox",
+      "definedIn": "docs/email-outbox-migration.sql:37",
+      "migrations": ["docs/email-outbox-migration.sql:37"]
+    },
+    {
+      "name": "offline_licenses",
+      "definedIn": "docs/entitlement-01-migration.sql:84",
+      "migrations": [
+        "docs/entitlement-01-migration.sql:84",
+        "docs/_combined-59-migrations.sql:7646"
+      ]
+    },
+    {
+      "name": "devices",
+      "definedIn": "docs/entitlement-01-migration.sql:103",
+      "migrations": [
+        "docs/entitlement-01-migration.sql:103",
+        "docs/_combined-59-migrations.sql:7665"
+      ]
+    },
+    {
+      "name": "license_logs",
+      "definedIn": "docs/entitlement-02-migration.sql:103",
+      "migrations": [
+        "docs/entitlement-02-migration.sql:103",
+        "docs/_combined-59-migrations.sql:7834"
+      ]
+    },
+    {
+      "name": "license_review_queue",
+      "definedIn": "docs/entitlement-02-migration.sql:147",
+      "migrations": [
+        "docs/entitlement-02-migration.sql:147",
+        "docs/_combined-59-migrations.sql:7878"
+      ]
+    },
+    {
+      "name": "entity_notes",
+      "definedIn": "docs/entity-notes-01-migration.sql:17",
+      "migrations": ["docs/entity-notes-01-migration.sql:17"]
+    },
+    {
+      "name": "fx_settings",
+      "definedIn": "docs/exchange-01-migration.sql:35",
+      "migrations": ["docs/exchange-01-migration.sql:35", "docs/_combined-59-migrations.sql:11879"]
+    },
+    {
+      "name": "fx_rate_board",
+      "definedIn": "docs/exchange-01-migration.sql:45",
+      "migrations": ["docs/exchange-01-migration.sql:45", "docs/_combined-59-migrations.sql:11889"]
+    },
+    {
+      "name": "fx_trades",
+      "definedIn": "docs/exchange-01-migration.sql:62",
+      "migrations": ["docs/exchange-01-migration.sql:62", "docs/_combined-59-migrations.sql:11906"]
+    },
+    {
+      "name": "remittances",
+      "definedIn": "docs/exchange-01-migration.sql:190",
+      "migrations": ["docs/exchange-01-migration.sql:190", "docs/_combined-59-migrations.sql:12034"]
+    },
+    {
+      "name": "remittance_events",
+      "definedIn": "docs/exchange-01-migration.sql:235",
+      "migrations": ["docs/exchange-01-migration.sql:235", "docs/_combined-59-migrations.sql:12079"]
+    },
+    {
+      "name": "fx_cashbox_reconciliations",
+      "definedIn": "docs/exchange-02-migration.sql:22",
+      "migrations": ["docs/exchange-02-migration.sql:22"]
+    },
+    {
+      "name": "fx_agent_settlements",
+      "definedIn": "docs/exchange-03-migration.sql:69",
+      "migrations": ["docs/exchange-03-migration.sql:69"]
+    },
+    {
+      "name": "expense_reports",
+      "definedIn": "docs/expense-claims-migration.sql:12",
+      "migrations": ["docs/expense-claims-migration.sql:12"]
+    },
+    {
+      "name": "expense_lines",
+      "definedIn": "docs/expense-claims-migration.sql:26",
+      "migrations": ["docs/expense-claims-migration.sql:26"]
+    },
+    {
+      "name": "pos_sessions",
+      "definedIn": "docs/finance-gaps-migration.sql:18",
+      "migrations": [
+        "docs/finance-gaps-migration.sql:18",
+        "docs/SETUP-COMPLETE.sql:4873",
+        "docs/_bundle.sql:4802",
+        "docs/_combined-59-migrations.sql:3550"
+      ]
+    },
+    {
+      "name": "pos_orders",
+      "definedIn": "docs/finance-gaps-migration.sql:48",
+      "migrations": [
+        "docs/finance-gaps-migration.sql:48",
+        "docs/SETUP-COMPLETE.sql:4903",
+        "docs/_bundle.sql:4832",
+        "docs/_combined-59-migrations.sql:3580"
+      ]
+    },
+    {
+      "name": "pos_order_payments",
+      "definedIn": "docs/finance-gaps-migration.sql:66",
+      "migrations": [
+        "docs/finance-gaps-migration.sql:66",
+        "docs/SETUP-COMPLETE.sql:4921",
+        "docs/_bundle.sql:4850",
+        "docs/_combined-59-migrations.sql:3598"
+      ]
+    },
+    {
+      "name": "pos_cash_movements",
+      "definedIn": "docs/finance-gaps-migration.sql:76",
+      "migrations": [
+        "docs/finance-gaps-migration.sql:76",
+        "docs/SETUP-COMPLETE.sql:4931",
+        "docs/_bundle.sql:4860",
+        "docs/_combined-59-migrations.sql:3608"
+      ]
+    },
+    {
+      "name": "fixed_assets",
+      "definedIn": "docs/finance-gaps-migration.sql:94",
+      "migrations": [
+        "docs/finance-gaps-migration.sql:94",
+        "docs/SETUP-COMPLETE.sql:4949",
+        "docs/_bundle.sql:4878",
+        "docs/_combined-59-migrations.sql:3626"
+      ]
+    },
+    {
+      "name": "asset_depreciation_schedule",
+      "definedIn": "docs/finance-gaps-migration.sql:127",
+      "migrations": [
+        "docs/finance-gaps-migration.sql:127",
+        "docs/SETUP-COMPLETE.sql:4982",
+        "docs/_bundle.sql:4911",
+        "docs/_combined-59-migrations.sql:3659"
+      ]
+    },
+    {
+      "name": "bank_statements",
+      "definedIn": "docs/finance-gaps-migration.sql:150",
+      "migrations": [
+        "docs/finance-gaps-migration.sql:150",
+        "docs/SETUP-COMPLETE.sql:5005",
+        "docs/_bundle.sql:4934",
+        "docs/_combined-59-migrations.sql:3682"
+      ]
+    },
+    {
+      "name": "bank_statement_lines",
+      "definedIn": "docs/finance-gaps-migration.sql:161",
+      "migrations": [
+        "docs/finance-gaps-migration.sql:161",
+        "docs/SETUP-COMPLETE.sql:5016",
+        "docs/_bundle.sql:4945",
+        "docs/_combined-59-migrations.sql:3693"
+      ]
+    },
+    {
+      "name": "fx_revaluations",
+      "definedIn": "docs/finance-gaps-migration.sql:189",
+      "migrations": [
+        "docs/finance-gaps-migration.sql:189",
+        "docs/SETUP-COMPLETE.sql:5044",
+        "docs/_bundle.sql:4973",
+        "docs/_combined-59-migrations.sql:3721"
+      ]
+    },
+    {
+      "name": "fx_revaluation_lines",
+      "definedIn": "docs/finance-gaps-migration.sql:209",
+      "migrations": [
+        "docs/finance-gaps-migration.sql:209",
+        "docs/SETUP-COMPLETE.sql:5064",
+        "docs/_bundle.sql:4993",
+        "docs/_combined-59-migrations.sql:3741"
+      ]
+    },
+    {
+      "name": "accounting_dimensions",
+      "definedIn": "docs/finance-gaps-migration.sql:226",
+      "migrations": [
+        "docs/finance-gaps-migration.sql:226",
+        "docs/SETUP-COMPLETE.sql:5081",
+        "docs/_bundle.sql:5010",
+        "docs/_combined-59-migrations.sql:3758"
+      ]
+    },
+    {
+      "name": "dimension_values",
+      "definedIn": "docs/finance-gaps-migration.sql:239",
+      "migrations": [
+        "docs/finance-gaps-migration.sql:239",
+        "docs/SETUP-COMPLETE.sql:5094",
+        "docs/_bundle.sql:5023",
+        "docs/_combined-59-migrations.sql:3771"
+      ]
+    },
+    {
+      "name": "dimension_requirements",
+      "definedIn": "docs/finance-gaps-migration.sql:255",
+      "migrations": [
+        "docs/finance-gaps-migration.sql:255",
+        "docs/SETUP-COMPLETE.sql:5110",
+        "docs/_bundle.sql:5039",
+        "docs/_combined-59-migrations.sql:3787"
+      ]
+    },
+    {
+      "name": "loan_facilities",
+      "definedIn": "docs/financing-01-migration.sql:24",
+      "migrations": ["docs/financing-01-migration.sql:24"]
+    },
+    {
+      "name": "investment_holdings",
+      "definedIn": "docs/financing-01-migration.sql:53",
+      "migrations": ["docs/financing-01-migration.sql:53"]
+    },
+    {
+      "name": "gold_operations",
+      "definedIn": "docs/gold-01-migration.sql:50",
+      "migrations": ["docs/gold-01-migration.sql:50"]
+    },
+    {
+      "name": "gold_location_reconciliations",
+      "definedIn": "docs/gold-01-migration.sql:99",
+      "migrations": ["docs/gold-01-migration.sql:99"]
+    },
+    {
+      "name": "platform_settings",
+      "definedIn": "docs/goods-marketplace-01-migration.sql:52",
+      "migrations": ["docs/goods-marketplace-01-migration.sql:52"]
+    },
+    {
+      "name": "seller_profiles",
+      "definedIn": "docs/goods-marketplace-01-migration.sql:65",
+      "migrations": ["docs/goods-marketplace-01-migration.sql:65"]
+    },
+    {
+      "name": "marketplace_listings",
+      "definedIn": "docs/goods-marketplace-01-migration.sql:86",
+      "migrations": ["docs/goods-marketplace-01-migration.sql:86"]
+    },
+    {
+      "name": "writer_fencing_leases",
+      "definedIn": "docs/ha-writer-fencing-01-migration.sql:14",
+      "migrations": ["docs/ha-writer-fencing-01-migration.sql:14"]
+    },
+    {
+      "name": "writer_fencing_events",
+      "definedIn": "docs/ha-writer-fencing-01-migration.sql:26",
+      "migrations": ["docs/ha-writer-fencing-01-migration.sql:26"]
+    },
+    {
+      "name": "employee_documents",
+      "definedIn": "docs/hr-org-appraisal-01-migration.sql:49",
+      "migrations": ["docs/hr-org-appraisal-01-migration.sql:49"]
+    },
+    {
+      "name": "employee_appraisals",
+      "definedIn": "docs/hr-org-appraisal-01-migration.sql:60",
+      "migrations": ["docs/hr-org-appraisal-01-migration.sql:60"]
+    },
+    {
+      "name": "invoice_installments",
+      "definedIn": "docs/installments-01-migration.sql:19",
+      "migrations": ["docs/installments-01-migration.sql:19"]
+    },
+    {
+      "name": "inventory_settings",
+      "definedIn": "docs/inventory-costing-migration.sql:23",
+      "migrations": [
+        "docs/inventory-costing-migration.sql:23",
+        "docs/SETUP-COMPLETE.sql:2831",
+        "docs/_bundle.sql:2760",
+        "docs/_combined-59-migrations.sql:1415"
+      ]
+    },
+    {
+      "name": "cost_layers",
+      "definedIn": "docs/inventory-costing-migration.sql:40",
+      "migrations": [
+        "docs/inventory-costing-migration.sql:40",
+        "docs/SETUP-COMPLETE.sql:2848",
+        "docs/_bundle.sql:2777",
+        "docs/_combined-59-migrations.sql:1432"
+      ]
+    },
+    {
+      "name": "cost_consumptions",
+      "definedIn": "docs/inventory-costing-migration.sql:81",
+      "migrations": [
+        "docs/inventory-costing-migration.sql:81",
+        "docs/SETUP-COMPLETE.sql:2889",
+        "docs/_bundle.sql:2818",
+        "docs/_combined-59-migrations.sql:1473"
+      ]
+    },
+    {
+      "name": "invoice_returns",
+      "definedIn": "docs/invoice-return-01-migration.sql:27",
+      "migrations": [
+        "docs/invoice-return-01-migration.sql:27",
+        "docs/universal-core-migration.sql:88"
+      ]
+    },
+    {
+      "name": "invoice_return_lines",
+      "definedIn": "docs/invoice-return-01-migration.sql:41",
+      "migrations": [
+        "docs/invoice-return-01-migration.sql:41",
+        "docs/universal-core-migration.sql:102"
+      ]
+    },
+    {
+      "name": "invoice_return_deductions",
+      "definedIn": "docs/invoice-return-05-core-migration.sql:79",
+      "migrations": ["docs/invoice-return-05-core-migration.sql:79"]
+    },
+    {
+      "name": "invoice_return_refunds",
+      "definedIn": "docs/invoice-return-05-core-migration.sql:92",
+      "migrations": ["docs/invoice-return-05-core-migration.sql:92"]
+    },
+    {
+      "name": "landed_costs",
+      "definedIn": "docs/landed-costs-migration.sql:12",
+      "migrations": [
+        "docs/landed-costs-migration.sql:12",
+        "docs/SETUP-COMPLETE.sql:5284",
+        "docs/tier2-gaps-migration.sql:123",
+        "docs/_bundle.sql:5213",
+        "docs/_combined-59-migrations.sql:3961"
+      ]
+    },
+    {
+      "name": "landed_cost_lines",
+      "definedIn": "docs/landed-costs-migration.sql:22",
+      "migrations": ["docs/landed-costs-migration.sql:22"]
+    },
+    {
+      "name": "late_fee_policies",
+      "definedIn": "docs/late-fees-01-migration.sql:33",
+      "migrations": ["docs/late-fees-01-migration.sql:33"]
+    },
+    {
+      "name": "late_fee_assessments",
+      "definedIn": "docs/late-fees-01-migration.sql:60",
+      "migrations": ["docs/late-fees-01-migration.sql:60"]
+    },
+    {
+      "name": "leave_policies",
+      "definedIn": "docs/leave-policy-01-migration.sql:39",
+      "migrations": ["docs/leave-policy-01-migration.sql:39"]
+    },
+    {
+      "name": "leave_accruals",
+      "definedIn": "docs/leave-policy-01-migration.sql:73",
+      "migrations": ["docs/leave-policy-01-migration.sql:73"]
+    },
+    {
+      "name": "IF",
+      "definedIn": "docs/live-reconciliation-migration.sql:13",
+      "migrations": [
+        "docs/live-reconciliation-migration.sql:13",
+        "docs/module-created-at-default-migration.sql:14",
+        "docs/semantic-null-defaults-migration.sql:25",
+        "docs/SETUP-COMPLETE.sql:23",
+        "docs/SETUP-COMPLETE.sql:78",
+        "docs/SETUP-COMPLETE.sql:1080",
+        "docs/_bundle.sql:7",
+        "docs/_bundle.sql:1009",
+        "docs/_combined-59-migrations.sql:36",
+        "docs/_inspect-bad-lines.sql:15"
+      ]
+    },
+    {
+      "name": "exchange_rates",
+      "definedIn": "docs/live-reconciliation-migration.sql:58",
+      "migrations": [
+        "docs/live-reconciliation-migration.sql:58",
+        "docs/SETUP-COMPLETE.sql:1125",
+        "docs/_bundle.sql:1054",
+        "docs/_combined-59-migrations.sql:81"
+      ]
+    },
+    {
+      "name": "journal_lines_archive",
+      "definedIn": "docs/live-reconciliation-migration.sql:96",
+      "migrations": [
+        "docs/live-reconciliation-migration.sql:96",
+        "docs/SETUP-COMPLETE.sql:1163",
+        "docs/_bundle.sql:1092",
+        "docs/_combined-59-migrations.sql:119"
+      ]
+    },
+    {
+      "name": "never",
+      "definedIn": "docs/m5-forward-fix-01-migration.sql:19",
+      "migrations": [
+        "docs/m5-forward-fix-01-migration.sql:19",
+        "docs/module-created-at-default-migration.sql:2"
+      ]
+    },
+    {
+      "name": "work_order_lines",
+      "definedIn": "docs/manufacturing-01-migration.sql:175",
+      "migrations": ["docs/manufacturing-01-migration.sql:175"]
+    },
+    {
+      "name": "mdm_merges",
+      "definedIn": "docs/mdm-migration.sql:16",
+      "migrations": [
+        "docs/mdm-migration.sql:16",
+        "docs/SETUP-COMPLETE.sql:4320",
+        "docs/_bundle.sql:4249",
+        "docs/_combined-59-migrations.sql:2989"
+      ]
+    },
+    {
+      "name": "workspace_member_module_blocks",
+      "definedIn": "docs/member-module-blocks-migration.sql:34",
+      "migrations": [
+        "docs/member-module-blocks-migration.sql:34",
+        "docs/_combined-59-migrations.sql:12221"
+      ]
+    },
+    {
+      "name": "messaging_outbox",
+      "definedIn": "docs/messaging-outbox-01-migration.sql:12",
+      "migrations": ["docs/messaging-outbox-01-migration.sql:12"]
+    },
+    {
+      "name": "app_releases",
+      "definedIn": "docs/module-desktop-update-feed-migration.sql:58",
+      "migrations": ["docs/module-desktop-update-feed-migration.sql:58"]
+    },
+    {
+      "name": "offline_license_signing_keys",
+      "definedIn": "docs/offline-licence-keys-01-migration.sql:14",
+      "migrations": [
+        "docs/offline-licence-keys-01-migration.sql:14",
+        "docs/_combined-59-migrations.sql:8844"
+      ]
+    },
+    {
+      "name": "workspace_operational_dna_history",
+      "definedIn": "docs/operational-profile-01-migration.sql:57",
+      "migrations": [
+        "docs/operational-profile-01-migration.sql:57",
+        "docs/_combined-59-migrations.sql:12344"
+      ]
+    },
+    {
+      "name": "order_deposit_applications",
+      "definedIn": "docs/order-deposit-apply-refund-01-migration.sql:162",
+      "migrations": ["docs/order-deposit-apply-refund-01-migration.sql:162"]
+    },
+    {
+      "name": "order_deposit_refunds",
+      "definedIn": "docs/order-deposit-apply-refund-01-migration.sql:203",
+      "migrations": ["docs/order-deposit-apply-refund-01-migration.sql:203"]
+    },
+    {
+      "name": "overhead_policies",
+      "definedIn": "docs/overhead-allocation-01-migration.sql:8",
+      "migrations": ["docs/overhead-allocation-01-migration.sql:8"]
+    },
+    {
+      "name": "overhead_allocation_runs",
+      "definedIn": "docs/overhead-allocation-01-migration.sql:25",
+      "migrations": ["docs/overhead-allocation-01-migration.sql:25"]
+    },
+    {
+      "name": "if",
+      "definedIn": "docs/package-credit-ledger-01-migration.sql:40",
+      "migrations": [
+        "docs/package-credit-ledger-01-migration.sql:40",
+        "docs/_combined-59-migrations.sql:9008"
+      ]
+    },
+    {
+      "name": "package_credit_ledger",
+      "definedIn": "docs/package-credit-ledger-01-migration.sql:41",
+      "migrations": [
+        "docs/package-credit-ledger-01-migration.sql:41",
+        "docs/_combined-59-migrations.sql:9009"
+      ]
+    },
+    {
+      "name": "package_credit_allocations",
+      "definedIn": "docs/package-deferred-revenue-01-migration.sql:73",
+      "migrations": [
+        "docs/package-deferred-revenue-01-migration.sql:73",
+        "docs/_combined-59-migrations.sql:9329"
+      ]
+    },
+    {
+      "name": "package_credit_suspensions",
+      "definedIn": "docs/package-deferred-revenue-01-migration.sql:94",
+      "migrations": [
+        "docs/package-deferred-revenue-01-migration.sql:94",
+        "docs/_combined-59-migrations.sql:9350"
+      ]
+    },
+    {
+      "name": "currencies",
+      "definedIn": "docs/patch-01-currencies-migration.sql:96",
+      "migrations": ["docs/patch-01-currencies-migration.sql:96"]
+    },
+    {
+      "name": "custom_units",
+      "definedIn": "docs/patch-02-custom-units-migration.sql:98",
+      "migrations": [
+        "docs/patch-02-custom-units-migration.sql:98",
+        "docs/_combined-59-migrations.sql:12547"
+      ]
+    },
+    {
+      "name": "payment_gateway_states",
+      "definedIn": "docs/payment-gateway-events-02-rpc-migration.sql:16",
+      "migrations": [
+        "docs/payment-gateway-events-02-rpc-migration.sql:16",
+        "docs/payment-processor-states-01-migration.sql:11"
+      ]
+    },
+    {
+      "name": "payments",
+      "definedIn": "docs/payments-ar-ap-migration.sql:20",
+      "migrations": [
+        "docs/payments-ar-ap-migration.sql:20",
+        "docs/SETUP-COMPLETE.sql:3466",
+        "docs/_bundle.sql:3395",
+        "docs/_combined-59-migrations.sql:2055"
+      ]
+    },
+    {
+      "name": "payment_allocations",
+      "definedIn": "docs/payments-ar-ap-migration.sql:60",
+      "migrations": [
+        "docs/payments-ar-ap-migration.sql:60",
+        "docs/SETUP-COMPLETE.sql:3506",
+        "docs/_bundle.sql:3435",
+        "docs/_combined-59-migrations.sql:2095"
+      ]
+    },
+    {
+      "name": "ui_visibility_profiles",
+      "definedIn": "docs/personalization-migration.sql:18",
+      "migrations": [
+        "docs/personalization-migration.sql:18",
+        "docs/SETUP-COMPLETE.sql:4106",
+        "docs/_bundle.sql:4035",
+        "docs/_combined-59-migrations.sql:2730"
+      ]
+    },
+    {
+      "name": "ui_visibility_suggestions",
+      "definedIn": "docs/personalization-migration.sql:35",
+      "migrations": [
+        "docs/personalization-migration.sql:35",
+        "docs/SETUP-COMPLETE.sql:4123",
+        "docs/_bundle.sql:4052",
+        "docs/_combined-59-migrations.sql:2747"
+      ]
+    },
+    {
+      "name": "employee_branch_assignments",
+      "definedIn": "docs/phase-d-01-employee-branch-assignments-migration.sql:56",
+      "migrations": ["docs/phase-d-01-employee-branch-assignments-migration.sql:56"]
+    },
+    {
+      "name": "stock_transfers",
+      "definedIn": "docs/phase-k-01-stock-transfers-migration.sql:101",
+      "migrations": ["docs/phase-k-01-stock-transfers-migration.sql:101"]
+    },
+    {
+      "name": "stock_transfer_lines",
+      "definedIn": "docs/phase-k-01-stock-transfers-migration.sql:173",
+      "migrations": ["docs/phase-k-01-stock-transfers-migration.sql:173"]
+    },
+    {
+      "name": "units",
+      "definedIn": "docs/phase-l-01-units-migration.sql:92",
+      "migrations": ["docs/phase-l-01-units-migration.sql:92"]
+    },
+    {
+      "name": "product_units",
+      "definedIn": "docs/phase-l-02-product-units-migration.sql:94",
+      "migrations": ["docs/phase-l-02-product-units-migration.sql:94"]
+    },
+    {
+      "name": "cycle_counts",
+      "definedIn": "docs/phase-l-03-cycle-counts-migration.sql:83",
+      "migrations": ["docs/phase-l-03-cycle-counts-migration.sql:83"]
+    },
+    {
+      "name": "cycle_count_lines",
+      "definedIn": "docs/phase-l-03-cycle-counts-migration.sql:141",
+      "migrations": ["docs/phase-l-03-cycle-counts-migration.sql:141"]
+    },
+    {
+      "name": "metadata.entity_catalog",
+      "definedIn": "docs/phase-o-02-catalog-and-query-log-migration.sql:78",
+      "migrations": ["docs/phase-o-02-catalog-and-query-log-migration.sql:78"]
+    },
+    {
+      "name": "ai_query_log",
+      "definedIn": "docs/phase-o-02-catalog-and-query-log-migration.sql:192",
+      "migrations": ["docs/phase-o-02-catalog-and-query-log-migration.sql:192"]
+    },
+    {
+      "name": "ai_provider_settings",
+      "definedIn": "docs/phase-t13-ai-provider-migration.sql:69",
+      "migrations": ["docs/phase-t13-ai-provider-migration.sql:69"]
+    },
+    {
+      "name": "ai_workspace_quota",
+      "definedIn": "docs/phase-t13-ai-provider-migration.sql:129",
+      "migrations": ["docs/phase-t13-ai-provider-migration.sql:129"]
+    },
+    {
+      "name": "plan_limit_settings",
+      "definedIn": "docs/plan-limits-migration.sql:21",
+      "migrations": ["docs/plan-limits-migration.sql:21"]
+    },
+    {
+      "name": "workspace_limit_overrides",
+      "definedIn": "docs/plan-limits-migration.sql:29",
+      "migrations": ["docs/plan-limits-migration.sql:29"]
+    },
+    {
+      "name": "price_lists",
+      "definedIn": "docs/price-lists-01-migration.sql:26",
+      "migrations": ["docs/price-lists-01-migration.sql:26"]
+    },
+    {
+      "name": "price_list_items",
+      "definedIn": "docs/price-lists-01-migration.sql:50",
+      "migrations": ["docs/price-lists-01-migration.sql:50"]
+    },
+    {
+      "name": "product_barcodes",
+      "definedIn": "docs/product-barcodes-migration.sql:36",
+      "migrations": ["docs/product-barcodes-migration.sql:36"]
+    },
+    {
+      "name": "product_images",
+      "definedIn": "docs/product-images-migration.sql:45",
+      "migrations": ["docs/product-images-migration.sql:45"]
+    },
+    {
+      "name": "project_change_orders",
+      "definedIn": "docs/project-change-orders-01-migration.sql:11",
+      "migrations": ["docs/project-change-orders-01-migration.sql:11"]
+    },
+    {
+      "name": "promotions",
+      "definedIn": "docs/promotions-01-migration.sql:17",
+      "migrations": ["docs/promotions-01-migration.sql:17"]
+    },
+    {
+      "name": "provider_commission_rates",
+      "definedIn": "docs/provider-commission-01-migration.sql:16",
+      "migrations": ["docs/provider-commission-01-migration.sql:16"]
+    },
+    {
+      "name": "quality_events",
+      "definedIn": "docs/quality-events-01-migration.sql:23",
+      "migrations": ["docs/quality-events-01-migration.sql:23"]
+    },
+    {
+      "name": "warranty_claims",
+      "definedIn": "docs/quality-events-01-migration.sql:62",
+      "migrations": ["docs/quality-events-01-migration.sql:62"]
+    },
+    {
+      "name": "referral_codes",
+      "definedIn": "docs/referral-system-migration.sql:48",
+      "migrations": [
+        "docs/referral-system-migration.sql:48",
+        "docs/_combined-59-migrations.sql:12764"
+      ]
+    },
+    {
+      "name": "referrals",
+      "definedIn": "docs/referral-system-migration.sql:74",
+      "migrations": [
+        "docs/referral-system-migration.sql:74",
+        "docs/_combined-59-migrations.sql:12790"
+      ]
+    },
+    {
+      "name": "referral_commissions",
+      "definedIn": "docs/referral-system-migration.sql:123",
+      "migrations": [
+        "docs/referral-system-migration.sql:123",
+        "docs/_combined-59-migrations.sql:12839"
+      ]
+    },
+    {
+      "name": "referral_payouts",
+      "definedIn": "docs/referral-system-migration.sql:166",
+      "migrations": [
+        "docs/referral-system-migration.sql:166",
+        "docs/_combined-59-migrations.sql:12882"
+      ]
+    },
+    {
+      "name": "repair_ticket_parts",
+      "definedIn": "docs/repair-parts-01-migration.sql:29",
+      "migrations": ["docs/repair-parts-01-migration.sql:29"]
+    },
+    {
+      "name": "report_dashboards",
+      "definedIn": "docs/report-dashboards-01-migration.sql:16",
+      "migrations": ["docs/report-dashboards-01-migration.sql:16"]
+    },
+    {
+      "name": "resource_bookings",
+      "definedIn": "docs/resource-capacity-01-migration.sql:60",
+      "migrations": [
+        "docs/resource-capacity-01-migration.sql:60",
+        "docs/_combined-59-migrations.sql:13033"
+      ]
+    },
+    {
+      "name": "restaurant_tables",
+      "definedIn": "docs/restaurant-tables-01-migration.sql:30",
+      "migrations": ["docs/restaurant-tables-01-migration.sql:30"]
+    },
+    {
+      "name": "table_sessions",
+      "definedIn": "docs/restaurant-tables-01-migration.sql:51",
+      "migrations": ["docs/restaurant-tables-01-migration.sql:51"]
+    },
+    {
+      "name": "repair_tickets",
+      "definedIn": "docs/retail-ops-01-migration.sql:48",
+      "migrations": [
+        "docs/retail-ops-01-migration.sql:48",
+        "docs/_combined-59-migrations.sql:13195"
+      ]
+    },
+    {
+      "name": "repair_ticket_events",
+      "definedIn": "docs/retail-ops-01-migration.sql:83",
+      "migrations": [
+        "docs/retail-ops-01-migration.sql:83",
+        "docs/_combined-59-migrations.sql:13230"
+      ]
+    },
+    {
+      "name": "rfqs",
+      "definedIn": "docs/rfq-purchase-contracts-01-migration.sql:9",
+      "migrations": ["docs/rfq-purchase-contracts-01-migration.sql:9"]
+    },
+    {
+      "name": "supplier_quotations",
+      "definedIn": "docs/rfq-purchase-contracts-01-migration.sql:18",
+      "migrations": ["docs/rfq-purchase-contracts-01-migration.sql:18"]
+    },
+    {
+      "name": "purchase_contract_prices",
+      "definedIn": "docs/rfq-purchase-contracts-01-migration.sql:41",
+      "migrations": ["docs/rfq-purchase-contracts-01-migration.sql:41"]
+    },
+    {
+      "name": "rolls",
+      "definedIn": "docs/roll-cutting-01-migration.sql:22",
+      "migrations": ["docs/roll-cutting-01-migration.sql:22"]
+    },
+    {
+      "name": "roll_movements",
+      "definedIn": "docs/roll-cutting-01-migration.sql:46",
+      "migrations": ["docs/roll-cutting-01-migration.sql:46"]
+    },
+    {
+      "name": "business_rules",
+      "definedIn": "docs/rules-engine-migration.sql:18",
+      "migrations": [
+        "docs/rules-engine-migration.sql:18",
+        "docs/SETUP-COMPLETE.sql:4212",
+        "docs/_bundle.sql:4141",
+        "docs/_combined-59-migrations.sql:2881"
+      ]
+    },
+    {
+      "name": "rule_decisions",
+      "definedIn": "docs/rules-engine-migration.sql:50",
+      "migrations": [
+        "docs/rules-engine-migration.sql:50",
+        "docs/SETUP-COMPLETE.sql:4244",
+        "docs/_bundle.sql:4173",
+        "docs/_combined-59-migrations.sql:2913"
+      ]
+    },
+    {
+      "name": "sales_order_deliveries",
+      "definedIn": "docs/sales-orders-02-migration.sql:87",
+      "migrations": ["docs/sales-orders-02-migration.sql:87"]
+    },
+    {
+      "name": "sales_order_delivery_lines",
+      "definedIn": "docs/sales-orders-02-migration.sql:104",
+      "migrations": ["docs/sales-orders-02-migration.sql:104"]
+    },
+    {
+      "name": "service_resources",
+      "definedIn": "docs/salon-01-migration.sql:37",
+      "migrations": ["docs/salon-01-migration.sql:37"]
+    },
+    {
+      "name": "service_catalog",
+      "definedIn": "docs/salon-01-migration.sql:52",
+      "migrations": ["docs/salon-01-migration.sql:52"]
+    },
+    {
+      "name": "service_delivery_status_audit",
+      "definedIn": "docs/salon-02-migration.sql:37",
+      "migrations": ["docs/salon-02-migration.sql:37"]
+    },
+    {
+      "name": "saved_reports",
+      "definedIn": "docs/saved-reports-01-migration.sql:16",
+      "migrations": ["docs/saved-reports-01-migration.sql:16"]
+    },
+    {
+      "name": "saved_views",
+      "definedIn": "docs/saved-views-01-migration.sql:16",
+      "migrations": ["docs/saved-views-01-migration.sql:16"]
+    },
+    {
+      "name": "service_delivery_sessions",
+      "definedIn": "docs/service-delivery-01-migration.sql:17",
+      "migrations": [
+        "docs/service-delivery-01-migration.sql:17",
+        "docs/_combined-59-migrations.sql:9683"
+      ]
+    },
+    {
+      "name": "service_delivery_session_participants",
+      "definedIn": "docs/service-delivery-05-session-subject-participants-migration.sql:133",
+      "migrations": [
+        "docs/service-delivery-05-session-subject-participants-migration.sql:133",
+        "docs/_combined-59-migrations.sql:10265"
+      ]
+    },
+    {
+      "name": "invoice_item_details",
+      "definedIn": "docs/SETUP-COMPLETE.sql:2191",
+      "migrations": [
+        "docs/SETUP-COMPLETE.sql:2191",
+        "docs/unified-sale-purchase-migration.sql:88",
+        "docs/_bundle.sql:2120",
+        "docs/_combined-59-migrations.sql:856"
+      ]
+    },
+    {
+      "name": "sync_conflicts",
+      "definedIn": "docs/SETUP-COMPLETE.sql:3754",
+      "migrations": [
+        "docs/SETUP-COMPLETE.sql:3754",
+        "docs/sync-conflicts-migration.sql:21",
+        "docs/_bundle.sql:3683",
+        "docs/_combined-59-migrations.sql:2343"
+      ]
+    },
+    {
+      "name": "sod_settings",
+      "definedIn": "docs/SETUP-COMPLETE.sql:3838",
+      "migrations": [
+        "docs/SETUP-COMPLETE.sql:3838",
+        "docs/sod-migration.sql:18",
+        "docs/_bundle.sql:3767",
+        "docs/_combined-59-migrations.sql:2427"
+      ]
+    },
+    {
+      "name": "sod_actions",
+      "definedIn": "docs/SETUP-COMPLETE.sql:3851",
+      "migrations": [
+        "docs/SETUP-COMPLETE.sql:3851",
+        "docs/sod-migration.sql:31",
+        "docs/_bundle.sql:3780",
+        "docs/_combined-59-migrations.sql:2440"
+      ]
+    },
+    {
+      "name": "sod_overrides",
+      "definedIn": "docs/SETUP-COMPLETE.sql:3866",
+      "migrations": [
+        "docs/SETUP-COMPLETE.sql:3866",
+        "docs/sod-migration.sql:46",
+        "docs/_bundle.sql:3795",
+        "docs/_combined-59-migrations.sql:2455"
+      ]
+    },
+    {
+      "name": "tax_settings",
+      "definedIn": "docs/SETUP-COMPLETE.sql:4530",
+      "migrations": [
+        "docs/SETUP-COMPLETE.sql:4530",
+        "docs/tax-engine-migration.sql:27",
+        "docs/_bundle.sql:4459",
+        "docs/_combined-59-migrations.sql:3199"
+      ]
+    },
+    {
+      "name": "tax_components",
+      "definedIn": "docs/SETUP-COMPLETE.sql:4549",
+      "migrations": [
+        "docs/SETUP-COMPLETE.sql:4549",
+        "docs/tax-engine-migration.sql:46",
+        "docs/_bundle.sql:4478",
+        "docs/_combined-59-migrations.sql:3218"
+      ]
+    },
+    {
+      "name": "tax_rules",
+      "definedIn": "docs/SETUP-COMPLETE.sql:4594",
+      "migrations": [
+        "docs/SETUP-COMPLETE.sql:4594",
+        "docs/tax-engine-migration.sql:91",
+        "docs/_bundle.sql:4523",
+        "docs/_combined-59-migrations.sql:3263"
+      ]
+    },
+    {
+      "name": "invoice_tax_lines",
+      "definedIn": "docs/SETUP-COMPLETE.sql:4620",
+      "migrations": [
+        "docs/SETUP-COMPLETE.sql:4620",
+        "docs/tax-engine-migration.sql:117",
+        "docs/_bundle.sql:4549",
+        "docs/_combined-59-migrations.sql:3289"
+      ]
+    },
+    {
+      "name": "stock_batches",
+      "definedIn": "docs/SETUP-COMPLETE.sql:4730",
+      "migrations": [
+        "docs/SETUP-COMPLETE.sql:4730",
+        "docs/traceability-migration.sql:31",
+        "docs/_bundle.sql:4659",
+        "docs/_combined-59-migrations.sql:3407"
+      ]
+    },
+    {
+      "name": "stock_serials",
+      "definedIn": "docs/SETUP-COMPLETE.sql:4763",
+      "migrations": [
+        "docs/SETUP-COMPLETE.sql:4763",
+        "docs/traceability-migration.sql:64",
+        "docs/_bundle.sql:4692",
+        "docs/_combined-59-migrations.sql:3440"
+      ]
+    },
+    {
+      "name": "lot_allocations",
+      "definedIn": "docs/SETUP-COMPLETE.sql:4792",
+      "migrations": [
+        "docs/SETUP-COMPLETE.sql:4792",
+        "docs/traceability-migration.sql:93",
+        "docs/_bundle.sql:4721",
+        "docs/_combined-59-migrations.sql:3469"
+      ]
+    },
+    {
+      "name": "budgets",
+      "definedIn": "docs/SETUP-COMPLETE.sql:5175",
+      "migrations": [
+        "docs/SETUP-COMPLETE.sql:5175",
+        "docs/tier2-gaps-migration.sql:14",
+        "docs/_bundle.sql:5104",
+        "docs/_combined-59-migrations.sql:3852"
+      ]
+    },
+    {
+      "name": "budget_commitments",
+      "definedIn": "docs/SETUP-COMPLETE.sql:5207",
+      "migrations": [
+        "docs/SETUP-COMPLETE.sql:5207",
+        "docs/tier2-gaps-migration.sql:46",
+        "docs/_bundle.sql:5136",
+        "docs/_combined-59-migrations.sql:3884"
+      ]
+    },
+    {
+      "name": "budget_breaches",
+      "definedIn": "docs/SETUP-COMPLETE.sql:5228",
+      "migrations": [
+        "docs/SETUP-COMPLETE.sql:5228",
+        "docs/tier2-gaps-migration.sql:67",
+        "docs/_bundle.sql:5157",
+        "docs/_combined-59-migrations.sql:3905"
+      ]
+    },
+    {
+      "name": "cost_reposts",
+      "definedIn": "docs/SETUP-COMPLETE.sql:5247",
+      "migrations": [
+        "docs/SETUP-COMPLETE.sql:5247",
+        "docs/tier2-gaps-migration.sql:86",
+        "docs/_bundle.sql:5176",
+        "docs/_combined-59-migrations.sql:3924"
+      ]
+    },
+    {
+      "name": "cost_repost_adjustments",
+      "definedIn": "docs/SETUP-COMPLETE.sql:5265",
+      "migrations": [
+        "docs/SETUP-COMPLETE.sql:5265",
+        "docs/tier2-gaps-migration.sql:104",
+        "docs/_bundle.sql:5194",
+        "docs/_combined-59-migrations.sql:3942"
+      ]
+    },
+    {
+      "name": "landed_cost_allocations",
+      "definedIn": "docs/SETUP-COMPLETE.sql:5301",
+      "migrations": [
+        "docs/SETUP-COMPLETE.sql:5301",
+        "docs/tier2-gaps-migration.sql:140",
+        "docs/_bundle.sql:5230",
+        "docs/_combined-59-migrations.sql:3978"
+      ]
+    },
+    {
+      "name": "project_billing_config",
+      "definedIn": "docs/SETUP-COMPLETE.sql:5321",
+      "migrations": [
+        "docs/SETUP-COMPLETE.sql:5321",
+        "docs/tier2-gaps-migration.sql:160",
+        "docs/_bundle.sql:5250",
+        "docs/_combined-59-migrations.sql:3998"
+      ]
+    },
+    {
+      "name": "time_entries",
+      "definedIn": "docs/SETUP-COMPLETE.sql:5331",
+      "migrations": [
+        "docs/SETUP-COMPLETE.sql:5331",
+        "docs/tier2-gaps-migration.sql:170",
+        "docs/_bundle.sql:5260",
+        "docs/_combined-59-migrations.sql:4008"
+      ]
+    },
+    {
+      "name": "sync_change_log",
+      "definedIn": "docs/SETUP-COMPLETE.sql:5711",
+      "migrations": [
+        "docs/SETUP-COMPLETE.sql:5711",
+        "docs/sync-engine-migration.sql:98",
+        "docs/_bundle.sql:5640"
+      ]
+    },
+    {
+      "name": "sync_mutations",
+      "definedIn": "docs/SETUP-COMPLETE.sql:5744",
+      "migrations": [
+        "docs/SETUP-COMPLETE.sql:5744",
+        "docs/sync-engine-migration.sql:131",
+        "docs/_bundle.sql:5673"
+      ]
+    },
+    {
+      "name": "billing_events",
+      "definedIn": "docs/SETUP-COMPLETE.sql:6371",
+      "migrations": [
+        "docs/SETUP-COMPLETE.sql:6371",
+        "docs/views-and-billing-events-migration.sql:102",
+        "docs/_bundle.sql:6300"
+      ]
+    },
+    {
+      "name": "schema_migrations",
+      "definedIn": "docs/SETUP-COMPLETE.sql:9205",
+      "migrations": ["docs/SETUP-COMPLETE.sql:9205", "docs/_bundle.sql:9134"]
+    },
+    {
+      "name": "storage_auto_shelves",
+      "definedIn": "docs/shelf-capacity-01-migration.sql:150",
+      "migrations": ["docs/shelf-capacity-01-migration.sql:150"]
+    },
+    {
+      "name": "storage_auto_receipts",
+      "definedIn": "docs/shelf-capacity-01-migration.sql:172",
+      "migrations": ["docs/shelf-capacity-01-migration.sql:172"]
+    },
+    {
+      "name": "shift_assignments",
+      "definedIn": "docs/shift-assignments-01-migration.sql:30",
+      "migrations": ["docs/shift-assignments-01-migration.sql:30"]
+    },
+    {
+      "name": "vertical_operation_records",
+      "definedIn": "docs/specialized-vertical-ops-01-migration.sql:19",
+      "migrations": ["docs/specialized-vertical-ops-01-migration.sql:19"]
+    },
+    {
+      "name": "stock_reservations",
+      "definedIn": "docs/stock-reservations-01-migration.sql:48",
+      "migrations": ["docs/stock-reservations-01-migration.sql:48"]
+    },
+    {
+      "name": "subscription_orders",
+      "definedIn": "docs/subscription-orders-claim-migration.sql:16",
+      "migrations": [
+        "docs/subscription-orders-claim-migration.sql:16",
+        "docs/_combined-59-migrations.sql:8265"
+      ]
+    },
+    {
+      "name": "subscription_order_events",
+      "definedIn": "docs/subscription-orders-claim-migration.sql:46",
+      "migrations": [
+        "docs/subscription-orders-claim-migration.sql:46",
+        "docs/_combined-59-migrations.sql:8295"
+      ]
+    },
+    {
+      "name": "subscription_upgrade_requests",
+      "definedIn": "docs/subscription-upgrade-requests-migration.sql:41",
+      "migrations": [
+        "docs/subscription-upgrade-requests-migration.sql:41",
+        "docs/_combined-59-migrations.sql:8526"
+      ]
+    },
+    {
+      "name": "subscription_events",
+      "definedIn": "docs/subscription-upgrade-requests-migration.sql:70",
+      "migrations": [
+        "docs/subscription-upgrade-requests-migration.sql:70",
+        "docs/_combined-59-migrations.sql:8555"
+      ]
+    },
+    {
+      "name": "support_tickets",
+      "definedIn": "docs/support-tickets-01-migration.sql:11",
+      "migrations": ["docs/support-tickets-01-migration.sql:11"]
+    },
+    {
+      "name": "support_ticket_events",
+      "definedIn": "docs/support-tickets-02-lifecycle-migration.sql:18",
+      "migrations": ["docs/support-tickets-02-lifecycle-migration.sql:18"]
+    },
+    {
+      "name": "support_ticket_comments",
+      "definedIn": "docs/support-tickets-02-lifecycle-migration.sql:47",
+      "migrations": ["docs/support-tickets-02-lifecycle-migration.sql:47"]
+    },
+    {
+      "name": "product_variants",
+      "definedIn": "docs/universal-core-migration.sql:25",
+      "migrations": ["docs/universal-core-migration.sql:25"]
+    },
+    {
+      "name": "metal_rates",
+      "definedIn": "docs/universal-core-migration.sql:39",
+      "migrations": ["docs/universal-core-migration.sql:39"]
+    },
+    {
+      "name": "auto_fitments",
+      "definedIn": "docs/universal-core-migration.sql:48",
+      "migrations": ["docs/universal-core-migration.sql:48"]
+    },
+    {
+      "name": "vehicle_attributes",
+      "definedIn": "docs/universal-core-migration.sql:61",
+      "migrations": ["docs/universal-core-migration.sql:61"]
+    },
+    {
+      "name": "warranties",
+      "definedIn": "docs/universal-core-migration.sql:74",
+      "migrations": ["docs/universal-core-migration.sql:74"]
+    },
+    {
+      "name": "appointments",
+      "definedIn": "docs/universal-core-migration.sql:120",
+      "migrations": ["docs/universal-core-migration.sql:120"]
+    },
+    {
+      "name": "crop_cycles",
+      "definedIn": "docs/universal-core-migration.sql:135",
+      "migrations": ["docs/universal-core-migration.sql:135"]
+    },
+    {
+      "name": "livestock_groups",
+      "definedIn": "docs/universal-core-migration.sql:148",
+      "migrations": ["docs/universal-core-migration.sql:148"]
+    },
+    {
+      "name": "order_deposits",
+      "definedIn": "docs/universal-core-migration.sql:159",
+      "migrations": ["docs/universal-core-migration.sql:159"]
+    },
+    {
+      "name": "freight_trips",
+      "definedIn": "docs/universal-core-migration.sql:171",
+      "migrations": ["docs/universal-core-migration.sql:171"]
+    },
+    {
+      "name": "passenger_tickets",
+      "definedIn": "docs/universal-core-migration.sql:185",
+      "migrations": ["docs/universal-core-migration.sql:185"]
+    },
+    {
+      "name": "courier_deliveries",
+      "definedIn": "docs/universal-core-migration.sql:199",
+      "migrations": ["docs/universal-core-migration.sql:199"]
+    },
+    {
+      "name": "delivery_notes",
+      "definedIn": "docs/universal-core-migration.sql:215",
+      "migrations": ["docs/universal-core-migration.sql:215"]
+    },
+    {
+      "name": "delivery_note_lines",
+      "definedIn": "docs/universal-core-migration.sql:225",
+      "migrations": ["docs/universal-core-migration.sql:225"]
+    },
+    {
+      "name": "runtime_release_artifacts",
+      "definedIn": "docs/update-control-plane-01-migration.sql:8",
+      "migrations": ["docs/update-control-plane-01-migration.sql:8"]
+    },
+    {
+      "name": "runtime_rollout_telemetry",
+      "definedIn": "docs/update-control-plane-01-migration.sql:35",
+      "migrations": ["docs/update-control-plane-01-migration.sql:35"]
+    },
+    {
+      "name": "runtime_halt_directives",
+      "definedIn": "docs/update-control-plane-01-migration.sql:59",
+      "migrations": ["docs/update-control-plane-01-migration.sql:59"]
+    },
+    {
+      "name": "user_dashboard_kpis",
+      "definedIn": "docs/user-dashboard-kpis-01-migration.sql:25",
+      "migrations": ["docs/user-dashboard-kpis-01-migration.sql:25"]
+    },
+    {
+      "name": "user_guide_progress",
+      "definedIn": "docs/user-guide-progress-01-migration.sql:17",
+      "migrations": ["docs/user-guide-progress-01-migration.sql:17"]
+    },
+    {
+      "name": "invoice_drafts",
+      "definedIn": "docs/user-state-01-migration.sql:35",
+      "migrations": ["docs/user-state-01-migration.sql:35"]
+    },
+    {
+      "name": "user_preferences",
+      "definedIn": "docs/user-state-01-migration.sql:58",
+      "migrations": ["docs/user-state-01-migration.sql:58"]
+    },
+    {
+      "name": "wallet_payment_methods",
+      "definedIn": "docs/wallet-01-migration.sql:51",
+      "migrations": ["docs/wallet-01-migration.sql:51"]
+    },
+    {
+      "name": "wallets",
+      "definedIn": "docs/wallet-01-migration.sql:68",
+      "migrations": ["docs/wallet-01-migration.sql:68"]
+    },
+    {
+      "name": "wallet_transactions",
+      "definedIn": "docs/wallet-01-migration.sql:104",
+      "migrations": ["docs/wallet-01-migration.sql:104"]
+    },
+    {
+      "name": "wallet_topup_requests",
+      "definedIn": "docs/wallet-01-migration.sql:138",
+      "migrations": ["docs/wallet-01-migration.sql:138"]
+    },
+    {
+      "name": "storage_locations",
+      "definedIn": "docs/warehouse-map-01-migration.sql:74",
+      "migrations": ["docs/warehouse-map-01-migration.sql:74"]
+    },
+    {
+      "name": "storage_location_placements",
+      "definedIn": "docs/warehouse-map-01-migration.sql:184",
+      "migrations": ["docs/warehouse-map-01-migration.sql:184"]
+    },
+    {
+      "name": "gift_cards",
+      "definedIn": "docs/wave1-loyalty-credit-migration.sql:11",
+      "migrations": ["docs/wave1-loyalty-credit-migration.sql:11"]
+    },
+    {
+      "name": "gift_card_transactions",
+      "definedIn": "docs/wave1-loyalty-credit-migration.sql:27",
+      "migrations": ["docs/wave1-loyalty-credit-migration.sql:27"]
+    },
+    {
+      "name": "store_credit_ledger",
+      "definedIn": "docs/wave1-loyalty-credit-migration.sql:41",
+      "migrations": ["docs/wave1-loyalty-credit-migration.sql:41"]
+    },
+    {
+      "name": "loyalty_points_ledger",
+      "definedIn": "docs/wave1-loyalty-credit-migration.sql:55",
+      "migrations": ["docs/wave1-loyalty-credit-migration.sql:55"]
+    },
+    {
+      "name": "work_shifts",
+      "definedIn": "docs/work-shifts-01-migration.sql:17",
+      "migrations": ["docs/work-shifts-01-migration.sql:17"]
+    },
+    {
+      "name": "workflow_escalations",
+      "definedIn": "docs/workflow-escalation-01-migration.sql:59",
+      "migrations": ["docs/workflow-escalation-01-migration.sql:59"]
+    },
+    {
+      "name": "workspace_2fa_policies",
+      "definedIn": "docs/workspace-2fa-01-migration.sql:10",
+      "migrations": ["docs/workspace-2fa-01-migration.sql:10"]
+    },
+    {
+      "name": "workspace_2fa_enrollments",
+      "definedIn": "docs/workspace-2fa-01-migration.sql:19",
+      "migrations": ["docs/workspace-2fa-01-migration.sql:19"]
+    },
+    {
+      "name": "workspace_role_capabilities",
+      "definedIn": "docs/workspace-role-capabilities-migration.sql:46",
+      "migrations": [
+        "docs/workspace-role-capabilities-migration.sql:46",
+        "docs/_combined-59-migrations.sql:5486"
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "accounting_post_journal_entry",
+      "definedIn": "docs/accounting-core-migration.sql:188",
+      "migrations": [
+        "docs/accounting-core-migration.sql:188",
+        "docs/journal-line-currency-scale-01-migration.sql:53",
+        "docs/journal-lines-currency-memorandum-01-migration.sql:37",
+        "docs/phase-j-01-branch-period-lock-migration.sql:220",
+        "docs/SETUP-COMPLETE.sql:2612",
+        "docs/_bundle.sql:2541",
+        "docs/_combined-59-migrations.sql:1196"
+      ]
+    },
+    {
+      "name": "accounting_trial_balance",
+      "definedIn": "docs/accounting-core-migration.sql:284",
+      "migrations": [
+        "docs/accounting-core-migration.sql:284",
+        "docs/branch-migration.sql:149",
+        "docs/SETUP-COMPLETE.sql:2708",
+        "docs/SETUP-COMPLETE.sql:4044",
+        "docs/_bundle.sql:2637",
+        "docs/_bundle.sql:3973",
+        "docs/_combined-59-migrations.sql:1292",
+        "docs/_combined-59-migrations.sql:2668"
+      ]
+    },
+    {
+      "name": "accrual_schedule_create",
+      "definedIn": "docs/accrual-schedules-02-migration.sql:25",
+      "migrations": ["docs/accrual-schedules-02-migration.sql:25"]
+    },
+    {
+      "name": "activity_mark_read",
+      "definedIn": "docs/activity-reads-01-migration.sql:46",
+      "migrations": ["docs/activity-reads-01-migration.sql:46"]
+    },
+    {
+      "name": "activity_mark_all_read",
+      "definedIn": "docs/activity-reads-01-migration.sql:87",
+      "migrations": ["docs/activity-reads-01-migration.sql:87"]
+    },
+    {
+      "name": "activity_get_unread_count",
+      "definedIn": "docs/activity-reads-01-migration.sql:132",
+      "migrations": ["docs/activity-reads-01-migration.sql:132"]
+    },
+    {
+      "name": "activity_get_filter_counts",
+      "definedIn": "docs/activity-reads-01-migration.sql:174",
+      "migrations": ["docs/activity-reads-01-migration.sql:174"]
+    },
+    {
+      "name": "activity_get_unread_ids",
+      "definedIn": "docs/activity-reads-01-migration.sql:215",
+      "migrations": ["docs/activity-reads-01-migration.sql:215"]
+    },
+    {
+      "name": "audit_logs_immutable_guard",
+      "definedIn": "docs/admin-02-security-migration.sql:79",
+      "migrations": ["docs/admin-02-security-migration.sql:79"]
+    },
+    {
+      "name": "cleanup_audit_logs_retention",
+      "definedIn": "docs/admin-02-security-migration.sql:109",
+      "migrations": ["docs/admin-02-security-migration.sql:109"]
+    },
+    {
+      "name": "admin_core_monitor_rollup_hour",
+      "definedIn": "docs/admin-core-monitoring-01-migration.sql:258",
+      "migrations": ["docs/admin-core-monitoring-01-migration.sql:258"]
+    },
+    {
+      "name": "admin_core_monitor_prune",
+      "definedIn": "docs/admin-core-monitoring-01-migration.sql:323",
+      "migrations": ["docs/admin-core-monitoring-01-migration.sql:323"]
+    },
+    {
+      "name": "admin_core_monitor_snapshot",
+      "definedIn": "docs/admin-core-monitoring-01-migration.sql:369",
+      "migrations": ["docs/admin-core-monitoring-01-migration.sql:369"]
+    },
+    {
+      "name": "admin_core_monitor_series",
+      "definedIn": "docs/admin-core-monitoring-01-migration.sql:450",
+      "migrations": ["docs/admin-core-monitoring-01-migration.sql:450"]
+    },
+    {
+      "name": "admin_monitor_rollup_hour",
+      "definedIn": "docs/admin-monitoring-01-migration.sql:185",
+      "migrations": ["docs/admin-monitoring-01-migration.sql:185"]
+    },
+    {
+      "name": "admin_monitor_prune",
+      "definedIn": "docs/admin-monitoring-01-migration.sql:226",
+      "migrations": ["docs/admin-monitoring-01-migration.sql:226"]
+    },
+    {
+      "name": "admin_db_vitals",
+      "definedIn": "docs/admin-monitoring-01-migration.sql:273",
+      "migrations": ["docs/admin-monitoring-01-migration.sql:273"]
+    },
+    {
+      "name": "admin_monitor_overview",
+      "definedIn": "docs/admin-monitoring-01-migration.sql:378",
+      "migrations": ["docs/admin-monitoring-01-migration.sql:378"]
+    },
+    {
+      "name": "admin_monitor_series",
+      "definedIn": "docs/admin-monitoring-01-migration.sql:484",
+      "migrations": ["docs/admin-monitoring-01-migration.sql:484"]
+    },
+    {
+      "name": "platform_secret_set",
+      "definedIn": "docs/admin-secrets-01-migration.sql:72",
+      "migrations": ["docs/admin-secrets-01-migration.sql:72"]
+    },
+    {
+      "name": "platform_secret_get",
+      "definedIn": "docs/admin-secrets-01-migration.sql:140",
+      "migrations": ["docs/admin-secrets-01-migration.sql:140"]
+    },
+    {
+      "name": "platform_secret_stage",
+      "definedIn": "docs/admin-secrets-01-migration.sql:173",
+      "migrations": ["docs/admin-secrets-01-migration.sql:173"]
+    },
+    {
+      "name": "platform_secret_promote",
+      "definedIn": "docs/admin-secrets-01-migration.sql:240",
+      "migrations": ["docs/admin-secrets-01-migration.sql:240"]
+    },
+    {
+      "name": "platform_secret_discard",
+      "definedIn": "docs/admin-secrets-01-migration.sql:279",
+      "migrations": ["docs/admin-secrets-01-migration.sql:279"]
+    },
+    {
+      "name": "platform_secrets_list",
+      "definedIn": "docs/admin-secrets-01-migration.sql:303",
+      "migrations": ["docs/admin-secrets-01-migration.sql:303"]
+    },
+    {
+      "name": "supplier_advance_apply",
+      "definedIn": "docs/advances-02-migration.sql:89",
+      "migrations": [
+        "docs/advances-02-migration.sql:89",
+        "docs/advances-05-supplier-advance-party-migration.sql:31"
+      ]
+    },
+    {
+      "name": "supplier_advance_refund",
+      "definedIn": "docs/advances-02-migration.sql:365",
+      "migrations": [
+        "docs/advances-02-migration.sql:365",
+        "docs/advances-05-supplier-advance-party-migration.sql:314"
+      ]
+    },
+    {
+      "name": "order_deposits_document_frozen",
+      "definedIn": "docs/advances-03-migration.sql:59",
+      "migrations": ["docs/advances-03-migration.sql:59"]
+    },
+    {
+      "name": "order_deposits_assert_party_identity",
+      "definedIn": "docs/advances-04-party-identity-migration.sql:102",
+      "migrations": ["docs/advances-04-party-identity-migration.sql:102"]
+    },
+    {
+      "name": "ai_action_requests_move_forward_only",
+      "definedIn": "docs/ai-action-requests-01-migration.sql:69",
+      "migrations": [
+        "docs/ai-action-requests-01-migration.sql:69",
+        "docs/ai-pipeline-02-one-approval-queue-migration.sql:87"
+      ]
+    },
+    {
+      "name": "ai_pipeline_runs_move_forward_only",
+      "definedIn": "docs/ai-pipeline-01-migration.sql:109",
+      "migrations": ["docs/ai-pipeline-01-migration.sql:109"]
+    },
+    {
+      "name": "ai_pipeline_steps_append_only",
+      "definedIn": "docs/ai-pipeline-01-migration.sql:185",
+      "migrations": ["docs/ai-pipeline-01-migration.sql:185"]
+    },
+    {
+      "name": "ai_log_prompt_version",
+      "definedIn": "docs/ai-usage-01-migration.sql:178",
+      "migrations": ["docs/ai-usage-01-migration.sql:178"]
+    },
+    {
+      "name": "ai_prompt_versions_append_only",
+      "definedIn": "docs/ai-usage-01-migration.sql:215",
+      "migrations": ["docs/ai-usage-01-migration.sql:215"]
+    },
+    {
+      "name": "ai_fallbacks_replace",
+      "definedIn": "docs/ai-usage-01-migration.sql:242",
+      "migrations": ["docs/ai-usage-01-migration.sql:242"]
+    },
+    {
+      "name": "ai_budget_save",
+      "definedIn": "docs/ai-usage-01-migration.sql:288",
+      "migrations": ["docs/ai-usage-01-migration.sql:288"]
+    },
+    {
+      "name": "ai_usage_summary",
+      "definedIn": "docs/ai-usage-01-migration.sql:342",
+      "migrations": ["docs/ai-usage-01-migration.sql:342"]
+    },
+    {
+      "name": "sync_bump_version",
+      "definedIn": "docs/always-local-operational-pull-migration.sql:58",
+      "migrations": [
+        "docs/always-local-operational-pull-migration.sql:58",
+        "docs/operational-pull-02-migration.sql:93",
+        "docs/SETUP-COMPLETE.sql:5834",
+        "docs/sync-engine-migration.sql:221",
+        "docs/_bundle.sql:5763"
+      ]
+    },
+    {
+      "name": "sync_record_change",
+      "definedIn": "docs/always-local-operational-pull-migration.sql:70",
+      "migrations": [
+        "docs/always-local-operational-pull-migration.sql:70",
+        "docs/operational-pull-02-migration.sql:105",
+        "docs/SETUP-COMPLETE.sql:5791",
+        "docs/sync-engine-migration.sql:178",
+        "docs/_bundle.sql:5720"
+      ]
+    },
+    {
+      "name": "approval_policy_events_immutable_guard",
+      "definedIn": "docs/approval-policy-01-migration.sql:79",
+      "migrations": ["docs/approval-policy-01-migration.sql:79"]
+    },
+    {
+      "name": "attendance_submissions_guard",
+      "definedIn": "docs/attendance-02-migration.sql:81",
+      "migrations": [
+        "docs/attendance-02-migration.sql:81",
+        "docs/attendance-self-01-migration.sql:154"
+      ]
+    },
+    {
+      "name": "shift_assignments_before_insert",
+      "definedIn": "docs/attendance-02-migration.sql:144",
+      "migrations": [
+        "docs/attendance-02-migration.sql:144",
+        "docs/shift-assignments-01-migration.sql:65"
+      ]
+    },
+    {
+      "name": "attendance_terminal_events_guard",
+      "definedIn": "docs/attendance-02-migration.sql:219",
+      "migrations": [
+        "docs/attendance-02-migration.sql:219",
+        "docs/attendance-devices-01-migration.sql:161"
+      ]
+    },
+    {
+      "name": "attendance_device_work_day",
+      "definedIn": "docs/attendance-02-migration.sql:269",
+      "migrations": ["docs/attendance-02-migration.sql:269"]
+    },
+    {
+      "name": "attendance_device_settle",
+      "definedIn": "docs/attendance-02-migration.sql:328",
+      "migrations": [
+        "docs/attendance-02-migration.sql:328",
+        "docs/attendance-devices-01-migration.sql:212"
+      ]
+    },
+    {
+      "name": "attendance_device_ingest",
+      "definedIn": "docs/attendance-02-migration.sql:416",
+      "migrations": [
+        "docs/attendance-02-migration.sql:416",
+        "docs/attendance-devices-01-migration.sql:289"
+      ]
+    },
+    {
+      "name": "attendance_device_reprocess",
+      "definedIn": "docs/attendance-02-migration.sql:543",
+      "migrations": [
+        "docs/attendance-02-migration.sql:543",
+        "docs/attendance-devices-01-migration.sql:416"
+      ]
+    },
+    {
+      "name": "attendance_device_accept_held",
+      "definedIn": "docs/attendance-02-migration.sql:634",
+      "migrations": ["docs/attendance-02-migration.sql:634"]
+    },
+    {
+      "name": "attendance_link_create",
+      "definedIn": "docs/attendance-02-migration.sql:697",
+      "migrations": [
+        "docs/attendance-02-migration.sql:697",
+        "docs/attendance-self-01-migration.sql:202"
+      ]
+    },
+    {
+      "name": "attendance_submit",
+      "definedIn": "docs/attendance-02-migration.sql:739",
+      "migrations": [
+        "docs/attendance-02-migration.sql:739",
+        "docs/attendance-self-01-migration.sql:249"
+      ]
+    },
+    {
+      "name": "attendance_submission_decide",
+      "definedIn": "docs/attendance-02-migration.sql:824",
+      "migrations": [
+        "docs/attendance-02-migration.sql:824",
+        "docs/attendance-self-01-migration.sql:330"
+      ]
+    },
+    {
+      "name": "audit_row_hash",
+      "definedIn": "docs/audit-hash-01-migration.sql:55",
+      "migrations": ["docs/audit-hash-01-migration.sql:55"]
+    },
+    {
+      "name": "audit_logs_chain",
+      "definedIn": "docs/audit-hash-01-migration.sql:81",
+      "migrations": ["docs/audit-hash-01-migration.sql:81"]
+    },
+    {
+      "name": "audit_chain_verify",
+      "definedIn": "docs/audit-hash-01-migration.sql:128",
+      "migrations": ["docs/audit-hash-01-migration.sql:128"]
+    },
+    {
+      "name": "audit_chain_head",
+      "definedIn": "docs/audit-hash-01-migration.sql:178",
+      "migrations": ["docs/audit-hash-01-migration.sql:178"]
+    },
+    {
+      "name": "claim_background_jobs",
+      "definedIn": "docs/background-jobs-claim-migration.sql:55",
+      "migrations": ["docs/background-jobs-claim-migration.sql:55"]
+    },
+    {
+      "name": "complete_background_job",
+      "definedIn": "docs/background-jobs-claim-migration.sql:105",
+      "migrations": ["docs/background-jobs-claim-migration.sql:105"]
+    },
+    {
+      "name": "fail_background_job",
+      "definedIn": "docs/background-jobs-claim-migration.sql:122",
+      "migrations": ["docs/background-jobs-claim-migration.sql:122"]
+    },
+    {
+      "name": "claim_scheduled_run",
+      "definedIn": "docs/background-jobs-claim-migration.sql:179",
+      "migrations": ["docs/background-jobs-claim-migration.sql:179"]
+    },
+    {
+      "name": "finish_scheduled_run",
+      "definedIn": "docs/background-jobs-claim-migration.sql:209",
+      "migrations": ["docs/background-jobs-claim-migration.sql:209"]
+    },
+    {
+      "name": "benchmark_sale_counts",
+      "definedIn": "docs/benchmark-01-migration.sql:22",
+      "migrations": ["docs/benchmark-01-migration.sql:22"]
+    },
+    {
+      "name": "blog_post_is_public",
+      "definedIn": "docs/blog-migration.sql:139",
+      "migrations": ["docs/blog-migration.sql:139", "docs/_combined-59-migrations.sql:10708"]
+    },
+    {
+      "name": "blog_comments_one_level",
+      "definedIn": "docs/blog-migration.sql:170",
+      "migrations": ["docs/blog-migration.sql:170", "docs/_combined-59-migrations.sql:10739"]
+    },
+    {
+      "name": "blog_touch_updated_at",
+      "definedIn": "docs/blog-migration.sql:225",
+      "migrations": ["docs/blog-migration.sql:225", "docs/_combined-59-migrations.sql:10794"]
+    },
+    {
+      "name": "blog_set_reaction",
+      "definedIn": "docs/blog-migration.sql:254",
+      "migrations": ["docs/blog-migration.sql:254", "docs/_combined-59-migrations.sql:10823"]
+    },
+    {
+      "name": "blog_set_rating",
+      "definedIn": "docs/blog-migration.sql:281",
+      "migrations": ["docs/blog-migration.sql:281", "docs/_combined-59-migrations.sql:10850"]
+    },
+    {
+      "name": "blog_record_view",
+      "definedIn": "docs/blog-migration.sql:305",
+      "migrations": ["docs/blog-migration.sql:305", "docs/_combined-59-migrations.sql:10874"]
+    },
+    {
+      "name": "blog_save_post",
+      "definedIn": "docs/blog-migration.sql:327",
+      "migrations": ["docs/blog-migration.sql:327", "docs/_combined-59-migrations.sql:10896"]
+    },
+    {
+      "name": "blog_post_stats",
+      "definedIn": "docs/blog-migration.sql:406",
+      "migrations": ["docs/blog-migration.sql:406", "docs/_combined-59-migrations.sql:10975"]
+    },
+    {
+      "name": "budget_revisions_immutable",
+      "definedIn": "docs/budget-planning-migration.sql:125",
+      "migrations": [
+        "docs/budget-planning-migration.sql:125",
+        "docs/_combined-59-migrations.sql:11298"
+      ]
+    },
+    {
+      "name": "budget_performance_batch",
+      "definedIn": "docs/budget-planning-migration.sql:154",
+      "migrations": [
+        "docs/budget-planning-migration.sql:154",
+        "docs/_combined-59-migrations.sql:11327"
+      ]
+    },
+    {
+      "name": "budget_consumption",
+      "definedIn": "docs/budget-planning-migration.sql:209",
+      "migrations": [
+        "docs/budget-planning-migration.sql:209",
+        "docs/perf-aggregates-ledger-migration.sql:116",
+        "docs/_combined-59-migrations.sql:11382"
+      ]
+    },
+    {
+      "name": "budget_apply_revision",
+      "definedIn": "docs/budget-planning-migration.sql:253",
+      "migrations": [
+        "docs/budget-planning-migration.sql:253",
+        "docs/_combined-59-migrations.sql:11426"
+      ]
+    },
+    {
+      "name": "product_bundle_set_items",
+      "definedIn": "docs/bundles-consignment-commission-02-migration.sql:25",
+      "migrations": ["docs/bundles-consignment-commission-02-migration.sql:25"]
+    },
+    {
+      "name": "campaign_launch",
+      "definedIn": "docs/campaigns-01-migration.sql:134",
+      "migrations": ["docs/campaigns-01-migration.sql:134"]
+    },
+    {
+      "name": "campaigns_keep_history",
+      "definedIn": "docs/campaigns-01-migration.sql:206",
+      "migrations": ["docs/campaigns-01-migration.sql:206"]
+    },
+    {
+      "name": "fn_cloud_migration_jobs_status_guard",
+      "definedIn": "docs/cloud-migration-01-migration.sql:55",
+      "migrations": [
+        "docs/cloud-migration-01-migration.sql:55",
+        "docs/_combined-59-migrations.sql:11549"
+      ]
+    },
+    {
+      "name": "cms_page_versions_immutable",
+      "definedIn": "docs/cms-foundation-migration.sql:84",
+      "migrations": ["docs/cms-foundation-migration.sql:84"]
+    },
+    {
+      "name": "blog_article_versions_immutable",
+      "definedIn": "docs/content-intelligence-02-migration.sql:73",
+      "migrations": ["docs/content-intelligence-02-migration.sql:73"]
+    },
+    {
+      "name": "assert_customer_credit",
+      "definedIn": "docs/credit-concurrency-01-migration.sql:19",
+      "migrations": [
+        "docs/credit-concurrency-01-migration.sql:19",
+        "docs/credit-concurrency-02-migration.sql:25",
+        "docs/credit-concurrency-03-credit-units-migration.sql:46"
+      ]
+    },
+    {
+      "name": "accounting_customer_debt",
+      "definedIn": "docs/customer-debt-cancelled-fix-migration.sql:16",
+      "migrations": [
+        "docs/customer-debt-cancelled-fix-migration.sql:16",
+        "docs/perf-aggregates-ledger-migration.sql:62"
+      ]
+    },
+    {
+      "name": "customer_invoice_roles",
+      "definedIn": "docs/customer-declared-role-01-migration.sql:63",
+      "migrations": ["docs/customer-declared-role-01-migration.sql:63"]
+    },
+    {
+      "name": "cycle_count_complete",
+      "definedIn": "docs/cycle-count-02-migration.sql:79",
+      "migrations": ["docs/cycle-count-02-migration.sql:79"]
+    },
+    {
+      "name": "cycle_count_finish",
+      "definedIn": "docs/cycle-count-03-migration.sql:103",
+      "migrations": ["docs/cycle-count-03-migration.sql:103"]
+    },
+    {
+      "name": "cycle_count_open",
+      "definedIn": "docs/cycle-count-04-migration.sql:22",
+      "migrations": ["docs/cycle-count-04-migration.sql:22"]
+    },
+    {
+      "name": "invoice_books_amount",
+      "definedIn": "docs/dashboard-fx-01-migration.sql:42",
+      "migrations": ["docs/dashboard-fx-01-migration.sql:42"]
+    },
+    {
+      "name": "analytics_dashboard_kpis_v2",
+      "definedIn": "docs/dashboard-fx-01-migration.sql:68",
+      "migrations": [
+        "docs/dashboard-fx-01-migration.sql:68",
+        "docs/dashboard-stock-value-01-migration.sql:24"
+      ]
+    },
+    {
+      "name": "analytics_sales_summary_v2",
+      "definedIn": "docs/dashboard-fx-01-migration.sql:152",
+      "migrations": ["docs/dashboard-fx-01-migration.sql:152"]
+    },
+    {
+      "name": "data_snapshots_are_append_only",
+      "definedIn": "docs/data-snapshots-01-migration.sql:50",
+      "migrations": ["docs/data-snapshots-01-migration.sql:50"]
+    },
+    {
+      "name": "journal_entry_assert_balanced",
+      "definedIn": "docs/db-integrity-01-migration.sql:80",
+      "migrations": ["docs/db-integrity-01-migration.sql:80"]
+    },
+    {
+      "name": "journal_lines_keep_balance",
+      "definedIn": "docs/db-integrity-01-migration.sql:108",
+      "migrations": ["docs/db-integrity-01-migration.sql:108"]
+    },
+    {
+      "name": "journal_entries_keep_balance",
+      "definedIn": "docs/db-integrity-01-migration.sql:124",
+      "migrations": ["docs/db-integrity-01-migration.sql:124"]
+    },
+    {
+      "name": "payment_allocations_same_currency",
+      "definedIn": "docs/db-integrity-01-migration.sql:175",
+      "migrations": ["docs/db-integrity-01-migration.sql:175"]
+    },
+    {
+      "name": "api_key_usage",
+      "definedIn": "docs/developer-platform-02-migration.sql:87",
+      "migrations": [
+        "docs/developer-platform-02-migration.sql:87",
+        "docs/_combined-59-migrations.sql:5967"
+      ]
+    },
+    {
+      "name": "purge_api_request_logs",
+      "definedIn": "docs/developer-platform-02-migration.sql:117",
+      "migrations": [
+        "docs/developer-platform-02-migration.sql:117",
+        "docs/_combined-59-migrations.sql:5997"
+      ]
+    },
+    {
+      "name": "replay_webhook_deliveries",
+      "definedIn": "docs/developer-platform-02-migration.sql:141",
+      "migrations": [
+        "docs/developer-platform-02-migration.sql:141",
+        "docs/_combined-59-migrations.sql:6021"
+      ]
+    },
+    {
+      "name": "products_stock_webhook",
+      "definedIn": "docs/developer-platform-02-migration.sql:170",
+      "migrations": [
+        "docs/developer-platform-02-migration.sql:170",
+        "docs/_combined-59-migrations.sql:6050"
+      ]
+    },
+    {
+      "name": "emit_sales_order_event",
+      "definedIn": "docs/developer-platform-03-commerce-migration.sql:170",
+      "migrations": [
+        "docs/developer-platform-03-commerce-migration.sql:170",
+        "docs/_combined-59-migrations.sql:6307"
+      ]
+    },
+    {
+      "name": "create_sales_order",
+      "definedIn": "docs/developer-platform-03-commerce-migration.sql:196",
+      "migrations": [
+        "docs/developer-platform-03-commerce-migration.sql:196",
+        "docs/_combined-59-migrations.sql:6333"
+      ]
+    },
+    {
+      "name": "transition_sales_order",
+      "definedIn": "docs/developer-platform-03-commerce-migration.sql:334",
+      "migrations": [
+        "docs/developer-platform-03-commerce-migration.sql:334",
+        "docs/sales-orders-02-migration.sql:128",
+        "docs/_combined-59-migrations.sql:6471"
+      ]
+    },
+    {
+      "name": "sales_order_follows_invoice",
+      "definedIn": "docs/developer-platform-03-commerce-migration.sql:392",
+      "migrations": [
+        "docs/developer-platform-03-commerce-migration.sql:392",
+        "docs/_combined-59-migrations.sql:6529"
+      ]
+    },
+    {
+      "name": "expire_pending_sales_orders",
+      "definedIn": "docs/developer-platform-03-commerce-migration.sql:425",
+      "migrations": [
+        "docs/developer-platform-03-commerce-migration.sql:425",
+        "docs/_combined-59-migrations.sql:6562"
+      ]
+    },
+    {
+      "name": "redeem_oauth_code",
+      "definedIn": "docs/developer-platform-05-oauth-migration.sql:106",
+      "migrations": [
+        "docs/developer-platform-05-oauth-migration.sql:106",
+        "docs/_combined-59-migrations.sql:6812"
+      ]
+    },
+    {
+      "name": "workspaces_sandbox_is_permanent",
+      "definedIn": "docs/developer-platform-06-sandbox-migration.sql:61",
+      "migrations": ["docs/developer-platform-06-sandbox-migration.sql:61"]
+    },
+    {
+      "name": "create_sandbox_workspace",
+      "definedIn": "docs/developer-platform-06-sandbox-migration.sql:81",
+      "migrations": [
+        "docs/developer-platform-06-sandbox-migration.sql:81",
+        "docs/developer-platform-06b-sandbox-access-migration.sql:35"
+      ]
+    },
+    {
+      "name": "app_publishers_badge_follows_identity",
+      "definedIn": "docs/developer-platform-07-marketplace-migration.sql:120",
+      "migrations": [
+        "docs/developer-platform-07-marketplace-migration.sql:120",
+        "docs/_combined-59-migrations.sql:6979"
+      ]
+    },
+    {
+      "name": "submit_app_version",
+      "definedIn": "docs/developer-platform-07-marketplace-migration.sql:314",
+      "migrations": [
+        "docs/developer-platform-07-marketplace-migration.sql:314",
+        "docs/_combined-59-migrations.sql:7173"
+      ]
+    },
+    {
+      "name": "publish_app_version",
+      "definedIn": "docs/developer-platform-07-marketplace-migration.sql:359",
+      "migrations": [
+        "docs/developer-platform-07-marketplace-migration.sql:359",
+        "docs/_combined-59-migrations.sql:7218"
+      ]
+    },
+    {
+      "name": "reject_app_version",
+      "definedIn": "docs/developer-platform-07-marketplace-migration.sql:390",
+      "migrations": [
+        "docs/developer-platform-07-marketplace-migration.sql:390",
+        "docs/_combined-59-migrations.sql:7249"
+      ]
+    },
+    {
+      "name": "app_installation_endpoint",
+      "definedIn": "docs/developer-platform-07-marketplace-migration.sql:416",
+      "migrations": [
+        "docs/developer-platform-07-marketplace-migration.sql:416",
+        "docs/_combined-59-migrations.sql:7275"
+      ]
+    },
+    {
+      "name": "install_oauth_app",
+      "definedIn": "docs/developer-platform-07-marketplace-migration.sql:439",
+      "migrations": [
+        "docs/developer-platform-07-marketplace-migration.sql:439",
+        "docs/_combined-59-migrations.sql:7298"
+      ]
+    },
+    {
+      "name": "update_app_installation",
+      "definedIn": "docs/developer-platform-07-marketplace-migration.sql:488",
+      "migrations": [
+        "docs/developer-platform-07-marketplace-migration.sql:488",
+        "docs/_combined-59-migrations.sql:7347"
+      ]
+    },
+    {
+      "name": "app_installations_end_on_revoke",
+      "definedIn": "docs/developer-platform-07-marketplace-migration.sql:526",
+      "migrations": [
+        "docs/developer-platform-07-marketplace-migration.sql:526",
+        "docs/_combined-59-migrations.sql:7385"
+      ]
+    },
+    {
+      "name": "rotate_app_webhook_secret",
+      "definedIn": "docs/developer-platform-07-marketplace-migration.sql:551",
+      "migrations": [
+        "docs/developer-platform-07-marketplace-migration.sql:551",
+        "docs/_combined-59-migrations.sql:7410"
+      ]
+    },
+    {
+      "name": "oauth_app_usage",
+      "definedIn": "docs/developer-platform-07-marketplace-migration.sql:568",
+      "migrations": [
+        "docs/developer-platform-07-marketplace-migration.sql:568",
+        "docs/_combined-59-migrations.sql:7427"
+      ]
+    },
+    {
+      "name": "oauth_app_stats",
+      "definedIn": "docs/developer-platform-07-marketplace-migration.sql:587",
+      "migrations": [
+        "docs/developer-platform-07-marketplace-migration.sql:587",
+        "docs/_combined-59-migrations.sql:7446"
+      ]
+    },
+    {
+      "name": "oauth_app_listing_stats",
+      "definedIn": "docs/developer-platform-07-marketplace-migration.sql:616",
+      "migrations": [
+        "docs/developer-platform-07-marketplace-migration.sql:616",
+        "docs/_combined-59-migrations.sql:7475"
+      ]
+    },
+    {
+      "name": "install_oauth_app_with_refresh",
+      "definedIn": "docs/developer-platform-08-migration.sql:83",
+      "migrations": ["docs/developer-platform-08-migration.sql:83"]
+    },
+    {
+      "name": "rotate_oauth_refresh_token",
+      "definedIn": "docs/developer-platform-08-migration.sql:125",
+      "migrations": ["docs/developer-platform-08-migration.sql:125"]
+    },
+    {
+      "name": "revoke_oauth_refresh_token",
+      "definedIn": "docs/developer-platform-08-migration.sql:199",
+      "migrations": ["docs/developer-platform-08-migration.sql:199"]
+    },
+    {
+      "name": "reset_sandbox_workspace",
+      "definedIn": "docs/developer-platform-08-migration.sql:228",
+      "migrations": ["docs/developer-platform-08-migration.sql:228"]
+    },
+    {
+      "name": "enqueue_webhook_event",
+      "definedIn": "docs/developer-platform-migration.sql:176",
+      "migrations": [
+        "docs/developer-platform-migration.sql:176",
+        "docs/_combined-59-migrations.sql:5699"
+      ]
+    },
+    {
+      "name": "claim_webhook_deliveries",
+      "definedIn": "docs/developer-platform-migration.sql:204",
+      "migrations": [
+        "docs/developer-platform-migration.sql:204",
+        "docs/_combined-59-migrations.sql:5727"
+      ]
+    },
+    {
+      "name": "complete_webhook_delivery",
+      "definedIn": "docs/developer-platform-migration.sql:249",
+      "migrations": [
+        "docs/developer-platform-migration.sql:249",
+        "docs/_combined-59-migrations.sql:5772"
+      ]
+    },
+    {
+      "name": "fail_webhook_delivery",
+      "definedIn": "docs/developer-platform-migration.sql:279",
+      "migrations": [
+        "docs/developer-platform-migration.sql:279",
+        "docs/_combined-59-migrations.sql:5802"
+      ]
+    },
+    {
+      "name": "document_revisions_immutable_guard",
+      "definedIn": "docs/document-revisions-01-migration.sql:37",
+      "migrations": ["docs/document-revisions-01-migration.sql:37"]
+    },
+    {
+      "name": "record_document_revision_trigger",
+      "definedIn": "docs/document-revisions-01-migration.sql:54",
+      "migrations": ["docs/document-revisions-01-migration.sql:54"]
+    },
+    {
+      "name": "email_otp_verify",
+      "definedIn": "docs/email-otp-01-migration.sql:46",
+      "migrations": ["docs/email-otp-01-migration.sql:46"]
+    },
+    {
+      "name": "claim_email_outbox",
+      "definedIn": "docs/email-outbox-migration.sql:65",
+      "migrations": ["docs/email-outbox-migration.sql:65"]
+    },
+    {
+      "name": "complete_email_outbox",
+      "definedIn": "docs/email-outbox-migration.sql:110",
+      "migrations": ["docs/email-outbox-migration.sql:110"]
+    },
+    {
+      "name": "fail_email_outbox",
+      "definedIn": "docs/email-outbox-migration.sql:131",
+      "migrations": ["docs/email-outbox-migration.sql:131"]
+    },
+    {
+      "name": "prevent_license_logs_mutation",
+      "definedIn": "docs/entitlement-02-migration.sql:125",
+      "migrations": [
+        "docs/entitlement-02-migration.sql:125",
+        "docs/_combined-59-migrations.sql:7856"
+      ]
+    },
+    {
+      "name": "entity_notes_are_append_only",
+      "definedIn": "docs/entity-notes-01-migration.sql:45",
+      "migrations": ["docs/entity-notes-01-migration.sql:45"]
+    },
+    {
+      "name": "claim_event_log",
+      "definedIn": "docs/event-log-claim-migration.sql:45",
+      "migrations": ["docs/event-log-claim-migration.sql:45"]
+    },
+    {
+      "name": "complete_event_log",
+      "definedIn": "docs/event-log-claim-migration.sql:83",
+      "migrations": ["docs/event-log-claim-migration.sql:83"]
+    },
+    {
+      "name": "fail_event_log",
+      "definedIn": "docs/event-log-claim-migration.sql:100",
+      "migrations": ["docs/event-log-claim-migration.sql:100"]
+    },
+    {
+      "name": "fx_held_minor",
+      "definedIn": "docs/exchange-01-migration.sql:101",
+      "migrations": ["docs/exchange-01-migration.sql:101", "docs/_combined-59-migrations.sql:11945"]
+    },
+    {
+      "name": "fx_trade_create",
+      "definedIn": "docs/exchange-01-migration.sql:116",
+      "migrations": ["docs/exchange-01-migration.sql:116", "docs/_combined-59-migrations.sql:11960"]
+    },
+    {
+      "name": "fx_trade_void",
+      "definedIn": "docs/exchange-01-migration.sql:161",
+      "migrations": ["docs/exchange-01-migration.sql:161", "docs/_combined-59-migrations.sql:12005"]
+    },
+    {
+      "name": "remittance_events_append_only",
+      "definedIn": "docs/exchange-01-migration.sql:248",
+      "migrations": ["docs/exchange-01-migration.sql:248", "docs/_combined-59-migrations.sql:12092"]
+    },
+    {
+      "name": "remittance_move",
+      "definedIn": "docs/exchange-01-migration.sql:269",
+      "migrations": ["docs/exchange-01-migration.sql:269", "docs/_combined-59-migrations.sql:12113"]
+    },
+    {
+      "name": "fx_reconcile_cashbox",
+      "definedIn": "docs/exchange-02-migration.sql:47",
+      "migrations": ["docs/exchange-02-migration.sql:47"]
+    },
+    {
+      "name": "fx_book_minor_to_major",
+      "definedIn": "docs/exchange-03-migration.sql:106",
+      "migrations": ["docs/exchange-03-migration.sql:106"]
+    },
+    {
+      "name": "_fx_account_id",
+      "definedIn": "docs/exchange-03-migration.sql:133",
+      "migrations": ["docs/exchange-03-migration.sql:133"]
+    },
+    {
+      "name": "_fx_post_gl",
+      "definedIn": "docs/exchange-03-migration.sql:159",
+      "migrations": ["docs/exchange-03-migration.sql:159"]
+    },
+    {
+      "name": "fx_trade_create_with_ledger",
+      "definedIn": "docs/exchange-03-migration.sql:254",
+      "migrations": ["docs/exchange-03-migration.sql:254"]
+    },
+    {
+      "name": "fx_trade_resolve_pending_review",
+      "definedIn": "docs/exchange-03-migration.sql:417",
+      "migrations": ["docs/exchange-03-migration.sql:417"]
+    },
+    {
+      "name": "fx_trade_void_with_ledger",
+      "definedIn": "docs/exchange-03-migration.sql:532",
+      "migrations": ["docs/exchange-03-migration.sql:532"]
+    },
+    {
+      "name": "remittance_payout_with_ledger",
+      "definedIn": "docs/exchange-03-migration.sql:616",
+      "migrations": ["docs/exchange-03-migration.sql:616"]
+    },
+    {
+      "name": "fx_agent_settle",
+      "definedIn": "docs/exchange-03-migration.sql:764",
+      "migrations": ["docs/exchange-03-migration.sql:764"]
+    },
+    {
+      "name": "gold_record_second_hand_purchase",
+      "definedIn": "docs/gold-01-migration.sql:130",
+      "migrations": ["docs/gold-01-migration.sql:130"]
+    },
+    {
+      "name": "gold_record_melt_scrap",
+      "definedIn": "docs/gold-01-migration.sql:194",
+      "migrations": ["docs/gold-01-migration.sql:194"]
+    },
+    {
+      "name": "gold_reconcile_location",
+      "definedIn": "docs/gold-01-migration.sql:246",
+      "migrations": ["docs/gold-01-migration.sql:246"]
+    },
+    {
+      "name": "marketplace_listing_guard",
+      "definedIn": "docs/goods-marketplace-01-migration.sql:119",
+      "migrations": ["docs/goods-marketplace-01-migration.sql:119"]
+    },
+    {
+      "name": "get_replication_lag_ms",
+      "definedIn": "docs/ha-replica-lag-01-migration.sql:10",
+      "migrations": ["docs/ha-replica-lag-01-migration.sql:10"]
+    },
+    {
+      "name": "acquire_or_renew_writer_lease",
+      "definedIn": "docs/ha-writer-fencing-01-migration.sql:48",
+      "migrations": ["docs/ha-writer-fencing-01-migration.sql:48"]
+    },
+    {
+      "name": "promote_standby_writer",
+      "definedIn": "docs/ha-writer-fencing-01-migration.sql:140",
+      "migrations": ["docs/ha-writer-fencing-01-migration.sql:140"]
+    },
+    {
+      "name": "assert_writer_epoch",
+      "definedIn": "docs/ha-writer-fencing-01-migration.sql:220",
+      "migrations": ["docs/ha-writer-fencing-01-migration.sql:220"]
+    },
+    {
+      "name": "employees_org_cycle_guard",
+      "definedIn": "docs/hr-org-appraisal-01-migration.sql:13",
+      "migrations": ["docs/hr-org-appraisal-01-migration.sql:13"]
+    },
+    {
+      "name": "employee_appraisals_immutable_guard",
+      "definedIn": "docs/hr-org-appraisal-01-migration.sql:71",
+      "migrations": ["docs/hr-org-appraisal-01-migration.sql:71"]
+    },
+    {
+      "name": "installments_save",
+      "definedIn": "docs/installments-01-migration.sql:50",
+      "migrations": ["docs/installments-01-migration.sql:50"]
+    },
+    {
+      "name": "inventory_consume_layers",
+      "definedIn": "docs/inventory-avco-01-migration.sql:31",
+      "migrations": [
+        "docs/inventory-avco-01-migration.sql:31",
+        "docs/inventory-consume-concurrency-migration.sql:25",
+        "docs/inventory-costing-migration.sql:206",
+        "docs/SETUP-COMPLETE.sql:3009",
+        "docs/variant-cost-layers-migration.sql:179",
+        "docs/_bundle.sql:2938",
+        "docs/_combined-59-migrations.sql:1598"
+      ]
+    },
+    {
+      "name": "inventory_receive_layer",
+      "definedIn": "docs/inventory-costing-migration.sql:133",
+      "migrations": [
+        "docs/inventory-costing-migration.sql:133",
+        "docs/SETUP-COMPLETE.sql:2936",
+        "docs/variant-cost-layers-migration.sql:90",
+        "docs/_bundle.sql:2865",
+        "docs/_combined-59-migrations.sql:1525"
+      ]
+    },
+    {
+      "name": "inventory_release_consumption",
+      "definedIn": "docs/inventory-costing-migration.sql:365",
+      "migrations": [
+        "docs/inventory-costing-migration.sql:365",
+        "docs/SETUP-COMPLETE.sql:3168",
+        "docs/variant-cost-layers-migration.sql:339",
+        "docs/_bundle.sql:3097",
+        "docs/_combined-59-migrations.sql:1757"
+      ]
+    },
+    {
+      "name": "inventory_valuation",
+      "definedIn": "docs/inventory-costing-migration.sql:420",
+      "migrations": [
+        "docs/inventory-costing-migration.sql:420",
+        "docs/SETUP-COMPLETE.sql:3223",
+        "docs/_bundle.sql:3152",
+        "docs/_combined-59-migrations.sql:1812"
+      ]
+    },
+    {
+      "name": "warehouse_transfer_stock",
+      "definedIn": "docs/inventory-costing-migration.sql:543",
+      "migrations": [
+        "docs/inventory-costing-migration.sql:543",
+        "docs/phase-c-01-inventory-source-of-truth-migration.sql:359",
+        "docs/SETUP-COMPLETE.sql:3346",
+        "docs/stock-transfer-idempotency-migration.sql:120",
+        "docs/_bundle.sql:3275",
+        "docs/_combined-59-migrations.sql:1935"
+      ]
+    },
+    {
+      "name": "inventory_void_receipt",
+      "definedIn": "docs/inventory-void-receipt-01-migration.sql:24",
+      "migrations": ["docs/inventory-void-receipt-01-migration.sql:24"]
+    },
+    {
+      "name": "invoice_return_create",
+      "definedIn": "docs/invoice-return-01-migration.sql:70",
+      "migrations": [
+        "docs/invoice-return-01-migration.sql:70",
+        "docs/invoice-return-02-purchase-return-accounting-migration.sql:13",
+        "docs/invoice-return-03-repair-migration.sql:20",
+        "docs/invoice-return-05-core-migration.sql:146"
+      ]
+    },
+    {
+      "name": "invoice_returns_one_per_invoice",
+      "definedIn": "docs/invoice-return-04-one-per-invoice-migration.sql:24",
+      "migrations": ["docs/invoice-return-04-one-per-invoice-migration.sql:24"]
+    },
+    {
+      "name": "invoice_return_refund_reconcile",
+      "definedIn": "docs/invoice-return-05-core-migration.sql:705",
+      "migrations": ["docs/invoice-return-05-core-migration.sql:705"]
+    },
+    {
+      "name": "invoice_return_refund_reserve",
+      "definedIn": "docs/invoice-return-05-core-migration.sql:749",
+      "migrations": ["docs/invoice-return-05-core-migration.sql:749"]
+    },
+    {
+      "name": "invoice_return_refund_settle",
+      "definedIn": "docs/invoice-return-05-core-migration.sql:881",
+      "migrations": ["docs/invoice-return-05-core-migration.sql:881"]
+    },
+    {
+      "name": "invoice_return_refund_fail",
+      "definedIn": "docs/invoice-return-05-core-migration.sql:925",
+      "migrations": ["docs/invoice-return-05-core-migration.sql:925"]
+    },
+    {
+      "name": "invoice_return_scrap_loss",
+      "definedIn": "docs/invoice-return-06-scrap-loss-migration.sql:34",
+      "migrations": [
+        "docs/invoice-return-06-scrap-loss-migration.sql:34",
+        "docs/m5-forward-fix-01-migration.sql:475"
+      ]
+    },
+    {
+      "name": "document_write_rows",
+      "definedIn": "docs/invoice-write-document-migration.sql:61",
+      "migrations": ["docs/invoice-write-document-migration.sql:61"]
+    },
+    {
+      "name": "invoice_write_document",
+      "definedIn": "docs/invoice-write-document-migration.sql:90",
+      "migrations": [
+        "docs/invoice-write-document-migration.sql:90",
+        "docs/invoice-write-grant-01-migration.sql:40",
+        "docs/invoice-write-payment-01-migration.sql:73",
+        "docs/m5-forward-fix-01-migration.sql:316",
+        "docs/variant-stock-01-migration.sql:78"
+      ]
+    },
+    {
+      "name": "currency_minor_scale",
+      "definedIn": "docs/journal-line-currency-scale-01-migration.sql:25",
+      "migrations": ["docs/journal-line-currency-scale-01-migration.sql:25"]
+    },
+    {
+      "name": "late_fee_assessments_guard",
+      "definedIn": "docs/late-fees-01-migration.sql:93",
+      "migrations": ["docs/late-fees-01-migration.sql:93"]
+    },
+    {
+      "name": "leave_accrue_month",
+      "definedIn": "docs/leave-policy-01-migration.sql:110",
+      "migrations": ["docs/leave-policy-01-migration.sql:110"]
+    },
+    {
+      "name": "leave_balance",
+      "definedIn": "docs/leave-policy-01-migration.sql:187",
+      "migrations": ["docs/leave-policy-01-migration.sql:187"]
+    },
+    {
+      "name": "package_credit_allocate",
+      "definedIn": "docs/m5-forward-fix-01-migration.sql:39",
+      "migrations": [
+        "docs/m5-forward-fix-01-migration.sql:39",
+        "docs/package-deferred-revenue-01-migration.sql:153",
+        "docs/_combined-59-migrations.sql:9409"
+      ]
+    },
+    {
+      "name": "accounting_deferred_revenue_change",
+      "definedIn": "docs/m5-forward-fix-01-migration.sql:266",
+      "migrations": [
+        "docs/m5-forward-fix-01-migration.sql:266",
+        "docs/package-deferred-revenue-01-migration.sql:382",
+        "docs/_combined-59-migrations.sql:9638"
+      ]
+    },
+    {
+      "name": "accounting_profit_ledger_totals",
+      "definedIn": "docs/m5-forward-fix-01-migration.sql:289",
+      "migrations": [
+        "docs/m5-forward-fix-01-migration.sql:289",
+        "docs/profit-ledger-totals-01-migration.sql:13"
+      ]
+    },
+    {
+      "name": "manufacturing_save_bom",
+      "definedIn": "docs/manufacturing-01-migration.sql:237",
+      "migrations": ["docs/manufacturing-01-migration.sql:237"]
+    },
+    {
+      "name": "manufacturing_complete",
+      "definedIn": "docs/manufacturing-01-migration.sql:406",
+      "migrations": [
+        "docs/manufacturing-01-migration.sql:406",
+        "docs/production-batch-01-migration.sql:91"
+      ]
+    },
+    {
+      "name": "manufacturing_report",
+      "definedIn": "docs/manufacturing-01-migration.sql:705",
+      "migrations": [
+        "docs/manufacturing-01-migration.sql:705",
+        "docs/production-batch-01-migration.sql:407"
+      ]
+    },
+    {
+      "name": "get_next_invoice_number",
+      "definedIn": "docs/missing-rpcs-migration.sql:37",
+      "migrations": [
+        "docs/missing-rpcs-migration.sql:37",
+        "docs/SETUP-COMPLETE.sql:8205",
+        "docs/_bundle.sql:8134"
+      ]
+    },
+    {
+      "name": "traceability_consume_batch",
+      "definedIn": "docs/missing-rpcs-migration.sql:70",
+      "migrations": [
+        "docs/missing-rpcs-migration.sql:70",
+        "docs/SETUP-COMPLETE.sql:8238",
+        "docs/_bundle.sql:8167"
+      ]
+    },
+    {
+      "name": "serial_release_expired_holds",
+      "definedIn": "docs/mobile-serial-01-migration.sql:47",
+      "migrations": ["docs/mobile-serial-01-migration.sql:47"]
+    },
+    {
+      "name": "serial_hold_with_expiry",
+      "definedIn": "docs/mobile-serial-01-migration.sql:70",
+      "migrations": ["docs/mobile-serial-01-migration.sql:70"]
+    },
+    {
+      "name": "payments_record_keyed",
+      "definedIn": "docs/offline-idempotency-migration.sql:60",
+      "migrations": ["docs/offline-idempotency-migration.sql:60"]
+    },
+    {
+      "name": "offline_license_signing_keys_guard",
+      "definedIn": "docs/offline-licence-keys-01-migration.sql:35",
+      "migrations": [
+        "docs/offline-licence-keys-01-migration.sql:35",
+        "docs/offline-licence-keys-02-migration.sql:35",
+        "docs/_combined-59-migrations.sql:8865",
+        "docs/_combined-59-migrations.sql:8933"
+      ]
+    },
+    {
+      "name": "payments_record_with_fee",
+      "definedIn": "docs/opening-capital-and-fees-01-migration.sql:81",
+      "migrations": ["docs/opening-capital-and-fees-01-migration.sql:81"]
+    },
+    {
+      "name": "workspace_operational_dna_history_frozen",
+      "definedIn": "docs/operational-profile-01-migration.sql:72",
+      "migrations": [
+        "docs/operational-profile-01-migration.sql:72",
+        "docs/_combined-59-migrations.sql:12359"
+      ]
+    },
+    {
+      "name": "workspace_set_operational_dna",
+      "definedIn": "docs/operational-profile-01-migration.sql:91",
+      "migrations": [
+        "docs/operational-profile-01-migration.sql:91",
+        "docs/_combined-59-migrations.sql:12378"
+      ]
+    },
+    {
+      "name": "order_deposit_balance",
+      "definedIn": "docs/order-deposit-apply-refund-01-migration.sql:265",
+      "migrations": ["docs/order-deposit-apply-refund-01-migration.sql:265"]
+    },
+    {
+      "name": "order_deposit_apply",
+      "definedIn": "docs/order-deposit-apply-refund-01-migration.sql:326",
+      "migrations": ["docs/order-deposit-apply-refund-01-migration.sql:326"]
+    },
+    {
+      "name": "order_deposit_refund",
+      "definedIn": "docs/order-deposit-apply-refund-01-migration.sql:711",
+      "migrations": ["docs/order-deposit-apply-refund-01-migration.sql:711"]
+    },
+    {
+      "name": "order_deposit_balances",
+      "definedIn": "docs/order-deposit-balances-01-migration.sql:26",
+      "migrations": ["docs/order-deposit-balances-01-migration.sql:26"]
+    },
+    {
+      "name": "prevent_package_credit_ledger_mutation",
+      "definedIn": "docs/package-credit-ledger-01-migration.sql:130",
+      "migrations": [
+        "docs/package-credit-ledger-01-migration.sql:130",
+        "docs/_combined-59-migrations.sql:9107"
+      ]
+    },
+    {
+      "name": "package_credit_consume",
+      "definedIn": "docs/package-credit-ledger-01-migration.sql:153",
+      "migrations": [
+        "docs/package-credit-ledger-01-migration.sql:153",
+        "docs/_combined-59-migrations.sql:9130"
+      ]
+    },
+    {
+      "name": "prevent_package_credit_side_table_mutation",
+      "definedIn": "docs/package-deferred-revenue-01-migration.sql:107",
+      "migrations": [
+        "docs/package-deferred-revenue-01-migration.sql:107",
+        "docs/_combined-59-migrations.sql:9363"
+      ]
+    },
+    {
+      "name": "apply_payment_gateway_event",
+      "definedIn": "docs/payment-gateway-events-02-rpc-migration.sql:122",
+      "migrations": ["docs/payment-gateway-events-02-rpc-migration.sql:122"]
+    },
+    {
+      "name": "transition_payment_processor_state",
+      "definedIn": "docs/payment-gateway-events-03-atomic-internal-migration.sql:58",
+      "migrations": ["docs/payment-gateway-events-03-atomic-internal-migration.sql:58"]
+    },
+    {
+      "name": "payments_record",
+      "definedIn": "docs/payments-ar-ap-migration.sql:105",
+      "migrations": [
+        "docs/payments-ar-ap-migration.sql:105",
+        "docs/phase-f-01-receivables-projection-migration.sql:223",
+        "docs/SETUP-COMPLETE.sql:3551",
+        "docs/_bundle.sql:3480",
+        "docs/_combined-59-migrations.sql:2140"
+      ]
+    },
+    {
+      "name": "payments_cancel",
+      "definedIn": "docs/payments-ar-ap-migration.sql:209",
+      "migrations": [
+        "docs/payments-ar-ap-migration.sql:209",
+        "docs/phase-f-01-receivables-projection-migration.sql:313",
+        "docs/SETUP-COMPLETE.sql:3655",
+        "docs/_bundle.sql:3584",
+        "docs/_combined-59-migrations.sql:2244"
+      ]
+    },
+    {
+      "name": "analytics_dashboard_kpis",
+      "definedIn": "docs/perf-aggregates-analytics-migration.sql:74",
+      "migrations": ["docs/perf-aggregates-analytics-migration.sql:74"]
+    },
+    {
+      "name": "analytics_sales_summary",
+      "definedIn": "docs/perf-aggregates-analytics-migration.sql:140",
+      "migrations": ["docs/perf-aggregates-analytics-migration.sql:140"]
+    },
+    {
+      "name": "analytics_inventory_summary",
+      "definedIn": "docs/perf-aggregates-analytics-migration.sql:229",
+      "migrations": ["docs/perf-aggregates-analytics-migration.sql:229"]
+    },
+    {
+      "name": "invoices_summary_kpis",
+      "definedIn": "docs/perf-aggregates-analytics-migration.sql:270",
+      "migrations": ["docs/perf-aggregates-analytics-migration.sql:270"]
+    },
+    {
+      "name": "ledger_entries_frozen",
+      "definedIn": "docs/phase-b-01-accounting-source-of-truth-migration.sql:99",
+      "migrations": [
+        "docs/phase-b-01-accounting-source-of-truth-migration.sql:99",
+        "docs/_combined-59-migrations.sql:14634"
+      ]
+    },
+    {
+      "name": "transactions_reject_money_movement",
+      "definedIn": "docs/phase-b-02-freeze-transaction-payment-writes.sql:50",
+      "migrations": ["docs/phase-b-02-freeze-transaction-payment-writes.sql:50"]
+    },
+    {
+      "name": "stock_movements_project",
+      "definedIn": "docs/phase-c-01-inventory-source-of-truth-migration.sql:276",
+      "migrations": ["docs/phase-c-01-inventory-source-of-truth-migration.sql:276"]
+    },
+    {
+      "name": "invoices_project_settlement",
+      "definedIn": "docs/phase-f-01-receivables-projection-migration.sql:105",
+      "migrations": ["docs/phase-f-01-receivables-projection-migration.sql:105"]
+    },
+    {
+      "name": "accounting_period_locked",
+      "definedIn": "docs/phase-j-01-branch-period-lock-migration.sql:179",
+      "migrations": ["docs/phase-j-01-branch-period-lock-migration.sql:179"]
+    },
+    {
+      "name": "bank_statement_lines_immutable",
+      "definedIn": "docs/phase-j-02-reconciliation-hardening-migration.sql:181",
+      "migrations": ["docs/phase-j-02-reconciliation-hardening-migration.sql:181"]
+    },
+    {
+      "name": "product_units_replace",
+      "definedIn": "docs/phase-t11-product-units-rpc-migration.sql:50",
+      "migrations": ["docs/phase-t11-product-units-rpc-migration.sql:50"]
+    },
+    {
+      "name": "product_barcode_guard",
+      "definedIn": "docs/product-barcodes-migration.sql:53",
+      "migrations": ["docs/product-barcodes-migration.sql:53"]
+    },
+    {
+      "name": "sync_product_cover",
+      "definedIn": "docs/product-images-migration.sql:63",
+      "migrations": ["docs/product-images-migration.sql:63"]
+    },
+    {
+      "name": "add_product_image",
+      "definedIn": "docs/product-images-migration.sql:79",
+      "migrations": ["docs/product-images-migration.sql:79"]
+    },
+    {
+      "name": "remove_product_image",
+      "definedIn": "docs/product-images-migration.sql:120",
+      "migrations": ["docs/product-images-migration.sql:120"]
+    },
+    {
+      "name": "reorder_product_images",
+      "definedIn": "docs/product-images-migration.sql:153",
+      "migrations": ["docs/product-images-migration.sql:153"]
+    },
+    {
+      "name": "decide_project_change_order",
+      "definedIn": "docs/project-change-orders-02-rpc-migration.sql:11",
+      "migrations": ["docs/project-change-orders-02-rpc-migration.sql:11"]
+    },
+    {
+      "name": "create_project_change_order",
+      "definedIn": "docs/project-change-orders-03-atomic-migration.sql:24",
+      "migrations": ["docs/project-change-orders-03-atomic-migration.sql:24"]
+    },
+    {
+      "name": "decide_project_change_order_v2",
+      "definedIn": "docs/project-change-orders-03-atomic-migration.sql:136",
+      "migrations": ["docs/project-change-orders-03-atomic-migration.sql:136"]
+    },
+    {
+      "name": "create_project_change_order_v2",
+      "definedIn": "docs/project-change-orders-04-idempotent-lock-migration.sql:13",
+      "migrations": ["docs/project-change-orders-04-idempotent-lock-migration.sql:13"]
+    },
+    {
+      "name": "purchase_order_write",
+      "definedIn": "docs/purchase-order-write-migration.sql:33",
+      "migrations": ["docs/purchase-order-write-migration.sql:33"]
+    },
+    {
+      "name": "quality_events_immutable_guard",
+      "definedIn": "docs/quality-events-01-migration.sql:42",
+      "migrations": ["docs/quality-events-01-migration.sql:42"]
+    },
+    {
+      "name": "repair_tickets_quality_guard",
+      "definedIn": "docs/repair-quality-01-migration.sql:51",
+      "migrations": ["docs/repair-quality-01-migration.sql:51"]
+    },
+    {
+      "name": "resource_bookings_guard_fn",
+      "definedIn": "docs/resource-capacity-01-migration.sql:93",
+      "migrations": [
+        "docs/resource-capacity-01-migration.sql:93",
+        "docs/_combined-59-migrations.sql:13066"
+      ]
+    },
+    {
+      "name": "restaurant_table_create",
+      "definedIn": "docs/restaurant-tables-01-migration.sql:80",
+      "migrations": ["docs/restaurant-tables-01-migration.sql:80"]
+    },
+    {
+      "name": "table_session_open",
+      "definedIn": "docs/restaurant-tables-01-migration.sql:123",
+      "migrations": ["docs/restaurant-tables-01-migration.sql:123"]
+    },
+    {
+      "name": "table_session_advance",
+      "definedIn": "docs/restaurant-tables-01-migration.sql:204",
+      "migrations": ["docs/restaurant-tables-01-migration.sql:204"]
+    },
+    {
+      "name": "table_session_close",
+      "definedIn": "docs/restaurant-tables-01-migration.sql:250",
+      "migrations": ["docs/restaurant-tables-01-migration.sql:250"]
+    },
+    {
+      "name": "repair_ticket_events_append_only",
+      "definedIn": "docs/retail-ops-01-migration.sql:98",
+      "migrations": [
+        "docs/retail-ops-01-migration.sql:98",
+        "docs/_combined-59-migrations.sql:13245"
+      ]
+    },
+    {
+      "name": "repair_ticket_move",
+      "definedIn": "docs/retail-ops-01-migration.sql:118",
+      "migrations": [
+        "docs/retail-ops-01-migration.sql:118",
+        "docs/_combined-59-migrations.sql:13265"
+      ]
+    },
+    {
+      "name": "rfq_choose_quotation",
+      "definedIn": "docs/rfq-purchase-contracts-02-migration.sql:27",
+      "migrations": ["docs/rfq-purchase-contracts-02-migration.sql:27"]
+    },
+    {
+      "name": "auth_workspace_ids",
+      "definedIn": "docs/rls-performance-migration.sql:65",
+      "migrations": [
+        "docs/rls-performance-migration.sql:65",
+        "docs/rls-recursion-fix-migration.sql:55",
+        "docs/SETUP-COMPLETE.sql:1936",
+        "docs/SETUP-COMPLETE.sql:6799",
+        "docs/SETUP-COMPLETE.sql:7033",
+        "docs/tenancy-rls.sql:159",
+        "docs/_bundle.sql:1865",
+        "docs/_bundle.sql:6728",
+        "docs/_bundle.sql:6962",
+        "docs/_combined-59-migrations.sql:13611",
+        "docs/_combined-59-migrations.sql:13859"
+      ]
+    },
+    {
+      "name": "is_workspace_member",
+      "definedIn": "docs/rls-performance-migration.sql:76",
+      "migrations": [
+        "docs/rls-performance-migration.sql:76",
+        "docs/rls-recursion-fix-migration.sql:82",
+        "docs/SETUP-COMPLETE.sql:6826",
+        "docs/SETUP-COMPLETE.sql:7044",
+        "docs/workspace-members-rls-migration.sql:70",
+        "docs/_bundle.sql:6755",
+        "docs/_bundle.sql:6973",
+        "docs/_combined-59-migrations.sql:5374",
+        "docs/_combined-59-migrations.sql:13638",
+        "docs/_combined-59-migrations.sql:13870"
+      ]
+    },
+    {
+      "name": "auth_owned_workspace_ids",
+      "definedIn": "docs/rls-performance-migration.sql:92",
+      "migrations": [
+        "docs/rls-performance-migration.sql:92",
+        "docs/rls-recursion-fix-migration.sql:109",
+        "docs/SETUP-COMPLETE.sql:6853",
+        "docs/SETUP-COMPLETE.sql:7060",
+        "docs/SETUP-COMPLETE.sql:9031",
+        "docs/workspace-members-rls-migration.sql:49",
+        "docs/_bundle.sql:6782",
+        "docs/_bundle.sql:6989",
+        "docs/_bundle.sql:8960",
+        "docs/_combined-59-migrations.sql:5353",
+        "docs/_combined-59-migrations.sql:13665",
+        "docs/_combined-59-migrations.sql:13886"
+      ]
+    },
+    {
+      "name": "role_update_with_permissions",
+      "definedIn": "docs/role-permissions-atomic-01-migration.sql:20",
+      "migrations": ["docs/role-permissions-atomic-01-migration.sql:20"]
+    },
+    {
+      "name": "roll_create",
+      "definedIn": "docs/roll-cutting-01-migration.sql:66",
+      "migrations": ["docs/roll-cutting-01-migration.sql:66"]
+    },
+    {
+      "name": "roll_apply_movement",
+      "definedIn": "docs/roll-cutting-01-migration.sql:119",
+      "migrations": ["docs/roll-cutting-01-migration.sql:119"]
+    },
+    {
+      "name": "deliver_sales_order_partial",
+      "definedIn": "docs/sales-orders-02-migration.sql:290",
+      "migrations": ["docs/sales-orders-02-migration.sql:290"]
+    },
+    {
+      "name": "service_sessions_resource_guard",
+      "definedIn": "docs/salon-01-migration.sql:87",
+      "migrations": ["docs/salon-01-migration.sql:87"]
+    },
+    {
+      "name": "service_sessions_status_audit",
+      "definedIn": "docs/salon-02-migration.sql:57",
+      "migrations": ["docs/salon-02-migration.sql:57"]
+    },
+    {
+      "name": "service_sessions_practitioner_guard",
+      "definedIn": "docs/salon-02-migration.sql:85",
+      "migrations": ["docs/salon-02-migration.sql:85"]
+    },
+    {
+      "name": "service_delivery_move_status",
+      "definedIn": "docs/salon-02-migration.sql:126",
+      "migrations": ["docs/salon-02-migration.sql:126"]
+    },
+    {
+      "name": "trg_service_delivery_sessions_updated_at",
+      "definedIn": "docs/service-delivery-01-migration.sql:81",
+      "migrations": [
+        "docs/service-delivery-01-migration.sql:81",
+        "docs/_combined-59-migrations.sql:9747"
+      ]
+    },
+    {
+      "name": "service_delivery_deliver",
+      "definedIn": "docs/service-delivery-02-atomic-migration.sql:78",
+      "migrations": [
+        "docs/service-delivery-02-atomic-migration.sql:78",
+        "docs/_combined-59-migrations.sql:9855"
+      ]
+    },
+    {
+      "name": "service_delivery_cancel",
+      "definedIn": "docs/service-delivery-02-atomic-migration.sql:222",
+      "migrations": [
+        "docs/service-delivery-02-atomic-migration.sql:222",
+        "docs/service-delivery-03-cancellation-reason-migration.sql:38",
+        "docs/_combined-59-migrations.sql:9999"
+      ]
+    },
+    {
+      "name": "trg_sd_participant_integrity",
+      "definedIn": "docs/service-delivery-05-session-subject-participants-migration.sql:188",
+      "migrations": [
+        "docs/service-delivery-05-session-subject-participants-migration.sql:188",
+        "docs/_combined-59-migrations.sql:10320"
+      ]
+    },
+    {
+      "name": "trg_sd_participant_delete",
+      "definedIn": "docs/service-delivery-05-session-subject-participants-migration.sql:233",
+      "migrations": [
+        "docs/service-delivery-05-session-subject-participants-migration.sql:233",
+        "docs/_combined-59-migrations.sql:10365"
+      ]
+    },
+    {
+      "name": "trg_sd_session_primary_participant",
+      "definedIn": "docs/service-delivery-05-session-subject-participants-migration.sql:282",
+      "migrations": [
+        "docs/service-delivery-05-session-subject-participants-migration.sql:282",
+        "docs/_combined-59-migrations.sql:10414"
+      ]
+    },
+    {
+      "name": "set_updated_at",
+      "definedIn": "docs/SETUP-COMPLETE.sql:2277",
+      "migrations": [
+        "docs/SETUP-COMPLETE.sql:2277",
+        "docs/unified-sale-purchase-migration.sql:174",
+        "docs/_bundle.sql:2206",
+        "docs/_combined-59-migrations.sql:942"
+      ]
+    },
+    {
+      "name": "pos_record_order",
+      "definedIn": "docs/SETUP-COMPLETE.sql:5429",
+      "migrations": [
+        "docs/SETUP-COMPLETE.sql:5429",
+        "docs/tier2-gaps-migration.sql:268",
+        "docs/_bundle.sql:5358",
+        "docs/_combined-59-migrations.sql:4106"
+      ]
+    },
+    {
+      "name": "invoices_guard_finalized",
+      "definedIn": "docs/SETUP-COMPLETE.sql:5845",
+      "migrations": [
+        "docs/SETUP-COMPLETE.sql:5845",
+        "docs/sync-engine-migration.sql:232",
+        "docs/_bundle.sql:5774"
+      ]
+    },
+    {
+      "name": "time_entries_guard_billed",
+      "definedIn": "docs/SETUP-COMPLETE.sql:6008",
+      "migrations": [
+        "docs/SETUP-COMPLETE.sql:6008",
+        "docs/timesheet-sync-migration.sql:75",
+        "docs/_bundle.sql:5937"
+      ]
+    },
+    {
+      "name": "storage_place_stock",
+      "definedIn": "docs/shelf-capacity-01-migration.sql:48",
+      "migrations": [
+        "docs/shelf-capacity-01-migration.sql:48",
+        "docs/warehouse-map-01-migration.sql:217"
+      ]
+    },
+    {
+      "name": "storage_auto_shelve_invoice",
+      "definedIn": "docs/shelf-capacity-01-migration.sql:192",
+      "migrations": ["docs/shelf-capacity-01-migration.sql:192"]
+    },
+    {
+      "name": "shift_assignments_guard",
+      "definedIn": "docs/shift-assignments-01-migration.sql:119",
+      "migrations": ["docs/shift-assignments-01-migration.sql:119"]
+    },
+    {
+      "name": "record_vertical_operation",
+      "definedIn": "docs/specialized-vertical-ops-01-migration.sql:93",
+      "migrations": ["docs/specialized-vertical-ops-01-migration.sql:93"]
+    },
+    {
+      "name": "stock_available",
+      "definedIn": "docs/stock-reservations-01-migration.sql:106",
+      "migrations": [
+        "docs/stock-reservations-01-migration.sql:106",
+        "docs/stock-reservations-02-grants-and-scope-migration.sql:43"
+      ]
+    },
+    {
+      "name": "stock_reserve",
+      "definedIn": "docs/stock-reservations-01-migration.sql:151",
+      "migrations": ["docs/stock-reservations-01-migration.sql:151"]
+    },
+    {
+      "name": "stock_release_reservation",
+      "definedIn": "docs/stock-reservations-01-migration.sql:250",
+      "migrations": ["docs/stock-reservations-01-migration.sql:250"]
+    },
+    {
+      "name": "stock_settle_reservation",
+      "definedIn": "docs/stock-reservations-01-migration.sql:310",
+      "migrations": ["docs/stock-reservations-01-migration.sql:310"]
+    },
+    {
+      "name": "warehouse_transfer_stock_keyed",
+      "definedIn": "docs/stock-transfer-02-cost-layers-migration.sql:11",
+      "migrations": [
+        "docs/stock-transfer-02-cost-layers-migration.sql:11",
+        "docs/stock-transfer-idempotency-migration.sql:34"
+      ]
+    },
+    {
+      "name": "storage_move_stock",
+      "definedIn": "docs/storage-bin-transfer-01-migration.sql:30",
+      "migrations": ["docs/storage-bin-transfer-01-migration.sql:30"]
+    },
+    {
+      "name": "canonical_provision_workspace",
+      "definedIn": "docs/subscription-orders-claim-migration.sql:68",
+      "migrations": [
+        "docs/subscription-orders-claim-migration.sql:68",
+        "docs/_combined-59-migrations.sql:8317"
+      ]
+    },
+    {
+      "name": "approve_subscription_upgrade",
+      "definedIn": "docs/subscription-renewal-fix-migration.sql:54",
+      "migrations": [
+        "docs/subscription-renewal-fix-migration.sql:54",
+        "docs/subscription-upgrade-requests-migration.sql:189",
+        "docs/_combined-59-migrations.sql:8674"
+      ]
+    },
+    {
+      "name": "create_subscription_upgrade_request",
+      "definedIn": "docs/subscription-upgrade-requests-migration.sql:117",
+      "migrations": [
+        "docs/subscription-upgrade-requests-migration.sql:117",
+        "docs/_combined-59-migrations.sql:8602"
+      ]
+    },
+    {
+      "name": "cancel_subscription_upgrade_request",
+      "definedIn": "docs/subscription-upgrade-requests-migration.sql:158",
+      "migrations": [
+        "docs/subscription-upgrade-requests-migration.sql:158",
+        "docs/_combined-59-migrations.sql:8643"
+      ]
+    },
+    {
+      "name": "reject_subscription_upgrade",
+      "definedIn": "docs/subscription-upgrade-requests-migration.sql:247",
+      "migrations": [
+        "docs/subscription-upgrade-requests-migration.sql:247",
+        "docs/_combined-59-migrations.sql:8732"
+      ]
+    },
+    {
+      "name": "transition_support_ticket",
+      "definedIn": "docs/support-tickets-03-atomic-sla-migration.sql:33",
+      "migrations": ["docs/support-tickets-03-atomic-sla-migration.sql:33"]
+    },
+    {
+      "name": "add_support_ticket_comment",
+      "definedIn": "docs/support-tickets-03-atomic-sla-migration.sql:117",
+      "migrations": ["docs/support-tickets-03-atomic-sla-migration.sql:117"]
+    },
+    {
+      "name": "sweep_support_ticket_slas",
+      "definedIn": "docs/support-tickets-03-atomic-sla-migration.sql:163",
+      "migrations": ["docs/support-tickets-03-atomic-sla-migration.sql:163"]
+    },
+    {
+      "name": "create_support_ticket_atomic",
+      "definedIn": "docs/support-tickets-04-atomic-create-assign-migration.sql:11",
+      "migrations": ["docs/support-tickets-04-atomic-create-assign-migration.sql:11"]
+    },
+    {
+      "name": "assign_support_ticket_atomic",
+      "definedIn": "docs/support-tickets-04-atomic-create-assign-migration.sql:78",
+      "migrations": ["docs/support-tickets-04-atomic-create-assign-migration.sql:78"]
+    },
+    {
+      "name": "sync_pull_changes",
+      "definedIn": "docs/sync-commit-horizon-migration.sql:48",
+      "migrations": [
+        "docs/sync-commit-horizon-migration.sql:48",
+        "docs/_combined-59-migrations.sql:13368"
+      ]
+    },
+    {
+      "name": "sync_conflicts_forward_only",
+      "definedIn": "docs/sync-conflicts-forward-01-migration.sql:29",
+      "migrations": ["docs/sync-conflicts-forward-01-migration.sql:29"]
+    },
+    {
+      "name": "sync_record_workspace_keyed_change",
+      "definedIn": "docs/sync-entity-coverage-migration.sql:77",
+      "migrations": [
+        "docs/sync-entity-coverage-migration.sql:77",
+        "docs/_combined-59-migrations.sql:13491"
+      ]
+    },
+    {
+      "name": "sync_pull_changes_v2",
+      "definedIn": "docs/sync-scope-01-migration.sql:28",
+      "migrations": ["docs/sync-scope-01-migration.sql:28"]
+    },
+    {
+      "name": "payments_till_guard",
+      "definedIn": "docs/till-payments-01-migration.sql:99",
+      "migrations": ["docs/till-payments-01-migration.sql:99"]
+    },
+    {
+      "name": "payments_record_at_till",
+      "definedIn": "docs/till-payments-01-migration.sql:137",
+      "migrations": ["docs/till-payments-01-migration.sql:137"]
+    },
+    {
+      "name": "halt_runtime_release_atomic",
+      "definedIn": "docs/update-control-plane-01-migration.sql:102",
+      "migrations": ["docs/update-control-plane-01-migration.sql:102"]
+    },
+    {
+      "name": "inventory_assign_layer_variant",
+      "definedIn": "docs/variant-cost-layers-migration.sql:400",
+      "migrations": ["docs/variant-cost-layers-migration.sql:400"]
+    },
+    {
+      "name": "product_variant_stock",
+      "definedIn": "docs/variant-stock-01-migration.sql:56",
+      "migrations": ["docs/variant-stock-01-migration.sql:56"]
+    },
+    {
+      "name": "wallet_balance_guard",
+      "definedIn": "docs/wallet-01-migration.sql:81",
+      "migrations": ["docs/wallet-01-migration.sql:81"]
+    },
+    {
+      "name": "wallet_ledger_append_only",
+      "definedIn": "docs/wallet-01-migration.sql:121",
+      "migrations": ["docs/wallet-01-migration.sql:121"]
+    },
+    {
+      "name": "wallet_post",
+      "definedIn": "docs/wallet-01-migration.sql:201",
+      "migrations": ["docs/wallet-01-migration.sql:201"]
+    },
+    {
+      "name": "create_wallet_topup_request",
+      "definedIn": "docs/wallet-01-migration.sql:249",
+      "migrations": ["docs/wallet-01-migration.sql:249"]
+    },
+    {
+      "name": "approve_wallet_topup",
+      "definedIn": "docs/wallet-01-migration.sql:296",
+      "migrations": ["docs/wallet-01-migration.sql:296"]
+    },
+    {
+      "name": "reject_wallet_topup",
+      "definedIn": "docs/wallet-01-migration.sql:329",
+      "migrations": ["docs/wallet-01-migration.sql:329"]
+    },
+    {
+      "name": "cancel_wallet_topup",
+      "definedIn": "docs/wallet-01-migration.sql:354",
+      "migrations": ["docs/wallet-01-migration.sql:354"]
+    },
+    {
+      "name": "wallet_adjust",
+      "definedIn": "docs/wallet-01-migration.sql:376",
+      "migrations": ["docs/wallet-01-migration.sql:376"]
+    },
+    {
+      "name": "wallet_pay_subscription_upgrade",
+      "definedIn": "docs/wallet-01-migration.sql:402",
+      "migrations": ["docs/wallet-01-migration.sql:402"]
+    },
+    {
+      "name": "storage_locations_shape",
+      "definedIn": "docs/warehouse-map-01-migration.sql:126",
+      "migrations": ["docs/warehouse-map-01-migration.sql:126"]
+    },
+    {
+      "name": "resolve_workspace_access",
+      "definedIn": "docs/workspace-access-rpc-02-custom-role-migration.sql:27",
+      "migrations": [
+        "docs/workspace-access-rpc-02-custom-role-migration.sql:27",
+        "docs/workspace-access-rpc-migration.sql:37"
+      ]
+    },
+    {
+      "name": "workspace_create_with_owner",
+      "definedIn": "docs/workspace-create-01-migration.sql:37",
+      "migrations": ["docs/workspace-create-01-migration.sql:37"]
+    },
+    {
+      "name": "purge_workspace",
+      "definedIn": "docs/workspace-purge-migration.sql:54",
+      "migrations": ["docs/workspace-purge-migration.sql:54"]
+    }
+  ],
+  "triggers": [
+    {
+      "name": "audit_logs_immutable_trigger",
+      "file": "docs/admin-02-security-migration.sql",
+      "line": 103
+    },
+    {
+      "name": "order_deposits_document_frozen_trg",
+      "file": "docs/advances-03-migration.sql",
+      "line": 75
+    },
+    {
+      "name": "order_deposits_party_identity_ins",
+      "file": "docs/advances-04-party-identity-migration.sql",
+      "line": 131
+    },
+    {
+      "name": "order_deposits_party_identity_upd",
+      "file": "docs/advances-04-party-identity-migration.sql",
+      "line": 136
+    },
+    {
+      "name": "ai_action_requests_forward_only_trg",
+      "file": "docs/ai-action-requests-01-migration.sql",
+      "line": 99
+    },
+    {
+      "name": "ai_pipeline_runs_forward_only_trg",
+      "file": "docs/ai-pipeline-01-migration.sql",
+      "line": 154
+    },
+    {
+      "name": "ai_pipeline_steps_append_only_trg",
+      "file": "docs/ai-pipeline-01-migration.sql",
+      "line": 195
+    },
+    {
+      "name": "trg_ai_log_prompt_version",
+      "file": "docs/ai-usage-01-migration.sql",
+      "line": 209
+    },
+    {
+      "name": "trg_ai_prompt_versions_append_only",
+      "file": "docs/ai-usage-01-migration.sql",
+      "line": 227
+    },
+    {
+      "name": "warehouses_bump_version_trg",
+      "file": "docs/always-local-operational-pull-migration.sql",
+      "line": 118
+    },
+    {
+      "name": "branches_bump_version_trg",
+      "file": "docs/always-local-operational-pull-migration.sql",
+      "line": 123
+    },
+    {
+      "name": "exchange_rates_bump_version_trg",
+      "file": "docs/always-local-operational-pull-migration.sql",
+      "line": 128
+    },
+    {
+      "name": "warehouse_stock_bump_version_trg",
+      "file": "docs/always-local-operational-pull-migration.sql",
+      "line": 133
+    },
+    {
+      "name": "warehouses_change_log_trg",
+      "file": "docs/always-local-operational-pull-migration.sql",
+      "line": 139
+    },
+    {
+      "name": "branches_change_log_trg",
+      "file": "docs/always-local-operational-pull-migration.sql",
+      "line": 144
+    },
+    {
+      "name": "exchange_rates_change_log_trg",
+      "file": "docs/always-local-operational-pull-migration.sql",
+      "line": 149
+    },
+    {
+      "name": "warehouse_stock_change_log_trg",
+      "file": "docs/always-local-operational-pull-migration.sql",
+      "line": 154
+    },
+    {
+      "name": "trg_approval_policy_events_immutable",
+      "file": "docs/approval-policy-01-migration.sql",
+      "line": 92
+    },
+    {
+      "name": "attendance_terminal_events_guard_trg",
+      "file": "docs/attendance-devices-01-migration.sql",
+      "line": 207
+    },
+    {
+      "name": "attendance_submissions_guard_trg",
+      "file": "docs/attendance-self-01-migration.sql",
+      "line": 194
+    },
+    {
+      "name": "audit_logs_chain_trigger",
+      "file": "docs/audit-hash-01-migration.sql",
+      "line": 122
+    },
+    {
+      "name": "blog_comments_one_level",
+      "file": "docs/blog-migration.sql",
+      "line": 190
+    },
+    {
+      "name": "budget_revisions_no_update",
+      "file": "docs/budget-planning-migration.sql",
+      "line": 133
+    },
+    {
+      "name": "customer_campaigns_history_trg",
+      "file": "docs/campaigns-01-migration.sql",
+      "line": 235
+    },
+    {
+      "name": "campaign_recipients_history_trg",
+      "file": "docs/campaigns-01-migration.sql",
+      "line": 240
+    },
+    {
+      "name": "trg_cloud_migration_jobs_status_guard",
+      "file": "docs/cloud-migration-01-migration.sql",
+      "line": 74
+    },
+    {
+      "name": "trg_cms_page_versions_no_update",
+      "file": "docs/cms-foundation-migration.sql",
+      "line": 92
+    },
+    {
+      "name": "blog_article_versions_no_mutation",
+      "file": "docs/content-intelligence-02-migration.sql",
+      "line": 84
+    },
+    {
+      "name": "data_snapshots_append_only_trg",
+      "file": "docs/data-snapshots-01-migration.sql",
+      "line": 60
+    },
+    {
+      "name": "journal_lines_balance_trg",
+      "file": "docs/db-integrity-01-migration.sql",
+      "line": 136
+    },
+    {
+      "name": "journal_entries_balance_trg",
+      "file": "docs/db-integrity-01-migration.sql",
+      "line": 142
+    },
+    {
+      "name": "payment_allocations_same_currency_trg",
+      "file": "docs/db-integrity-01-migration.sql",
+      "line": 212
+    },
+    {
+      "name": "products_stock_webhook_trg",
+      "file": "docs/developer-platform-02-migration.sql",
+      "line": 215
+    },
+    {
+      "name": "sales_order_follows_invoice_trg",
+      "file": "docs/developer-platform-03-commerce-migration.sql",
+      "line": 418
+    },
+    {
+      "name": "workspaces_sandbox_is_permanent_trg",
+      "file": "docs/developer-platform-06-sandbox-migration.sql",
+      "line": 75
+    },
+    {
+      "name": "app_publishers_badge_trg",
+      "file": "docs/developer-platform-07-marketplace-migration.sql",
+      "line": 136
+    },
+    {
+      "name": "api_keys_end_app_installation_trg",
+      "file": "docs/developer-platform-07-marketplace-migration.sql",
+      "line": 546
+    },
+    {
+      "name": "trg_document_revisions_immutable",
+      "file": "docs/document-revisions-01-migration.sql",
+      "line": 50
+    },
+    {
+      "name": "trg_invoices_document_revision",
+      "file": "docs/document-revisions-01-migration.sql",
+      "line": 122
+    },
+    {
+      "name": "trg_customers_document_revision",
+      "file": "docs/document-revisions-01-migration.sql",
+      "line": 129
+    },
+    {
+      "name": "trg_products_document_revision",
+      "file": "docs/document-revisions-01-migration.sql",
+      "line": 136
+    },
+    {
+      "name": "license_logs_append_only",
+      "file": "docs/entitlement-02-migration.sql",
+      "line": 140
+    },
+    {
+      "name": "entity_notes_append_only_trg",
+      "file": "docs/entity-notes-01-migration.sql",
+      "line": 55
+    },
+    {
+      "name": "remittance_events_append_only_trg",
+      "file": "docs/exchange-01-migration.sql",
+      "line": 262
+    },
+    {
+      "name": "marketplace_listings_guard",
+      "file": "docs/goods-marketplace-01-migration.sql",
+      "line": 137
+    },
+    {
+      "name": "trg_employees_org_cycle",
+      "file": "docs/hr-org-appraisal-01-migration.sql",
+      "line": 45
+    },
+    {
+      "name": "trg_employee_appraisals_immutable",
+      "file": "docs/hr-org-appraisal-01-migration.sql",
+      "line": 84
+    },
+    {
+      "name": "invoice_returns_one_per_invoice_trg",
+      "file": "docs/invoice-return-04-one-per-invoice-migration.sql",
+      "line": 52
+    },
+    {
+      "name": "trg_invoice_return_scrap_loss",
+      "file": "docs/invoice-return-06-scrap-loss-migration.sql",
+      "line": 109
+    },
+    {
+      "name": "late_fee_assessments_guard_trg",
+      "file": "docs/late-fees-01-migration.sql",
+      "line": 115
+    },
+    {
+      "name": "trg_package_credit_allocate",
+      "file": "docs/m5-forward-fix-01-migration.sql",
+      "line": 257
+    },
+    {
+      "name": "trg_invoice_return_scrap_loss",
+      "file": "docs/m5-forward-fix-01-migration.sql",
+      "line": 550
+    },
+    {
+      "name": "offline_license_signing_keys_guard_trg",
+      "file": "docs/offline-licence-keys-01-migration.sql",
+      "line": 56
+    },
+    {
+      "name": "workspace_operational_dna_history_frozen_trg",
+      "file": "docs/operational-profile-01-migration.sql",
+      "line": 86
+    },
+    {
+      "name": "product_variants_bump_version_trg",
+      "file": "docs/operational-pull-02-migration.sql",
+      "line": 160
+    },
+    {
+      "name": "service_delivery_sessions_bump_version_trg",
+      "file": "docs/operational-pull-02-migration.sql",
+      "line": 165
+    },
+    {
+      "name": "package_credit_ledger_bump_version_trg",
+      "file": "docs/operational-pull-02-migration.sql",
+      "line": 170
+    },
+    {
+      "name": "repair_tickets_bump_version_trg",
+      "file": "docs/operational-pull-02-migration.sql",
+      "line": 175
+    },
+    {
+      "name": "product_variants_change_log_trg",
+      "file": "docs/operational-pull-02-migration.sql",
+      "line": 181
+    },
+    {
+      "name": "service_delivery_sessions_change_log_trg",
+      "file": "docs/operational-pull-02-migration.sql",
+      "line": 186
+    },
+    {
+      "name": "package_credit_ledger_change_log_trg",
+      "file": "docs/operational-pull-02-migration.sql",
+      "line": 191
+    },
+    {
+      "name": "repair_tickets_change_log_trg",
+      "file": "docs/operational-pull-02-migration.sql",
+      "line": 196
+    },
+    {
+      "name": "order_deposits_bump_version_trg",
+      "file": "docs/order-deposit-sync-pull-01-migration.sql",
+      "line": 79
+    },
+    {
+      "name": "order_deposits_change_log_trg",
+      "file": "docs/order-deposit-sync-pull-01-migration.sql",
+      "line": 84
+    },
+    {
+      "name": "order_deposit_applications_bump_version_trg",
+      "file": "docs/order-deposit-sync-pull-01-migration.sql",
+      "line": 89
+    },
+    {
+      "name": "order_deposit_applications_change_log_trg",
+      "file": "docs/order-deposit-sync-pull-01-migration.sql",
+      "line": 94
+    },
+    {
+      "name": "order_deposit_refunds_bump_version_trg",
+      "file": "docs/order-deposit-sync-pull-01-migration.sql",
+      "line": 99
+    },
+    {
+      "name": "order_deposit_refunds_change_log_trg",
+      "file": "docs/order-deposit-sync-pull-01-migration.sql",
+      "line": 104
+    },
+    {
+      "name": "trg_prevent_package_credit_ledger_mutation",
+      "file": "docs/package-credit-ledger-01-migration.sql",
+      "line": 143
+    },
+    {
+      "name": "trg_pkg_alloc_immutable",
+      "file": "docs/package-deferred-revenue-01-migration.sql",
+      "line": 120
+    },
+    {
+      "name": "trg_pkg_susp_immutable",
+      "file": "docs/package-deferred-revenue-01-migration.sql",
+      "line": 125
+    },
+    {
+      "name": "trg_package_credit_allocate",
+      "file": "docs/package-deferred-revenue-01-migration.sql",
+      "line": 371
+    },
+    {
+      "name": "ledger_entries_frozen_trg",
+      "file": "docs/phase-b-01-accounting-source-of-truth-migration.sql",
+      "line": 117
+    },
+    {
+      "name": "transactions_reject_money_movement_trg",
+      "file": "docs/phase-b-02-freeze-transaction-payment-writes.sql",
+      "line": 72
+    },
+    {
+      "name": "stock_movements_project_trg",
+      "file": "docs/phase-c-01-inventory-source-of-truth-migration.sql",
+      "line": 343
+    },
+    {
+      "name": "invoices_project_settlement_trg",
+      "file": "docs/phase-f-01-receivables-projection-migration.sql",
+      "line": 170
+    },
+    {
+      "name": "bank_statement_lines_immutable_trg",
+      "file": "docs/phase-j-02-reconciliation-hardening-migration.sql",
+      "line": 219
+    },
+    {
+      "name": "product_barcodes_not_main",
+      "file": "docs/product-barcodes-migration.sql",
+      "line": 82
+    },
+    {
+      "name": "products_barcode_not_extra",
+      "file": "docs/product-barcodes-migration.sql",
+      "line": 87
+    },
+    {
+      "name": "quality_events_no_update_delete",
+      "file": "docs/quality-events-01-migration.sql",
+      "line": 57
+    },
+    {
+      "name": "repair_tickets_quality_guard_trg",
+      "file": "docs/repair-quality-01-migration.sql",
+      "line": 82
+    },
+    {
+      "name": "resource_bookings_guard_trg",
+      "file": "docs/resource-capacity-01-migration.sql",
+      "line": 124
+    },
+    {
+      "name": "repair_ticket_events_append_only_trg",
+      "file": "docs/retail-ops-01-migration.sql",
+      "line": 112
+    },
+    {
+      "name": "service_sessions_resource_guard_trg",
+      "file": "docs/salon-01-migration.sql",
+      "line": 120
+    },
+    {
+      "name": "service_sessions_status_audit_trg",
+      "file": "docs/salon-02-migration.sql",
+      "line": 80
+    },
+    {
+      "name": "service_sessions_practitioner_guard_trg",
+      "file": "docs/salon-02-migration.sql",
+      "line": 120
+    },
+    {
+      "name": "trg_service_delivery_sessions_timestamp",
+      "file": "docs/service-delivery-01-migration.sql",
+      "line": 92
+    },
+    {
+      "name": "trg_sd_participant_integrity",
+      "file": "docs/service-delivery-05-session-subject-participants-migration.sql",
+      "line": 226
+    },
+    {
+      "name": "trg_sd_participant_delete",
+      "file": "docs/service-delivery-05-session-subject-participants-migration.sql",
+      "line": 275
+    },
+    {
+      "name": "trg_sd_session_primary_participant",
+      "file": "docs/service-delivery-05-session-subject-participants-migration.sql",
+      "line": 309
+    },
+    {
+      "name": "invoice_item_details_updated_at",
+      "file": "docs/SETUP-COMPLETE.sql",
+      "line": 2285
+    },
+    {
+      "name": "invoices_guard_finalized_trg",
+      "file": "docs/SETUP-COMPLETE.sql",
+      "line": 5869
+    },
+    {
+      "name": "invoices_bump_version_trg",
+      "file": "docs/SETUP-COMPLETE.sql",
+      "line": 5874
+    },
+    {
+      "name": "customers_bump_version_trg",
+      "file": "docs/SETUP-COMPLETE.sql",
+      "line": 5879
+    },
+    {
+      "name": "products_bump_version_trg",
+      "file": "docs/SETUP-COMPLETE.sql",
+      "line": 5884
+    },
+    {
+      "name": "invoices_change_log_trg",
+      "file": "docs/SETUP-COMPLETE.sql",
+      "line": 5889
+    },
+    {
+      "name": "customers_change_log_trg",
+      "file": "docs/SETUP-COMPLETE.sql",
+      "line": 5894
+    },
+    {
+      "name": "products_change_log_trg",
+      "file": "docs/SETUP-COMPLETE.sql",
+      "line": 5899
+    },
+    {
+      "name": "transactions_change_log_trg",
+      "file": "docs/SETUP-COMPLETE.sql",
+      "line": 5904
+    },
+    {
+      "name": "time_entries_bump_version_trg",
+      "file": "docs/SETUP-COMPLETE.sql",
+      "line": 5989
+    },
+    {
+      "name": "time_entries_change_log_trg",
+      "file": "docs/SETUP-COMPLETE.sql",
+      "line": 5994
+    },
+    {
+      "name": "time_entries_guard_billed_trg",
+      "file": "docs/SETUP-COMPLETE.sql",
+      "line": 6023
+    },
+    {
+      "name": "shift_assignments_before_insert_trg",
+      "file": "docs/shift-assignments-01-migration.sql",
+      "line": 113
+    },
+    {
+      "name": "shift_assignments_guard_trg",
+      "file": "docs/shift-assignments-01-migration.sql",
+      "line": 142
+    },
+    {
+      "name": "accounts_bump_version_trg",
+      "file": "docs/sync-account-tenancy-coverage-migration.sql",
+      "line": 62
+    },
+    {
+      "name": "accounts_change_log_trg",
+      "file": "docs/sync-account-tenancy-coverage-migration.sql",
+      "line": 66
+    },
+    {
+      "name": "inventory_settings_change_log_trg",
+      "file": "docs/sync-account-tenancy-coverage-migration.sql",
+      "line": 80
+    },
+    {
+      "name": "sync_conflicts_forward_only",
+      "file": "docs/sync-conflicts-forward-01-migration.sql",
+      "line": 78
+    },
+    {
+      "name": "invoices_guard_finalized_trg",
+      "file": "docs/sync-engine-migration.sql",
+      "line": 256
+    },
+    {
+      "name": "invoices_bump_version_trg",
+      "file": "docs/sync-engine-migration.sql",
+      "line": 261
+    },
+    {
+      "name": "customers_bump_version_trg",
+      "file": "docs/sync-engine-migration.sql",
+      "line": 266
+    },
+    {
+      "name": "products_bump_version_trg",
+      "file": "docs/sync-engine-migration.sql",
+      "line": 271
+    },
+    {
+      "name": "invoices_change_log_trg",
+      "file": "docs/sync-engine-migration.sql",
+      "line": 276
+    },
+    {
+      "name": "customers_change_log_trg",
+      "file": "docs/sync-engine-migration.sql",
+      "line": 281
+    },
+    {
+      "name": "products_change_log_trg",
+      "file": "docs/sync-engine-migration.sql",
+      "line": 286
+    },
+    {
+      "name": "transactions_change_log_trg",
+      "file": "docs/sync-engine-migration.sql",
+      "line": 291
+    },
+    {
+      "name": "cost_layers_bump_version_trg",
+      "file": "docs/sync-entity-coverage-migration.sql",
+      "line": 109
+    },
+    {
+      "name": "stock_batches_bump_version_trg",
+      "file": "docs/sync-entity-coverage-migration.sql",
+      "line": 112
+    },
+    {
+      "name": "stock_serials_bump_version_trg",
+      "file": "docs/sync-entity-coverage-migration.sql",
+      "line": 115
+    },
+    {
+      "name": "inventory_settings_bump_version_trg",
+      "file": "docs/sync-entity-coverage-migration.sql",
+      "line": 118
+    },
+    {
+      "name": "cost_layers_change_log_trg",
+      "file": "docs/sync-entity-coverage-migration.sql",
+      "line": 123
+    },
+    {
+      "name": "stock_batches_change_log_trg",
+      "file": "docs/sync-entity-coverage-migration.sql",
+      "line": 126
+    },
+    {
+      "name": "stock_serials_change_log_trg",
+      "file": "docs/sync-entity-coverage-migration.sql",
+      "line": 129
+    },
+    {
+      "name": "inventory_settings_change_log_trg",
+      "file": "docs/sync-entity-coverage-migration.sql",
+      "line": 132
+    },
+    {
+      "name": "payments_till_guard_trg",
+      "file": "docs/till-payments-01-migration.sql",
+      "line": 122
+    },
+    {
+      "name": "time_entries_bump_version_trg",
+      "file": "docs/timesheet-sync-migration.sql",
+      "line": 56
+    },
+    {
+      "name": "time_entries_change_log_trg",
+      "file": "docs/timesheet-sync-migration.sql",
+      "line": 61
+    },
+    {
+      "name": "time_entries_guard_billed_trg",
+      "file": "docs/timesheet-sync-migration.sql",
+      "line": 90
+    },
+    {
+      "name": "invoice_item_details_updated_at",
+      "file": "docs/unified-sale-purchase-migration.sql",
+      "line": 182
+    },
+    {
+      "name": "wallets_balance_guard",
+      "file": "docs/wallet-01-migration.sql",
+      "line": 99
+    },
+    {
+      "name": "wallet_transactions_append_only",
+      "file": "docs/wallet-01-migration.sql",
+      "line": 133
+    },
+    {
+      "name": "storage_locations_shape",
+      "file": "docs/warehouse-map-01-migration.sql",
+      "line": 176
+    },
+    {
+      "name": "invoice_item_details_updated_at",
+      "file": "docs/_bundle.sql",
+      "line": 2214
+    },
+    {
+      "name": "invoices_guard_finalized_trg",
+      "file": "docs/_bundle.sql",
+      "line": 5798
+    },
+    {
+      "name": "invoices_bump_version_trg",
+      "file": "docs/_bundle.sql",
+      "line": 5803
+    },
+    {
+      "name": "customers_bump_version_trg",
+      "file": "docs/_bundle.sql",
+      "line": 5808
+    },
+    {
+      "name": "products_bump_version_trg",
+      "file": "docs/_bundle.sql",
+      "line": 5813
+    },
+    {
+      "name": "invoices_change_log_trg",
+      "file": "docs/_bundle.sql",
+      "line": 5818
+    },
+    {
+      "name": "customers_change_log_trg",
+      "file": "docs/_bundle.sql",
+      "line": 5823
+    },
+    {
+      "name": "products_change_log_trg",
+      "file": "docs/_bundle.sql",
+      "line": 5828
+    },
+    {
+      "name": "transactions_change_log_trg",
+      "file": "docs/_bundle.sql",
+      "line": 5833
+    },
+    {
+      "name": "time_entries_bump_version_trg",
+      "file": "docs/_bundle.sql",
+      "line": 5918
+    },
+    {
+      "name": "time_entries_change_log_trg",
+      "file": "docs/_bundle.sql",
+      "line": 5923
+    },
+    {
+      "name": "time_entries_guard_billed_trg",
+      "file": "docs/_bundle.sql",
+      "line": 5952
+    },
+    {
+      "name": "invoice_item_details_updated_at",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 950
+    },
+    {
+      "name": "products_stock_webhook_trg",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 6095
+    },
+    {
+      "name": "sales_order_follows_invoice_trg",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 6555
+    },
+    {
+      "name": "app_publishers_badge_trg",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 6995
+    },
+    {
+      "name": "api_keys_end_app_installation_trg",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 7405
+    },
+    {
+      "name": "license_logs_append_only",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 7871
+    },
+    {
+      "name": "offline_license_signing_keys_guard_trg",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 8886
+    },
+    {
+      "name": "trg_prevent_package_credit_ledger_mutation",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 9120
+    },
+    {
+      "name": "trg_pkg_alloc_immutable",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 9376
+    },
+    {
+      "name": "trg_pkg_susp_immutable",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 9381
+    },
+    {
+      "name": "trg_package_credit_allocate",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 9627
+    },
+    {
+      "name": "trg_service_delivery_sessions_timestamp",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 9758
+    },
+    {
+      "name": "trg_sd_participant_integrity",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 10358
+    },
+    {
+      "name": "trg_sd_participant_delete",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 10407
+    },
+    {
+      "name": "trg_sd_session_primary_participant",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 10441
+    },
+    {
+      "name": "blog_comments_one_level",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 10759
+    },
+    {
+      "name": "budget_revisions_no_update",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 11306
+    },
+    {
+      "name": "trg_cloud_migration_jobs_status_guard",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 11568
+    },
+    {
+      "name": "remittance_events_append_only_trg",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 12106
+    },
+    {
+      "name": "workspace_operational_dna_history_frozen_trg",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 12373
+    },
+    {
+      "name": "resource_bookings_guard_trg",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 13094
+    },
+    {
+      "name": "repair_ticket_events_append_only_trg",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 13259
+    },
+    {
+      "name": "cost_layers_bump_version_trg",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 13523
+    },
+    {
+      "name": "stock_batches_bump_version_trg",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 13526
+    },
+    {
+      "name": "stock_serials_bump_version_trg",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 13529
+    },
+    {
+      "name": "inventory_settings_bump_version_trg",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 13532
+    },
+    {
+      "name": "cost_layers_change_log_trg",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 13537
+    },
+    {
+      "name": "stock_batches_change_log_trg",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 13540
+    },
+    {
+      "name": "stock_serials_change_log_trg",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 13543
+    },
+    {
+      "name": "inventory_settings_change_log_trg",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 13546
+    },
+    {
+      "name": "ledger_entries_frozen_trg",
+      "file": "docs/_combined-59-migrations.sql",
+      "line": 14652
+    }
+  ],
+  "rlsTables": [
+    "accounts",
+    "journal_entries",
+    "journal_lines",
+    "accounting_period_locks",
+    "accrual_schedules",
+    "accrual_schedule_periods",
+    "activity_reads",
+    "admin_accounts",
+    "admin_permissions",
+    "admin_security_events",
+    "audit_logs",
+    "support_sessions",
+    "admin_notes",
+    "admin_data_requests",
+    "trial_abuse_signals",
+    "plan_prices",
+    "billing_ledger_entries",
+    "admin_action_requests",
+    "subscription_history",
+    "dunning_logs",
+    "feature_flags",
+    "admin_announcements",
+    "background_jobs",
+    "core_metrics_minute",
+    "core_metrics_hour",
+    "core_gauges_minute",
+    "db_metrics_minute",
+    "metric_alert_events",
+    "admin_ip_allowlist",
+    "request_metrics_minute",
+    "instance_metrics_minute",
+    "active_users_minute",
+    "active_workspaces_minute",
+    "request_metrics_hour",
+    "metric_alert_rules",
+    "admin_wall_tokens",
+    "platform_payment_gateways",
+    "platform_secrets",
+    "ai_action_requests",
+    "ai_pipeline_settings",
+    "ai_pipeline_runs",
+    "ai_pipeline_steps",
+    "ai_provider_fallbacks",
+    "ai_model_prices",
+    "ai_budgets",
+    "ai_prompt_versions",
+    "approval_policies",
+    "approval_policy_requests",
+    "approval_policy_events",
+    "attendance_phone_keys",
+    "attendance_terminals",
+    "attendance_terminal_identities",
+    "attendance_terminal_events",
+    "attendance_links",
+    "attendance_submissions",
+    "attendance_devices",
+    "attendance_device_connections",
+    "attendance_device_sync_state",
+    "attendance_credentials",
+    "attendance_device_events",
+    "attendance_punch_events",
+    "attendance_shifts",
+    "employee_work_schedules",
+    "attendance_days",
+    "attendance_sessions",
+    "attendance_calendars",
+    "attendance_calendar_days",
+    "leave_types",
+    "employee_leave_requests",
+    "attendance_adjustments",
+    "audit_chain_heads",
+    "automations",
+    "automation_runs",
+    "scheduled_task_runs",
+    "activities",
+    "attendance",
+    "billing_plans",
+    "bom_items",
+    "boms",
+    "checkout_sessions",
+    "customers",
+    "departments",
+    "employees",
+    "event_log",
+    "event_types",
+    "interactions",
+    "invoice_items",
+    "invoice_pdf_cache",
+    "invoices",
+    "leaves",
+    "ledger_entries",
+    "notifications",
+    "opportunities",
+    "password_reset_tokens",
+    "payrolls",
+    "permissions",
+    "products",
+    "profiles",
+    "project_members",
+    "project_tasks",
+    "project_time_entries",
+    "projects",
+    "purchase_order_items",
+    "purchase_orders",
+    "role_permissions",
+    "roles",
+    "stock_movements",
+    "subscriptions",
+    "suppliers",
+    "sync_logs",
+    "sync_queue",
+    "transactions",
+    "user_roles",
+    "warehouse_stock",
+    "warehouses",
+    "webhook_events",
+    "work_orders",
+    "workflow_actions",
+    "workflow_instances",
+    "workflow_steps",
+    "workflows",
+    "workspace_invites",
+    "workspace_members",
+    "workspaces",
+    "blog_categories",
+    "blog_tags",
+    "blog_posts",
+    "blog_post_tags",
+    "blog_comments",
+    "blog_reactions",
+    "blog_ratings",
+    "blog_post_view_days",
+    "branches",
+    "member_branches",
+    "budget_revisions",
+    "bundle_items",
+    "consignment_lots",
+    "customer_campaigns",
+    "campaign_recipients",
+    "customer_contact_optouts",
+    "capacity_benchmark_runs",
+    "cheques",
+    "invoice_item_details",
+    "cloud_migration_jobs",
+    "cloud_migration_map",
+    "cloud_migration_records",
+    "cms_media",
+    "cms_pages",
+    "cms_page_versions",
+    "cms_navigation",
+    "cms_globals",
+    "blog_content_briefs",
+    "blog_research_runs",
+    "blog_sources",
+    "blog_article_sources",
+    "blog_article_versions",
+    "blog_quality_reports",
+    "blog_internal_links",
+    "blog_prompt_settings",
+    "contracts",
+    "contract_obligations",
+    "core_divergence",
+    "custom_field_definitions",
+    "custom_field_values",
+    "custom_unit_rates",
+    "customer_documents",
+    "payment_gateway_events",
+    "migration_jobs",
+    "migration_records",
+    "migration_profiles",
+    "data_snapshots",
+    "delivery_vehicles",
+    "api_request_logs",
+    "storefront_settings",
+    "sales_orders",
+    "sales_order_items",
+    "customer_portal_links",
+    "oauth_apps",
+    "oauth_authorization_codes",
+    "app_publishers",
+    "app_screenshots",
+    "oauth_app_webhook_secrets",
+    "app_versions",
+    "app_installations",
+    "app_reviews",
+    "app_reports",
+    "oauth_refresh_tokens",
+    "api_keys",
+    "webhook_endpoints",
+    "webhook_endpoint_secrets",
+    "webhook_deliveries",
+    "document_revisions",
+    "email_otp_codes",
+    "email_outbox",
+    "offline_licenses",
+    "devices",
+    "license_logs",
+    "license_review_queue",
+    "entity_notes",
+    "fx_settings",
+    "fx_rate_board",
+    "fx_trades",
+    "remittances",
+    "remittance_events",
+    "fx_cashbox_reconciliations",
+    "fx_agent_settlements",
+    "loan_facilities",
+    "investment_holdings",
+    "gold_operations",
+    "gold_location_reconciliations",
+    "platform_settings",
+    "seller_profiles",
+    "marketplace_listings",
+    "employee_documents",
+    "employee_appraisals",
+    "invoice_installments",
+    "cost_layers",
+    "cost_consumptions",
+    "inventory_settings",
+    "late_fee_policies",
+    "late_fee_assessments",
+    "leave_policies",
+    "leave_accruals",
+    "work_order_lines",
+    "mdm_merges",
+    "workspace_member_module_blocks",
+    "messaging_outbox",
+    "app_releases",
+    "offline_license_signing_keys",
+    "workspace_operational_dna_history",
+    "overhead_policies",
+    "overhead_allocation_runs",
+    "package_credit_ledger",
+    "package_credit_allocations",
+    "package_credit_suspensions",
+    "currencies",
+    "custom_units",
+    "payment_gateway_states",
+    "payments",
+    "payment_allocations",
+    "ui_visibility_profiles",
+    "ui_visibility_suggestions",
+    "employee_branch_assignments",
+    "stock_transfers",
+    "stock_transfer_lines",
+    "product_units",
+    "cycle_counts",
+    "cycle_count_lines",
+    "ai_query_log",
+    "ai_provider_settings",
+    "ai_workspace_quota",
+    "units",
+    "plan_limit_settings",
+    "workspace_limit_overrides",
+    "price_lists",
+    "price_list_items",
+    "product_barcodes",
+    "product_images",
+    "project_change_orders",
+    "promotions",
+    "provider_commission_rates",
+    "quality_events",
+    "warranty_claims",
+    "referral_codes",
+    "referrals",
+    "referral_commissions",
+    "referral_payouts",
+    "repair_ticket_parts",
+    "report_dashboards",
+    "resource_bookings",
+    "restaurant_tables",
+    "table_sessions",
+    "repair_tickets",
+    "repair_ticket_events",
+    "rfqs",
+    "supplier_quotations",
+    "purchase_contract_prices",
+    "rolls",
+    "roll_movements",
+    "business_rules",
+    "rule_decisions",
+    "sales_order_deliveries",
+    "sales_order_delivery_lines",
+    "service_resources",
+    "service_catalog",
+    "service_delivery_status_audit",
+    "saved_reports",
+    "saved_views",
+    "exchange_rates",
+    "service_delivery_sessions",
+    "service_delivery_session_participants",
+    "sync_conflicts",
+    "sod_settings",
+    "sod_actions",
+    "sod_overrides",
+    "tax_settings",
+    "tax_components",
+    "tax_rules",
+    "invoice_tax_lines",
+    "stock_batches",
+    "stock_serials",
+    "lot_allocations",
+    "sync_change_log",
+    "sync_mutations",
+    "billing_events",
+    "storage_auto_shelves",
+    "storage_auto_receipts",
+    "shift_assignments",
+    "vertical_operation_records",
+    "stock_reservations",
+    "subscription_orders",
+    "subscription_order_events",
+    "subscription_upgrade_requests",
+    "subscription_events",
+    "support_tickets",
+    "support_ticket_events",
+    "support_ticket_comments",
+    "runtime_release_artifacts",
+    "runtime_rollout_telemetry",
+    "runtime_halt_directives",
+    "user_dashboard_kpis",
+    "user_guide_progress",
+    "invoice_drafts",
+    "user_preferences",
+    "wallet_payment_methods",
+    "wallets",
+    "wallet_transactions",
+    "wallet_topup_requests",
+    "storage_locations",
+    "storage_location_placements",
+    "gift_cards",
+    "gift_card_transactions",
+    "store_credit_ledger",
+    "loyalty_points_ledger",
+    "work_shifts",
+    "workflow_escalations",
+    "workspace_2fa_policies",
+    "workspace_2fa_enrollments",
+    "workspace_role_capabilities"
+  ]
+}

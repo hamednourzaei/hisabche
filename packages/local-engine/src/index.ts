@@ -81,6 +81,9 @@ export * from './export'
 export * from './router'
 export * from './types'
 export * from './services/repair-transitions'
+export * from './services/engagement-offline'
+export * from './services/core-ops-offline'
+export * from './services/omega-core-offline'
 export * from './sync'
 
 const LOCAL_ROUTE_PROFILE_GUARDS: ReadonlyArray<readonly [RegExp, readonly CapabilityKey[]]> = [

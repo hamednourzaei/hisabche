@@ -1395,6 +1395,10 @@ export const ONBOARDING_STATES = [
 ] as const
 export type OnboardingProgressState = (typeof ONBOARDING_STATES)[number]
 
+export const OPERATING_MODES = ['LOCAL_ONLY', 'SYNCED'] as const
+export type OperatingMode = (typeof OPERATING_MODES)[number]
+export const operatingModeSchema = z.enum(OPERATING_MODES)
+
 export const onboardingProgressSchema = z
   .object({
     state: z.enum(ONBOARDING_STATES),
@@ -1405,6 +1409,7 @@ export const onboardingProgressSchema = z
         storeSize: z.string().max(32).nullable().optional(),
         defaultCurrency: z.string().max(8).nullable().optional(),
         operating: operatingAnswersSchema.optional(),
+        operatingMode: operatingModeSchema.optional(),
         // Forensic audit F-006/F-032/F-035 (22 Nov 2026): the explicit primary,
         // the free-text note and the save time used to live only on the device,
         // so a second device resumed a different primary and lost the note.

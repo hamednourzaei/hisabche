@@ -478,3 +478,21 @@ only `/100.0` is the deliberate exact-`numeric` division in `journal-line-curren
 **Localization & responsive.** The browser journey (`apps/web/e2e/journey-industries.spec.ts`, 67 generic journeys;
 `journey-isolation-locales.spec.ts`, fa/af/en RTL/LTR + workspace switch; `responsive-overflow.spec.ts`, 375–1366
 widths) is run through Playwright — see the Wave 7 evidence block for the measured result.
+
+---
+
+## OMEGA 500 Core Engines Completion & 67-Industry Gap Elimination (2026-12-02)
+
+- **Status:** `OMEGA_IMPLEMENTED_NOT_FULLY_VERIFIED`
+- **Artifacts:** `docs/architecture/OMEGA-50-CORE-DOMAINS.md` (`50/50` domains, `500/500` capabilities), `OMEGA-500-CAPABILITY-REGISTRY.md`, `OMEGA-67-INDUSTRY-APPLICABILITY.md` (`67 x 50 = 3,350` assessments), `OMEGA-GAP-ANALYSIS.md`, `OMEGA-IMPLEMENTATION-TRACEABILITY.md`, `OMEGA-ONLINE-OFFLINE-MATRIX.md`, `OMEGA-ACCEPTANCE-REPORT.md`, `OMEGA-OWNER-DECISIONS.md`.
+- **Implementation:** Added `omega-core-engines.domain.ts` (Fraud Detection, IFRS 16 Lease Accounting, Customs Landed Cost, ASC 606 SSP, Dropshipping Routing/Margin, Minority Interest & Transfer Pricing, Utility Validation, Allergen Propagation, Scope 1/2/3 Carbon), `backend/src/routes/omega-core-engines.routes.ts` (8 `/api/ops/omega/*` routes + concurrency map), `@hisabche/api` hooks, `@hisabche/local-engine` offline parity, and `fa/af/en` i18n keys.
+- **Verification:** `validation` (`143/143`), `backend` (`70/70`), `local-engine` (`69/69`), `i18n` (`29/29`), `tsc --noEmit` (`0` errors across all 4 TS packages), `eslint` (`0` errors).
+
+## OMEGA V2 — Reconciliation & Remaining Core Gaps Implementation (2026-12-02)
+
+- **Status:** `OMEGA_IMPLEMENTED_NOT_FULLY_VERIFIED`
+- **Reconciliation Fixes:** Added `docs/omega-core-engines-01-migration.sql` + `docs/VERIFY-omega-core-engines-01.sql` (`PENDING HUMAN CONFIRMATION`), replaced `.limit(500)` in `runFraudScan` with `selectAllPages` + real `workspace_members` SoD lookup, added `persist` support + `GET /api/ops/omega/records` + `POST /api/ops/omega/minority-interest` + `POST /api/ops/omega/allergens-propagate`, and resolved lint warning in `omega-core-engines.domain.ts`.
+- **New Gap Implementations (`omega-v2-core-gaps.domain.ts`, `workflow.service.ts`, `omega-core-engines.routes.ts`, `@hisabche/api`, `@hisabche/local-engine`):**
+  - Batch 1: `CORE-01-005` (approval delay penalty), `CORE-01-007` (workflow rollback), `CORE-01-009` (workflow archival), `CORE-07-003` (reverse-charge VAT), `CORE-07-006` (tax jurisdiction), `CORE-02-002/008/009/010` (asset revaluation, maintenance & ROA).
+  - Batch 2: `CORE-09-002/006/008/009` (project PoC, EVM, retainage, inter-project billing), `CORE-05-004/005/007` (regional pricing, inter-company loan, branch stock rebalance), `CORE-10-002/003` (wave picking, cross-docking).
+  - Batch 3: `CORE-04-008/009/010` (what-if simulation, workforce demand, balanced scorecard), `CORE-45-001..005` (ESG scorecard), `CORE-47-001/002/005` (HSE TRIR/LTIFR & PPE compliance).

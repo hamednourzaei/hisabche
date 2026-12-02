@@ -1,0 +1,672 @@
+{
+  "webPages": [
+    {
+      "surface": "web",
+      "route": "/accounting",
+      "file": "apps/web/app/[lang]/(dashboard)/accounting/page.tsx",
+      "symbol": "Page",
+      "line": 12
+    },
+    {
+      "surface": "web",
+      "route": "/activities",
+      "file": "apps/web/app/[lang]/(dashboard)/activities/page.tsx",
+      "symbol": "Page",
+      "line": 12
+    },
+    {
+      "surface": "web",
+      "route": "/analysis",
+      "file": "apps/web/app/[lang]/(dashboard)/analysis/page.tsx",
+      "symbol": "AnalysisPage",
+      "line": 15
+    },
+    {
+      "surface": "web",
+      "route": "/approvals",
+      "file": "apps/web/app/[lang]/(dashboard)/approvals/page.tsx",
+      "symbol": "ApprovalsPage",
+      "line": 62
+    },
+    {
+      "surface": "web",
+      "route": "/assistant",
+      "file": "apps/web/app/[lang]/(dashboard)/assistant/page.tsx",
+      "symbol": "AssistantPage",
+      "line": 36
+    },
+    {
+      "surface": "web",
+      "route": "/audit",
+      "file": "apps/web/app/[lang]/(dashboard)/audit/page.tsx",
+      "symbol": "AuditPage",
+      "line": 18
+    },
+    {
+      "surface": "web",
+      "route": "/billing",
+      "file": "apps/web/app/[lang]/(dashboard)/billing/page.tsx",
+      "symbol": "BillingPage",
+      "line": 24
+    },
+    {
+      "surface": "web",
+      "route": "/customers",
+      "file": "apps/web/app/[lang]/(dashboard)/customers/page.tsx",
+      "symbol": "CustomersPage",
+      "line": 33
+    },
+    {
+      "surface": "web",
+      "route": "/customers/[id]",
+      "file": "apps/web/app/[lang]/(dashboard)/customers/[id]/page.tsx",
+      "symbol": "CustomerDetailPage",
+      "line": 14
+    },
+    {
+      "surface": "web",
+      "route": "/dashboard",
+      "file": "apps/web/app/[lang]/(dashboard)/dashboard/page.tsx",
+      "symbol": "DashboardPage",
+      "line": 31
+    },
+    {
+      "surface": "web",
+      "route": "/data-and-sync",
+      "file": "apps/web/app/[lang]/(dashboard)/data-and-sync/page.tsx",
+      "symbol": "DataAndSyncPage",
+      "line": 14
+    },
+    {
+      "surface": "web",
+      "route": "/developers",
+      "file": "apps/web/app/[lang]/(dashboard)/developers/page.tsx",
+      "symbol": "DevelopersPage",
+      "line": 15
+    },
+    {
+      "surface": "web",
+      "route": "/governance",
+      "file": "apps/web/app/[lang]/(dashboard)/governance/page.tsx",
+      "symbol": "GovernancePage",
+      "line": 24
+    },
+    {
+      "surface": "web",
+      "route": "/invoices/new",
+      "file": "apps/web/app/[lang]/(dashboard)/invoices/new/page.tsx",
+      "symbol": "Page",
+      "line": 24
+    },
+    {
+      "surface": "web",
+      "route": "/invoices/new/preview",
+      "file": "apps/web/app/[lang]/(dashboard)/invoices/new/preview/page.tsx",
+      "symbol": "Page",
+      "line": 17
+    },
+    {
+      "surface": "web",
+      "route": "/invoices",
+      "file": "apps/web/app/[lang]/(dashboard)/invoices/page.tsx",
+      "symbol": "InvoicesPage",
+      "line": 81
+    },
+    {
+      "surface": "web",
+      "route": "/invoices/[id]",
+      "file": "apps/web/app/[lang]/(dashboard)/invoices/[id]/page.tsx",
+      "symbol": "Page",
+      "line": 64
+    },
+    {
+      "surface": "web",
+      "route": "/manufacturing",
+      "file": "apps/web/app/[lang]/(dashboard)/manufacturing/page.tsx",
+      "symbol": "ManufacturingPage",
+      "line": 24
+    },
+    {
+      "surface": "web",
+      "route": "/market-seller",
+      "file": "apps/web/app/[lang]/(dashboard)/market-seller/page.tsx",
+      "symbol": "MarketSellerPage",
+      "line": 15
+    },
+    {
+      "surface": "web",
+      "route": "/marketplace",
+      "file": "apps/web/app/[lang]/(dashboard)/marketplace/page.tsx",
+      "symbol": "MarketplacePage",
+      "line": 15
+    },
+    {
+      "surface": "web",
+      "route": "/onboarding",
+      "file": "apps/web/app/[lang]/(dashboard)/onboarding/page.tsx",
+      "symbol": "Page",
+      "line": 65
+    },
+    {
+      "surface": "web",
+      "route": "/operations",
+      "file": "apps/web/app/[lang]/(dashboard)/operations/page.tsx",
+      "symbol": "OperationsPage",
+      "line": 29
+    },
+    {
+      "surface": "web",
+      "route": "/settings",
+      "file": "apps/web/app/[lang]/(dashboard)/settings/page.tsx",
+      "symbol": "Page",
+      "line": 64
+    },
+    {
+      "surface": "web",
+      "route": "/stock-count",
+      "file": "apps/web/app/[lang]/(dashboard)/stock-count/page.tsx",
+      "symbol": "StockCountPage",
+      "line": 28
+    },
+    {
+      "surface": "web",
+      "route": "/sync-center",
+      "file": "apps/web/app/[lang]/(dashboard)/sync-center/page.tsx",
+      "symbol": "Page",
+      "line": 64
+    },
+    {
+      "surface": "web",
+      "route": "/team-and-payroll",
+      "file": "apps/web/app/[lang]/(dashboard)/team-and-payroll/page.tsx",
+      "symbol": "TeamAndPayrollPage",
+      "line": 65
+    },
+    {
+      "surface": "web",
+      "route": "/team-and-payroll/[id]",
+      "file": "apps/web/app/[lang]/(dashboard)/team-and-payroll/[id]/page.tsx",
+      "symbol": "EmployeeDetailPage",
+      "line": 72
+    },
+    {
+      "surface": "web",
+      "route": "/till",
+      "file": "apps/web/app/[lang]/(dashboard)/till/page.tsx",
+      "symbol": "TillPage",
+      "line": 28
+    },
+    {
+      "surface": "web",
+      "route": "/warehouse",
+      "file": "apps/web/app/[lang]/(dashboard)/warehouse/page.tsx",
+      "symbol": "WarehousePage",
+      "line": 42
+    },
+    {
+      "surface": "web",
+      "route": "/warehouse/[id]",
+      "file": "apps/web/app/[lang]/(dashboard)/warehouse/[id]/page.tsx",
+      "symbol": "Page",
+      "line": 64
+    },
+    {
+      "surface": "web",
+      "route": "/about",
+      "file": "apps/web/app/[lang]/about/page.tsx",
+      "symbol": "AboutPage",
+      "line": 39
+    },
+    {
+      "surface": "web",
+      "route": "/accept-invite",
+      "file": "apps/web/app/[lang]/accept-invite/page.tsx",
+      "symbol": "default",
+      "line": 1
+    },
+    {
+      "surface": "web",
+      "route": "/blog/category/[slug]/page/[page]",
+      "file": "apps/web/app/[lang]/blog/category/[slug]/page/[page]/page.tsx",
+      "symbol": "BlogCategoryPageN",
+      "line": 26
+    },
+    {
+      "surface": "web",
+      "route": "/blog/category/[slug]",
+      "file": "apps/web/app/[lang]/blog/category/[slug]/page.tsx",
+      "symbol": "BlogCategoryPage",
+      "line": 25
+    },
+    {
+      "surface": "web",
+      "route": "/blog/page/[page]",
+      "file": "apps/web/app/[lang]/blog/page/[page]/page.tsx",
+      "symbol": "BlogIndexPageN",
+      "line": 26
+    },
+    {
+      "surface": "web",
+      "route": "/blog",
+      "file": "apps/web/app/[lang]/blog/page.tsx",
+      "symbol": "BlogIndexPage",
+      "line": 29
+    },
+    {
+      "surface": "web",
+      "route": "/blog/tag/[slug]/page/[page]",
+      "file": "apps/web/app/[lang]/blog/tag/[slug]/page/[page]/page.tsx",
+      "symbol": "BlogTagPageN",
+      "line": 26
+    },
+    {
+      "surface": "web",
+      "route": "/blog/tag/[slug]",
+      "file": "apps/web/app/[lang]/blog/tag/[slug]/page.tsx",
+      "symbol": "BlogTagPage",
+      "line": 26
+    },
+    {
+      "surface": "web",
+      "route": "/blog/[slug]",
+      "file": "apps/web/app/[lang]/blog/[slug]/page.tsx",
+      "symbol": "BlogArticlePage",
+      "line": 187
+    },
+    {
+      "surface": "web",
+      "route": "/contact",
+      "file": "apps/web/app/[lang]/contact/page.tsx",
+      "symbol": "ContactPage",
+      "line": 39
+    },
+    {
+      "surface": "web",
+      "route": "/docs",
+      "file": "apps/web/app/[lang]/docs/page.tsx",
+      "symbol": "DocsIndexPage",
+      "line": 27
+    },
+    {
+      "surface": "web",
+      "route": "/docs/[slug]",
+      "file": "apps/web/app/[lang]/docs/[slug]/page.tsx",
+      "symbol": "DocsArticlePage",
+      "line": 79
+    },
+    {
+      "surface": "web",
+      "route": "/features/[slug]",
+      "file": "apps/web/app/[lang]/features/[slug]/page.tsx",
+      "symbol": "FeaturePage",
+      "line": 256
+    },
+    {
+      "surface": "web",
+      "route": "/feedback/[token]",
+      "file": "apps/web/app/[lang]/feedback/[token]/page.tsx",
+      "symbol": "Page",
+      "line": 36
+    },
+    {
+      "surface": "web",
+      "route": "/forgot-password",
+      "file": "apps/web/app/[lang]/forgot-password/page.tsx",
+      "symbol": "ForgotPasswordPage",
+      "line": 32
+    },
+    {
+      "surface": "web",
+      "route": "/legal/accessibility",
+      "file": "apps/web/app/[lang]/legal/accessibility/page.tsx",
+      "symbol": "AccessibilityPage",
+      "line": 39
+    },
+    {
+      "surface": "web",
+      "route": "/legal/cookies",
+      "file": "apps/web/app/[lang]/legal/cookies/page.tsx",
+      "symbol": "CookiePolicyPage",
+      "line": 39
+    },
+    {
+      "surface": "web",
+      "route": "/legal/copyright",
+      "file": "apps/web/app/[lang]/legal/copyright/page.tsx",
+      "symbol": "CopyrightPage",
+      "line": 39
+    },
+    {
+      "surface": "web",
+      "route": "/legal/data-deletion",
+      "file": "apps/web/app/[lang]/legal/data-deletion/page.tsx",
+      "symbol": "DataDeletionPage",
+      "line": 39
+    },
+    {
+      "surface": "web",
+      "route": "/legal/disclaimer",
+      "file": "apps/web/app/[lang]/legal/disclaimer/page.tsx",
+      "symbol": "DisclaimerPage",
+      "line": 39
+    },
+    {
+      "surface": "web",
+      "route": "/legal/gdpr",
+      "file": "apps/web/app/[lang]/legal/gdpr/page.tsx",
+      "symbol": "GdprPage",
+      "line": 39
+    },
+    {
+      "surface": "web",
+      "route": "/legal/privacy",
+      "file": "apps/web/app/[lang]/legal/privacy/page.tsx",
+      "symbol": "PrivacyPage",
+      "line": 39
+    },
+    {
+      "surface": "web",
+      "route": "/legal/refund",
+      "file": "apps/web/app/[lang]/legal/refund/page.tsx",
+      "symbol": "RefundPolicyPage",
+      "line": 39
+    },
+    {
+      "surface": "web",
+      "route": "/legal/security",
+      "file": "apps/web/app/[lang]/legal/security/page.tsx",
+      "symbol": "SecurityPage",
+      "line": 39
+    },
+    {
+      "surface": "web",
+      "route": "/legal/terms",
+      "file": "apps/web/app/[lang]/legal/terms/page.tsx",
+      "symbol": "TermsPage",
+      "line": 39
+    },
+    {
+      "surface": "web",
+      "route": "/login",
+      "file": "apps/web/app/[lang]/login/page.tsx",
+      "symbol": "LoginPage",
+      "line": 10
+    },
+    {
+      "surface": "web",
+      "route": "/market",
+      "file": "apps/web/app/[lang]/market/page.tsx",
+      "symbol": "MarketIndexPage",
+      "line": 36
+    },
+    {
+      "surface": "web",
+      "route": "/market/[seller]",
+      "file": "apps/web/app/[lang]/market/[seller]/page.tsx",
+      "symbol": "MarketSellerPage",
+      "line": 41
+    },
+    {
+      "surface": "web",
+      "route": "/market/[seller]/[listing]",
+      "file": "apps/web/app/[lang]/market/[seller]/[listing]/page.tsx",
+      "symbol": "MarketListingPage",
+      "line": 49
+    },
+    {
+      "surface": "web",
+      "route": "/my-attendance/[token]",
+      "file": "apps/web/app/[lang]/my-attendance/[token]/page.tsx",
+      "symbol": "Page",
+      "line": 37
+    },
+    {
+      "surface": "web",
+      "route": "/oauth/authorize",
+      "file": "apps/web/app/[lang]/oauth/authorize/page.tsx",
+      "symbol": "Page",
+      "line": 37
+    },
+    {
+      "surface": "web",
+      "route": "/",
+      "file": "apps/web/app/[lang]/page.tsx",
+      "symbol": "RootPage",
+      "line": 201
+    },
+    {
+      "surface": "web",
+      "route": "/portal/[token]",
+      "file": "apps/web/app/[lang]/portal/[token]/page.tsx",
+      "symbol": "Page",
+      "line": 37
+    },
+    {
+      "surface": "web",
+      "route": "/public-invoice/[token]",
+      "file": "apps/web/app/[lang]/public-invoice/[token]/page.tsx",
+      "symbol": "Page",
+      "line": 45
+    },
+    {
+      "surface": "web",
+      "route": "/public-task/[token]",
+      "file": "apps/web/app/[lang]/public-task/[token]/page.tsx",
+      "symbol": "Page",
+      "line": 38
+    },
+    {
+      "surface": "web",
+      "route": "/reset-password",
+      "file": "apps/web/app/[lang]/reset-password/page.tsx",
+      "symbol": "ResetPasswordPage",
+      "line": 32
+    },
+    {
+      "surface": "web",
+      "route": "/signup",
+      "file": "apps/web/app/[lang]/signup/page.tsx",
+      "symbol": "SignupPage",
+      "line": 10
+    }
+  ],
+  "adminPages": [
+    {
+      "surface": "admin",
+      "route": "/ai",
+      "file": "apps/admin/app/[lang]/(admin)/ai/page.tsx",
+      "symbol": "AdminAiPage",
+      "line": 3
+    },
+    {
+      "surface": "admin",
+      "route": "/audit-logs",
+      "file": "apps/admin/app/[lang]/(admin)/audit-logs/page.tsx",
+      "symbol": "AdminAuditLogsPage",
+      "line": 3
+    },
+    {
+      "surface": "admin",
+      "route": "/blog/new",
+      "file": "apps/admin/app/[lang]/(admin)/blog/new/page.tsx",
+      "symbol": "AdminBlogNewPage",
+      "line": 7
+    },
+    {
+      "surface": "admin",
+      "route": "/blog",
+      "file": "apps/admin/app/[lang]/(admin)/blog/page.tsx",
+      "symbol": "AdminBlogPage",
+      "line": 3
+    },
+    {
+      "surface": "admin",
+      "route": "/blog/[id]",
+      "file": "apps/admin/app/[lang]/(admin)/blog/[id]/page.tsx",
+      "symbol": "AdminBlogPostPage",
+      "line": 6
+    },
+    {
+      "surface": "admin",
+      "route": "/cms/globals",
+      "file": "apps/admin/app/[lang]/(admin)/cms/globals/page.tsx",
+      "symbol": "CmsGlobalsPage",
+      "line": 6
+    },
+    {
+      "surface": "admin",
+      "route": "/cms/media",
+      "file": "apps/admin/app/[lang]/(admin)/cms/media/page.tsx",
+      "symbol": "CmsMediaPage",
+      "line": 6
+    },
+    {
+      "surface": "admin",
+      "route": "/cms/pages/new",
+      "file": "apps/admin/app/[lang]/(admin)/cms/pages/new/page.tsx",
+      "symbol": "NewCmsPage",
+      "line": 6
+    },
+    {
+      "surface": "admin",
+      "route": "/cms/pages",
+      "file": "apps/admin/app/[lang]/(admin)/cms/pages/page.tsx",
+      "symbol": "CmsPagesList",
+      "line": 6
+    },
+    {
+      "surface": "admin",
+      "route": "/cms/pages/[id]",
+      "file": "apps/admin/app/[lang]/(admin)/cms/pages/[id]/page.tsx",
+      "symbol": "EditCmsPage",
+      "line": 6
+    },
+    {
+      "surface": "admin",
+      "route": "/content",
+      "file": "apps/admin/app/[lang]/(admin)/content/page.tsx",
+      "symbol": "ContentPage",
+      "line": 6
+    },
+    {
+      "surface": "admin",
+      "route": "/customers",
+      "file": "apps/admin/app/[lang]/(admin)/customers/page.tsx",
+      "symbol": "CustomersPage",
+      "line": 6
+    },
+    {
+      "surface": "admin",
+      "route": "/dashboard",
+      "file": "apps/admin/app/[lang]/(admin)/dashboard/page.tsx",
+      "symbol": "AdminDashboardPage",
+      "line": 6
+    },
+    {
+      "surface": "admin",
+      "route": "/market",
+      "file": "apps/admin/app/[lang]/(admin)/market/page.tsx",
+      "symbol": "AdminMarketPage",
+      "line": 3
+    },
+    {
+      "surface": "admin",
+      "route": "/oauth-apps",
+      "file": "apps/admin/app/[lang]/(admin)/oauth-apps/page.tsx",
+      "symbol": "AdminOAuthAppsPage",
+      "line": 3
+    },
+    {
+      "surface": "admin",
+      "route": "/offline",
+      "file": "apps/admin/app/[lang]/(admin)/offline/page.tsx",
+      "symbol": "OfflinePage",
+      "line": 6
+    },
+    {
+      "surface": "admin",
+      "route": "/operations",
+      "file": "apps/admin/app/[lang]/(admin)/operations/page.tsx",
+      "symbol": "OperationsPage",
+      "line": 6
+    },
+    {
+      "surface": "admin",
+      "route": "/product",
+      "file": "apps/admin/app/[lang]/(admin)/product/page.tsx",
+      "symbol": "ProductPage",
+      "line": 6
+    },
+    {
+      "surface": "admin",
+      "route": "/revenue",
+      "file": "apps/admin/app/[lang]/(admin)/revenue/page.tsx",
+      "symbol": "RevenuePage",
+      "line": 6
+    },
+    {
+      "surface": "admin",
+      "route": "/security",
+      "file": "apps/admin/app/[lang]/(admin)/security/page.tsx",
+      "symbol": "SecurityPage",
+      "line": 6
+    },
+    {
+      "surface": "admin",
+      "route": "/servers",
+      "file": "apps/admin/app/[lang]/(admin)/servers/page.tsx",
+      "symbol": "AdminServersPage",
+      "line": 3
+    },
+    {
+      "surface": "admin",
+      "route": "/subscriptions",
+      "file": "apps/admin/app/[lang]/(admin)/subscriptions/page.tsx",
+      "symbol": "AdminSubscriptionsPage",
+      "line": 3
+    },
+    {
+      "surface": "admin",
+      "route": "/users",
+      "file": "apps/admin/app/[lang]/(admin)/users/page.tsx",
+      "symbol": "AdminUsersPage",
+      "line": 3
+    },
+    {
+      "surface": "admin",
+      "route": "/wallet",
+      "file": "apps/admin/app/[lang]/(admin)/wallet/page.tsx",
+      "symbol": "AdminWalletPage",
+      "line": 3
+    },
+    {
+      "surface": "admin",
+      "route": "/workspaces",
+      "file": "apps/admin/app/[lang]/(admin)/workspaces/page.tsx",
+      "symbol": "AdminWorkspacesPage",
+      "line": 3
+    },
+    {
+      "surface": "admin",
+      "route": "/login",
+      "file": "apps/admin/app/[lang]/login/page.tsx",
+      "symbol": "AdminLoginPage",
+      "line": 22
+    },
+    {
+      "surface": "admin",
+      "route": "/wall",
+      "file": "apps/admin/app/[lang]/wall/page.tsx",
+      "symbol": "WallPage",
+      "line": 6
+    }
+  ],
+  "appShellRoutes": [],
+  "mobileFiles": ["apps/mobile/app/_layout.tsx"],
+  "desktopFiles": [
+    "apps/desktop/src/__tests__/electron-updater-adapter.test.ts",
+    "apps/desktop/src/__tests__/golden-vectors.test.ts",
+    "apps/desktop/src/__tests__/offline-sync-crash-matrix.test.ts",
+    "apps/desktop/src/__tests__/pack-protocol.test.ts"
+  ]
+}

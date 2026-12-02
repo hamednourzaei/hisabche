@@ -2163,3 +2163,461 @@ export function evaluateFeatureAccess(
     partial,
   }
 }
+
+// ============================================
+// LAYERED CORE ARCHITECTURE (Spec §16 / Amendments §3.1–3.7)
+// Extends the existing Capability Resolver without creating a parallel engine.
+// ============================================
+
+export const CORE_IDS = [
+  'C1', // Trade & Inventory
+  'C2', // POS & Cash
+  'C3', // Orders & Fulfillment
+  'C4', // Booking & Resources
+  'C5', // Service & Work Orders
+  'C6', // Production
+  'C7', // Projects & Time
+  'C8', // Recurring, Contracts & Installments
+  'C9', // Workforce
+  'C10', // Engagement & Public
+  'C11', // Assets, Maintenance & Document Vault
+  'C12', // Dispatch & Fleet
+] as const
+
+export type CoreId = (typeof CORE_IDS)[number]
+
+export interface CoreDefinition {
+  readonly id: CoreId
+  readonly labelKey: string
+  readonly primarySection:
+    | 'overview'
+    | 'work'
+    | 'sales_orders'
+    | 'inventory_supply'
+    | 'people_customers'
+    | 'money'
+    | 'insights'
+    | 'control'
+  readonly engineKeys: readonly EngineKey[]
+  readonly defaultCapabilities: readonly CapabilityKey[]
+  readonly defaultOff?: boolean | undefined
+}
+
+export const CORE_DEFINITIONS: Readonly<Record<CoreId, CoreDefinition>> = {
+  C1: {
+    id: 'C1',
+    labelKey: 'cores.c1.label',
+    primarySection: 'inventory_supply',
+    engineKeys: ['inventory_catalog', 'procurement', 'pricing_rates'],
+    defaultCapabilities: ['measurement', 'multi_unit', 'procurement_planning'],
+  },
+  C2: {
+    id: 'C2',
+    labelKey: 'cores.c2.label',
+    primarySection: 'sales_orders',
+    engineKeys: ['sales_invoice', 'pricing_rates'],
+    defaultCapabilities: ['measurement'],
+  },
+  C3: {
+    id: 'C3',
+    labelKey: 'cores.c3.label',
+    primarySection: 'sales_orders',
+    engineKeys: ['sales_orders', 'deposits_installments'],
+    defaultCapabilities: ['sales_orders'],
+  },
+  C4: {
+    id: 'C4',
+    labelKey: 'cores.c4.label',
+    primarySection: 'work',
+    engineKeys: ['appointments_resources'],
+    defaultCapabilities: ['resource_capacity'],
+  },
+  C5: {
+    id: 'C5',
+    labelKey: 'cores.c5.label',
+    primarySection: 'work',
+    engineKeys: ['work_orders_repair', 'quality_claims'],
+    defaultCapabilities: ['work_queue_sla'],
+  },
+  C6: {
+    id: 'C6',
+    labelKey: 'cores.c6.label',
+    primarySection: 'work',
+    engineKeys: ['production_bom', 'quality_claims'],
+    defaultCapabilities: ['recipe_bom', 'production_batch'],
+  },
+  C7: {
+    id: 'C7',
+    labelKey: 'cores.c7.label',
+    primarySection: 'work',
+    engineKeys: ['projects_time'],
+    defaultCapabilities: ['project_costing', 'timesheet_billing'],
+  },
+  C8: {
+    id: 'C8',
+    labelKey: 'cores.c8.label',
+    primarySection: 'sales_orders',
+    engineKeys: ['contracts_recurring', 'deposits_installments', 'package_credits'],
+    defaultCapabilities: ['contracts_recurring', 'installments'],
+  },
+  C9: {
+    id: 'C9',
+    labelKey: 'cores.c9.label',
+    primarySection: 'people_customers',
+    engineKeys: ['workforce_payroll'],
+    defaultCapabilities: ['payroll_runs'],
+  },
+  C10: {
+    id: 'C10',
+    labelKey: 'cores.c10.label',
+    primarySection: 'control',
+    engineKeys: ['approvals_workflow'],
+    defaultCapabilities: [],
+    defaultOff: true,
+  },
+  C11: {
+    id: 'C11',
+    labelKey: 'cores.c11.label',
+    primarySection: 'inventory_supply',
+    engineKeys: ['assets_rental'],
+    defaultCapabilities: ['asset_rental'],
+  },
+  C12: {
+    id: 'C12',
+    labelKey: 'cores.c12.label',
+    primarySection: 'work',
+    engineKeys: ['delivery_logistics'],
+    defaultCapabilities: ['delivery_pod', 'fleet_dispatch'],
+  },
+}
+
+export const FEATURE_FLAG_KEYS = [
+  'measured_quantity',
+  'variant_matrix',
+  'serial_imei_vin',
+  'batch_lot_fefo',
+  'unique_piece',
+  'roll_length_remnants',
+  'dual_balance_metal',
+  'multi_currency_drawer',
+  'recipe_consumption',
+  'restricted_data_class',
+  'regulated_checks',
+  'consent_media_evidence',
+  'resource_types',
+  'fitment_catalog',
+  'recurring_billing',
+] as const
+
+export type FeatureFlagKey = (typeof FEATURE_FLAG_KEYS)[number]
+
+export interface FeatureFlagDefinition {
+  readonly key: FeatureFlagKey
+  readonly owningCore: CoreId
+  readonly capabilities: readonly CapabilityKey[]
+  readonly sensitive?: boolean | undefined
+}
+
+export const FEATURE_FLAG_DEFINITIONS: Readonly<Record<FeatureFlagKey, FeatureFlagDefinition>> = {
+  measured_quantity: {
+    key: 'measured_quantity',
+    owningCore: 'C1',
+    capabilities: [
+      'measurement',
+      'weight_pricing',
+      'length_pricing',
+      'volume_pricing',
+      'area_pricing',
+    ],
+  },
+  variant_matrix: { key: 'variant_matrix', owningCore: 'C1', capabilities: ['variants'] },
+  serial_imei_vin: { key: 'serial_imei_vin', owningCore: 'C1', capabilities: ['serialized_items'] },
+  batch_lot_fefo: { key: 'batch_lot_fefo', owningCore: 'C1', capabilities: ['batch_expiry'] },
+  unique_piece: { key: 'unique_piece', owningCore: 'C1', capabilities: ['serialized_items'] },
+  roll_length_remnants: {
+    key: 'roll_length_remnants',
+    owningCore: 'C1',
+    capabilities: ['length_pricing', 'roll_cutting'],
+  },
+  dual_balance_metal: {
+    key: 'dual_balance_metal',
+    owningCore: 'C2',
+    capabilities: ['gold_purity', 'making_charges', 'gold_trade'],
+  },
+  multi_currency_drawer: {
+    key: 'multi_currency_drawer',
+    owningCore: 'C2',
+    capabilities: ['currency_exchange'],
+  },
+  recipe_consumption: { key: 'recipe_consumption', owningCore: 'C6', capabilities: ['recipe_bom'] },
+  restricted_data_class: {
+    key: 'restricted_data_class',
+    owningCore: 'C5',
+    capabilities: ['clinical_record', 'health_data_access'],
+    sensitive: true,
+  },
+  regulated_checks: {
+    key: 'regulated_checks',
+    owningCore: 'C1',
+    capabilities: ['pharmacy_prescription', 'pharmacy_dispensing'],
+    sensitive: true,
+  },
+  consent_media_evidence: {
+    key: 'consent_media_evidence',
+    owningCore: 'C5',
+    capabilities: ['quality_inspection'],
+  },
+  resource_types: {
+    key: 'resource_types',
+    owningCore: 'C4',
+    capabilities: ['resource_capacity', 'table_service', 'room_nights'],
+  },
+  fitment_catalog: { key: 'fitment_catalog', owningCore: 'C5', capabilities: ['auto_fitments'] },
+  recurring_billing: {
+    key: 'recurring_billing',
+    owningCore: 'C8',
+    capabilities: ['contracts_recurring', 'installments'],
+  },
+}
+
+export interface CountryPack {
+  readonly code: string
+  readonly isGenericFallback: boolean
+  readonly taxEnabled: boolean
+  readonly defaultTaxRateBps: number
+  readonly fiscalCalendar: 'JALALI' | 'GREGORIAN'
+  readonly defaultLocale: 'fa-IR' | 'fa-AF' | 'en'
+  readonly currencyPrecision: number
+  readonly restrictedCapabilities: readonly CapabilityKey[]
+  readonly noticeKey: string | null
+}
+
+export const COUNTRY_PACKS: Readonly<Record<string, CountryPack>> = {
+  IR: {
+    code: 'IR',
+    isGenericFallback: false,
+    taxEnabled: true,
+    defaultTaxRateBps: 1000,
+    fiscalCalendar: 'JALALI',
+    defaultLocale: 'fa-IR',
+    currencyPrecision: 0,
+    restrictedCapabilities: [],
+    noticeKey: null,
+  },
+  AF: {
+    code: 'AF',
+    isGenericFallback: false,
+    taxEnabled: true,
+    defaultTaxRateBps: 200,
+    fiscalCalendar: 'JALALI',
+    defaultLocale: 'fa-AF',
+    currencyPrecision: 2,
+    restrictedCapabilities: [],
+    noticeKey: null,
+  },
+  AE: {
+    code: 'AE',
+    isGenericFallback: false,
+    taxEnabled: true,
+    defaultTaxRateBps: 500,
+    fiscalCalendar: 'GREGORIAN',
+    defaultLocale: 'en',
+    currencyPrecision: 2,
+    restrictedCapabilities: [],
+    noticeKey: null,
+  },
+  TR: {
+    code: 'TR',
+    isGenericFallback: false,
+    taxEnabled: true,
+    defaultTaxRateBps: 2000,
+    fiscalCalendar: 'GREGORIAN',
+    defaultLocale: 'en',
+    currencyPrecision: 2,
+    restrictedCapabilities: [],
+    noticeKey: null,
+  },
+  GENERIC: {
+    code: 'GENERIC',
+    isGenericFallback: true,
+    taxEnabled: false,
+    defaultTaxRateBps: 0,
+    fiscalCalendar: 'GREGORIAN',
+    defaultLocale: 'en',
+    currencyPrecision: 2,
+    restrictedCapabilities: [],
+    noticeKey: 'countryPack.genericNotice',
+  },
+}
+
+export function resolveCountryPack(countryCode?: string | null): CountryPack {
+  const normalized = (countryCode ?? '').trim().toUpperCase()
+  return COUNTRY_PACKS[normalized] ?? COUNTRY_PACKS.GENERIC!
+}
+
+export interface LayeredCapabilityInput {
+  readonly dnaSignals?: ModuleActivationSignals | undefined
+  readonly packDefaults?: readonly CapabilityKey[] | undefined
+  readonly packExclusions?: readonly CapabilityKey[] | undefined
+  readonly ownerOverrides?:
+    | {
+        readonly enable?: readonly CapabilityKey[] | undefined
+        readonly disable?: readonly CapabilityKey[] | undefined
+        readonly cores?: readonly CoreId[] | undefined
+      }
+    | undefined
+  readonly countryCode?: string | null | undefined
+  readonly registry?: CapabilityRegistry | undefined
+}
+
+export interface LayeredCapabilityResult {
+  readonly resolution: CapabilityResolution
+  readonly enabledCapabilities: readonly CapabilityKey[]
+  readonly activeCores: readonly CoreId[]
+  readonly activeFlags: readonly FeatureFlagKey[]
+  readonly countryPack: CountryPack
+}
+
+/**
+ * Spec §16.3.1: Capabilities = closure(DNAAnswers ⊕ PackDefaults ⊕ OwnerOverrides, dependencies)
+ * filtered by CountryPack restrictions (country rules never grant permissions).
+ */
+export function resolveLayeredCapabilities(input: LayeredCapabilityInput): LayeredCapabilityResult {
+  const registry = input.registry ?? CAPABILITIES
+  const countryPack = resolveCountryPack(input.countryCode)
+
+  const plan = input.dnaSignals
+    ? resolveCapabilityPlan(input.dnaSignals, input.packDefaults ?? [], registry)
+    : {
+        capabilities: resolveCapabilities(input.packDefaults ?? [], registry),
+        activeModules: [],
+      }
+
+  const combined = new Set<string>(plan.capabilities.capabilities)
+  for (const cap of input.packDefaults ?? []) combined.add(cap)
+  for (const cap of input.ownerOverrides?.enable ?? []) combined.add(cap)
+  for (const coreId of input.ownerOverrides?.cores ?? []) {
+    for (const cap of CORE_DEFINITIONS[coreId].defaultCapabilities) combined.add(cap)
+  }
+  for (const cap of input.packExclusions ?? []) combined.delete(cap)
+  for (const cap of input.ownerOverrides?.disable ?? []) combined.delete(cap)
+  for (const cap of countryPack.restrictedCapabilities) combined.delete(cap)
+
+  const resolution = resolveCapabilities([...combined], registry)
+  const enabledSet = new Set<CapabilityKey>(resolution.capabilities)
+
+  const activeCores = CORE_IDS.filter((coreId) => {
+    const def = CORE_DEFINITIONS[coreId]
+    if (input.ownerOverrides?.cores?.includes(coreId)) return true
+    if (def.defaultOff) return false
+    return def.defaultCapabilities.some((c) => enabledSet.has(c))
+  })
+
+  const activeFlags = FEATURE_FLAG_KEYS.filter((flagKey) =>
+    FEATURE_FLAG_DEFINITIONS[flagKey].capabilities.some((c) => enabledSet.has(c)),
+  )
+
+  return {
+    resolution,
+    enabledCapabilities: resolution.capabilities,
+    activeCores,
+    activeFlags,
+    countryPack,
+  }
+}
+
+export interface VisibilityInput {
+  readonly capabilityResolved: boolean
+  readonly roleAllows: boolean
+  readonly entitlementAllows: boolean
+  readonly ownerConfigAllows: boolean
+  readonly recordStateAllows?: boolean | undefined
+  readonly platformSupports?: boolean | undefined
+  readonly countryPackAllows?: boolean | undefined
+}
+
+/**
+ * Spec §16.3.1:
+ * Visible = CapabilityResolved AND RoleAllows AND EntitlementAllows
+ *   AND OwnerConfigAllows AND RecordStateAllows AND PlatformSupports AND CountryPackAllows
+ */
+export function evaluateVisibility(input: VisibilityInput): boolean {
+  return (
+    input.capabilityResolved &&
+    input.roleAllows &&
+    input.entitlementAllows &&
+    input.ownerConfigAllows &&
+    (input.recordStateAllows ?? true) &&
+    (input.platformSupports ?? true) &&
+    (input.countryPackAllows ?? true)
+  )
+}
+
+export interface CapabilityChangePlan {
+  readonly target: CapabilityKey
+  readonly action: 'ENABLE' | 'ARCHIVE' | 'NO_OP'
+  readonly preserveExistingData: boolean
+  readonly missingPrerequisites: readonly CapabilityKey[]
+  readonly dependentsToArchive: readonly CapabilityKey[]
+}
+
+/**
+ * Spec §16.3.4: Owner can change DNA/capabilities later; enabling never loses
+ * data; disabling a core/capability that holds data ARCHIVES it (hidden, data
+ * preserved, restorable), never deletes; dependency checks run before any change.
+ */
+export function planCapabilityChange(input: {
+  readonly target: CapabilityKey
+  readonly enable: boolean
+  readonly currentEnabled: readonly CapabilityKey[]
+  readonly hasExistingData: boolean
+  readonly registry?: CapabilityRegistry | undefined
+}): CapabilityChangePlan {
+  const reg = input.registry ?? CAPABILITIES
+  const currentlyOn = input.currentEnabled.includes(input.target)
+
+  if (input.enable) {
+    if (currentlyOn) {
+      return {
+        target: input.target,
+        action: 'NO_OP',
+        preserveExistingData: true,
+        missingPrerequisites: [],
+        dependentsToArchive: [],
+      }
+    }
+    const def = reg[input.target]
+    const missingPrerequisites = (def?.requires ?? [])
+      .map((r) => r.key)
+      .filter((reqCap) => !input.currentEnabled.includes(reqCap))
+    return {
+      target: input.target,
+      action: 'ENABLE',
+      preserveExistingData: true,
+      missingPrerequisites,
+      dependentsToArchive: [],
+    }
+  }
+
+  if (!currentlyOn) {
+    return {
+      target: input.target,
+      action: 'NO_OP',
+      preserveExistingData: true,
+      missingPrerequisites: [],
+      dependentsToArchive: [],
+    }
+  }
+
+  const dependentsToArchive = input.currentEnabled.filter((cap) =>
+    (reg[cap]?.requires ?? []).some((r) => r.key === input.target),
+  )
+
+  return {
+    target: input.target,
+    action: 'ARCHIVE',
+    preserveExistingData: input.hasExistingData || true,
+    missingPrerequisites: [],
+    dependentsToArchive,
+  }
+}

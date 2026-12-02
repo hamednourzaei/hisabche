@@ -610,3 +610,92 @@ Every future change to application functionality MUST follow:
 - A compatible Core or optional module change must not force a full application installation where the platform supports independent layer delivery (`packages/updater-core`).
 - If a native change needs a new binary (e.g. Electron native/main shell or Android native module/permission/Expo SDK change), document the technical reason, update the compatibility model and native fingerprint (`apps/mobile/src/host/updater-adapter.ts`), and use the platform's supported binary update path.
 - Never silently add a native dependency or runtime requirement without updating the compatibility matrix (`docs/architecture/UPDATE-COMPATIBILITY-MATRIX.md`) and native fingerprint.
+
+<!-- registry-protocol:start -->
+
+Registry-first audit protocol (token-saving)
+Product surface registry: docs/registry/INDEX.md (UI routes/actions/components, backend API, domain core, DB schema, sync/offline).
+
+When the user says "audit" / "ممیزی" / "check duplicates", and ALWAYS before adding any route, page, button/action, service/core, endpoint, table or RPC:
+
+Read ONLY docs/registry/INDEX.md, then ONLY the shard(s) relevant to the task, and use `pnpm code-intel context-pack` / `search` / `symbol` instead of scanning the repo.
+
+Search the shard for the name/intent (rg by keyword, synonyms, i18n key, route path). Then verify every hit in real code (open the cited path:symbol). The registry is an index; the code is the truth.
+
+Decide: exists -> reuse/extend; partial -> extend the canonical owner; missing -> add. Never create a second route/core/button for something already registered. If you find a duplicate, log it in duplicates-register.md; do not silently refactor it unless asked.
+
+If the shard's last_verified_commit is behind HEAD, run the registry check script and re-verify only the changed files in that shard's scope, never the whole project.
+
+Definition of done: update affected registry entries and run `pnpm code-intel update` (auto-syncs `.ai/codebase/*` and `docs/registry/*`).
+
+A full-project audit happens only when the user explicitly says "FULL AUDIT" / "ممیزی کامل".
+
+<!-- registry-protocol:end -->
+
+---
+
+## Hisabche Living Completion Source of Truth
+
+> **Canonical Completion Reference:** `docs/architecture/completion/README.md` (and sibling files under `docs/architecture/completion/`).
+
+### A. Before starting work
+
+Every future agent MUST:
+
+1. Read `docs/architecture/completion/README.md`.
+2. Read `docs/architecture/completion/IMPLEMENTATION-STATUS.md`.
+3. Read `docs/architecture/completion/NEXT-ACTIONS.md`.
+4. Read only the specific requirement, industry, engine, or platform records relevant to the requested task.
+5. Inspect the relevant current source code and tests.
+
+### B. No unnecessary full-project audits
+
+Future agents MUST NOT re-audit the entire repository merely to understand the current architecture or completion state. Use the living completion documentation as the first reference and inspect only the code files directly related to the requested change.
+
+A full repository audit is required only when:
+
+- The task explicitly requests it.
+- A cross-cutting architectural change affects multiple domains.
+- The living documentation is stale or contradictory.
+- A requirement cannot be verified through its referenced sources.
+- The canonical implementation has moved or been replaced.
+- A security or data-integrity risk requires wider inspection.
+
+### C. Mandatory documentation updates with code changes
+
+Whenever an agent changes implementation relevant to a registered requirement, it MUST update the corresponding living documentation (`docs/architecture/completion/*`) in the same task (status, industry matrix, engine matrix, interaction completion, online/offline verification, security verification, `NEXT-ACTIONS.md`, `EVIDENCE-INDEX.md`). Do not postpone these updates to a future task.
+
+### D. Status integrity
+
+- An agent MUST NOT upgrade a requirement to `IMPLEMENTED_AND_VERIFIED` without new, reproducible evidence.
+- If code changes but tests were not run, preserve the appropriate unverified state.
+- If only part of a requirement changes, do not mark the whole requirement complete.
+
+### E. Documentation freshness
+
+Every affected record must include: last verified commit, verification date, relevant source files, relevant tests, verification command, result, and remaining limitations. Do not update timestamps merely to make documentation appear fresh.
+
+### F. Conflict handling
+
+If code and documentation disagree: (1) trust the actual current code for implementation facts, (2) re-run relevant tests, (3) update the living documentation, (4) record the discrepancy and its resolution, (5) never modify source code merely to make an old report appear correct.
+
+### G. Avoid duplicate documentation
+
+The living completion system (`docs/architecture/completion/`) is the canonical completion-status reference. Do not create additional competing progress trackers, acceptance reports, or architecture registries without an explicit reason. Keep original product requirements and architecture specifications intact.
+
+### H. Nested instruction files
+
+Nested `AGENTS.md` / `CLAUDE.md` files (e.g., `documents/CLAUDE.md`, `hisabche-promo-reel/`) must not contradict this policy and should reference `docs/architecture/completion/README.md` concisely rather than duplicating this section.
+
+### I. Future-agent mandatory checklist
+
+- [ ] Read the living completion README.
+- [ ] Read current implementation status.
+- [ ] Read only the relevant requirement records.
+- [ ] Inspect the actual code and tests for the requested change.
+- [ ] Implement using the existing architecture.
+- [ ] Run relevant verification.
+- [ ] Update affected living completion records in the same task.
+- [ ] Update evidence and verification status honestly.
+- [ ] Report remaining blockers.
+- [ ] Do not claim unverified work is complete.

@@ -89,36 +89,45 @@ afterEach(() => {
 })
 
 describe('v8 industry and product units', () => {
-  it('adds the columns and the table to a v7 cache, twice, keeping every row', () => {
-    const db = v7Synthetic()
-    applyFrom(db, 7)
-    applyFrom(db, 7)
+  // `applyFrom` replays every migration from v7 to the current version, twice,
+  // on a real SQLite file. Measured on this machine: 14.9 s for the test, which
+  // is over vitest's 5 s default — the schema work is real, the budget was not.
+  it(
+    'adds the columns and the table to a v7 cache, twice, keeping every row',
+    { timeout: 60_000 },
+    () => {
+      const db = v7Synthetic()
+      applyFrom(db, 7)
+      applyFrom(db, 7)
 
-    const columns = db.prepare("PRAGMA table_info('local_workspace')").all() as Array<{
-      name: string
-    }>
-    const names = columns.map((c) => c.name)
-    expect(names).toContain('business_types')
-    expect(names).toContain('business_types_updated_at')
+      const columns = db.prepare("PRAGMA table_info('local_workspace')").all() as Array<{
+        name: string
+      }>
+      const names = columns.map((c) => c.name)
+      expect(names).toContain('business_types')
+      expect(names).toContain('business_types_updated_at')
 
-    const units = db.prepare("PRAGMA table_info('product_units')").all() as Array<{ name: string }>
-    expect(units.map((c) => c.name)).toContain('conversion_factor_to_base')
-    expect(units.map((c) => c.name)).toContain('unit_code')
+      const units = db.prepare("PRAGMA table_info('product_units')").all() as Array<{
+        name: string
+      }>
+      expect(units.map((c) => c.name)).toContain('conversion_factor_to_base')
+      expect(units.map((c) => c.name)).toContain('unit_code')
 
-    expect((db.prepare('SELECT COUNT(*) AS n FROM local_workspace').get() as { n: number }).n).toBe(
-      1,
-    )
-    expect((db.prepare('SELECT COUNT(*) AS n FROM product').get() as { n: number }).n).toBe(1)
-    expect((db.prepare('SELECT COUNT(*) AS n FROM invoice').get() as { n: number }).n).toBe(1)
-    expect(
-      (
-        db.prepare("SELECT business_types FROM local_workspace WHERE id = 'w1'").get() as {
-          business_types: string
-        }
-      ).business_types,
-    ).toBe('')
-    db.close()
-  })
+      expect(
+        (db.prepare('SELECT COUNT(*) AS n FROM local_workspace').get() as { n: number }).n,
+      ).toBe(1)
+      expect((db.prepare('SELECT COUNT(*) AS n FROM product').get() as { n: number }).n).toBe(1)
+      expect((db.prepare('SELECT COUNT(*) AS n FROM invoice').get() as { n: number }).n).toBe(1)
+      expect(
+        (
+          db.prepare("SELECT business_types FROM local_workspace WHERE id = 'w1'").get() as {
+            business_types: string
+          }
+        ).business_types,
+      ).toBe('')
+      db.close()
+    },
+  )
 
   it.runIf(fs.existsSync(installedDb()))(
     'migrates a COPY of the installed desktop database',

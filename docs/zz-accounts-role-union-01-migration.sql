@@ -14,10 +14,13 @@
 --   of those migrations ever declared, so the final state no longer depends
 --   on file-name luck.
 --
---   The `zz-` prefix is deliberate: scripts/run-migrations.mjs and
---   backend/src/__tests__/helpers/pg-mirror.ts apply every non-ORDER
---   *-migration.sql in name order, and this rewrite must run AFTER all seven
---   role-list rewrites (the last of which is workspace-stamp today).
+--   The `zz-` prefix marks a FINAL reconciliation. Name order alone is NOT
+--   enough: pg-mirror.ts retries a failed role-list migration (advances-02,
+--   cycle-count-03, …) on a later pass, which can land AFTER this file and
+--   rewrite the constraint back to a reduced list. applyFullSchema therefore
+--   re-applies every `zz-*-migration.sql` once more after the retry loop, so
+--   this union is guaranteed to be the final state regardless of retry order.
+--   scripts/run-migrations.mjs applies non-ORDER files in name order (zz last).
 --
 -- RULES THE DATABASE HOLDS:
 --   accounts.role is NULL or one of the 22 declared roles (union of

@@ -586,3 +586,164 @@ export function roleHoldsCanonicalCapability(
   if (!contract) return false
   return canonicalRoleAtLeast(role, contract.minRole)
 }
+
+export const SENSITIVE_DATA_CLASSES = [
+  'clinical',
+  'pharmacy_restricted',
+  'currency_exchange',
+  'payroll',
+  'document_vault',
+  'body_measurements',
+  'prescriptions',
+  'financial_ledger',
+] as const
+
+export type SensitiveDataClass = (typeof SENSITIVE_DATA_CLASSES)[number]
+
+export interface SensitiveDataPolicy {
+  readonly dataClass: SensitiveDataClass
+  readonly defaultDeny: true
+  readonly minRole: CanonicalWorkspaceRole
+  readonly offlineMode: 'ONLINE_ONLY' | 'ENCRYPTED_LOCAL'
+}
+
+export const SENSITIVE_DATA_POLICIES: Readonly<Record<SensitiveDataClass, SensitiveDataPolicy>> = {
+  clinical: {
+    dataClass: 'clinical',
+    defaultDeny: true,
+    minRole: 'manager',
+    offlineMode: 'ENCRYPTED_LOCAL',
+  },
+  pharmacy_restricted: {
+    dataClass: 'pharmacy_restricted',
+    defaultDeny: true,
+    minRole: 'manager',
+    offlineMode: 'ENCRYPTED_LOCAL',
+  },
+  currency_exchange: {
+    dataClass: 'currency_exchange',
+    defaultDeny: true,
+    minRole: 'manager',
+    offlineMode: 'ONLINE_ONLY',
+  },
+  payroll: {
+    dataClass: 'payroll',
+    defaultDeny: true,
+    minRole: 'owner',
+    offlineMode: 'ONLINE_ONLY',
+  },
+  document_vault: {
+    dataClass: 'document_vault',
+    defaultDeny: true,
+    minRole: 'manager',
+    offlineMode: 'ENCRYPTED_LOCAL',
+  },
+  body_measurements: {
+    dataClass: 'body_measurements',
+    defaultDeny: true,
+    minRole: 'seller',
+    offlineMode: 'ENCRYPTED_LOCAL',
+  },
+  prescriptions: {
+    dataClass: 'prescriptions',
+    defaultDeny: true,
+    minRole: 'manager',
+    offlineMode: 'ENCRYPTED_LOCAL',
+  },
+  financial_ledger: {
+    dataClass: 'financial_ledger',
+    defaultDeny: true,
+    minRole: 'manager',
+    offlineMode: 'ENCRYPTED_LOCAL',
+  },
+}
+
+export const ROLE_PRESET_KEYS = [
+  'owner',
+  'manager',
+  'accountant',
+  'cashier',
+  'warehouse',
+  'staff',
+  'custom',
+] as const
+
+export type RolePresetKey = (typeof ROLE_PRESET_KEYS)[number]
+
+export interface RolePresetDefinition {
+  readonly key: RolePresetKey
+  readonly baseRole: CanonicalWorkspaceRole
+  readonly defaultCapabilities: readonly CanonicalCapabilityId[]
+  readonly deniedSensitiveClasses: readonly SensitiveDataClass[]
+}
+
+export const ROLE_PRESETS: Readonly<Record<RolePresetKey, RolePresetDefinition>> = {
+  owner: {
+    key: 'owner',
+    baseRole: 'owner',
+    defaultCapabilities: Object.keys(CAPABILITY_CONTRACTS) as CanonicalCapabilityId[],
+    deniedSensitiveClasses: [],
+  },
+  manager: {
+    key: 'manager',
+    baseRole: 'manager',
+    defaultCapabilities: (Object.keys(CAPABILITY_CONTRACTS) as CanonicalCapabilityId[]).filter(
+      (k) => canonicalRoleAtLeast('manager', CAPABILITY_CONTRACTS[k].minRole),
+    ),
+    deniedSensitiveClasses: ['payroll'],
+  },
+  accountant: {
+    key: 'accountant',
+    baseRole: 'manager',
+    defaultCapabilities: ['ledger.read', 'ledger.post'],
+    deniedSensitiveClasses: ['clinical', 'pharmacy_restricted', 'body_measurements'],
+  },
+  cashier: {
+    key: 'cashier',
+    baseRole: 'seller',
+    defaultCapabilities: (Object.keys(CAPABILITY_CONTRACTS) as CanonicalCapabilityId[]).filter(
+      (k) => canonicalRoleAtLeast('seller', CAPABILITY_CONTRACTS[k].minRole),
+    ),
+    deniedSensitiveClasses: [
+      'clinical',
+      'pharmacy_restricted',
+      'currency_exchange',
+      'payroll',
+      'document_vault',
+      'financial_ledger',
+    ],
+  },
+  warehouse: {
+    key: 'warehouse',
+    baseRole: 'seller',
+    defaultCapabilities: (Object.keys(CAPABILITY_CONTRACTS) as CanonicalCapabilityId[]).filter(
+      (k) => canonicalRoleAtLeast('seller', CAPABILITY_CONTRACTS[k].minRole),
+    ),
+    deniedSensitiveClasses: [
+      'clinical',
+      'pharmacy_restricted',
+      'currency_exchange',
+      'payroll',
+      'document_vault',
+      'financial_ledger',
+    ],
+  },
+  staff: {
+    key: 'staff',
+    baseRole: 'viewer',
+    defaultCapabilities: (Object.keys(CAPABILITY_CONTRACTS) as CanonicalCapabilityId[]).filter(
+      (k) => canonicalRoleAtLeast('viewer', CAPABILITY_CONTRACTS[k].minRole),
+    ),
+    deniedSensitiveClasses: [...SENSITIVE_DATA_CLASSES],
+  },
+  custom: {
+    key: 'custom',
+    baseRole: 'viewer',
+    defaultCapabilities: [],
+    deniedSensitiveClasses: [...SENSITIVE_DATA_CLASSES],
+  },
+}
+
+export function resolveRolePreset(key: RolePresetKey): RolePresetDefinition {
+  return ROLE_PRESETS[key]
+}

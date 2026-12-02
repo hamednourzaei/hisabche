@@ -60,11 +60,13 @@ export async function appointmentRoutes(fastify: FastifyInstance) {
         const error = err as { code?: string; message?: string }
         if (
           error.code === 'APPOINTMENT_CONFLICT' ||
-          error.message?.includes('APPOINTMENT_CONFLICT')
+          error.code === 'SLOT_CONFLICT' ||
+          error.message?.includes('APPOINTMENT_CONFLICT') ||
+          error.message?.includes('SLOT_CONFLICT')
         ) {
           return reply
             .status(409)
-            .send({ error: error.message || 'APPOINTMENT_CONFLICT', code: 'APPOINTMENT_CONFLICT' })
+            .send({ error: error.message || 'SLOT_CONFLICT', code: 'SLOT_CONFLICT' })
         }
         throw err
       }

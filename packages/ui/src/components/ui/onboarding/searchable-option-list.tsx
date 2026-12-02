@@ -21,6 +21,8 @@ export interface SearchableOption {
   label: string
   /** Rendered before the label — a flag emoji for currencies, nothing for trades. */
   prefix?: string | undefined
+  /** Optional synonyms (fa/af/en) matched during search. */
+  keywords?: readonly string[] | undefined
 }
 
 export interface SearchableOptionListProps {
@@ -77,7 +79,9 @@ export const SearchableOptionList = memo(function SearchableOptionList({
     if (!term) return options
     return options.filter(
       (option) =>
-        option.label.toLowerCase().includes(term) || option.id.toLowerCase().includes(term),
+        option.label.toLowerCase().includes(term) ||
+        option.id.toLowerCase().includes(term) ||
+        (option.keywords?.some((kw) => kw.toLowerCase().includes(term)) ?? false),
     )
   }, [options, query])
 

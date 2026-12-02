@@ -565,3 +565,55 @@ export function isNavLocked(path: string, blockedModules: readonly string[]): bo
   const module = NAV_MODULE[bare]
   return module !== undefined && blockedModules.includes(module)
 }
+
+/** Spec §2 / §16.5: The 8 primary shell sections. */
+export const PRIMARY_SECTIONS = [
+  'overview',
+  'work',
+  'sales_orders',
+  'inventory_supply',
+  'people_customers',
+  'money',
+  'insights',
+  'control',
+] as const
+
+export type PrimarySectionId = (typeof PRIMARY_SECTIONS)[number]
+
+export const NAV_PRIMARY_SECTION: Readonly<Record<NavId, PrimarySectionId>> = {
+  today: 'overview',
+  sell: 'sales_orders',
+  'get-paid': 'sales_orders',
+  till: 'sales_orders',
+  stock: 'inventory_supply',
+  money: 'money',
+  buyers: 'people_customers',
+  coworkers: 'people_customers',
+  production: 'work',
+  approvals: 'control',
+  billing: 'control',
+  'market-seller': 'sales_orders',
+  analysis: 'insights',
+  governance: 'control',
+  'data-and-sync': 'control',
+  settings: 'control',
+  history: 'control',
+  events: 'control',
+  sync: 'control',
+  assistant: 'insights',
+}
+
+export const ROLE_HOME_PATHS: Readonly<Record<string, string>> = {
+  owner: '/dashboard',
+  manager: '/dashboard',
+  accountant: '/accounting',
+  cashier: '/till',
+  warehouse: '/warehouse',
+  technician: '/operations',
+  driver: '/operations',
+}
+
+export function resolveRoleHomePath(role: string | null | undefined): string {
+  if (!role) return '/dashboard'
+  return ROLE_HOME_PATHS[role.toLowerCase()] ?? '/dashboard'
+}

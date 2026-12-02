@@ -94,6 +94,51 @@ export function assertPostgresExecutables(): void {
 }
 
 /**
+ * Throws when the executables are present but the operating system refuses to
+ * run them.
+ *
+ * ⚠️ MEASURED (owner's machine, 30 Nov 2026): `initdb.exe --version` exits **0**
+ * with an EMPTY stdout, and `Start-Process … -Wait -PassThru` reports
+ * `ExitCode=0`. The file is a valid PE (`MZ`), the right size, and unsigned.
+ * Nothing runs: `initialise()` therefore "succeeds" without writing one byte
+ * into the data directory, `start()` finds no cluster and `postgres.exe` exits
+ * before printing anything, so `embedded-postgres` rejects with `undefined` and
+ * every *.pg.test.ts waits out its 60 s hook timeout. Endpoint protection or a
+ * policy is intercepting the binaries; no test can repair that, and neither can
+ * a `pnpm install`.
+ *
+ * This is a THIRD environmental cause beside the two above, and it used to
+ * cost 65 s per file. It stays a failure — a skipped pg file would be zero
+ * evidence — but it becomes one line of text in a second.
+ */
+export function assertPostgresBinariesRun(): void {
+  const binDirectory = binaryDirectory()
+  const initdb = join(binDirectory, process.platform === 'win32' ? 'initdb.exe' : 'initdb')
+  const detail =
+    `Postgres cannot start: "${initdb}" is present but did not run — ` +
+    'the operating system returned without printing a version (measured: exit 0, empty stdout). ' +
+    'Endpoint protection or a policy is intercepting the PostgreSQL executables. ' +
+    'Every *.pg.test.ts would otherwise wait out its 60 s hook timeout for zero evidence. ' +
+    'Allow this folder in that protection, or run the pg project on a machine where ' +
+    '`initdb --version` prints a PostgreSQL version.'
+
+  let output: string
+  try {
+    output = execFileSync(initdb, ['--version'], {
+      encoding: 'utf8',
+      timeout: 20_000,
+      windowsHide: true,
+    })
+  } catch (error) {
+    throw new Error(`${detail} (spawn failed: ${(error as Error).message})`, { cause: error })
+  }
+
+  // A real initdb prints e.g. "initdb (PostgreSQL) 17.12".
+  if (/postgres/i.test(output)) return
+  throw new Error(detail)
+}
+
+/**
  * The question Windows answers for us: can this logon token create a page-file
  * backed mapping in the global namespace? That is the exact operation Postgres
  * performs for its shared memory, so the answer is the same one `postgres.exe`

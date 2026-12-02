@@ -1,0 +1,1971 @@
+{
+  "prefixes": [
+    {
+      "symbol": "accountingRoutes",
+      "prefix": "/api/accounting",
+      "line": 1036
+    },
+    {
+      "symbol": "inventoryCostingRoutes",
+      "prefix": "/api/inventory",
+      "line": 1037
+    },
+    {
+      "symbol": "paymentsRoutes",
+      "prefix": "/api/payments",
+      "line": 1038
+    },
+    {
+      "symbol": "conflictRoutes",
+      "prefix": "/api/conflicts",
+      "line": 1039
+    },
+    {
+      "symbol": "governanceRoutes",
+      "prefix": "/api/governance",
+      "line": 1040
+    },
+    {
+      "symbol": "branchRoutes",
+      "prefix": "/api/branches",
+      "line": 1041
+    },
+    {
+      "symbol": "supplierRoutes",
+      "prefix": "/api/suppliers",
+      "line": 1042
+    },
+    {
+      "symbol": "personalizationRoutes",
+      "prefix": "/api/personalization",
+      "line": 1043
+    },
+    {
+      "symbol": "rulesRoutes",
+      "prefix": "/api/rules",
+      "line": 1044
+    },
+    {
+      "symbol": "intelligenceRoutes",
+      "prefix": "/api/intelligence",
+      "line": 1045
+    },
+    {
+      "symbol": "taxRoutes",
+      "prefix": "/api/tax",
+      "line": 1046
+    },
+    {
+      "symbol": "posRoutes",
+      "prefix": "/api/pos",
+      "line": 1047
+    },
+    {
+      "symbol": "financeOpsRoutes",
+      "prefix": "/api/finance",
+      "line": 1048
+    },
+    {
+      "symbol": "operationsRoutes",
+      "prefix": "/api/operations",
+      "line": 1049
+    },
+    {
+      "symbol": "migrationRoutes",
+      "prefix": "/api/migrations",
+      "line": 1050
+    }
+  ],
+  "routeFiles": 133,
+  "routes": [
+    {
+      "file": "backend/src/routes/accounting.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/accounting",
+        "../services/accounting/cross-core-reconcile",
+        "../services/accounting/month-end.service",
+        "../services/branch"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/activity.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/activity.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/admin-ai.routes.ts",
+      "endpointCount": 11,
+      "serviceImports": [
+        "../services/admin/admin-security.service",
+        "../services/admin/admin-ai.service"
+      ],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/admin/ai/fallbacks",
+          "line": 112,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "PUT",
+          "path": "/api/admin/ai/fallbacks",
+          "line": 120,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/ai/prices",
+          "line": 149,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "PUT",
+          "path": "/api/admin/ai/prices",
+          "line": 157,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/admin/ai/prices/:id",
+          "line": 172,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/ai/usage",
+          "line": 184,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/ai/budgets",
+          "line": 200,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "PUT",
+          "path": "/api/admin/ai/budgets",
+          "line": 208,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/admin/ai/budgets/:id",
+          "line": 265,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/ai/prompts",
+          "line": 277,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/ai/audit",
+          "line": 285,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        }
+      ]
+    },
+    {
+      "file": "backend/src/routes/admin-billing.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/admin/admin-billing.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/admin-customers.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/admin/admin-customers.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/admin-gateways.routes.ts",
+      "endpointCount": 1,
+      "serviceImports": ["../services/admin/platform-gateways.service"],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/admin/gateways",
+          "line": 50,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        }
+      ]
+    },
+    {
+      "file": "backend/src/routes/admin-infrastructure.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/admin/admin-infrastructure.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/admin-insights.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/admin/admin-insights.service",
+        "../services/admin/admin-security.service"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/admin-monitor.routes.ts",
+      "endpointCount": 10,
+      "serviceImports": [
+        "../services/monitoring/monitoring.service",
+        "../services/monitoring/core-export.domain",
+        "../services/monitoring/wall-token.service"
+      ],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/admin/monitor/overview",
+          "line": 275,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/monitor/series",
+          "line": 283,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/monitor/cores",
+          "line": 299,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/monitor/cores/export",
+          "line": 311,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/monitor/alert-events",
+          "line": 377,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/monitor/stream",
+          "line": 389,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "PUT",
+          "path": "/api/admin/monitor/alerts/:id",
+          "line": 435,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/monitor/wall-tokens",
+          "line": 447,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/admin/monitor/wall-tokens",
+          "line": 455,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/wall/overview",
+          "line": 487,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        }
+      ]
+    },
+    {
+      "file": "backend/src/routes/admin-offline.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/offline-license.service",
+        "../services/admin/admin-security.service"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/admin-ops.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/admin/admin-ops.service",
+        "../services/admin/admin-security.service",
+        "../services/admin/admin-control-plane.service"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/admin-secrets.routes.ts",
+      "endpointCount": 1,
+      "serviceImports": ["../services/secrets/secret-store"],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/admin/secrets",
+          "line": 52,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        }
+      ]
+    },
+    {
+      "file": "backend/src/routes/admin-security.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/admin/admin-rbac.domain",
+        "../services/admin/admin-security.service",
+        "../services/admin/admin-ip-allowlist.service",
+        "../services/admin/admin-billing.service",
+        "../services/admin/admin-deletions",
+        "../services/admin/admin-posture.service"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/admin.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/admin.service",
+        "../services/admin/admin-deletions",
+        "../services/admin/admin-billing.service"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/agriculture.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/manufacturing/agriculture.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/ai-chat.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/ai/ai-chat.service",
+        "../services/ai/ai-quota.service",
+        "../services/ai/ai-settings.service",
+        "../services/admin/admin-security.service"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/ai-pipeline.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/ai/ai-chat.service",
+        "../services/ai/ai-quota.service",
+        "../services/ai/ai-settings.service",
+        "../services/ai/pipeline/pipeline.service",
+        "../services/mcp/own-route"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/ai.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/ai.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/analysis.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/analysis/analysis.service",
+        "../services/analytics/benchmark.service"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/analytics.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/analytics.service",
+        "../services/sales/order-deposit.service",
+        "../services/authorization",
+        "../services/analytics/dashboard-visibility.domain",
+        "../services/analytics/industry-dashboard.service"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/appointment.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/crm/appointment.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/attendance-device.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/attendance-devices/attendance-device.service",
+        "../services/attendance-devices/device-adapters",
+        "../services/tenancy.service"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/attendance-link.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/payroll/attendance-link.service",
+        "../services/tenancy.service",
+        "../services/workplace-time-zone"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/attendance.routes.ts",
+      "endpointCount": 1,
+      "serviceImports": [
+        "../services/payroll/attendance.service",
+        "../services/payroll/shift-assignment.service",
+        "../services/payroll/shift.service",
+        "../services/tenancy.service"
+      ],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/shifts",
+          "line": 100,
+          "workspaceContext": true,
+          "capability": "employee.write",
+          "platformAdmin": false
+        }
+      ]
+    },
+    {
+      "file": "backend/src/routes/audit.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/audit.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/auth.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/password-reset.service",
+        "../services/profile-write",
+        "../services/onboarding/activation-gate.service",
+        "../services/workspace.service",
+        "../services/billing.service",
+        "../services/admin/admin-security.service",
+        "../services/admin/admin-insights.domain"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/automation.routes.ts",
+      "endpointCount": 1,
+      "serviceImports": ["../services/automation/automation.service"],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/automations",
+          "line": 51,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        }
+      ]
+    },
+    {
+      "file": "backend/src/routes/billing.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/billing.service",
+        "../services/subscription-upgrade.service",
+        "../services/plan-limits.service",
+        "../services/offline-license.service",
+        "../services/subscription-order.service"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/blog.routes.ts",
+      "endpointCount": 24,
+      "serviceImports": [
+        "../services/blog",
+        "../services/blog/brief.service",
+        "../services/blog/draft.service",
+        "../services/blog/writer-prompt",
+        "../services/blog/internal-links.service",
+        "../services/job.service"
+      ],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/blog/posts/:id/comments",
+          "line": 266,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/blog/sitemap",
+          "line": 275,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/blog/posts/:id/me",
+          "line": 300,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/blog/posts",
+          "line": 358,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/blog/posts/:id",
+          "line": 366,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/admin/blog/posts",
+          "line": 375,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "PUT",
+          "path": "/api/admin/blog/posts/:id",
+          "line": 384,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/admin/blog/posts/:id",
+          "line": 394,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/blog/:kind",
+          "line": 405,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/admin/blog/:kind",
+          "line": 415,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "PUT",
+          "path": "/api/admin/blog/:kind/:id",
+          "line": 427,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/admin/blog/:kind/:id",
+          "line": 437,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/blog/comments",
+          "line": 446,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/admin/blog/comments/:id",
+          "line": 454,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/admin/blog/images",
+          "line": 464,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/blog/intelligence/briefs/:id",
+          "line": 502,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/blog/intelligence/briefs/:id/drafts",
+          "line": 543,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/blog/intelligence/drafts/:id",
+          "line": 552,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/blog/intelligence/jobs/:id",
+          "line": 564,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/blog/intelligence/prompt",
+          "line": 581,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "PUT",
+          "path": "/api/admin/blog/intelligence/prompt",
+          "line": 595,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/admin/blog/intelligence/prompt",
+          "line": 604,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/blog/intelligence/drafts/:id/links",
+          "line": 617,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/admin/blog/intelligence/links/:id",
+          "line": 628,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        }
+      ]
+    },
+    {
+      "file": "backend/src/routes/branch.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/branch"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/campaigns.routes.ts",
+      "endpointCount": 3,
+      "serviceImports": ["../services/campaigns/campaign.service", "../services/tenancy.service"],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/campaigns",
+          "line": 72,
+          "workspaceContext": true,
+          "capability": "customer.write",
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/public/feedback/:token",
+          "line": 157,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/public/feedback/:token/answer",
+          "line": 166,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        }
+      ]
+    },
+    {
+      "file": "backend/src/routes/capacity.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/capacity/benchmark-suites.service",
+        "../services/capacity/safety-guard"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/cloud-migration.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/cloud-migration/cloud-migration.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/cms.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/cms/cms.repository",
+        "../services/cms/cms.service",
+        "../services/cms/cms.domain"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/compensation.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/workflow/compensation.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/conflict.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/conflict"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/contracts.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/contracts/contracts.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/crm.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/crm"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/currencies.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/currency/currencies.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/custom-fields.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/extensions/custom-fields.service",
+        "../services/authorization",
+        "../services/tenancy.service"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/custom-reports.routes.ts",
+      "endpointCount": 1,
+      "serviceImports": [
+        "../services/reporting/dashboard.service",
+        "../services/reporting/report.service"
+      ],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/custom-reports/catalog",
+          "line": 62,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        }
+      ]
+    },
+    {
+      "file": "backend/src/routes/customer-portal.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/developer/developer.repository",
+        "../services/customer-portal/customer-portal.service"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/customer-profile.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/customer-profile"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/customer.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/customer.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/cycle-count.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/authorization", "../services/inventory/cycle-count.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/dashboard-kpis.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/dashboard-kpis.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/database-ha.routes.ts",
+      "endpointCount": 2,
+      "serviceImports": [],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/health/db",
+          "line": 29,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/health/fencing",
+          "line": 73,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        }
+      ]
+    },
+    {
+      "file": "backend/src/routes/debug.routes.ts",
+      "endpointCount": 3,
+      "serviceImports": [],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/debug/routes",
+          "line": 20,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/debug/check/:path",
+          "line": 34,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/debug/info",
+          "line": 51,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        }
+      ]
+    },
+    {
+      "file": "backend/src/routes/developer.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/developer/developer.service",
+        "../services/developer/developer.repository"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/email-otp.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/auth/email-otp.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/escalation.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/tenancy.service", "../services/workflow/escalation.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/event.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/event.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/exchange.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/exchange/exchange.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/finance-ops.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/base-currency",
+        "../services/assets",
+        "../services/banking",
+        "../services/currency",
+        "../services/dimensions"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/financing.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/financing/financing.service", "../services/tenancy.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/fitment.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/inventory/fitment.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/governance.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/authorization",
+        "../services/authorization/member-module-blocks.service",
+        "../services/authorization/authorization.domain"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/guide-progress.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/guide-progress.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/human-resources.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/human-resources.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/ingest.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/ai/ai-quota.service",
+        "../services/ai/ai-settings.service",
+        "../services/ingest/ingest.service"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/installments.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/commerce/installment.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/intelligence-forecast.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/intelligence/forecast.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/intelligence.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/mdm", "../services/insights"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/inventory-costing.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/inventory-costing", "../services/audit.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/inventory-insights.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/inventory/reorder.service", "../services/purchasing.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/inventory-reservations.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/inventory/reservation.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/invoice-pdf.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/invoice-public.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/invoice.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/invoice-return.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/authorization/authorization.domain",
+        "../services/accounting",
+        "../services/invoice.service",
+        "../services/sales/invoice-return.service"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/invoice.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/invoice.service",
+        "../services/invoices/invoice-related.service",
+        "../services/activity.service",
+        "../services/branch",
+        "../services/plan-limits.service",
+        "../services/invoice-seller"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/late-fees.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/commerce/late-fee.service", "../services/tenancy.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/loyalty-credit.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/commerce/loyalty-credit.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/manufacturing.routes.ts",
+      "endpointCount": 2,
+      "serviceImports": [
+        "../services/manufacturing.service",
+        "../services/manufacturing/bom-explosion.domain"
+      ],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/boms",
+          "line": 92,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/work-orders",
+          "line": 205,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        }
+      ]
+    },
+    {
+      "file": "backend/src/routes/market-public.routes.ts",
+      "endpointCount": 4,
+      "serviceImports": ["../services/market/market.service"],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/public/market/listings",
+          "line": 43,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/public/market/sellers/:seller",
+          "line": 52,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/public/market/sellers/:seller/listings/:slug",
+          "line": 61,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/public/market/sitemap",
+          "line": 70,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        }
+      ]
+    },
+    {
+      "file": "backend/src/routes/market.routes.ts",
+      "endpointCount": 9,
+      "serviceImports": ["../services/market/market.service"],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/market/seller",
+          "line": 94,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "PUT",
+          "path": "/api/market/seller",
+          "line": 102,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/market/listings",
+          "line": 111,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "PUT",
+          "path": "/api/market/listings/:id",
+          "line": 120,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/market/listings/:id",
+          "line": 129,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/market",
+          "line": 140,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "PUT",
+          "path": "/api/admin/market/enabled",
+          "line": 148,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/market/sellers",
+          "line": 157,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/market/listings",
+          "line": 201,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        }
+      ]
+    },
+    {
+      "file": "backend/src/routes/marketplace.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/oauth/marketplace.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/mcp.routes.ts",
+      "endpointCount": 2,
+      "serviceImports": [
+        "../services/developer/developer.domain",
+        "../services/developer/developer.service",
+        "../services/ai/pipeline/pipeline.service",
+        "../services/mcp/mcp-request.service",
+        "../services/mcp/own-route",
+        "../services/mcp/mcp-tools",
+        "../services/tenancy.service"
+      ],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/mcp",
+          "line": 270,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "POST",
+          "path": "/mcp",
+          "line": 272,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        }
+      ]
+    },
+    {
+      "file": "backend/src/routes/metal-rates.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/pricing/metal-rates.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/migration.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/migration"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/notes.routes.ts",
+      "endpointCount": 2,
+      "serviceImports": ["../services/notes.service", "../services/tenancy.service"],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/notes",
+          "line": 49,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/notes",
+          "line": 61,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        }
+      ]
+    },
+    {
+      "file": "backend/src/routes/notification.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/notification.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/oauth.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/developer/developer.service",
+        "../services/developer/developer.repository",
+        "../services/oauth/oauth.service"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/odata.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/reporting/dataset.domain"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/operations.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/budgeting",
+        "../services/traceability",
+        "../services/timesheets",
+        "../services/authorization/authorization.domain"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/order-deposit.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/sales/order-deposit.service",
+        "../services/service-delivery/service-delivery.service",
+        "../services/authorization/authorization.domain"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/orders.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/developer/developer.repository",
+        "../services/orders/orders.domain",
+        "../services/orders/orders.service"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/package-credits.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/package-credits/package-credits.service",
+        "../services/package-credits/package-grants.service"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/payment-webhook.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/webhook.service",
+        "../services/payments/gateway-webhook.service",
+        "../services/payments/webhook-signature.domain"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/payments.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/payments",
+        "../services/payments/cheques.service",
+        "../services/core-shadow",
+        "../services/authorization/authorization.domain"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/payroll-pdf.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/permission.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/permission.service",
+        "../services/authorization/permission-matrix.service"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/personalization.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/personalization"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/pos.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/pos"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/price-lists.routes.ts",
+      "endpointCount": 1,
+      "serviceImports": ["../services/commerce/price-list.service", "../services/tenancy.service"],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/price-lists",
+          "line": 49,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        }
+      ]
+    },
+    {
+      "file": "backend/src/routes/product-images.routes.ts",
+      "endpointCount": 3,
+      "serviceImports": ["../services/product-images/product-images.service"],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/products/:id/images",
+          "line": 45,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/products/:id/images",
+          "line": 54,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "PUT",
+          "path": "/api/products/:id/images/order",
+          "line": 67,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        }
+      ]
+    },
+    {
+      "file": "backend/src/routes/product-units.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/inventory/product-units.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/product.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/product.service",
+        "../services/inventory/stock-history.service"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/project.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/project.service",
+        "../services/invoice.service",
+        "../services/timesheets",
+        "../services/base-currency",
+        "../services/tenancy.service"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/promotions.routes.ts",
+      "endpointCount": 2,
+      "serviceImports": ["../services/commerce/promotion.service", "../services/tenancy.service"],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/promotions",
+          "line": 47,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/promotions",
+          "line": 87,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        }
+      ]
+    },
+    {
+      "file": "backend/src/routes/purchasing.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/purchasing.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/quality.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/quality/quality.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/referral.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/referral"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/repair.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/repair/repair-ticket.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/roll-cutting.routes.ts",
+      "endpointCount": 3,
+      "serviceImports": ["../services/inventory/roll-cutting.service"],
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/api/rolls/:id/consume",
+          "line": 128,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/rolls/:id/cut",
+          "line": 129,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/rolls/:id/return",
+          "line": 130,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        }
+      ]
+    },
+    {
+      "file": "backend/src/routes/rules.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/rules"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/salon.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/salon/salon.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/sandbox.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/developer/developer.repository",
+        "../services/developer/sandbox.service"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/saved-views.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/saved-views.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/service-delivery.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/service-delivery/service-delivery.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/snapshots.routes.ts",
+      "endpointCount": 2,
+      "serviceImports": ["../services/portability/snapshot.service", "../services/tenancy.service"],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/snapshots",
+          "line": 42,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/snapshots",
+          "line": 51,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        }
+      ]
+    },
+    {
+      "file": "backend/src/routes/storefront.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/developer/developer.domain",
+        "../services/developer/developer.repository",
+        "../services/developer/developer.service",
+        "../services/orders/orders.domain",
+        "../services/orders/orders.service"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/supplier.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/supplier"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/sync-stream.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/tenancy.service", "../services/sync-stream"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/sync.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/sync.service",
+        "../services/sync-stream",
+        "../services/sync-overview.domain"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/system-metrics.routes.ts",
+      "endpointCount": 6,
+      "serviceImports": ["../services/instance-registry", "../services/render-scaling"],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/system/metrics",
+          "line": 62,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/metrics",
+          "line": 73,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/system/metrics/stream",
+          "line": 90,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/instances",
+          "line": 126,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/instances/scale",
+          "line": 128,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "PUT",
+          "path": "/api/admin/instances/scale",
+          "line": 139,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        }
+      ]
+    },
+    {
+      "file": "backend/src/routes/table-service.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/table-service.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/tax.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/tax"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/transaction.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/base-currency",
+        "../services/accounting/party-ledger.domain",
+        "../services/payments",
+        "../services/customer.service"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/translate.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/ai/ai-quota.service",
+        "../services/ai/ai-settings.service",
+        "../services/ingest/translate.domain",
+        "../services/ingest/translate.service"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/transport.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/transport/transport.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/units.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/inventory/units.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/updates-v2.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/updates/control-plane.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/updates.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/user-state.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/user-state.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/variant.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/product/variant.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/vertical-ops.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/authorization",
+        "../services/vertical-ops.service",
+        "../services/workspace-profile"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/wallet.routes.ts",
+      "endpointCount": 10,
+      "serviceImports": ["../services/billing.service", "../services/wallet/wallet.service"],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/wallet",
+          "line": 95,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/wallet/transactions",
+          "line": 103,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/wallet/topups",
+          "line": 117,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/wallet/topups",
+          "line": 125,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/wallet/topups/:id/cancel",
+          "line": 134,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/wallet/pay-upgrade",
+          "line": 145,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/wallet/methods",
+          "line": 170,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/admin/wallet/methods",
+          "line": 178,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/wallet/topups",
+          "line": 200,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/wallet/workspaces",
+          "line": 257,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        }
+      ]
+    },
+    {
+      "file": "backend/src/routes/warehouse-map.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/inventory/reorder.domain",
+        "../services/inventory/warehouse-map.service"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/warehouse.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": [
+        "../services/inventory/warehouse-access",
+        "../services/warehouse.service",
+        "../services/warehouse/transfer.service"
+      ],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/warranty.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/sales/warranty.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/workflow.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/workflow.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/workspace-profile.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/event-log.service", "../services/workspace-profile"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/workspace.routes.ts",
+      "endpointCount": 1,
+      "serviceImports": [
+        "../services/workspace.service",
+        "../services/brand-asset.service",
+        "../services/workspace/backup.service",
+        "../services/workspace/backup-formats",
+        "../services/workspace/restore-preview",
+        "../services/billing.service",
+        "../services/plan-limits.service"
+      ],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/workspaces/:id/brand-assets/:assetType/content",
+          "line": 635,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        }
+      ]
+    }
+  ]
+}

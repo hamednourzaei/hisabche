@@ -2472,6 +2472,390 @@ export const CONCURRENCY_SAFETY_MAP: readonly RouteSafety[] = [
     mechanisms: ['db-function', 'state-idempotent'],
     evidence: [{ file: `${SVC}/table-service.service.ts`, text: "rpc('table_session_close'" }],
   },
+  // ─── Core C10 Engagement Micro-Engines ────────────────────────────────────
+  {
+    routeFile: 'engagement.routes.ts',
+    route: 'PUT /api/settings/engagement',
+    mechanisms: ['last-write-wins'],
+    evidence: [{ file: `${RT}/engagement.routes.ts`, text: "'/api/settings/engagement'" }],
+  },
+  {
+    routeFile: 'engagement.routes.ts',
+    route: 'PUT /api/engagement/live-pulse',
+    mechanisms: ['last-write-wins'],
+    evidence: [{ file: `${RT}/engagement.routes.ts`, text: "'/api/engagement/live-pulse'" }],
+  },
+  {
+    routeFile: 'engagement.routes.ts',
+    route: 'POST /api/engagement/visual-approvals',
+    mechanisms: ['state-idempotent'],
+    evidence: [{ file: `${RT}/engagement.routes.ts`, text: "'/api/engagement/visual-approvals'" }],
+  },
+  {
+    routeFile: 'engagement.routes.ts',
+    route: 'POST /api/engagement/notify-me',
+    mechanisms: ['state-idempotent'],
+    evidence: [{ file: `${RT}/engagement.routes.ts`, text: "'/api/engagement/notify-me'" }],
+  },
+  {
+    routeFile: 'engagement.routes.ts',
+    route: 'POST /api/engagement/notify-me/:id/notify',
+    mechanisms: ['conditional-update'],
+    evidence: [
+      { file: `${RT}/engagement.routes.ts`, text: "'/api/engagement/notify-me/:id/notify'" },
+    ],
+  },
+  {
+    routeFile: 'engagement.routes.ts',
+    route: 'POST /api/engagement/confirmation-cards',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      { file: `${RT}/engagement.routes.ts`, text: "'/api/engagement/confirmation-cards'" },
+    ],
+  },
+  {
+    routeFile: 'engagement.routes.ts',
+    route: 'POST /api/engagement/confirmation-cards/:id/lock',
+    mechanisms: ['conditional-update'],
+    evidence: [
+      { file: `${RT}/engagement.routes.ts`, text: "'/api/engagement/confirmation-cards/:id/lock'" },
+    ],
+  },
+  {
+    routeFile: 'engagement.routes.ts',
+    route: 'POST /api/engagement/group-sessions',
+    mechanisms: ['state-idempotent'],
+    evidence: [{ file: `${RT}/engagement.routes.ts`, text: "'/api/engagement/group-sessions'" }],
+  },
+  {
+    routeFile: 'engagement.routes.ts',
+    route: 'POST /api/engagement/peer-links',
+    mechanisms: ['last-write-wins'],
+    evidence: [{ file: `${RT}/engagement.routes.ts`, text: "'/api/engagement/peer-links'" }],
+  },
+  {
+    routeFile: 'engagement.routes.ts',
+    route: 'DELETE /api/engagement/peer-links/:id',
+    mechanisms: ['state-idempotent'],
+    evidence: [{ file: `${RT}/engagement.routes.ts`, text: "'/api/engagement/peer-links/:id'" }],
+  },
+  {
+    routeFile: 'engagement.routes.ts',
+    route: 'POST /api/engagement/peer-links/check',
+    mechanisms: ['state-idempotent'],
+    evidence: [{ file: `${RT}/engagement.routes.ts`, text: "'/api/engagement/peer-links/check'" }],
+  },
+  {
+    routeFile: 'engagement.routes.ts',
+    route: 'POST /api/public/p/:slug/book',
+    mechanisms: ['state-idempotent'],
+    evidence: [{ file: `${RT}/engagement.routes.ts`, text: "'/api/public/p/:slug/book'" }],
+  },
+  {
+    routeFile: 'engagement.routes.ts',
+    route: 'POST /api/public/p/:slug/inquire',
+    mechanisms: ['state-idempotent'],
+    evidence: [{ file: `${RT}/engagement.routes.ts`, text: "'/api/public/p/:slug/inquire'" }],
+  },
+  {
+    routeFile: 'engagement.routes.ts',
+    route: 'POST /api/public/p/:slug/approve/:token',
+    mechanisms: ['conditional-update'],
+    evidence: [
+      { file: `${RT}/engagement.routes.ts`, text: "'/api/public/p/:slug/approve/:token'" },
+    ],
+  },
+  {
+    routeFile: 'engagement.routes.ts',
+    route: 'POST /api/public/p/:slug/group/:token',
+    mechanisms: ['db-function'],
+    evidence: [{ file: `${SVC}/engagement.service.ts`, text: "rpc('engagement_join_group_buy'" }],
+  },
+  {
+    routeFile: 'engagement.routes.ts',
+    route: 'POST /api/public/p/:slug/passport/:token/transfer',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      {
+        file: `${RT}/engagement.routes.ts`,
+        text: "'/api/public/p/:slug/passport/:token/transfer'",
+      },
+    ],
+  },
+  // ─── Core Ops Extensions ──────────────────────────────────────────────────
+  {
+    routeFile: 'core-ops-extensions.routes.ts',
+    route: 'POST /api/ops/joint-cost/allocate',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      { file: `${RT}/core-ops-extensions.routes.ts`, text: "'/api/ops/joint-cost/allocate'" },
+    ],
+  },
+  {
+    routeFile: 'core-ops-extensions.routes.ts',
+    route: 'POST /api/ops/cold-storage-logs',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      { file: `${RT}/core-ops-extensions.routes.ts`, text: "'/api/ops/cold-storage-logs'" },
+    ],
+  },
+  {
+    routeFile: 'core-ops-extensions.routes.ts',
+    route: 'POST /api/ops/checklists',
+    mechanisms: ['state-idempotent'],
+    evidence: [{ file: `${RT}/core-ops-extensions.routes.ts`, text: "'/api/ops/checklists'" }],
+  },
+  {
+    routeFile: 'core-ops-extensions.routes.ts',
+    route: 'POST /api/ops/shelf-labels',
+    mechanisms: ['state-idempotent'],
+    evidence: [{ file: `${RT}/core-ops-extensions.routes.ts`, text: "'/api/ops/shelf-labels'" }],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/fraud-scan',
+    mechanisms: ['state-idempotent'],
+    evidence: [{ file: `${RT}/omega-core-engines.routes.ts`, text: "'/api/ops/omega/fraud-scan'" }],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/ifrs16-schedule',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      { file: `${RT}/omega-core-engines.routes.ts`, text: "'/api/ops/omega/ifrs16-schedule'" },
+    ],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/customs-landed-cost',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      { file: `${RT}/omega-core-engines.routes.ts`, text: "'/api/ops/omega/customs-landed-cost'" },
+    ],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/ssp-allocate',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      { file: `${RT}/omega-core-engines.routes.ts`, text: "'/api/ops/omega/ssp-allocate'" },
+    ],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/dropship-route',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      { file: `${RT}/omega-core-engines.routes.ts`, text: "'/api/ops/omega/dropship-route'" },
+    ],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/transfer-price',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      { file: `${RT}/omega-core-engines.routes.ts`, text: "'/api/ops/omega/transfer-price'" },
+    ],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/utility-validate',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      { file: `${RT}/omega-core-engines.routes.ts`, text: "'/api/ops/omega/utility-validate'" },
+    ],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/carbon-scope',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      { file: `${RT}/omega-core-engines.routes.ts`, text: "'/api/ops/omega/carbon-scope'" },
+    ],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/minority-interest',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      { file: `${RT}/omega-core-engines.routes.ts`, text: "'/api/ops/omega/minority-interest'" },
+    ],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/allergens-propagate',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      { file: `${RT}/omega-core-engines.routes.ts`, text: "'/api/ops/omega/allergens-propagate'" },
+    ],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/approval-delay-penalty',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      {
+        file: `${RT}/omega-core-engines.routes.ts`,
+        text: "'/api/ops/omega/approval-delay-penalty'",
+      },
+    ],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/reverse-charge-vat',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      { file: `${RT}/omega-core-engines.routes.ts`, text: "'/api/ops/omega/reverse-charge-vat'" },
+    ],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/tax-jurisdiction',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      { file: `${RT}/omega-core-engines.routes.ts`, text: "'/api/ops/omega/tax-jurisdiction'" },
+    ],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/asset-revaluation',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      { file: `${RT}/omega-core-engines.routes.ts`, text: "'/api/ops/omega/asset-revaluation'" },
+    ],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/asset-maintenance-roa',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      {
+        file: `${RT}/omega-core-engines.routes.ts`,
+        text: "'/api/ops/omega/asset-maintenance-roa'",
+      },
+    ],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/project-poc',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      { file: `${RT}/omega-core-engines.routes.ts`, text: "'/api/ops/omega/project-poc'" },
+    ],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/project-evm',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      { file: `${RT}/omega-core-engines.routes.ts`, text: "'/api/ops/omega/project-evm'" },
+    ],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/project-retainage',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      { file: `${RT}/omega-core-engines.routes.ts`, text: "'/api/ops/omega/project-retainage'" },
+    ],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/inter-project-billing',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      {
+        file: `${RT}/omega-core-engines.routes.ts`,
+        text: "'/api/ops/omega/inter-project-billing'",
+      },
+    ],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/regional-branch-price',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      {
+        file: `${RT}/omega-core-engines.routes.ts`,
+        text: "'/api/ops/omega/regional-branch-price'",
+      },
+    ],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/inter-company-loan',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      { file: `${RT}/omega-core-engines.routes.ts`, text: "'/api/ops/omega/inter-company-loan'" },
+    ],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/branch-stock-rebalance',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      {
+        file: `${RT}/omega-core-engines.routes.ts`,
+        text: "'/api/ops/omega/branch-stock-rebalance'",
+      },
+    ],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/wave-picking',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      { file: `${RT}/omega-core-engines.routes.ts`, text: "'/api/ops/omega/wave-picking'" },
+    ],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/cross-docking',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      { file: `${RT}/omega-core-engines.routes.ts`, text: "'/api/ops/omega/cross-docking'" },
+    ],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/what-if-simulation',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      { file: `${RT}/omega-core-engines.routes.ts`, text: "'/api/ops/omega/what-if-simulation'" },
+    ],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/workforce-demand',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      { file: `${RT}/omega-core-engines.routes.ts`, text: "'/api/ops/omega/workforce-demand'" },
+    ],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/balanced-scorecard',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      { file: `${RT}/omega-core-engines.routes.ts`, text: "'/api/ops/omega/balanced-scorecard'" },
+    ],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/esg-scorecard',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      { file: `${RT}/omega-core-engines.routes.ts`, text: "'/api/ops/omega/esg-scorecard'" },
+    ],
+  },
+  {
+    routeFile: 'omega-core-engines.routes.ts',
+    route: 'POST /api/ops/omega/hse-compliance',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      { file: `${RT}/omega-core-engines.routes.ts`, text: "'/api/ops/omega/hse-compliance'" },
+    ],
+  },
 ]
 
 /** Route files whose every mutating handler must appear above. */

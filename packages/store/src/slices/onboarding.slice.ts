@@ -7,10 +7,12 @@ import {
   canonicalIndustryTypes,
   primaryIndustryKeyOf,
   type OperatingAnswers,
+  type OperatingMode,
   type OperatingQuestion,
   type OperationalDna,
   ARCHETYPE_PRESETS,
   operatingAnswersSchema,
+  operatingModeSchema,
   operationalDnaSchema,
 } from '@hisabche/validation'
 
@@ -54,6 +56,7 @@ export interface OnboardingState {
   operationalDna: OperationalDna | null
   /** V54 5.3: the adaptive «how do you work» answers; unanswered = the trade's default. */
   operatingAnswers: OperatingAnswers
+  operatingMode: OperatingMode
   defaultCurrency: Currency
   language: Language
   /**
@@ -77,6 +80,7 @@ export interface OnboardingState {
   setOperationalDna: (dna: OperationalDna) => void
   setOperatingAnswer: (question: OperatingQuestion, answer: string) => void
   setOperatingAnswers: (answers: OperatingAnswers) => void
+  setOperatingMode: (mode: OperatingMode) => void
   setArchetypePreset: (presetKey: keyof typeof ARCHETYPE_PRESETS) => void
   setDefaultCurrency: (currency: Currency) => void
   setLanguage: (lang: Language) => void
@@ -110,6 +114,7 @@ const initialState: OnboardingData = {
   storeSize: null,
   operationalDna: null,
   operatingAnswers: {},
+  operatingMode: 'SYNCED',
   // Nothing is chosen for the person: the wizard's button stays disabled
   // until they pick, and what they pick becomes the books currency.
   defaultCurrency: '' as Currency,
@@ -172,6 +177,8 @@ function sanitizePersisted(raw: Record<string, unknown>, base: OnboardingData): 
   if (raw.language === 'fa-AF' || raw.language === 'en') next.language = raw.language
   const answers = operatingAnswersSchema.safeParse(raw.operatingAnswers)
   if (answers.success) next.operatingAnswers = answers.data
+  const mode = operatingModeSchema.safeParse(raw.operatingMode)
+  if (mode.success) next.operatingMode = mode.data
   const dna = operationalDnaSchema.safeParse(raw.operationalDna)
   if (dna.success) next.operationalDna = dna.data
   if (typeof raw.businessNote === 'string') next.businessNote = raw.businessNote.slice(0, 2000)
@@ -247,6 +254,10 @@ export const useOnboardingStore = create<OnboardingState>()(
         const next = operatingAnswersSchema.safeParse(operatingAnswers)
         if (next.success) set({ operatingAnswers: next.data, savedAt: Date.now() })
       },
+      setOperatingMode: (mode) => {
+        const next = operatingModeSchema.safeParse(mode)
+        if (next.success) set({ operatingMode: next.data, savedAt: Date.now() })
+      },
       setArchetypePreset: (presetKey) => {
         const preset = ARCHETYPE_PRESETS[presetKey]
         // A preset is applied only if it satisfies the shared schema (F-025).
@@ -285,6 +296,7 @@ export const useOnboardingStore = create<OnboardingState>()(
         storeSize: state.storeSize,
         operationalDna: state.operationalDna,
         operatingAnswers: state.operatingAnswers,
+        operatingMode: state.operatingMode,
         defaultCurrency: state.defaultCurrency,
         language: state.language,
         businessNote: state.businessNote,

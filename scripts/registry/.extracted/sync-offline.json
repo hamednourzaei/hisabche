@@ -1,0 +1,1396 @@
+{
+  "localEngineFiles": [
+    {
+      "file": "packages/local-engine/src/auth.ts",
+      "exports": [
+        {
+          "symbol": "ROLE_RANK",
+          "line": 23
+        },
+        {
+          "symbol": "roleAtLeast",
+          "line": 33
+        },
+        {
+          "symbol": "requireRole",
+          "line": 40
+        },
+        {
+          "symbol": "requireCapability",
+          "line": 61
+        },
+        {
+          "symbol": "requireLocalProfileCapability",
+          "line": 91
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/context.ts",
+      "exports": [
+        {
+          "symbol": "DEFAULT_BASE_CURRENCY",
+          "line": 35
+        },
+        {
+          "symbol": "DEFAULT_TIME_ZONE",
+          "line": 36
+        },
+        {
+          "symbol": "IdentityRequiredError",
+          "line": 41
+        },
+        {
+          "symbol": "isIdentityFree",
+          "line": 52
+        },
+        {
+          "symbol": "resolveContext",
+          "line": 62
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/db.ts",
+      "exports": [
+        {
+          "symbol": "RunResult",
+          "line": 10
+        },
+        {
+          "symbol": "LocalDb",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/errors.ts",
+      "exports": [
+        {
+          "symbol": "HttpError",
+          "line": 9
+        },
+        {
+          "symbol": "NotFoundError",
+          "line": 32
+        },
+        {
+          "symbol": "ValidationError",
+          "line": 38
+        },
+        {
+          "symbol": "ConflictError",
+          "line": 46
+        },
+        {
+          "symbol": "ForbiddenError",
+          "line": 52
+        },
+        {
+          "symbol": "OfflineNotAvailableError",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/export/checksum.ts",
+      "exports": [
+        {
+          "symbol": "canonicalJson",
+          "line": 12
+        },
+        {
+          "symbol": "sha256Hex",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/export/exporter.ts",
+      "exports": [
+        {
+          "symbol": "REQUIRED_EXPORT_TABLES",
+          "line": 19
+        },
+        {
+          "symbol": "OPTIONAL_EXPORT_TABLES",
+          "line": 40
+        },
+        {
+          "symbol": "EXPORT_TABLES",
+          "line": 50
+        },
+        {
+          "symbol": "CreateExportOptions",
+          "line": 55
+        },
+        {
+          "symbol": "createExportPackage",
+          "line": 85
+        },
+        {
+          "symbol": "VerificationResult",
+          "line": 137
+        },
+        {
+          "symbol": "verifyExportPackage",
+          "line": 142
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/export/index.ts",
+      "exports": []
+    },
+    {
+      "file": "packages/local-engine/src/export/preview.ts",
+      "exports": [
+        {
+          "symbol": "generatePreview",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/export/restore.ts",
+      "exports": [
+        {
+          "symbol": "RestoreOptions",
+          "line": 18
+        },
+        {
+          "symbol": "RestoreResult",
+          "line": 36
+        },
+        {
+          "symbol": "validateRestore",
+          "line": 52
+        },
+        {
+          "symbol": "restoreArchive",
+          "line": 75
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/export/types.ts",
+      "exports": [
+        {
+          "symbol": "ExportMetadata",
+          "line": 7
+        },
+        {
+          "symbol": "ExportSection",
+          "line": 16
+        },
+        {
+          "symbol": "ExportCoverage",
+          "line": 23
+        },
+        {
+          "symbol": "ExportPackage",
+          "line": 30
+        },
+        {
+          "symbol": "CurrencyTotal",
+          "line": 38
+        },
+        {
+          "symbol": "StockPosition",
+          "line": 44
+        },
+        {
+          "symbol": "TrialBalancePosition",
+          "line": 50
+        },
+        {
+          "symbol": "CostStatus",
+          "line": 56
+        },
+        {
+          "symbol": "InvoiceProfitPosition",
+          "line": 58
+        },
+        {
+          "symbol": "MigrationPreview",
+          "line": 68
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/index.ts",
+      "exports": [
+        {
+          "symbol": "LocalEngine",
+          "line": 114
+        },
+        {
+          "symbol": "createLocalEngine",
+          "line": 120
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/router.ts",
+      "exports": [
+        {
+          "symbol": "Router",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/accounting.ts",
+      "exports": [
+        {
+          "symbol": "AccountRow",
+          "line": 29
+        },
+        {
+          "symbol": "JournalEntryRow",
+          "line": 44
+        },
+        {
+          "symbol": "JournalLineRow",
+          "line": 61
+        },
+        {
+          "symbol": "mapAccount",
+          "line": 85
+        },
+        {
+          "symbol": "registerAccountingRoutes",
+          "line": 100
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/agriculture.ts",
+      "exports": [
+        {
+          "symbol": "registerAgricultureRoutes",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/analysis.ts",
+      "exports": [
+        {
+          "symbol": "registerAnalysisRoutes",
+          "line": 147
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/approvals-local.ts",
+      "exports": [
+        {
+          "symbol": "registerApprovalsLocalRoutes",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/assets.ts",
+      "exports": [
+        {
+          "symbol": "registerAssetRoutes",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/attendance.ts",
+      "exports": [
+        {
+          "symbol": "registerAttendanceRoutes",
+          "line": 92
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/backup.ts",
+      "exports": [
+        {
+          "symbol": "registerBackupRoutes",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/batches.ts",
+      "exports": [
+        {
+          "symbol": "registerBatchesRoutes",
+          "line": 99
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/bookings.ts",
+      "exports": [
+        {
+          "symbol": "registerBookingsRoutes",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/branches.ts",
+      "exports": [
+        {
+          "symbol": "registerBranchRoutes",
+          "line": 89
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/budgets.ts",
+      "exports": [
+        {
+          "symbol": "registerBudgetRoutes",
+          "line": 184
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/contracts.ts",
+      "exports": [
+        {
+          "symbol": "registerContractRoutes",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/cost-layers.ts",
+      "exports": [
+        {
+          "symbol": "costingMethodOf",
+          "line": 28
+        },
+        {
+          "symbol": "drawFromLayers",
+          "line": 41
+        },
+        {
+          "symbol": "receiveLayer",
+          "line": 136
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/costing.ts",
+      "exports": [
+        {
+          "symbol": "registerCostingRoutes",
+          "line": 101
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/courier-deliveries.ts",
+      "exports": [
+        {
+          "symbol": "registerCourierDeliveryRoutes",
+          "line": 77
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/customers.ts",
+      "exports": [
+        {
+          "symbol": "CustomerRow",
+          "line": 29
+        },
+        {
+          "symbol": "mapCustomer",
+          "line": 46
+        },
+        {
+          "symbol": "registerCustomerRoutes",
+          "line": 74
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/dashboard.ts",
+      "exports": [
+        {
+          "symbol": "registerDashboardRoutes",
+          "line": 76
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/derived-id.ts",
+      "exports": [
+        {
+          "symbol": "derivedId",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/employees.ts",
+      "exports": [
+        {
+          "symbol": "EmployeeRow",
+          "line": 30
+        },
+        {
+          "symbol": "employeeListRow",
+          "line": 67
+        },
+        {
+          "symbol": "registerEmployeeRoutes",
+          "line": 151
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/exchange-rates.ts",
+      "exports": [
+        {
+          "symbol": "ExchangeRateRow",
+          "line": 14
+        },
+        {
+          "symbol": "registerExchangeRateRoutes",
+          "line": 61
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/feed.ts",
+      "exports": [
+        {
+          "symbol": "registerFeedRoutes",
+          "line": 233
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/fitments.ts",
+      "exports": [
+        {
+          "symbol": "registerFitmentsRoutes",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/fx-trade-drafts.ts",
+      "exports": [
+        {
+          "symbol": "registerFxTradeDraftRoutes",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/import.ts",
+      "exports": [
+        {
+          "symbol": "registerImportRoutes",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/insights.ts",
+      "exports": [
+        {
+          "symbol": "registerInsightRoutes",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/installments.ts",
+      "exports": [
+        {
+          "symbol": "registerInstallmentRoutes",
+          "line": 160
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/invoice-returns.ts",
+      "exports": [
+        {
+          "symbol": "registerInvoiceReturnsRoutes",
+          "line": 162
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/invoices.ts",
+      "exports": [
+        {
+          "symbol": "InvoiceRow",
+          "line": 42
+        },
+        {
+          "symbol": "InvoiceItemRow",
+          "line": 75
+        },
+        {
+          "symbol": "mapInvoiceItem",
+          "line": 180
+        },
+        {
+          "symbol": "mapInvoice",
+          "line": 209
+        },
+        {
+          "symbol": "ensureDefaultAccounts",
+          "line": 265
+        },
+        {
+          "symbol": "registerInvoiceRoutes",
+          "line": 306
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/local-ledger.ts",
+      "exports": [
+        {
+          "symbol": "BRANCH_LOCK_PREFIX",
+          "line": 40
+        },
+        {
+          "symbol": "periodLockDecision",
+          "line": 42
+        },
+        {
+          "symbol": "branchOfInvoices",
+          "line": 64
+        },
+        {
+          "symbol": "assertPeriodOpen",
+          "line": 84
+        },
+        {
+          "symbol": "ensureAccountsForRoles",
+          "line": 103
+        },
+        {
+          "symbol": "DocumentDraft",
+          "line": 148
+        },
+        {
+          "symbol": "PostOutcome",
+          "line": 159
+        },
+        {
+          "symbol": "postDocument",
+          "line": 164
+        },
+        {
+          "symbol": "LedgerReversal",
+          "line": 226
+        },
+        {
+          "symbol": "reverseLedgerEntry",
+          "line": 240
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/manufacturing-local.ts",
+      "exports": [
+        {
+          "symbol": "registerManufacturingLocalRoutes",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/me.ts",
+      "exports": [
+        {
+          "symbol": "ALL_CAPABILITIES",
+          "line": 16
+        },
+        {
+          "symbol": "registerMeRoutes",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/metal-rates.ts",
+      "exports": [
+        {
+          "symbol": "registerMetalRatesRoutes",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/order-deposits.ts",
+      "exports": [
+        {
+          "symbol": "registerOrderDepositsRoutes",
+          "line": 410
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/package-allocation.ts",
+      "exports": [
+        {
+          "symbol": "allocateConsume",
+          "line": 167
+        },
+        {
+          "symbol": "reverseConsume",
+          "line": 222
+        },
+        {
+          "symbol": "listGrantStatuses",
+          "line": 273
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/package-credits.ts",
+      "exports": [
+        {
+          "symbol": "registerPackageCreditsRoutes",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/payments.ts",
+      "exports": [
+        {
+          "symbol": "PaymentRow",
+          "line": 49
+        },
+        {
+          "symbol": "mapPayment",
+          "line": 81
+        },
+        {
+          "symbol": "registerPaymentRoutes",
+          "line": 106
+        },
+        {
+          "symbol": "registerPartyStatementRoutes",
+          "line": 1028
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/payroll.ts",
+      "exports": [
+        {
+          "symbol": "registerPayrollRoutes",
+          "line": 287
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/people-common.ts",
+      "exports": [
+        {
+          "symbol": "newId",
+          "line": 13
+        },
+        {
+          "symbol": "nowIso",
+          "line": 21
+        },
+        {
+          "symbol": "parseWith",
+          "line": 26
+        },
+        {
+          "symbol": "bodyOf",
+          "line": 36
+        },
+        {
+          "symbol": "requireEmployee",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/pricing.ts",
+      "exports": [
+        {
+          "symbol": "registerPricingRoutes",
+          "line": 125
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/products.ts",
+      "exports": [
+        {
+          "symbol": "ProductRow",
+          "line": 25
+        },
+        {
+          "symbol": "mapProduct",
+          "line": 46
+        },
+        {
+          "symbol": "recordOpeningStock",
+          "line": 125
+        },
+        {
+          "symbol": "registerProductRoutes",
+          "line": 199
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/projects.ts",
+      "exports": [
+        {
+          "symbol": "registerProjectRoutes",
+          "line": 81
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/purchasing.ts",
+      "exports": [
+        {
+          "symbol": "registerPurchasingRoutes",
+          "line": 174
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/report-sources.ts",
+      "exports": [
+        {
+          "symbol": "ledgerTotals",
+          "line": 29
+        },
+        {
+          "symbol": "ledgerLines",
+          "line": 75
+        },
+        {
+          "symbol": "ProfitSources",
+          "line": 140
+        },
+        {
+          "symbol": "profitSources",
+          "line": 157
+        },
+        {
+          "symbol": "reportRange",
+          "line": 298
+        },
+        {
+          "symbol": "profitSourcesForInvoice",
+          "line": 305
+        },
+        {
+          "symbol": "invoiceEvidenceSources",
+          "line": 325
+        },
+        {
+          "symbol": "productJourneySources",
+          "line": 407
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/reports.ts",
+      "exports": [
+        {
+          "symbol": "registerReportRoutes",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/rolls.ts",
+      "exports": [
+        {
+          "symbol": "registerRollRoutes",
+          "line": 92
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/sales-orders.ts",
+      "exports": [
+        {
+          "symbol": "registerSalesOrderRoutes",
+          "line": 161
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/serials.ts",
+      "exports": [
+        {
+          "symbol": "registerSerialsRoutes",
+          "line": 81
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/service-delivery.ts",
+      "exports": [
+        {
+          "symbol": "registerServiceDeliveryRoutes",
+          "line": 177
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/shelves.ts",
+      "exports": [
+        {
+          "symbol": "ShelfRow",
+          "line": 15
+        },
+        {
+          "symbol": "mapShelf",
+          "line": 41
+        },
+        {
+          "symbol": "registerShelfRoutes",
+          "line": 61
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/stock-insights.ts",
+      "exports": [
+        {
+          "symbol": "registerStockInsightRoutes",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/table-service.ts",
+      "exports": [
+        {
+          "symbol": "registerTableServiceRoutes",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/tax.ts",
+      "exports": [
+        {
+          "symbol": "registerTaxRoutes",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/till.ts",
+      "exports": [
+        {
+          "symbol": "registerTillRoutes",
+          "line": 229
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/transfers.ts",
+      "exports": [
+        {
+          "symbol": "registerTransferRoutes",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/units.ts",
+      "exports": [
+        {
+          "symbol": "registerUnitRoutes",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/variants.ts",
+      "exports": [
+        {
+          "symbol": "assertLocalVariantBindings",
+          "line": 25
+        },
+        {
+          "symbol": "registerVariantsRoutes",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/vertical-ops.ts",
+      "exports": [
+        {
+          "symbol": "registerVerticalOpsRoutes",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/warehouses.ts",
+      "exports": [
+        {
+          "symbol": "WarehouseRow",
+          "line": 19
+        },
+        {
+          "symbol": "mapWarehouse",
+          "line": 42
+        },
+        {
+          "symbol": "registerWarehouseRoutes",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/warranties.ts",
+      "exports": [
+        {
+          "symbol": "registerWarrantiesRoutes",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/workspace-profile.ts",
+      "exports": [
+        {
+          "symbol": "registerWorkspaceProfileRoutes",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/workspace.ts",
+      "exports": [
+        {
+          "symbol": "LocalWorkspaceRow",
+          "line": 14
+        },
+        {
+          "symbol": "splitBusinessTypes",
+          "line": 29
+        },
+        {
+          "symbol": "LocalUserRow",
+          "line": 40
+        },
+        {
+          "symbol": "registerWorkspaceRoutes",
+          "line": 94
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/services/repair-transitions.ts",
+      "exports": [
+        {
+          "symbol": "LocalRepairTicketRow",
+          "line": 21
+        },
+        {
+          "symbol": "applyLocalRepairTransition",
+          "line": 36
+        },
+        {
+          "symbol": "assertLocalRepairCanConsumeParts",
+          "line": 100
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/sync/bandwidth-aware-sync.ts",
+      "exports": [
+        {
+          "symbol": "NetworkLinkProfile",
+          "line": 12
+        },
+        {
+          "symbol": "BandwidthSyncConfig",
+          "line": 14
+        },
+        {
+          "symbol": "LINK_CONFIGS",
+          "line": 21
+        },
+        {
+          "symbol": "NetworkTelemetry",
+          "line": 48
+        },
+        {
+          "symbol": "SyncCandidateItem",
+          "line": 54
+        },
+        {
+          "symbol": "SyncItemOutcome",
+          "line": 63
+        },
+        {
+          "symbol": "SyncBatchTransport",
+          "line": 73
+        },
+        {
+          "symbol": "SyncDispatchReport",
+          "line": 80
+        },
+        {
+          "symbol": "BandwidthAwareSyncDispatcher",
+          "line": 89
+        },
+        {
+          "symbol": "SyncBatchExecutor",
+          "line": 154
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/sync/index.ts",
+      "exports": []
+    },
+    {
+      "file": "packages/local-engine/src/sync/per-user-partition.ts",
+      "exports": [
+        {
+          "symbol": "PartitionSecurityError",
+          "line": 17
+        },
+        {
+          "symbol": "UserDatabaseConfig",
+          "line": 25
+        },
+        {
+          "symbol": "EncryptedEnvelope",
+          "line": 37
+        },
+        {
+          "symbol": "PartitionCipherAdapter",
+          "line": 45
+        },
+        {
+          "symbol": "UserPartitionInfo",
+          "line": 51
+        },
+        {
+          "symbol": "SqlCipherPragmaTarget",
+          "line": 61
+        },
+        {
+          "symbol": "SqlCipherActivationResult",
+          "line": 65
+        },
+        {
+          "symbol": "EncryptedPartitionStore",
+          "line": 237
+        },
+        {
+          "symbol": "PerUserPartitionManager",
+          "line": 277
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/sync/sync-state-machine.ts",
+      "exports": [
+        {
+          "symbol": "MutationSyncState",
+          "line": 11
+        },
+        {
+          "symbol": "InvalidSyncTransitionError",
+          "line": 14
+        },
+        {
+          "symbol": "ALLOWED_SYNC_TRANSITIONS",
+          "line": 30
+        },
+        {
+          "symbol": "MutationLifecycleRecord",
+          "line": 39
+        },
+        {
+          "symbol": "SyncObservabilitySummary",
+          "line": 55
+        },
+        {
+          "symbol": "SyncStateMachine",
+          "line": 100
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/types.ts",
+      "exports": [
+        {
+          "symbol": "HttpMethod",
+          "line": 7
+        },
+        {
+          "symbol": "LocalEngineRequest",
+          "line": 9
+        },
+        {
+          "symbol": "LocalEngineResponse",
+          "line": 17
+        },
+        {
+          "symbol": "WorkspaceRole",
+          "line": 23
+        },
+        {
+          "symbol": "LocalContext",
+          "line": 26
+        },
+        {
+          "symbol": "RouteHandlerContext",
+          "line": 34
+        },
+        {
+          "symbol": "RouteHandler",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/__tests__/test-db.ts",
+      "exports": [
+        {
+          "symbol": "TEST_WORKSPACE_ID",
+          "line": 12
+        },
+        {
+          "symbol": "TEST_USER_ID",
+          "line": 13
+        },
+        {
+          "symbol": "TEST_WAREHOUSE_ID",
+          "line": 14
+        },
+        {
+          "symbol": "createTestDb",
+          "line": 16
+        },
+        {
+          "symbol": "reopenTestDb",
+          "line": 55
+        },
+        {
+          "symbol": "ClosableLocalDb",
+          "line": 70
+        },
+        {
+          "symbol": "createTestEngine",
+          "line": 129
+        }
+      ]
+    }
+  ],
+  "syncFiles": [
+    {
+      "file": "packages/sync/src/durable-outbox-and-fallback.ts",
+      "exports": [
+        {
+          "symbol": "TransportMode",
+          "line": 10
+        },
+        {
+          "symbol": "OutboxMutation",
+          "line": 12
+        },
+        {
+          "symbol": "TransportState",
+          "line": 25
+        },
+        {
+          "symbol": "DurableOutboxOptions",
+          "line": 33
+        },
+        {
+          "symbol": "DurableOutboxManager",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "file": "packages/sync/src/index.ts",
+      "exports": []
+    },
+    {
+      "file": "packages/sync/src/stream-client.ts",
+      "exports": [
+        {
+          "symbol": "STREAM_PROTOCOL",
+          "line": 21
+        },
+        {
+          "symbol": "SocketLike",
+          "line": 25
+        },
+        {
+          "symbol": "SocketFactory",
+          "line": 35
+        },
+        {
+          "symbol": "StreamOptions",
+          "line": 37
+        },
+        {
+          "symbol": "StreamHandle",
+          "line": 56
+        },
+        {
+          "symbol": "connectSyncStream",
+          "line": 64
+        },
+        {
+          "symbol": "streamUrl",
+          "line": 226
+        }
+      ]
+    },
+    {
+      "file": "packages/sync/src/sync-identity.ts",
+      "exports": []
+    },
+    {
+      "file": "packages/sync/src/wire/codec.ts",
+      "exports": [
+        {
+          "symbol": "WireValue",
+          "line": 27
+        },
+        {
+          "symbol": "INTERN_MAX_BYTES",
+          "line": 44
+        },
+        {
+          "symbol": "WireError",
+          "line": 50
+        },
+        {
+          "symbol": "utf8Encode",
+          "line": 63
+        },
+        {
+          "symbol": "utf8Decode",
+          "line": 90
+        },
+        {
+          "symbol": "Writer",
+          "line": 129
+        },
+        {
+          "symbol": "Reader",
+          "line": 270
+        },
+        {
+          "symbol": "encodeValue",
+          "line": 395
+        },
+        {
+          "symbol": "decodeValue",
+          "line": 401
+        }
+      ]
+    },
+    {
+      "file": "packages/sync/src/wire/frames.ts",
+      "exports": [
+        {
+          "symbol": "HSB_CONTENT_TYPE",
+          "line": 27
+        },
+        {
+          "symbol": "HSB_VERSION",
+          "line": 28
+        },
+        {
+          "symbol": "HEADER_BYTES",
+          "line": 31
+        },
+        {
+          "symbol": "MAX_FRAME_BYTES",
+          "line": 33
+        },
+        {
+          "symbol": "Op",
+          "line": 35
+        },
+        {
+          "symbol": "OpCode",
+          "line": 55
+        },
+        {
+          "symbol": "Frame",
+          "line": 58
+        },
+        {
+          "symbol": "encodeFrame",
+          "line": 63
+        },
+        {
+          "symbol": "decodeFrame",
+          "line": 80
+        },
+        {
+          "symbol": "ChangeOperation",
+          "line": 98
+        },
+        {
+          "symbol": "WireChange",
+          "line": 102
+        },
+        {
+          "symbol": "WirePullPage",
+          "line": 111
+        },
+        {
+          "symbol": "encodePullPage",
+          "line": 118
+        },
+        {
+          "symbol": "decodePullPage",
+          "line": 139
+        },
+        {
+          "symbol": "WireSnapshotPage",
+          "line": 179
+        },
+        {
+          "symbol": "encodeSnapshotPage",
+          "line": 185
+        },
+        {
+          "symbol": "decodeSnapshotPage",
+          "line": 189
+        },
+        {
+          "symbol": "wantsBinary",
+          "line": 207
+        }
+      ]
+    },
+    {
+      "file": "packages/sync/src/wire/index.ts",
+      "exports": []
+    }
+  ]
+}

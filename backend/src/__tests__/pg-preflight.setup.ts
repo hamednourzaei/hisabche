@@ -26,7 +26,11 @@ import {
   assertSafeTestSupabaseUrl,
   disposableEnabled,
 } from './helpers/disposable-pg'
-import { assertPostgresCanStart, assertPostgresExecutables } from './helpers/pg-binaries'
+import {
+  assertPostgresBinariesRun,
+  assertPostgresCanStart,
+  assertPostgresExecutables,
+} from './helpers/pg-binaries'
 
 assertSafeTestSupabaseUrl(process.env.SUPABASE_URL)
 if (process.env.HISABCHE_TEST_PG_URL) {
@@ -37,5 +41,8 @@ if (process.env.HISABCHE_TEST_PG_URL) {
 // skip the two embedded-only guards instead of refusing a run that can work.
 if (!disposableEnabled()) {
   assertPostgresExecutables()
+  // Present is not the same as runnable: measured on the owner's machine, every
+  // executable is there and every one of them exits 0 without printing anything.
+  assertPostgresBinariesRun()
   assertPostgresCanStart()
 }

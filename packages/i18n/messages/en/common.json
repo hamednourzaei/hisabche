@@ -5431,7 +5431,7 @@
     "dev1Q": "Which devices does it work on?",
     "dev1A": "Hisabche works on the web in modern browsers and as an offline-capable app on Windows desktop and Android devices.",
     "dev2Q": "How many people can work at once?",
-    "dev2A": "Up to 5 users on the free and professional plans, and unlimited on the business plan.",
+    "dev2A": "1 user on the Free plan, and unlimited users on the Professional and Business plans (configurable by plan or workspace).",
     "dev3Q": "Can I run several shops separately?",
     "dev3A": "Yes. Each business gets its own space and you switch between them without the data mixing.",
     "pay1Q": "How do I pay?",
@@ -15689,6 +15689,19 @@
         "settled": "Settled",
         "cancelled": "Cancelled"
       }
+    },
+    "omega": {
+      "fraudTitle": "Fraud & SoD Scan",
+      "fraudBtn": "Run Fraud Scan",
+      "ifrsTitle": "IFRS 16 Lease Schedule",
+      "ifrsBtn": "Compute & Save Lease",
+      "reverseVatTitle": "Reverse-Charge VAT",
+      "reverseVatBtn": "Compute Reverse VAT",
+      "projectPocTitle": "Project PoC Revenue",
+      "projectPocBtn": "Compute PoC Revenue",
+      "esgTitle": "ESG Governance Scorecard",
+      "esgBtn": "Compute ESG Score",
+      "savedCount": "Saved records"
     }
   },
   "runtimeUpdate": {
@@ -15722,5 +15735,69 @@
     "notices": {
       "deferredDuringFinancialOps": "Activation deferred until active financial operations finish."
     }
+  },
+  "engagement": {
+    "title": "Public Engagement & Customer Engines",
+    "settingsTitle": "Owner Engagement Toggles (OFF by Default)",
+    "publicPortalTitle": "Public Customer Portal",
+    "tabs": {
+      "links": "Public Links",
+      "inquiries": "Inquiry Requests",
+      "visualApprovals": "Visual Approval Room",
+      "livePulse": "Live Shop Pulse",
+      "decisionGuide": "3-Question Guide",
+      "demandAndGroup": "Demand, Group Basket & Group-Buy",
+      "chatCards": "Chat/Voice Confirmation Cards",
+      "peerNetwork": "Partner Network"
+    },
+    "engines": {
+      "instantInquiry": "Interactive Instant Inquirer",
+      "visualApproval": "One-Click Visual Approval Room",
+      "livePulse": "Live Shop Pulse Board",
+      "decisionGuide": "3-Question Selection Guide",
+      "digitalPassport": "Post-Purchase Digital Passport",
+      "groupConsultation": "Collaborative Basket & Group Voting",
+      "notifyMe": "Notify-Me / Find-for-Me Queue",
+      "confirmationCard": "Voice/Chat to Confirmation Card",
+      "groupBuying": "Group-Buy & Demand Aggregation",
+      "peerTradeNetwork": "Partner Inventory Network"
+    },
+    "actions": {
+      "saveSettings": "Save Owner Toggles",
+      "updatePulse": "Update Live Pulse",
+      "createApproval": "Create 24h Approval Link",
+      "addNotifyMe": "Add to Notify-Me Queue",
+      "createCard": "Create Confirmation Card",
+      "createGroup": "Create Group Session / Group-Buy",
+      "addPeer": "Add Approved Partner",
+      "revokePeer": "Revoke Partner Access",
+      "approve": "Approve",
+      "requestRevision": "Request Revision",
+      "joinGroupBuy": "Join Group-Buy",
+      "submitInquiry": "Calculate & Inquire"
+    },
+    "labels": {
+      "defaultOffHint": "All public engagement channels are OFF and private by default.",
+      "slug": "Public Workspace Slug",
+      "enabled": "Enabled",
+      "disabled": "Disabled"
+    }
+  },
+  "coreOpsExt": {
+    "crossSellTitle": "Market Basket Cross-Selling",
+    "jointCostTitle": "Joint Cost & By-Product Allocation",
+    "coldStorageTitle": "Cold Storage & Hygiene Inspection Logs",
+    "checklistsTitle": "Opening & Closing Operational Checklists",
+    "shelfLabelsTitle": "Shelf, Barcode & Weight-Price Labels"
+  },
+  "omegaCore": {
+    "fraudScanTitle": "Fraud & Anomaly Scan",
+    "ifrs16Title": "IFRS 16 Lease Schedule",
+    "customsLandedCostTitle": "Customs Duty & Landed Cost",
+    "sspAllocateTitle": "ASC 606 SSP Revenue Allocation",
+    "dropshipRouteTitle": "Dropshipping Routing & Margin",
+    "transferPriceTitle": "Inter-Company Transfer Pricing",
+    "utilityValidateTitle": "Utility Meter & Bill Validation",
+    "carbonScopeTitle": "Scope 1/2/3 Carbon Footprint"
   }
 }

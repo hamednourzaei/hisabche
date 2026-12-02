@@ -110,6 +110,22 @@ export async function applyFullSchema(runner: PgRunner): Promise<SchemaResult> {
     if (failures.size === pending.length) break
     pending = [...failures.keys()]
   }
+  // `zz-` files are FINAL reconciliations: zz-accounts-role-union-01 rebuilds
+  // accounts_role_check as the union of every role any migration declared. The
+  // retry loop above can re-apply a failed role-list migration (advances-02,
+  // cycle-count-03, …) AFTER a zz- file already succeeded on an earlier pass,
+  // silently rewriting the constraint back to a reduced list and dropping
+  // fx_vault / manufacturing_overhead (FX trades then fail 23514). Name order
+  // alone cannot guarantee "last" once retries reorder the queue, so re-apply
+  // every zz- reconciliation after the loop. Each is idempotent (DROP IF EXISTS
+  // + ADD), so running it twice is safe; the final state is the union, not luck.
+  for (const file of applied.filter((f) => /^zz-.*-migration\.sql$/.test(f)).sort()) {
+    try {
+      await runner.exec(readFileSync(join(DOCS, file), 'utf8'))
+    } catch (error) {
+      failures.set(file, error instanceof Error ? error.message : String(error))
+    }
+  }
   return {
     applied,
     unapplied: [...failures].map(([file, reason]) => ({ file, reason: reason.slice(0, 200) })),

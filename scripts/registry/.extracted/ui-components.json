@@ -1,0 +1,5404 @@
+{
+  "count": 469,
+  "components": [
+    {
+      "file": "packages/ui/src/components/ui/accounting/AccountingEmptyState.tsx",
+      "exports": [
+        {
+          "symbol": "AccountingEmptyState",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/accounting/AccountingPage.tsx",
+      "exports": [
+        {
+          "symbol": "ACCOUNTING_HUB_TABS",
+          "line": 48
+        },
+        {
+          "symbol": "ACCOUNTING_BOOK_SECTIONS",
+          "line": 49
+        },
+        {
+          "symbol": "ACCOUNTING_TREASURY_SECTIONS",
+          "line": 51
+        },
+        {
+          "symbol": "ACCOUNTING_REPORT_SECTIONS",
+          "line": 52
+        },
+        {
+          "symbol": "ACCOUNTING_SECTION_SOURCE",
+          "line": 60
+        },
+        {
+          "symbol": "AccountingPage",
+          "line": 165
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/accounting/AccountingSkeleton.tsx",
+      "exports": [
+        {
+          "symbol": "AccountingSkeleton",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/accounting/components/account-ledger-drawer.tsx",
+      "exports": [
+        {
+          "symbol": "AccountLedgerDrawer",
+          "line": 83
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/accounting/components/AccountRow.tsx",
+      "exports": [
+        {
+          "symbol": "ACCOUNT_TYPES",
+          "line": 44
+        },
+        {
+          "symbol": "AccountTypeBadge",
+          "line": 46
+        },
+        {
+          "symbol": "AccountStatusMark",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/accounting/components/advance-entry-actions.tsx",
+      "exports": [
+        {
+          "symbol": "AdvanceEntryActions",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/accounting/components/CostObjectProfitSection.tsx",
+      "exports": [
+        {
+          "symbol": "CostObjectProfitSection",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/accounting/components/CreateAccountDialog.tsx",
+      "exports": [
+        {
+          "symbol": "CreateAccountDialog",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/accounting/components/CreateJournalEntryDialog.tsx",
+      "exports": [
+        {
+          "symbol": "CreateJournalEntryDialog",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/accounting/components/DateRangePicker.tsx",
+      "exports": [
+        {
+          "symbol": "SingleDatePicker",
+          "line": 16
+        },
+        {
+          "symbol": "DateRangePicker",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/accounting/components/ExportButton.tsx",
+      "exports": [
+        {
+          "symbol": "ExportButton",
+          "line": 89
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/accounting/components/JournalEntryRow.tsx",
+      "exports": [
+        {
+          "symbol": "JournalEntryRow",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/accounting/components/ledger-table.tsx",
+      "exports": [
+        {
+          "symbol": "CELL",
+          "line": 57
+        },
+        {
+          "symbol": "NUMERIC",
+          "line": 63
+        },
+        {
+          "symbol": "LedgerTable",
+          "line": 90
+        },
+        {
+          "symbol": "LedgerHead",
+          "line": 109
+        },
+        {
+          "symbol": "LedgerTh",
+          "line": 117
+        },
+        {
+          "symbol": "LedgerRow",
+          "line": 141
+        },
+        {
+          "symbol": "LedgerTd",
+          "line": 165
+        },
+        {
+          "symbol": "LedgerFoot",
+          "line": 197
+        },
+        {
+          "symbol": "LedgerDifference",
+          "line": 221
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/accounting/components/ProductProfitTable.tsx",
+      "exports": [
+        {
+          "symbol": "ProductProfitTable",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/accounting/components/UnvaluedStockNotice.tsx",
+      "exports": [
+        {
+          "symbol": "UnvaluedStockNotice",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/accounting/tabs/AccountsTab.tsx",
+      "exports": [
+        {
+          "symbol": "AccountsTab",
+          "line": 71
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/accounting/tabs/BalanceSheetTab.tsx",
+      "exports": [
+        {
+          "symbol": "BalanceSheetTab",
+          "line": 108
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/accounting/tabs/ChequesTab.tsx",
+      "exports": [
+        {
+          "symbol": "CHEQUE_ERROR_CODES",
+          "line": 47
+        },
+        {
+          "symbol": "ChequesTab",
+          "line": 92
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/accounting/tabs/FinancingTab.tsx",
+      "exports": [
+        {
+          "symbol": "FINANCING_ERROR_CODES",
+          "line": 45
+        },
+        {
+          "symbol": "FINANCING_FREQUENCIES",
+          "line": 51
+        },
+        {
+          "symbol": "FINANCING_SECTIONS",
+          "line": 66
+        },
+        {
+          "symbol": "FinancingTab",
+          "line": 68
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/accounting/tabs/IncomeStatementTab.tsx",
+      "exports": [
+        {
+          "symbol": "IncomeStatementTab",
+          "line": 139
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/accounting/tabs/JournalTab.tsx",
+      "exports": [
+        {
+          "symbol": "JournalTab",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/accounting/tabs/MonthEndTab.tsx",
+      "exports": [
+        {
+          "symbol": "MONTH_END_ERROR_CODES",
+          "line": 47
+        },
+        {
+          "symbol": "RUN_MINUTES",
+          "line": 66
+        },
+        {
+          "symbol": "MonthEndTab",
+          "line": 88
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/accounting/tabs/TrialBalanceTab.tsx",
+      "exports": [
+        {
+          "symbol": "TrialBalanceTab",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/activity/ActivitiesPage.tsx",
+      "exports": [
+        {
+          "symbol": "ACTIVITY_SECTIONS",
+          "line": 52
+        },
+        {
+          "symbol": "ACTIVITY_FILTERS",
+          "line": 53
+        },
+        {
+          "symbol": "ActivitiesPage",
+          "line": 61
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/activity/ActivityEmptyState.tsx",
+      "exports": [
+        {
+          "symbol": "ActivityEmptyState",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/activity/ActivityFeedList.tsx",
+      "exports": [
+        {
+          "symbol": "ActivityFeedList",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/activity/ActivityGroupCard.tsx",
+      "exports": [
+        {
+          "symbol": "STATUS_COLOR_CLASSES",
+          "line": 22
+        },
+        {
+          "symbol": "ActivityGroupCard",
+          "line": 111
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/activity/ActivityGroupTable.tsx",
+      "exports": [
+        {
+          "symbol": "ActivityGroupTable",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/activity/ActivitySkeleton.tsx",
+      "exports": [
+        {
+          "symbol": "ActivitySkeleton",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/activity/audit-trail-tab.tsx",
+      "exports": [
+        {
+          "symbol": "AuditTrailTab",
+          "line": 181
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/activity/record-history-panel.tsx",
+      "exports": [
+        {
+          "symbol": "RecordHistoryPanel",
+          "line": 82
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/add-product-modal.tsx",
+      "exports": [
+        {
+          "symbol": "AddProductModal",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/ai/ai-action-tool.tsx",
+      "exports": [
+        {
+          "symbol": "ACTION_MAX_CHARACTERS",
+          "line": 52
+        },
+        {
+          "symbol": "ACTION_ERROR_CODES",
+          "line": 55
+        },
+        {
+          "symbol": "ACTION_REASON_CODES",
+          "line": 73
+        },
+        {
+          "symbol": "ACTION_WARNING_CODES",
+          "line": 85
+        },
+        {
+          "symbol": "ACTION_FIELDS",
+          "line": 96
+        },
+        {
+          "symbol": "ACTION_STAGES",
+          "line": 113
+        },
+        {
+          "symbol": "AiActionTool",
+          "line": 159
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/ai/ai-assistant-launcher.tsx",
+      "exports": [
+        {
+          "symbol": "AiAssistantLauncher",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/ai/ai-assistant-panel.tsx",
+      "exports": [
+        {
+          "symbol": "AiAssistantPanel",
+          "line": 93
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/ai/containers/ai-assistant-container.tsx",
+      "exports": [
+        {
+          "symbol": "AiAssistantContainer",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/ai/document-read-tool.tsx",
+      "exports": [
+        {
+          "symbol": "READABLE_TYPES",
+          "line": 44
+        },
+        {
+          "symbol": "READABLE_MAX_BYTES",
+          "line": 46
+        },
+        {
+          "symbol": "INGEST_ERROR_CODES",
+          "line": 49
+        },
+        {
+          "symbol": "DocumentReadTool",
+          "line": 80
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/ai/document-translate-tool.tsx",
+      "exports": [
+        {
+          "symbol": "TRANSLATE_LANGUAGES",
+          "line": 27
+        },
+        {
+          "symbol": "TRANSLATE_MAX_CHARACTERS",
+          "line": 31
+        },
+        {
+          "symbol": "TRANSLATE_ERROR_CODES",
+          "line": 34
+        },
+        {
+          "symbol": "DocumentTranslateTool",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/analysis/analysis-container.tsx",
+      "exports": [
+        {
+          "symbol": "ANALYSIS_GROUPS",
+          "line": 55
+        },
+        {
+          "symbol": "ANALYSIS_TONES",
+          "line": 77
+        },
+        {
+          "symbol": "ANALYSIS_SUPPLIER_BANDS",
+          "line": 78
+        },
+        {
+          "symbol": "ANALYSIS_SUPPLIER_SIGNALS",
+          "line": 79
+        },
+        {
+          "symbol": "ANALYSIS_BREAK_EVEN_REASONS",
+          "line": 85
+        },
+        {
+          "symbol": "AnalysisContainer",
+          "line": 120
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/analysis/customer-risk-note.tsx",
+      "exports": [
+        {
+          "symbol": "CUSTOMER_RISK_BANDS",
+          "line": 18
+        },
+        {
+          "symbol": "CUSTOMER_RISK_SIGNALS",
+          "line": 19
+        },
+        {
+          "symbol": "CUSTOMER_RISK_REASONS",
+          "line": 25
+        },
+        {
+          "symbol": "CUSTOMER_HEALTH_BANDS",
+          "line": 30
+        },
+        {
+          "symbol": "CUSTOMER_LOYALTY_TIERS",
+          "line": 37
+        },
+        {
+          "symbol": "CustomerRiskNote",
+          "line": 46
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/analysis/dashboard-builder.tsx",
+      "exports": [
+        {
+          "symbol": "DASHBOARD_ERROR_CODES",
+          "line": 33
+        },
+        {
+          "symbol": "MAX_DASHBOARD_TILES",
+          "line": 43
+        },
+        {
+          "symbol": "DASHBOARD_SPANS",
+          "line": 44
+        },
+        {
+          "symbol": "DashboardBuilder",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/analysis/peer-benchmark.tsx",
+      "exports": [
+        {
+          "symbol": "BENCHMARK_UNAVAILABLE",
+          "line": 28
+        },
+        {
+          "symbol": "BENCHMARK_DIRECTIONS",
+          "line": 29
+        },
+        {
+          "symbol": "PeerBenchmark",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/analysis/report-builder.tsx",
+      "exports": [
+        {
+          "symbol": "ReportBuilder",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/analysis/report-run-view.tsx",
+      "exports": [
+        {
+          "symbol": "REPORT_DIMENSIONS",
+          "line": 21
+        },
+        {
+          "symbol": "REPORT_MEASURES",
+          "line": 22
+        },
+        {
+          "symbol": "REPORT_ERROR_CODES",
+          "line": 23
+        },
+        {
+          "symbol": "ReportRunView",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/assets/assets-view.tsx",
+      "exports": [
+        {
+          "symbol": "ASSET_METHODS",
+          "line": 84
+        },
+        {
+          "symbol": "AssetsView",
+          "line": 86
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/assets/containers/assets-container.tsx",
+      "exports": [
+        {
+          "symbol": "AssetsContainer",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/audit/audit-integrity-card.tsx",
+      "exports": [
+        {
+          "symbol": "AuditIntegrityCard",
+          "line": 50
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/audit/audit-view.tsx",
+      "exports": [
+        {
+          "symbol": "AuditView",
+          "line": 117
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/audit/containers/audit-container.tsx",
+      "exports": [
+        {
+          "symbol": "AuditContainer",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/auth/AuthShell.tsx",
+      "exports": [
+        {
+          "symbol": "AuthShell",
+          "line": 1029
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/auth/containers/auth-container.tsx",
+      "exports": [
+        {
+          "symbol": "AuthContainer",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/bank/bank-category-suggestions.tsx",
+      "exports": [
+        {
+          "symbol": "BANK_CATEGORY_VERDICTS",
+          "line": 24
+        },
+        {
+          "symbol": "BankCategorySuggestions",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/bank/bank-view.tsx",
+      "exports": [
+        {
+          "symbol": "BankView",
+          "line": 81
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/bank/containers/bank-container.tsx",
+      "exports": [
+        {
+          "symbol": "BankContainer",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/bank/import-statement-panel.tsx",
+      "exports": [
+        {
+          "symbol": "BANK_MINOR_DIGITS",
+          "line": 34
+        },
+        {
+          "symbol": "ImportStatementPanel",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/bento-stats.tsx",
+      "exports": [
+        {
+          "symbol": "BentoStats",
+          "line": 79
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/billing/BillingStatus.tsx",
+      "exports": [
+        {
+          "symbol": "BillingStatus",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/billing/containers/billing-hub-container.tsx",
+      "exports": [
+        {
+          "symbol": "BILLING_HUB_SOURCES",
+          "line": 38
+        },
+        {
+          "symbol": "BillingHubContainer",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/billing/containers/BillingContainer.tsx",
+      "exports": [
+        {
+          "symbol": "BillingContainer",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/billing/containers/BillingStatusContainer.tsx",
+      "exports": [
+        {
+          "symbol": "BillingStatusContainer",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/billing/offline-account-prompt.tsx",
+      "exports": [
+        {
+          "symbol": "OfflineAccountPrompt",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/billing/offline-portal-view.tsx",
+      "exports": [
+        {
+          "symbol": "OfflinePortalView",
+          "line": 50
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/billing/PricingPage.tsx",
+      "exports": [
+        {
+          "symbol": "PricingPage",
+          "line": 120
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/billing/subscription-lock.tsx",
+      "exports": [
+        {
+          "symbol": "SubscriptionLockNotice",
+          "line": 62
+        },
+        {
+          "symbol": "SubscriptionLockDialog",
+          "line": 130
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/billing/UsageWidget.tsx",
+      "exports": [
+        {
+          "symbol": "UsageWidget",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/blog/blog-article-view.tsx",
+      "exports": [
+        {
+          "symbol": "BlogArticleView",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/blog/blog-header.tsx",
+      "exports": [
+        {
+          "symbol": "BlogHeader",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/blog/blog-list-view.tsx",
+      "exports": [
+        {
+          "symbol": "BlogListView",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/blog/blog-post-actions.tsx",
+      "exports": [
+        {
+          "symbol": "BlogPostActions",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/blog/blog-post-card.tsx",
+      "exports": [
+        {
+          "symbol": "BlogPostCard",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/book-currency-sync.tsx",
+      "exports": [
+        {
+          "symbol": "BookCurrencySync",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/branch/branch-scope.tsx",
+      "exports": [
+        {
+          "symbol": "BranchScopeProvider",
+          "line": 56
+        },
+        {
+          "symbol": "BranchSwitcher",
+          "line": 80
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/brand-mark.tsx",
+      "exports": [
+        {
+          "symbol": "LOGO_SRC",
+          "line": 52
+        },
+        {
+          "symbol": "BrandMark",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/breadcrumb.tsx",
+      "exports": [
+        {
+          "symbol": "Breadcrumb",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/budgets/budgets-view.tsx",
+      "exports": [
+        {
+          "symbol": "BudgetsView",
+          "line": 196
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/budgets/containers/budgets-container.tsx",
+      "exports": [
+        {
+          "symbol": "BudgetsContainer",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/business-packs/exchange-section.tsx",
+      "exports": [
+        {
+          "symbol": "EXCHANGE_VIEWS",
+          "line": 73
+        },
+        {
+          "symbol": "ExchangeSection",
+          "line": 1368
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/business-packs/pack-shared.tsx",
+      "exports": [
+        {
+          "symbol": "NotReady",
+          "line": 159
+        },
+        {
+          "symbol": "LabeledSelect",
+          "line": 169
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/business-packs/repair-ticket-work-panel.tsx",
+      "exports": [
+        {
+          "symbol": "RepairTicketWorkPanel",
+          "line": 46
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/business-packs/repair-tickets-section.tsx",
+      "exports": [
+        {
+          "symbol": "RepairTicketsSection",
+          "line": 112
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/business-packs/salon-sections.tsx",
+      "exports": [
+        {
+          "symbol": "SalonSetupSection",
+          "line": 461
+        },
+        {
+          "symbol": "CommissionSection",
+          "line": 476
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/business-packs/transfer-requests-section.tsx",
+      "exports": [
+        {
+          "symbol": "TransferRequestsSection",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/business-packs/variant-stock-panel.tsx",
+      "exports": [
+        {
+          "symbol": "VariantStockPanel",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/button-classes.ts",
+      "exports": [
+        {
+          "symbol": "GHOST_ICON_BUTTON",
+          "line": 42
+        },
+        {
+          "symbol": "OUTLINE_BUTTON",
+          "line": 55
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/campaigns/campaigns-container.tsx",
+      "exports": [
+        {
+          "symbol": "CAMPAIGN_ERROR_CODES",
+          "line": 46
+        },
+        {
+          "symbol": "CAMPAIGN_SEGMENT_KEYS",
+          "line": 55
+        },
+        {
+          "symbol": "CAMPAIGN_KIND_KEYS",
+          "line": 56
+        },
+        {
+          "symbol": "CAMPAIGN_STATUS_KEYS",
+          "line": 57
+        },
+        {
+          "symbol": "CampaignsContainer",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/campaigns/feedback-container.tsx",
+      "exports": [
+        {
+          "symbol": "FeedbackContainer",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/capability/capability-kit.tsx",
+      "exports": [
+        {
+          "symbol": "Money",
+          "line": 61
+        },
+        {
+          "symbol": "Panel",
+          "line": 126
+        },
+        {
+          "symbol": "Stat",
+          "line": 183
+        },
+        {
+          "symbol": "Loading",
+          "line": 197
+        },
+        {
+          "symbol": "ErrorNote",
+          "line": 214
+        },
+        {
+          "symbol": "Badge",
+          "line": 255
+        },
+        {
+          "symbol": "ActionButton",
+          "line": 271
+        },
+        {
+          "symbol": "MinorInput",
+          "line": 303
+        },
+        {
+          "symbol": "SelectField",
+          "line": 353
+        },
+        {
+          "symbol": "NumberField",
+          "line": 392
+        },
+        {
+          "symbol": "Field",
+          "line": 430
+        },
+        {
+          "symbol": "CapabilityHeader",
+          "line": 477
+        },
+        {
+          "symbol": "CapabilityPage",
+          "line": 530
+        },
+        {
+          "symbol": "ListSection",
+          "line": 542
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/cloud-required-notice.tsx",
+      "exports": [
+        {
+          "symbol": "CloudRequiredNotice",
+          "line": 62
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/command-palette.tsx",
+      "exports": [
+        {
+          "symbol": "CommandPalette",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/conflicts/conflicts-view.tsx",
+      "exports": [
+        {
+          "symbol": "ConflictsView",
+          "line": 182
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/conflicts/containers/conflicts-container.tsx",
+      "exports": [
+        {
+          "symbol": "ConflictsContainer",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/crm/containers/crm-container.tsx",
+      "exports": [
+        {
+          "symbol": "CrmContainer",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/crm/containers/public-task-container.tsx",
+      "exports": [
+        {
+          "symbol": "PublicTaskContainer",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/crm/crm-view.tsx",
+      "exports": [
+        {
+          "symbol": "OWNER_ASSIGNEE",
+          "line": 36
+        },
+        {
+          "symbol": "CrmView",
+          "line": 119
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/crm/customer-crm-panel.tsx",
+      "exports": [
+        {
+          "symbol": "CustomerCrmPanel",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/crm/customer-multi-picker.tsx",
+      "exports": [
+        {
+          "symbol": "CustomerMultiPicker",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/crm/task-customer-outcomes.tsx",
+      "exports": [
+        {
+          "symbol": "TaskCustomerOutcomes",
+          "line": 73
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/crm/task-detail-modal.tsx",
+      "exports": [
+        {
+          "symbol": "TaskDetailModal",
+          "line": 64
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/crm/task-stats-chart.tsx",
+      "exports": [
+        {
+          "symbol": "TaskStatsChart",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/custom-fields-panel.tsx",
+      "exports": [
+        {
+          "symbol": "CUSTOM_FIELD_TYPES",
+          "line": 38
+        },
+        {
+          "symbol": "CUSTOM_FIELD_ERROR_CODES",
+          "line": 47
+        },
+        {
+          "symbol": "CUSTOM_FIELD_FORMULA_PROBLEMS",
+          "line": 60
+        },
+        {
+          "symbol": "CustomFieldsPanel",
+          "line": 74
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/customer-picker.tsx",
+      "exports": [
+        {
+          "symbol": "CustomerPicker",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/customers/AddCustomerModal.tsx",
+      "exports": [
+        {
+          "symbol": "AddCustomerModal",
+          "line": 56
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/customers/containers/customer-360-container.tsx",
+      "exports": [
+        {
+          "symbol": "Customer360Container",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/customers/containers/customer-container.tsx",
+      "exports": [
+        {
+          "symbol": "CustomersContainer",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/customers/containers/customer-detail-container.tsx",
+      "exports": [
+        {
+          "symbol": "CustomerDetailContainer",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/customers/containers/customer-list-container.tsx",
+      "exports": [
+        {
+          "symbol": "CustomerListContainer",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/customers/containers/customer-workspace-container.tsx",
+      "exports": [
+        {
+          "symbol": "CustomerWorkspaceContainer",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/customers/containers/customers-hub-container.tsx",
+      "exports": [
+        {
+          "symbol": "CUSTOMERS_HUB_TABS",
+          "line": 80
+        },
+        {
+          "symbol": "CUSTOMER_ROLES",
+          "line": 83
+        },
+        {
+          "symbol": "OUTREACH_SECTIONS",
+          "line": 87
+        },
+        {
+          "symbol": "SESSION_SECTIONS",
+          "line": 95
+        },
+        {
+          "symbol": "OUTREACH_SOURCE",
+          "line": 100
+        },
+        {
+          "symbol": "CustomersHubContainer",
+          "line": 110
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/customers/containers/public-portal-container.tsx",
+      "exports": [
+        {
+          "symbol": "PublicPortalContainer",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/customers/contracts-section.tsx",
+      "exports": [
+        {
+          "symbol": "ContractsSection",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/customers/customer-360-header.tsx",
+      "exports": [
+        {
+          "symbol": "Customer360Header",
+          "line": 47
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/customers/customer-ai-summary.tsx",
+      "exports": [
+        {
+          "symbol": "CustomerAISummary",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/customers/customer-analysis-panels.tsx",
+      "exports": [
+        {
+          "symbol": "CustomerAccountingPanel",
+          "line": 66
+        },
+        {
+          "symbol": "CustomerInsightsPanel",
+          "line": 318
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/customers/customer-deposits-panel.tsx",
+      "exports": [
+        {
+          "symbol": "CustomerDepositsPanel",
+          "line": 112
+        },
+        {
+          "symbol": "RefundDialog",
+          "line": 503
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/customers/customer-detail-skeleton.tsx",
+      "exports": [
+        {
+          "symbol": "CustomerDetailSkeleton",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/customers/customer-detail-view.tsx",
+      "exports": [
+        {
+          "symbol": "CUSTOMER_TABS",
+          "line": 177
+        },
+        {
+          "symbol": "CustomerDetailView",
+          "line": 192
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/customers/customer-list-view.tsx",
+      "exports": [
+        {
+          "symbol": "CustomerListView",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/customers/customer-portal-panel.tsx",
+      "exports": [
+        {
+          "symbol": "CustomerPortalPanel",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/customers/customer-profile-panel.tsx",
+      "exports": [
+        {
+          "symbol": "CustomerProfilePanel",
+          "line": 61
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/customers/customer-view.tsx",
+      "exports": [
+        {
+          "symbol": "CustomersView",
+          "line": 475
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/customers/customer-workspace.tsx",
+      "exports": [
+        {
+          "symbol": "CustomerWorkspace",
+          "line": 90
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/customers/datagrid/datagrid.tsx",
+      "exports": [
+        {
+          "symbol": "DataGrid",
+          "line": 100
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/customers/datagrid/drawer.tsx",
+      "exports": [
+        {
+          "symbol": "Drawer",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/customers/next-best-action.tsx",
+      "exports": [
+        {
+          "symbol": "NextBestAction",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/customers/PaymentModal.tsx",
+      "exports": [
+        {
+          "symbol": "PaymentModal",
+          "line": 71
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/cycle-count/containers/cycle-count-container.tsx",
+      "exports": [
+        {
+          "symbol": "CycleCountContainer",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/cycle-count/cycle-count-view.tsx",
+      "exports": [
+        {
+          "symbol": "CycleCountView",
+          "line": 103
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/cycle-count/start-count-form.tsx",
+      "exports": [
+        {
+          "symbol": "StartCountForm",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/dashboard/ai-insights.tsx",
+      "exports": [
+        {
+          "symbol": "AIInsights",
+          "line": 153
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/dashboard/business-health-panel.tsx",
+      "exports": [
+        {
+          "symbol": "BusinessHealthPanel",
+          "line": 526
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/dashboard/containers/dashboard-container.tsx",
+      "exports": [
+        {
+          "symbol": "DASHBOARD_PARTS",
+          "line": 57
+        },
+        {
+          "symbol": "MENU_ALWAYS",
+          "line": 67
+        },
+        {
+          "symbol": "DashboardContainer",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/dashboard/custom-kpis.tsx",
+      "exports": [
+        {
+          "symbol": "CustomKpiCards",
+          "line": 382
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/dashboard/dashboard-invoices.tsx",
+      "exports": [
+        {
+          "symbol": "DashboardInvoices",
+          "line": 133
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/dashboard/dashboard-stats.tsx",
+      "exports": [
+        {
+          "symbol": "InsightCard",
+          "line": 168
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/dashboard/dashboard-view.tsx",
+      "exports": [
+        {
+          "symbol": "DashboardView",
+          "line": 537
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/dashboard/DashboardRegistry.ts",
+      "exports": [
+        {
+          "symbol": "DashboardRegistry",
+          "line": 67
+        },
+        {
+          "symbol": "COMMAND_CENTER_ALERTS",
+          "line": 457
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/dashboard/date-range-picker.tsx",
+      "exports": [
+        {
+          "symbol": "DateRangePicker",
+          "line": 155
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/dashboard/display-basis-picker.tsx",
+      "exports": [
+        {
+          "symbol": "DisplayBasisPicker",
+          "line": 59
+        },
+        {
+          "symbol": "ConvertedAmount",
+          "line": 145
+        },
+        {
+          "symbol": "ExchangeRateForm",
+          "line": 221
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/dashboard/exchange-rate-dialog.tsx",
+      "exports": [
+        {
+          "symbol": "ExchangeRateDialog",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/dashboard/first-value-checklist.tsx",
+      "exports": [
+        {
+          "symbol": "FirstValueChecklist",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/dashboard/low-stock-variants-card.tsx",
+      "exports": [
+        {
+          "symbol": "LowStockVariantsCard",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/dashboard/open-repair-tickets-card.tsx",
+      "exports": [
+        {
+          "symbol": "OpenRepairTicketsCard",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/dashboard/owner-command-center.tsx",
+      "exports": [
+        {
+          "symbol": "OwnerCommandCenterSection",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/dashboard/package-credits-low-card.tsx",
+      "exports": [
+        {
+          "symbol": "PackageCreditsLowCard",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/dashboard/sales-chart.tsx",
+      "exports": [
+        {
+          "symbol": "SalesChart",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/dashboard/sales-funnel.tsx",
+      "exports": [
+        {
+          "symbol": "SalesFunnel",
+          "line": 123
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/dashboard/salon-operations-card.tsx",
+      "exports": [
+        {
+          "symbol": "SalonOperationsCard",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/dashboard/today-sessions-card.tsx",
+      "exports": [
+        {
+          "symbol": "TodaySessionsCard",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/dashboard-header.tsx",
+      "exports": [
+        {
+          "symbol": "DashboardHeader",
+          "line": 668
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/dashboard-sidebar.tsx",
+      "exports": [
+        {
+          "symbol": "DashboardSidebar",
+          "line": 475
+        },
+        {
+          "symbol": "BottomNav",
+          "line": 653
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/data-and-sync/containers/data-and-sync-container.tsx",
+      "exports": [
+        {
+          "symbol": "DataAndSyncContainer",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/data-and-sync/containers/data-hub-container.tsx",
+      "exports": [
+        {
+          "symbol": "DATA_HUB_SOURCES",
+          "line": 49
+        },
+        {
+          "symbol": "DataHubContainer",
+          "line": 55
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/data-and-sync/data-and-sync-view.tsx",
+      "exports": [
+        {
+          "symbol": "DataAndSyncView",
+          "line": 94
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/data-migration/containers/data-migration-container.tsx",
+      "exports": [
+        {
+          "symbol": "DataMigrationContainer",
+          "line": 139
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/data-migration/data-migration-view.tsx",
+      "exports": [
+        {
+          "symbol": "DataMigrationView",
+          "line": 113
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/data-table/bulk-action-bar.tsx",
+      "exports": [
+        {
+          "symbol": "BulkActionBar",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/data-table/data-table-cards.tsx",
+      "exports": [
+        {
+          "symbol": "DataTableCards",
+          "line": 125
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/data-table/data-table.tsx",
+      "exports": [
+        {
+          "symbol": "DataTable",
+          "line": 359
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/data-table/saved-views-menu.tsx",
+      "exports": [
+        {
+          "symbol": "SAVED_VIEW_ERROR_CODES",
+          "line": 32
+        },
+        {
+          "symbol": "SavedViewsMenu",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/data-table/searchable-table.tsx",
+      "exports": [
+        {
+          "symbol": "SearchableTable",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/data-table/sortable-header.tsx",
+      "exports": [
+        {
+          "symbol": "SortableHeader",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/data-table/table-filter-menu.tsx",
+      "exports": [
+        {
+          "symbol": "TableFilterMenu",
+          "line": 50
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/data-table/table-filter-select.tsx",
+      "exports": [
+        {
+          "symbol": "TableFilterSelect",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/data-table/table-toolbar.tsx",
+      "exports": [
+        {
+          "symbol": "TableToolbar",
+          "line": 188
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/data-table/table-types.ts",
+      "exports": [
+        {
+          "symbol": "VISIBILITY_CLASS",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/developers/ai-assistants-panel.tsx",
+      "exports": [
+        {
+          "symbol": "AI_REQUEST_TOOLS",
+          "line": 37
+        },
+        {
+          "symbol": "AI_REQUEST_STATUSES",
+          "line": 47
+        },
+        {
+          "symbol": "AI_REQUEST_ERROR_CODES",
+          "line": 55
+        },
+        {
+          "symbol": "AiAssistantsPanel",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/developers/app-manage-panel.tsx",
+      "exports": [
+        {
+          "symbol": "AppManagePanel",
+          "line": 127
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/developers/check-list.tsx",
+      "exports": [
+        {
+          "symbol": "CheckList",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/developers/containers/developers-container.tsx",
+      "exports": [
+        {
+          "symbol": "DevelopersContainer",
+          "line": 93
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/developers/containers/oauth-consent-container.tsx",
+      "exports": [
+        {
+          "symbol": "OAuthConsentContainer",
+          "line": 55
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/developers/developers-skeleton.tsx",
+      "exports": [
+        {
+          "symbol": "DevelopersSkeleton",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/developers/developers-view.tsx",
+      "exports": [
+        {
+          "symbol": "DevelopersView",
+          "line": 170
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/developers/key-usage-panel.tsx",
+      "exports": [
+        {
+          "symbol": "KeyUsagePanel",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/developers/oauth-apps-panel.tsx",
+      "exports": [
+        {
+          "symbol": "OAuthAppsPanel",
+          "line": 224
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/developers/oauth-consent-view.tsx",
+      "exports": [
+        {
+          "symbol": "OAuthConsentView",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/developers/sandbox-notice.tsx",
+      "exports": [
+        {
+          "symbol": "SandboxNotice",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/developers/sandbox-panel.tsx",
+      "exports": [
+        {
+          "symbol": "SandboxPanel",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/developers/secret-reveal-dialog.tsx",
+      "exports": [
+        {
+          "symbol": "SecretRevealDialog",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/developers/storefront-panel.tsx",
+      "exports": [
+        {
+          "symbol": "StorefrontPanel",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/docs/docs-help-link.tsx",
+      "exports": [
+        {
+          "symbol": "ROUTE_DOCS_MAP",
+          "line": 55
+        },
+        {
+          "symbol": "DocsHelpLink",
+          "line": 141
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/docs/docs-view.tsx",
+      "exports": [
+        {
+          "symbol": "DocsView",
+          "line": 80
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/entity/entity-360.tsx",
+      "exports": [
+        {
+          "symbol": "Entity360",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/entity-notes.tsx",
+      "exports": [
+        {
+          "symbol": "NOTE_ERROR_CODES",
+          "line": 28
+        },
+        {
+          "symbol": "MAX_NOTE_LENGTH",
+          "line": 33
+        },
+        {
+          "symbol": "EntityNotes",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/erp-core/bundle-editor.tsx",
+      "exports": [
+        {
+          "symbol": "BUNDLE_ERROR_CODES",
+          "line": 25
+        },
+        {
+          "symbol": "BundleEditor",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/erp-core/consignment-section.tsx",
+      "exports": [
+        {
+          "symbol": "CONSIGNMENT_ERROR_CODES",
+          "line": 46
+        },
+        {
+          "symbol": "ConsignmentSection",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/erp-core/erp-shared.tsx",
+      "exports": [
+        {
+          "symbol": "QueryState",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/erp-core/org-chart-section.tsx",
+      "exports": [
+        {
+          "symbol": "ORG_CHART_ERROR_CODES",
+          "line": 36
+        },
+        {
+          "symbol": "OrgChartSection",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/erp-core/rfm-section.tsx",
+      "exports": [
+        {
+          "symbol": "RFM_SEGMENTS",
+          "line": 21
+        },
+        {
+          "symbol": "RfmSection",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/erp-core/rfq-section.tsx",
+      "exports": [
+        {
+          "symbol": "RFQ_ERROR_CODES",
+          "line": 51
+        },
+        {
+          "symbol": "RfqSection",
+          "line": 84
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/erp-core/sellers-section.tsx",
+      "exports": [
+        {
+          "symbol": "SELLER_PERIODS",
+          "line": 23
+        },
+        {
+          "symbol": "SellersSection",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/erp-core/snapshots-section.tsx",
+      "exports": [
+        {
+          "symbol": "SnapshotsSection",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/expiry/containers/expiry-container.tsx",
+      "exports": [
+        {
+          "symbol": "ExpiryContainer",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/expiry/expiry-view.tsx",
+      "exports": [
+        {
+          "symbol": "EXPIRY_STATE_ORDER",
+          "line": 81
+        },
+        {
+          "symbol": "NO_WAREHOUSE",
+          "line": 85
+        },
+        {
+          "symbol": "ExpiryView",
+          "line": 117
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/extended-ops/agriculture-panel.tsx",
+      "exports": [
+        {
+          "symbol": "AgriculturePanel",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/extended-ops/express-card.tsx",
+      "exports": [
+        {
+          "symbol": "ExpressCard",
+          "line": 10
+        },
+        {
+          "symbol": "ExpressResultBox",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/extended-ops/finance-compliance-panel.tsx",
+      "exports": [
+        {
+          "symbol": "FinanceCompliancePanel",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/extended-ops/orders-express-panel.tsx",
+      "exports": [
+        {
+          "symbol": "OrdersExpressPanel",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/extended-ops/role-onboarding-panel.tsx",
+      "exports": [
+        {
+          "symbol": "RoleOnboardingPanel",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/extended-ops/till-loyalty-panel.tsx",
+      "exports": [
+        {
+          "symbol": "TillLoyaltyPanel",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/extended-ops/vertical-ops-panel.tsx",
+      "exports": [
+        {
+          "symbol": "VerticalOpsPanel",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/extended-ops/warehouse-diagnostics-panel.tsx",
+      "exports": [
+        {
+          "symbol": "WarehouseDiagnosticsPanel",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/extended-ops/workspace-ops-panel.tsx",
+      "exports": [
+        {
+          "symbol": "WorkspaceOpsPanel",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/focus-ring.ts",
+      "exports": [
+        {
+          "symbol": "FOCUS_RING",
+          "line": 50
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/global-page-customizer.tsx",
+      "exports": [
+        {
+          "symbol": "MENU_ALWAYS",
+          "line": 14
+        },
+        {
+          "symbol": "GlobalPageCustomizer",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/global-search.tsx",
+      "exports": [
+        {
+          "symbol": "GlobalSearch",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/governance/containers/governance-hub-container.tsx",
+      "exports": [
+        {
+          "symbol": "GOVERNANCE_TABS",
+          "line": 33
+        },
+        {
+          "symbol": "GovernanceHubContainer",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/guide/guide-placement.ts",
+      "exports": [
+        {
+          "symbol": "GUIDE_CARD_MAX_WIDTH",
+          "line": 34
+        },
+        {
+          "symbol": "GUIDE_EDGE",
+          "line": 36
+        },
+        {
+          "symbol": "GUIDE_GAP",
+          "line": 38
+        },
+        {
+          "symbol": "GUIDE_SPOTLIGHT_PADDING",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/guide/interactive-guide.tsx",
+      "exports": [
+        {
+          "symbol": "InteractiveGuide",
+          "line": 115
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/hub-branch.tsx",
+      "exports": [
+        {
+          "symbol": "HubBranchStrip",
+          "line": 102
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/hub-tabs.tsx",
+      "exports": [
+        {
+          "symbol": "HubTabs",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/human-resources/containers/employee-detail-container.tsx",
+      "exports": [
+        {
+          "symbol": "EmployeeDetailContainer",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/human-resources/containers/hr-container.tsx",
+      "exports": [
+        {
+          "symbol": "HumanResourcesContainer",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/human-resources/employee-branches-panel.tsx",
+      "exports": [
+        {
+          "symbol": "EmployeeBranchesPanel",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/human-resources/employee-detail-view.tsx",
+      "exports": [
+        {
+          "symbol": "EmployeeDetailView",
+          "line": 379
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/human-resources/employee-leave-panel.tsx",
+      "exports": [
+        {
+          "symbol": "EmployeeLeavePanel",
+          "line": 245
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/human-resources/hr-view.tsx",
+      "exports": [
+        {
+          "symbol": "HumanResourcesView",
+          "line": 190
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/human-resources/leave-policy-card.tsx",
+      "exports": [
+        {
+          "symbol": "LeavePolicyCard",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/inventory-ops/containers/inventory-ops-container.tsx",
+      "exports": [
+        {
+          "symbol": "InventoryOpsContainer",
+          "line": 53
+        },
+        {
+          "symbol": "OpsSectionContainer",
+          "line": 73
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/inventory-ops/inventory-ops-view.tsx",
+      "exports": [
+        {
+          "symbol": "OPS_SECTIONS",
+          "line": 52
+        },
+        {
+          "symbol": "OpsReorderSection",
+          "line": 80
+        },
+        {
+          "symbol": "OpsDeadStockSection",
+          "line": 452
+        },
+        {
+          "symbol": "OpsCashForecastSection",
+          "line": 505
+        },
+        {
+          "symbol": "OpsShiftHistorySection",
+          "line": 551
+        },
+        {
+          "symbol": "OpsStaleOpportunitiesSection",
+          "line": 636
+        },
+        {
+          "symbol": "InventoryOpsView",
+          "line": 700
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invite-modal.tsx",
+      "exports": [
+        {
+          "symbol": "InviteModal",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/barcode-scan-dialog.tsx",
+      "exports": [
+        {
+          "symbol": "BarcodeScanDialog",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/camera-scan-button.tsx",
+      "exports": [
+        {
+          "symbol": "CameraScanButton",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/column-dialog.tsx",
+      "exports": [
+        {
+          "symbol": "ColumnDialog",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/containers/invoice-builder-container.tsx",
+      "exports": [
+        {
+          "symbol": "InvoiceBuilderContainer",
+          "line": 78
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/containers/invoice-preview-container.tsx",
+      "exports": [
+        {
+          "symbol": "InvoicePreviewContainer",
+          "line": 87
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/credit-limit-warning.tsx",
+      "exports": [
+        {
+          "symbol": "CreditLimitWarning",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/credit-override-panel.tsx",
+      "exports": [
+        {
+          "symbol": "CREDIT_OVERRIDE_MIN_REASON",
+          "line": 17
+        },
+        {
+          "symbol": "CreditOverridePanel",
+          "line": 102
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/customer-panel.tsx",
+      "exports": [
+        {
+          "symbol": "CustomerPanel",
+          "line": 71
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/grid/description-cell.tsx",
+      "exports": [
+        {
+          "symbol": "DescriptionCell",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/grid/grid-cell.tsx",
+      "exports": [
+        {
+          "symbol": "UNIT_CHOICES",
+          "line": 28
+        },
+        {
+          "symbol": "GridCell",
+          "line": 76
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/grid/grid-toolbar.tsx",
+      "exports": [
+        {
+          "symbol": "GridToolbar",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/grid/invoice-items-grid.tsx",
+      "exports": [
+        {
+          "symbol": "InvoiceItemsGrid",
+          "line": 106
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/invoice-branch-select.tsx",
+      "exports": [
+        {
+          "symbol": "InvoiceBranchSelect",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/invoice-builder-page.tsx",
+      "exports": [
+        {
+          "symbol": "InvoiceBuilderPage",
+          "line": 112
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/invoice-exchange-rate.tsx",
+      "exports": [
+        {
+          "symbol": "InvoiceExchangeRate",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/invoice-payment-section.tsx",
+      "exports": [
+        {
+          "symbol": "PAYMENT_METHODS",
+          "line": 63
+        },
+        {
+          "symbol": "InvoicePaymentSection",
+          "line": 107
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/invoice-summary-panel.tsx",
+      "exports": [
+        {
+          "symbol": "InvoiceSummaryPanel",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/invoice-warehouse-select.tsx",
+      "exports": [
+        {
+          "symbol": "InvoiceWarehouseSelect",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/mobile/columns-sheet.tsx",
+      "exports": [
+        {
+          "symbol": "ColumnsSheet",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/mobile/invoice-builder-mobile.tsx",
+      "exports": [
+        {
+          "symbol": "InvoiceBuilderMobile",
+          "line": 125
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/mobile/invoice-item-card.tsx",
+      "exports": [
+        {
+          "symbol": "InvoiceItemCard",
+          "line": 80
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/mobile/item-editor-sheet.tsx",
+      "exports": [
+        {
+          "symbol": "ItemEditorSheet",
+          "line": 68
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/mobile/product-search-sheet.tsx",
+      "exports": [
+        {
+          "symbol": "ProductSearchSheet",
+          "line": 55
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/oversold-warning.tsx",
+      "exports": [
+        {
+          "symbol": "OversoldWarning",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/preview-items-table.tsx",
+      "exports": [
+        {
+          "symbol": "PreviewItemsTable",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/recurrence-panel.tsx",
+      "exports": [
+        {
+          "symbol": "INITIAL_RECURRENCE",
+          "line": 35
+        },
+        {
+          "symbol": "RecurrencePanel",
+          "line": 82
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/row-variant-picker.tsx",
+      "exports": [
+        {
+          "symbol": "RowVariantPicker",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/seller-select-field.tsx",
+      "exports": [
+        {
+          "symbol": "SellerSelectField",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-builder/table-settings-dialog.tsx",
+      "exports": [
+        {
+          "symbol": "TableSettingsDialog",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-detail/containers/invoice-360-container.tsx",
+      "exports": [
+        {
+          "symbol": "Invoice360Container",
+          "line": 56
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-detail/containers/invoice-detail-container.tsx",
+      "exports": [
+        {
+          "symbol": "InvoiceDetailContainer",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-detail/containers/public-invoice-container.tsx",
+      "exports": [
+        {
+          "symbol": "PublicInvoiceContainer",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-detail/invoice-detail-page.tsx",
+      "exports": [
+        {
+          "symbol": "InvoiceDetailPage",
+          "line": 142
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-detail/invoice-document.tsx",
+      "exports": [
+        {
+          "symbol": "InvoiceQRCode",
+          "line": 16
+        },
+        {
+          "symbol": "InvoiceDocument",
+          "line": 241
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-detail/invoice-evidence-panel.tsx",
+      "exports": [
+        {
+          "symbol": "InvoiceEvidencePanel",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-detail/invoice-installments-panel.tsx",
+      "exports": [
+        {
+          "symbol": "INSTALLMENT_ERROR_CODES",
+          "line": 36
+        },
+        {
+          "symbol": "INSTALLMENT_COUNTS",
+          "line": 43
+        },
+        {
+          "symbol": "InvoiceInstallmentsPanel",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-detail/invoice-late-fee-panel.tsx",
+      "exports": [
+        {
+          "symbol": "LATE_FEE_ERROR_CODES",
+          "line": 49
+        },
+        {
+          "symbol": "LATE_FEE_BLOCKED_STATES",
+          "line": 58
+        },
+        {
+          "symbol": "InvoiceLateFeePanel",
+          "line": 77
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-detail/invoice-related-panel.tsx",
+      "exports": [
+        {
+          "symbol": "InvoiceRelatedPanel",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-detail/invoice-serials-panel.tsx",
+      "exports": [
+        {
+          "symbol": "InvoiceSerialsPanel",
+          "line": 135
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-detail/invoice-sidebar.tsx",
+      "exports": [
+        {
+          "symbol": "InvoiceSidebar",
+          "line": 174
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoice-detail/record-payment-form.tsx",
+      "exports": [
+        {
+          "symbol": "PAYMENT_METHODS",
+          "line": 48
+        },
+        {
+          "symbol": "RecordPaymentForm",
+          "line": 86
+        },
+        {
+          "symbol": "AddPaymentButton",
+          "line": 296
+        },
+        {
+          "symbol": "CancelPaymentButton",
+          "line": 325
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoices/containers/invoices-container.tsx",
+      "exports": [
+        {
+          "symbol": "InvoicesContainer",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoices/containers/sales-hub-container.tsx",
+      "exports": [
+        {
+          "symbol": "SALES_HUB_TABS",
+          "line": 44
+        },
+        {
+          "symbol": "SALES_HUB_SOURCE",
+          "line": 51
+        },
+        {
+          "symbol": "SalesHubContainer",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoices/containers/sales-orders-container.tsx",
+      "exports": [
+        {
+          "symbol": "ORDER_VIEWS",
+          "line": 56
+        },
+        {
+          "symbol": "SalesOrdersContainer",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoices/credit-status-badge.tsx",
+      "exports": [
+        {
+          "symbol": "CreditStatusBadge",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoices/invoice-drafts-button.tsx",
+      "exports": [
+        {
+          "symbol": "InvoiceDraftsButton",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoices/invoice-exchange-field.tsx",
+      "exports": [
+        {
+          "symbol": "InvoiceExchangeField",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoices/invoice-return-refund-dialog.tsx",
+      "exports": [
+        {
+          "symbol": "InvoiceReturnRefundDialog",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoices/invoice-return-refund-fields.tsx",
+      "exports": [
+        {
+          "symbol": "RefundFields",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoices/invoice-returns-dialog.tsx",
+      "exports": [
+        {
+          "symbol": "InvoiceReturnsDialog",
+          "line": 199
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoices/invoice-row-actions.tsx",
+      "exports": [
+        {
+          "symbol": "InvoiceRowActions",
+          "line": 164
+        },
+        {
+          "symbol": "AdvanceRowActions",
+          "line": 343
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoices/invoices-card.tsx",
+      "exports": [
+        {
+          "symbol": "InvoiceCard",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoices/invoices-skeleton.tsx",
+      "exports": [
+        {
+          "symbol": "InvoicesSkeleton",
+          "line": 80
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoices/invoices-view.tsx",
+      "exports": [
+        {
+          "symbol": "InvoicesView",
+          "line": 673
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoices/new-invoice-chooser.tsx",
+      "exports": [
+        {
+          "symbol": "NEW_DOCUMENT_KINDS",
+          "line": 22
+        },
+        {
+          "symbol": "NewInvoiceChooser",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoices/recurring-invoices.tsx",
+      "exports": [
+        {
+          "symbol": "RECURRING_REASON_CODES",
+          "line": 43
+        },
+        {
+          "symbol": "RecurringInvoicesButton",
+          "line": 79
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoices/warranties-section.tsx",
+      "exports": [
+        {
+          "symbol": "WarrantiesSection",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/jalali-datepicker.tsx",
+      "exports": [
+        {
+          "symbol": "JalaliDatePicker",
+          "line": 227
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/kpi-card.tsx",
+      "exports": [
+        {
+          "symbol": "KpiCard",
+          "line": 242
+        },
+        {
+          "symbol": "KpiGrid",
+          "line": 373
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/landing/business-flow-scene.tsx",
+      "exports": [
+        {
+          "symbol": "BusinessFlowScene",
+          "line": 62
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/landing/chapter-scene.tsx",
+      "exports": [
+        {
+          "symbol": "CHAPTERS",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/landing/chapter-visuals.tsx",
+      "exports": [
+        {
+          "symbol": "StepChain",
+          "line": 54
+        },
+        {
+          "symbol": "JournalVisual",
+          "line": 71
+        },
+        {
+          "symbol": "TillVisual",
+          "line": 106
+        },
+        {
+          "symbol": "OfflineVisual",
+          "line": 131
+        },
+        {
+          "symbol": "AiVisual",
+          "line": 176
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/landing/journey/journey-hero.tsx",
+      "exports": [
+        {
+          "symbol": "JourneyHero",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/landing/journey/journey-industries.ts",
+      "exports": [
+        {
+          "symbol": "JOURNEY_INDUSTRIES",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/landing/journey/journey-machine.ts",
+      "exports": [
+        {
+          "symbol": "JOURNEY_STATIONS",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/landing/journey/journey-screens.ts",
+      "exports": [
+        {
+          "symbol": "STATION_FEATURE",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/landing/journey/journey-shots.ts",
+      "exports": [
+        {
+          "symbol": "STATION_GAP",
+          "line": 112
+        },
+        {
+          "symbol": "MAX_DISTANCE",
+          "line": 114
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/landing/journey/journey-stage.tsx",
+      "exports": [
+        {
+          "symbol": "JourneyStage",
+          "line": 118
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/landing/journey/landing-demo-data.ts",
+      "exports": [
+        {
+          "symbol": "DEMO_SALE",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/landing/journey.config.ts",
+      "exports": [
+        {
+          "symbol": "JOURNEY_BEAT_IDS",
+          "line": 20
+        },
+        {
+          "symbol": "JOURNEY_BEAT_COUNT",
+          "line": 33
+        },
+        {
+          "symbol": "JOURNEY_STATIONS",
+          "line": 36
+        },
+        {
+          "symbol": "BEAT_HEIGHT_DVH",
+          "line": 40
+        },
+        {
+          "symbol": "JOURNEY_BEATS",
+          "line": 51
+        },
+        {
+          "symbol": "GATE_AT",
+          "line": 114
+        },
+        {
+          "symbol": "ARRIVE_AT",
+          "line": 115
+        },
+        {
+          "symbol": "ENTER_AT",
+          "line": 116
+        },
+        {
+          "symbol": "RECORDED_AT",
+          "line": 117
+        },
+        {
+          "symbol": "LEAVE_AT",
+          "line": 118
+        },
+        {
+          "symbol": "BURST_AT",
+          "line": 121
+        },
+        {
+          "symbol": "FINALE_AT",
+          "line": 122
+        },
+        {
+          "symbol": "OFFLINE_ON_THE_WAY_TO",
+          "line": 125
+        },
+        {
+          "symbol": "OFFLINE_AT",
+          "line": 126
+        },
+        {
+          "symbol": "OPENING_SHOT",
+          "line": 151
+        },
+        {
+          "symbol": "STATION_SHOTS",
+          "line": 153
+        },
+        {
+          "symbol": "CORE_SHOT",
+          "line": 161
+        },
+        {
+          "symbol": "PORTRAIT_YAW_LIMIT",
+          "line": 163
+        },
+        {
+          "symbol": "CRANE_FROM",
+          "line": 164
+        },
+        {
+          "symbol": "QUALITY_TIER_CONFIGS",
+          "line": 184
+        },
+        {
+          "symbol": "JOURNEY_ANALYTICS_EVENTS",
+          "line": 246
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/landing/landing-primitives.tsx",
+      "exports": [
+        {
+          "symbol": "LANDING_CONTAINER",
+          "line": 31
+        },
+        {
+          "symbol": "LANDING_SECTION",
+          "line": 43
+        },
+        {
+          "symbol": "LANDING_TYPE",
+          "line": 50
+        },
+        {
+          "symbol": "LANDING_CARD",
+          "line": 62
+        },
+        {
+          "symbol": "LANDING_CARD_HOVER",
+          "line": 66
+        },
+        {
+          "symbol": "LANDING_CHIP",
+          "line": 70
+        },
+        {
+          "symbol": "SectionHeader",
+          "line": 109
+        },
+        {
+          "symbol": "CardAccent",
+          "line": 157
+        },
+        {
+          "symbol": "DotPattern",
+          "line": 170
+        },
+        {
+          "symbol": "ForwardArrow",
+          "line": 197
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/landing/landing-shell.tsx",
+      "exports": [
+        {
+          "symbol": "LandingShell",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/landing/offline-sync-scene.tsx",
+      "exports": [
+        {
+          "symbol": "OfflineSyncScene",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/landing/scene-clearance.ts",
+      "exports": [
+        {
+          "symbol": "SHEET",
+          "line": 45
+        },
+        {
+          "symbol": "STATION_SOLID",
+          "line": 51
+        },
+        {
+          "symbol": "MIN_CLEARANCE",
+          "line": 54
+        },
+        {
+          "symbol": "ARM_REACH",
+          "line": 57
+        },
+        {
+          "symbol": "PRESENT_GAP",
+          "line": 60
+        },
+        {
+          "symbol": "PRESENT_ALONG",
+          "line": 63
+        },
+        {
+          "symbol": "CARRY_Y",
+          "line": 66
+        },
+        {
+          "symbol": "PRESENT_Y",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/landing/scene-gait.ts",
+      "exports": [
+        {
+          "symbol": "STEP_LENGTH",
+          "line": 12
+        },
+        {
+          "symbol": "WALK_REACH",
+          "line": 15
+        },
+        {
+          "symbol": "WALK_RATE",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/landing/scene-gates.ts",
+      "exports": [
+        {
+          "symbol": "PEDESTAL_X",
+          "line": 15
+        },
+        {
+          "symbol": "PEDESTAL_HALF_WIDTH",
+          "line": 16
+        },
+        {
+          "symbol": "PEDESTAL_DEPTH",
+          "line": 17
+        },
+        {
+          "symbol": "PEDESTAL_HEIGHT",
+          "line": 18
+        },
+        {
+          "symbol": "HINGE_X",
+          "line": 21
+        },
+        {
+          "symbol": "LEAF_LENGTH",
+          "line": 23
+        },
+        {
+          "symbol": "LEAF_HEIGHT",
+          "line": 24
+        },
+        {
+          "symbol": "LEAF_THICKNESS",
+          "line": 25
+        },
+        {
+          "symbol": "LEAF_BOTTOM",
+          "line": 27
+        },
+        {
+          "symbol": "ROBOT_RADIUS",
+          "line": 30
+        },
+        {
+          "symbol": "GATE_OPEN_AT",
+          "line": 33
+        },
+        {
+          "symbol": "GATE_SHUT_AT",
+          "line": 34
+        },
+        {
+          "symbol": "LEAF_TIP",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/landing/three/scene-canvas.tsx",
+      "exports": [
+        {
+          "symbol": "SceneCanvas",
+          "line": 76
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/landing/use-scroll-narrative-store.ts",
+      "exports": [
+        {
+          "symbol": "VALID_SECTION_IDS",
+          "line": 36
+        },
+        {
+          "symbol": "NARRATIVE_COLOR_CLASS",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/landing-preview.tsx",
+      "exports": [
+        {
+          "symbol": "LandingPreview",
+          "line": 171
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/landing-section.tsx",
+      "exports": [
+        {
+          "symbol": "AnimatedCounter",
+          "line": 61
+        },
+        {
+          "symbol": "GradientMesh",
+          "line": 94
+        },
+        {
+          "symbol": "ShimmerCTA",
+          "line": 106
+        },
+        {
+          "symbol": "Section",
+          "line": 137
+        },
+        {
+          "symbol": "FeatureCard",
+          "line": 163
+        },
+        {
+          "symbol": "SectionHeading",
+          "line": 197
+        },
+        {
+          "symbol": "GlassNavbar",
+          "line": 236
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/living-background.tsx",
+      "exports": [
+        {
+          "symbol": "LivingBackground",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/loading-screen.tsx",
+      "exports": [
+        {
+          "symbol": "LoadingScreen",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/manufacturing/components/CreateWorkOrderDialog.tsx",
+      "exports": [
+        {
+          "symbol": "CreateWorkOrderDialog",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/manufacturing/containers/manufacturing-container.tsx",
+      "exports": [
+        {
+          "symbol": "ManufacturingContainer",
+          "line": 50
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/manufacturing/manufacturing-dashboard-card.tsx",
+      "exports": [
+        {
+          "symbol": "ManufacturingDashboardCard",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/manufacturing/manufacturing-errors.ts",
+      "exports": [
+        {
+          "symbol": "MANUFACTURING_ERROR_CODES",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/manufacturing/manufacturing-report.tsx",
+      "exports": [
+        {
+          "symbol": "ManufacturingReportView",
+          "line": 65
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/manufacturing/manufacturing-view.tsx",
+      "exports": [
+        {
+          "symbol": "MANUFACTURING_GROUPS",
+          "line": 38
+        },
+        {
+          "symbol": "WORK_ORDER_STATUSES",
+          "line": 51
+        },
+        {
+          "symbol": "ManufacturingView",
+          "line": 87
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/manufacturing/product-manufacturing-panel.tsx",
+      "exports": [
+        {
+          "symbol": "ProductManufacturingPanel",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/manufacturing/production-editor.tsx",
+      "exports": [
+        {
+          "symbol": "ProductionEditor",
+          "line": 102
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/manufacturing/production-history.tsx",
+      "exports": [
+        {
+          "symbol": "ProductionHistory",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/market/market-seller-container.tsx",
+      "exports": [
+        {
+          "symbol": "MarketSellerContainer",
+          "line": 85
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/marketplace/containers/marketplace-container.tsx",
+      "exports": [
+        {
+          "symbol": "MarketplaceContainer",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/marketplace/marketplace-view.tsx",
+      "exports": [
+        {
+          "symbol": "MarketplaceView",
+          "line": 578
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/navigation/navigation-registry.tsx",
+      "exports": [
+        {
+          "symbol": "NavigationRegistry",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/navigation/public-auth-actions.tsx",
+      "exports": [
+        {
+          "symbol": "PublicAuthActions",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/navigation/side-nav.tsx",
+      "exports": [
+        {
+          "symbol": "SideNav",
+          "line": 77
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/navigation/top-nav.tsx",
+      "exports": [
+        {
+          "symbol": "TopNav",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/no-access-notice.tsx",
+      "exports": [
+        {
+          "symbol": "NoAccessNotice",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/notification-bell/EntityActivityCard.tsx",
+      "exports": [
+        {
+          "symbol": "EntityActivityCard",
+          "line": 155
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/notification-bell.tsx",
+      "exports": [
+        {
+          "symbol": "NotificationBell",
+          "line": 453
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/number-stepper.tsx",
+      "exports": [
+        {
+          "symbol": "NumberStepper",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/offline-gate.tsx",
+      "exports": [
+        {
+          "symbol": "OfflineGate",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/offline-page-gate.tsx",
+      "exports": [
+        {
+          "symbol": "OfflinePageGate",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/offline-refusal-notice.tsx",
+      "exports": [
+        {
+          "symbol": "OfflineRefusalNotice",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/onboarding/composition-plan-summary.tsx",
+      "exports": [
+        {
+          "symbol": "CompositionPlanSummary",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/onboarding/containers/onboarding-container.tsx",
+      "exports": [
+        {
+          "symbol": "OnboardingContainer",
+          "line": 78
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/onboarding/currency-picker.tsx",
+      "exports": [
+        {
+          "symbol": "CurrencyPicker",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/onboarding/local-first-run-form.tsx",
+      "exports": [
+        {
+          "symbol": "LocalFirstRunForm",
+          "line": 74
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/onboarding/onboarding-page.tsx",
+      "exports": [
+        {
+          "symbol": "OnboardingPage",
+          "line": 708
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/onboarding/operating-questions.tsx",
+      "exports": [
+        {
+          "symbol": "OperatingQuestions",
+          "line": 86
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/onboarding/searchable-option-list.tsx",
+      "exports": [
+        {
+          "symbol": "SearchableOptionList",
+          "line": 64
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/page-customizer.tsx",
+      "exports": [
+        {
+          "symbol": "PageCustomizer",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/page-hub.tsx",
+      "exports": [
+        {
+          "symbol": "PageHub",
+          "line": 78
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/page-skeleton.tsx",
+      "exports": [
+        {
+          "symbol": "PageSkeleton",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/pagination.tsx",
+      "exports": [
+        {
+          "symbol": "PaginationBar",
+          "line": 106
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/permissions/containers/permissions-container.tsx",
+      "exports": [
+        {
+          "symbol": "PermissionsContainer",
+          "line": 87
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/permissions/permission-matrix-view.tsx",
+      "exports": [
+        {
+          "symbol": "PermissionMatrixView",
+          "line": 128
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/permissions/permissions-view.tsx",
+      "exports": [
+        {
+          "symbol": "PermissionsView",
+          "line": 100
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/phone-input.tsx",
+      "exports": [
+        {
+          "symbol": "PhoneInput",
+          "line": 116
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/preferences/theme-preference-sync.tsx",
+      "exports": [
+        {
+          "symbol": "ThemePreferenceSync",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/product-picker.tsx",
+      "exports": [
+        {
+          "symbol": "ProductPicker",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/products/containers/product-list-container.tsx",
+      "exports": [
+        {
+          "symbol": "ProductListContainer",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/products/product-list-view.tsx",
+      "exports": [
+        {
+          "symbol": "ProductListView",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/promotions/gold-rate-board-panel.tsx",
+      "exports": [
+        {
+          "symbol": "GoldRateBoardPanel",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/promotions/price-lists-panel.tsx",
+      "exports": [
+        {
+          "symbol": "PRICE_LIST_ERROR_CODES",
+          "line": 54
+        },
+        {
+          "symbol": "PriceListsPanel",
+          "line": 74
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/promotions/promotions-container.tsx",
+      "exports": [
+        {
+          "symbol": "PROMOTION_ERROR_CODES",
+          "line": 56
+        },
+        {
+          "symbol": "PromotionsContainer",
+          "line": 76
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/realtime-indicator.tsx",
+      "exports": [
+        {
+          "symbol": "RealtimeIndicator",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/referrals/containers/referrals-container.tsx",
+      "exports": [
+        {
+          "symbol": "ReferralsContainer",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/referrals/referrals-view.tsx",
+      "exports": [
+        {
+          "symbol": "ReferralsView",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/register-customizer.tsx",
+      "exports": [
+        {
+          "symbol": "RegisterCustomizer",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/rolls/rolls-panel.tsx",
+      "exports": [
+        {
+          "symbol": "RollsPanel",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/route-progress.tsx",
+      "exports": [
+        {
+          "symbol": "RouteProgress",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/segmented-control.tsx",
+      "exports": [
+        {
+          "symbol": "SegmentedControl",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/select-field.tsx",
+      "exports": [
+        {
+          "symbol": "SelectField",
+          "line": 105
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/service-delivery/containers/service-delivery-container.tsx",
+      "exports": [
+        {
+          "symbol": "ServiceDeliveryContainer",
+          "line": 64
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/service-delivery/package-grants-panel.tsx",
+      "exports": [
+        {
+          "symbol": "PackageGrantsPanel",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/service-delivery/service-delivery-errors.ts",
+      "exports": [
+        {
+          "symbol": "SERVICE_DELIVERY_ERROR_CODES",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/service-delivery/service-delivery-fields.tsx",
+      "exports": [
+        {
+          "symbol": "Labeled",
+          "line": 18
+        },
+        {
+          "symbol": "SelectInput",
+          "line": 48
+        },
+        {
+          "symbol": "TimeInput",
+          "line": 95
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/service-delivery/service-delivery-model.ts",
+      "exports": [
+        {
+          "symbol": "SERVICE_SESSION_STATUSES",
+          "line": 21
+        },
+        {
+          "symbol": "SETTLEMENT_METHODS",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/service-delivery/service-delivery-view.tsx",
+      "exports": [
+        {
+          "symbol": "SessionSyncBadge",
+          "line": 69
+        },
+        {
+          "symbol": "ServiceDeliveryView",
+          "line": 157
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/service-delivery/service-session-cancel-dialog.tsx",
+      "exports": [
+        {
+          "symbol": "ServiceSessionCancelDialog",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/service-delivery/service-session-create-dialog.tsx",
+      "exports": [
+        {
+          "symbol": "ServiceSessionCreateDialog",
+          "line": 106
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/service-delivery/service-session-deliver-dialog.tsx",
+      "exports": [
+        {
+          "symbol": "ServiceSessionDeliverDialog",
+          "line": 89
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/service-delivery/service-session-details.tsx",
+      "exports": [
+        {
+          "symbol": "ServiceSessionDetails",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/service-delivery/session-deposit-panel.tsx",
+      "exports": [
+        {
+          "symbol": "SessionDepositPanel",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/settings/account-security-section.tsx",
+      "exports": [
+        {
+          "symbol": "AccountSecuritySection",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/settings/book-currency-section.tsx",
+      "exports": [
+        {
+          "symbol": "BookCurrencySection",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/settings/credit-limit-mode-section.tsx",
+      "exports": [
+        {
+          "symbol": "CreditLimitModeSection",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/settings/device-modules-panel.tsx",
+      "exports": [
+        {
+          "symbol": "DeviceModulesPanel",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/settings/hardware-section.tsx",
+      "exports": [
+        {
+          "symbol": "HardwareSection",
+          "line": 68
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/settings/industry-profile-section.tsx",
+      "exports": [
+        {
+          "symbol": "IndustryProfileSection",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/settings/infrastructure-toggles-panel.tsx",
+      "exports": [
+        {
+          "symbol": "InfrastructureTogglesPanel",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/settings/language-section.tsx",
+      "exports": [
+        {
+          "symbol": "LanguageSection",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/settings/metal-unit-section.tsx",
+      "exports": [
+        {
+          "symbol": "MetalUnitPicker",
+          "line": 24
+        },
+        {
+          "symbol": "MetalUnitSection",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/settings/operating-profile-settings.tsx",
+      "exports": [
+        {
+          "symbol": "OperatingProfileSettings",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/settings/pages-and-tabs-settings.tsx",
+      "exports": [
+        {
+          "symbol": "PAGES_WITH_TABS",
+          "line": 34
+        },
+        {
+          "symbol": "PagesAndTabsSettings",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/settings/settings-compact.tsx",
+      "exports": [
+        {
+          "symbol": "SettingsQuickChips",
+          "line": 31
+        },
+        {
+          "symbol": "SettingsCollapsible",
+          "line": 81
+        },
+        {
+          "symbol": "SettingsLinkRow",
+          "line": 132
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/settings/settings-hub-container.tsx",
+      "exports": [
+        {
+          "symbol": "SETTINGS_HUB_SOURCES",
+          "line": 39
+        },
+        {
+          "symbol": "SettingsHubContainer",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/settings/settings-page.tsx",
+      "exports": [
+        {
+          "symbol": "BusinessStampSection",
+          "line": 754
+        },
+        {
+          "symbol": "StorageSection",
+          "line": 1101
+        },
+        {
+          "symbol": "SettingsPage",
+          "line": 1371
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/settings/step-up-dialog-host.tsx",
+      "exports": [
+        {
+          "symbol": "StepUpDialogHost",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/settings/two-factor-section.tsx",
+      "exports": [
+        {
+          "symbol": "TwoFactorSection",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/settings/workplace-time-zone-section.tsx",
+      "exports": [
+        {
+          "symbol": "TIME_ZONE_REFUSALS",
+          "line": 35
+        },
+        {
+          "symbol": "WorkplaceTimeZoneSection",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/stat-surface.ts",
+      "exports": [
+        {
+          "symbol": "STAT_CARD_SURFACE",
+          "line": 38
+        },
+        {
+          "symbol": "STAT_LABEL",
+          "line": 47
+        },
+        {
+          "symbol": "STAT_VALUE",
+          "line": 56
+        },
+        {
+          "symbol": "STAT_HINT",
+          "line": 59
+        },
+        {
+          "symbol": "STAT_PADDING",
+          "line": 62
+        },
+        {
+          "symbol": "STAT_CARD_SURFACE_DESKTOP",
+          "line": 76
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/state/work-state.tsx",
+      "exports": [
+        {
+          "symbol": "WorkStateBadge",
+          "line": 63
+        },
+        {
+          "symbol": "WorkStateNote",
+          "line": 110
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/sync-center/backup-download-panel.tsx",
+      "exports": [
+        {
+          "symbol": "BackupDownloadPanel",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/sync-center/backup-restore-panel.tsx",
+      "exports": [
+        {
+          "symbol": "BackupRestorePanel",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/sync-center/containers/sync-center-container.tsx",
+      "exports": [
+        {
+          "symbol": "SyncCenterContainer",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/sync-center/sync-center-page.tsx",
+      "exports": [
+        {
+          "symbol": "SyncCenterPage",
+          "line": 65
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/team-and-payroll/attendance-devices.tsx",
+      "exports": [
+        {
+          "symbol": "ATTENDANCE_DEVICE_ERROR_CODES",
+          "line": 55
+        },
+        {
+          "symbol": "DEVICE_CAPABILITY_CHOICES",
+          "line": 66
+        },
+        {
+          "symbol": "AttendanceDevices",
+          "line": 88
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/team-and-payroll/attendance-held-dialog.tsx",
+      "exports": [
+        {
+          "symbol": "ATTENDANCE_HELD_ERROR_CODES",
+          "line": 35
+        },
+        {
+          "symbol": "AttendanceHeldDialog",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/team-and-payroll/attendance-link-dialog.tsx",
+      "exports": [
+        {
+          "symbol": "ATTENDANCE_LINK_ERROR_CODES",
+          "line": 54
+        },
+        {
+          "symbol": "AttendanceLinkDialog",
+          "line": 68
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/team-and-payroll/attendance-sheet.tsx",
+      "exports": [
+        {
+          "symbol": "ATTENDANCE_TOOLS",
+          "line": 56
+        },
+        {
+          "symbol": "ATTENDANCE_ERROR_CODES",
+          "line": 73
+        },
+        {
+          "symbol": "ATTENDANCE_STATUSES",
+          "line": 79
+        },
+        {
+          "symbol": "AttendanceSheet",
+          "line": 94
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/team-and-payroll/attendance-submissions-dialog.tsx",
+      "exports": [
+        {
+          "symbol": "ATTENDANCE_DECISION_ERROR_CODES",
+          "line": 29
+        },
+        {
+          "symbol": "AttendanceSubmissionsDialog",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/team-and-payroll/branch-form.tsx",
+      "exports": [
+        {
+          "symbol": "BranchForm",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/team-and-payroll/branch-tree-view.tsx",
+      "exports": [
+        {
+          "symbol": "BranchTreeView",
+          "line": 203
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/team-and-payroll/containers/attendance-self-container.tsx",
+      "exports": [
+        {
+          "symbol": "SELF_STATUSES",
+          "line": 39
+        },
+        {
+          "symbol": "SELF_ERROR_CODES",
+          "line": 43
+        },
+        {
+          "symbol": "AttendanceSelfContainer",
+          "line": 129
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/team-and-payroll/containers/team-and-payroll-container.tsx",
+      "exports": [
+        {
+          "symbol": "TEAM_HUB_TABS",
+          "line": 99
+        },
+        {
+          "symbol": "TEAM_SECTIONS",
+          "line": 102
+        },
+        {
+          "symbol": "PAY_SECTIONS",
+          "line": 105
+        },
+        {
+          "symbol": "TIMESHEETS_SOURCE",
+          "line": 119
+        },
+        {
+          "symbol": "TeamAndPayrollContainer",
+          "line": 154
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/team-and-payroll/employee-list-table.tsx",
+      "exports": [
+        {
+          "symbol": "EmployeeListTable",
+          "line": 56
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/team-and-payroll/expense-claims-section.tsx",
+      "exports": [
+        {
+          "symbol": "EXPENSE_CATEGORIES",
+          "line": 63
+        },
+        {
+          "symbol": "EXPENSE_CLAIM_ERROR_CODES",
+          "line": 66
+        },
+        {
+          "symbol": "ExpenseClaimsSection",
+          "line": 142
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/team-and-payroll/payroll-outcome.tsx",
+      "exports": [
+        {
+          "symbol": "PayrollOutcome",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/team-and-payroll/payslip-download.tsx",
+      "exports": [
+        {
+          "symbol": "PayslipDownload",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/team-and-payroll/shift-manager.tsx",
+      "exports": [
+        {
+          "symbol": "SHIFT_ERROR_CODES",
+          "line": 27
+        },
+        {
+          "symbol": "ShiftManager",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/team-and-payroll/shift-plan.tsx",
+      "exports": [
+        {
+          "symbol": "SHIFT_PLAN_ERROR_CODES",
+          "line": 37
+        },
+        {
+          "symbol": "SHIFT_PLAN_ACTUAL_STATES",
+          "line": 46
+        },
+        {
+          "symbol": "SHIFT_PLAN_DAY_COUNTS",
+          "line": 49
+        },
+        {
+          "symbol": "ShiftPlan",
+          "line": 56
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/team-and-payroll/team-and-payroll-view.tsx",
+      "exports": [
+        {
+          "symbol": "TeamAndPayrollView",
+          "line": 105
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/team-and-payroll/team-payroll-skeleton.tsx",
+      "exports": [
+        {
+          "symbol": "TeamAndPayrollSkeleton",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/till/containers/till-container.tsx",
+      "exports": [
+        {
+          "symbol": "TillContainer",
+          "line": 358
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/till/till-select-field.tsx",
+      "exports": [
+        {
+          "symbol": "TillSelectField",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/till/till-skeleton.tsx",
+      "exports": [
+        {
+          "symbol": "TillSkeleton",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/till/till-view.tsx",
+      "exports": [
+        {
+          "symbol": "TillView",
+          "line": 208
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/timesheets/containers/timesheets-container.tsx",
+      "exports": [
+        {
+          "symbol": "TimesheetsContainer",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/timesheets/timesheets-view.tsx",
+      "exports": [
+        {
+          "symbol": "TimesheetsView",
+          "line": 97
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/toast-provider.tsx",
+      "exports": [
+        {
+          "symbol": "ToastProvider",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/trend-chart-internal.tsx",
+      "exports": [
+        {
+          "symbol": "TrendChartInternal",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/trend-chart.tsx",
+      "exports": [
+        {
+          "symbol": "TrendChart",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/undo-disclosure.tsx",
+      "exports": [
+        {
+          "symbol": "UNDO_KINDS",
+          "line": 21
+        },
+        {
+          "symbol": "UndoDisclosure",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/units/unit-select.tsx",
+      "exports": [
+        {
+          "symbol": "UnitSelect",
+          "line": 130
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/updates/runtime-update-center.tsx",
+      "exports": [
+        {
+          "symbol": "RuntimeUpdateCenter",
+          "line": 81
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/wallet/wallet-container.tsx",
+      "exports": [
+        {
+          "symbol": "WalletContainer",
+          "line": 80
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/wallet/wallet-format.ts",
+      "exports": [
+        {
+          "symbol": "WALLET_ERROR_CODES",
+          "line": 50
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/wallet/wallet-pay-option.tsx",
+      "exports": [
+        {
+          "symbol": "WalletPayOption",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse/add-to-warehouse-modal.tsx",
+      "exports": [
+        {
+          "symbol": "AddToWarehouseModal",
+          "line": 86
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse/category-field.tsx",
+      "exports": [
+        {
+          "symbol": "SEEDED_CATEGORIES",
+          "line": 24
+        },
+        {
+          "symbol": "MAX_CATEGORY_LENGTH",
+          "line": 33
+        },
+        {
+          "symbol": "CategoryField",
+          "line": 47
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse/containers/Warehouse-container.tsx",
+      "exports": [
+        {
+          "symbol": "WarehouseContainer",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse/containers/warehouse-tabs-container.tsx",
+      "exports": [
+        {
+          "symbol": "WAREHOUSE_HUB_TABS",
+          "line": 106
+        },
+        {
+          "symbol": "WAREHOUSE_HUB_SOURCE",
+          "line": 110
+        },
+        {
+          "symbol": "STOCK_SECTIONS",
+          "line": 115
+        },
+        {
+          "symbol": "STOCK_SECTION_BAR_ORDER",
+          "line": 140
+        },
+        {
+          "symbol": "STOCK_SECTION_BAR_COUNT",
+          "line": 146
+        },
+        {
+          "symbol": "WarehouseTabsContainer",
+          "line": 193
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse/costing-method-picker.tsx",
+      "exports": [
+        {
+          "symbol": "CostingMethodPicker",
+          "line": 46
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse/holds-section.tsx",
+      "exports": [
+        {
+          "symbol": "HoldsSection",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse/product-fitments-section.tsx",
+      "exports": [
+        {
+          "symbol": "ProductFitmentsSection",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse/product-units-panel.tsx",
+      "exports": [
+        {
+          "symbol": "ProductUnitsPanel",
+          "line": 129
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse/product-variants-section.tsx",
+      "exports": [
+        {
+          "symbol": "ProductVariantsSection",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse/shelves/shelf-dialogs.tsx",
+      "exports": [
+        {
+          "symbol": "ShelfDialog",
+          "line": 65
+        },
+        {
+          "symbol": "PlaceDialog",
+          "line": 250
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse/shelves/shelf-overflow.tsx",
+      "exports": [
+        {
+          "symbol": "ShelfOverflowNotice",
+          "line": 65
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse/shelves/warehouse-products-section.tsx",
+      "exports": [
+        {
+          "symbol": "ALL_PRODUCTS",
+          "line": 58
+        },
+        {
+          "symbol": "WarehouseProductsSection",
+          "line": 62
+        },
+        {
+          "symbol": "WarehouseShelfMapSection",
+          "line": 121
+        },
+        {
+          "symbol": "WarehouseShelvesContainer",
+          "line": 203
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse/shelves/warehouse-shelf-map.tsx",
+      "exports": [
+        {
+          "symbol": "ShelfMapView",
+          "line": 53
+        },
+        {
+          "symbol": "ShelfProductsView",
+          "line": 140
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse/shelves/warehouse-shelves-view.tsx",
+      "exports": [
+        {
+          "symbol": "WarehouseShelvesView",
+          "line": 80
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse/stock-history-drawer.tsx",
+      "exports": [
+        {
+          "symbol": "StockHistoryDrawer",
+          "line": 83
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse/variant-cost-layers-panel.tsx",
+      "exports": [
+        {
+          "symbol": "VariantCostLayersPanel",
+          "line": 116
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse/warehouse-dialogs.tsx",
+      "exports": [
+        {
+          "symbol": "AddWarehouseDialog",
+          "line": 79
+        },
+        {
+          "symbol": "AssignStockDialog",
+          "line": 522
+        },
+        {
+          "symbol": "TransferStockDialog",
+          "line": 663
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse/warehouse-list-table.tsx",
+      "exports": [
+        {
+          "symbol": "UNASSIGNED_WAREHOUSE_ID",
+          "line": 40
+        },
+        {
+          "symbol": "WarehouseListTable",
+          "line": 135
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse/warehouse-product-list.tsx",
+      "exports": [
+        {
+          "symbol": "WarehouseProductList",
+          "line": 265
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse/warehouse-reorder-card.tsx",
+      "exports": [
+        {
+          "symbol": "WarehouseReorderCard",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse/warehouse-value-chart.tsx",
+      "exports": [
+        {
+          "symbol": "WarehouseValueChart",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse/warehouse-view.tsx",
+      "exports": [
+        {
+          "symbol": "MAX_CHIPS",
+          "line": 277
+        },
+        {
+          "symbol": "WarehouseView",
+          "line": 373
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse-detail/containers/warehouse-detail-container.tsx",
+      "exports": [
+        {
+          "symbol": "ProductDetailContainer",
+          "line": 124
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse-detail/product-barcodes-panel.tsx",
+      "exports": [
+        {
+          "symbol": "ProductBarcodesPanel",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse-detail/product-expiry-panel.tsx",
+      "exports": [
+        {
+          "symbol": "ProductExpiryPanel",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse-detail/product-images-panel.tsx",
+      "exports": [
+        {
+          "symbol": "ProductImagesPanel",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse-detail/product-journey-panel.tsx",
+      "exports": [
+        {
+          "symbol": "ProductJourneyPanel",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse-detail/product-movements-panel.tsx",
+      "exports": [
+        {
+          "symbol": "ProductMovementsPanel",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse-detail/product-serials-panel.tsx",
+      "exports": [
+        {
+          "symbol": "ProductSerialsPanel",
+          "line": 62
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse-detail/product-shelf-locations.tsx",
+      "exports": [
+        {
+          "symbol": "ProductShelfLocations",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse-detail/product-stock-position.tsx",
+      "exports": [
+        {
+          "symbol": "ProductStockPosition",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse-detail/product-units-panel.tsx",
+      "exports": [
+        {
+          "symbol": "ProductUnitsPanel",
+          "line": 64
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse-detail/product-warehouse-stock-panel.tsx",
+      "exports": [
+        {
+          "symbol": "ProductWarehouseStockPanel",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse-detail/product-waste-panel.tsx",
+      "exports": [
+        {
+          "symbol": "ProductWastePanel",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse-detail/warehouse-detail-page.tsx",
+      "exports": [
+        {
+          "symbol": "ProductDetailPage",
+          "line": 217
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/work-queue/containers/work-queue-container.tsx",
+      "exports": [
+        {
+          "symbol": "WorkQueueContainer",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/work-queue/work-queue-panel.tsx",
+      "exports": [
+        {
+          "symbol": "WorkQueuePanel",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/workflow/approval-actions.tsx",
+      "exports": [
+        {
+          "symbol": "ApprovalActions",
+          "line": 158
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/workflow/approval-timeline.tsx",
+      "exports": [
+        {
+          "symbol": "ApprovalCard",
+          "line": 181
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/workflow/approvals-view.tsx",
+      "exports": [
+        {
+          "symbol": "APPROVAL_STATUS_FILTERS",
+          "line": 33
+        },
+        {
+          "symbol": "ApprovalsView",
+          "line": 90
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/workflow/containers/approvals-container.tsx",
+      "exports": [
+        {
+          "symbol": "ApprovalsContainer",
+          "line": 136
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/workflow/containers/approvals-hub-container.tsx",
+      "exports": [
+        {
+          "symbol": "APPROVALS_HUB_TABS",
+          "line": 36
+        },
+        {
+          "symbol": "ApprovalsHubContainer",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/workflow/containers/workflow-templates-container.tsx",
+      "exports": [
+        {
+          "symbol": "WorkflowTemplatesContainer",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/workflow/escalation-policy-editor.tsx",
+      "exports": [
+        {
+          "symbol": "ESCALATION_ERROR_CODES",
+          "line": 22
+        },
+        {
+          "symbol": "EscalationPolicyEditor",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/workflow/workflow-templates-view.tsx",
+      "exports": [
+        {
+          "symbol": "WorkflowTemplatesView",
+          "line": 128
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/workspace/containers/workspace-container.tsx",
+      "exports": [
+        {
+          "symbol": "WorkspaceContainer",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/workspace/member-page-access.tsx",
+      "exports": [
+        {
+          "symbol": "MemberPageAccess",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/workspace/workspace-page.tsx",
+      "exports": [
+        {
+          "symbol": "WorkspacePage",
+          "line": 159
+        }
+      ]
+    }
+  ],
+  "appShellFiles": [
+    "packages/app-shell/src/app/app.tsx",
+    "packages/app-shell/src/app/providers.tsx",
+    "packages/app-shell/src/app/route-error.tsx",
+    "packages/app-shell/src/components/layout/app-shell.tsx",
+    "packages/app-shell/src/components/layout/command-palette.tsx",
+    "packages/app-shell/src/components/layout/desktop-title-bar.tsx",
+    "packages/app-shell/src/components/layout/logout-pending-dialog.tsx",
+    "packages/app-shell/src/components/layout/page-header.tsx",
+    "packages/app-shell/src/components/layout/sidebar.tsx",
+    "packages/app-shell/src/components/layout/toolbar.tsx",
+    "packages/app-shell/src/components/ui/primitives.tsx",
+    "packages/app-shell/src/features/accounting/accounting-page.tsx",
+    "packages/app-shell/src/features/activity/activities-page.tsx",
+    "packages/app-shell/src/features/ai/assistant-page.tsx",
+    "packages/app-shell/src/features/analysis/analysis-page.tsx",
+    "packages/app-shell/src/features/approvals/approvals-page.tsx",
+    "packages/app-shell/src/features/audit/audit-page.tsx",
+    "packages/app-shell/src/features/auth/auth.store.ts",
+    "packages/app-shell/src/features/auth/login-page.tsx",
+    "packages/app-shell/src/features/auth/offline-first-run.ts",
+    "packages/app-shell/src/features/auth/offline-licence-screen.tsx",
+    "packages/app-shell/src/features/auth/offline-license.ts",
+    "packages/app-shell/src/features/auth/offline-session.ts",
+    "packages/app-shell/src/features/auth/require-auth.tsx",
+    "packages/app-shell/src/features/billing/billing-page.tsx",
+    "packages/app-shell/src/features/crm/customer-detail-page.tsx",
+    "packages/app-shell/src/features/crm/customers-page.tsx",
+    "packages/app-shell/src/features/customers/customer-list-page.tsx",
+    "packages/app-shell/src/features/cycle-count/stock-count-page.tsx",
+    "packages/app-shell/src/features/dashboard/dashboard-page.tsx",
+    "packages/app-shell/src/features/developers/developers-page.tsx",
+    "packages/app-shell/src/features/finance/till-page.tsx",
+    "packages/app-shell/src/features/human-resources/employee-detail-page.tsx",
+    "packages/app-shell/src/features/human-resources/hr-page.tsx",
+    "packages/app-shell/src/features/inventory/product-detail-page.tsx",
+    "packages/app-shell/src/features/inventory/products-page.tsx",
+    "packages/app-shell/src/features/inventory-ops/operations-page.tsx",
+    "packages/app-shell/src/features/manufacturing/manufacturing-page.tsx",
+    "packages/app-shell/src/features/market/market-seller-page.tsx",
+    "packages/app-shell/src/features/marketplace/marketplace-page.tsx",
+    "packages/app-shell/src/features/onboarding/onboarding-page.tsx",
+    "packages/app-shell/src/features/packs/pack-gate.tsx",
+    "packages/app-shell/src/features/packs/prefetch.ts",
+    "packages/app-shell/src/features/permissions/governance-page.tsx",
+    "packages/app-shell/src/features/products/product-list-page.tsx",
+    "packages/app-shell/src/features/public/attendance-self-page.tsx",
+    "packages/app-shell/src/features/public/public-invoice-page.tsx",
+    "packages/app-shell/src/features/public/public-portal-page.tsx",
+    "packages/app-shell/src/features/public/public-task-page.tsx",
+    "packages/app-shell/src/features/sales/invoice-builder-page.tsx",
+    "packages/app-shell/src/features/sales/invoice-detail-page.tsx",
+    "packages/app-shell/src/features/sales/invoice-draft.ts",
+    "packages/app-shell/src/features/sales/invoice-preview-page.tsx",
+    "packages/app-shell/src/features/sales/invoices-page.tsx",
+    "packages/app-shell/src/features/settings/settings-page.tsx",
+    "packages/app-shell/src/features/settings/update-section.tsx",
+    "packages/app-shell/src/features/sync/data-and-sync-page.tsx",
+    "packages/app-shell/src/features/sync/device-sync-state.ts",
+    "packages/app-shell/src/features/sync/outbox-owner.ts",
+    "packages/app-shell/src/features/sync/outbox-stage.ts",
+    "packages/app-shell/src/features/sync/sync-engine.ts",
+    "packages/app-shell/src/features/sync/sync-identity.ts",
+    "packages/app-shell/src/features/sync/sync-page.tsx",
+    "packages/app-shell/src/features/sync/use-sync.ts",
+    "packages/app-shell/src/features/team-and-payroll/tap-page.tsx",
+    "packages/app-shell/src/main.tsx",
+    "packages/app-shell/src/shared/hooks/use-platform.ts",
+    "packages/app-shell/src/shared/hooks/use-search-focus.ts",
+    "packages/app-shell/src/shared/hooks/use-shortcuts.ts",
+    "packages/app-shell/src/shared/i18n/desktop-strings.ts",
+    "packages/app-shell/src/shared/i18n/index.ts",
+    "packages/app-shell/src/shared/i18n/use-shell-language.ts",
+    "packages/app-shell/src/shared/lib/api.ts",
+    "packages/app-shell/src/shared/lib/bridge.ts",
+    "packages/app-shell/src/shared/lib/currency.ts",
+    "packages/app-shell/src/shared/lib/host-http-adapter.ts",
+    "packages/app-shell/src/shared/lib/licence-keys.ts",
+    "packages/app-shell/src/shared/lib/storage.ts",
+    "packages/app-shell/src/shared/stores/ui.store.ts",
+    "packages/app-shell/src/shims/next-dynamic.tsx",
+    "packages/app-shell/src/shims/next-image.tsx",
+    "packages/app-shell/src/shims/next-intl.tsx",
+    "packages/app-shell/src/shims/next-link.tsx",
+    "packages/app-shell/src/shims/next-navigation.ts"
+  ]
+}

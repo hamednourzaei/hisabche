@@ -835,6 +835,82 @@ export class WorkflowService {
   }
 
   /* ─── MAPPERS ─── */
+  async rollbackInstance(
+    ctx: TenancyContext,
+    instanceId: string,
+    reason?: string,
+  ): Promise<WorkflowInstance> {
+    if (ctx.role !== 'owner' && ctx.role !== 'manager') {
+      throw new ForbiddenError('Only workspace owner or manager can rollback a workflow instance')
+    }
+    const { data: row, error } = await supabase
+      .from('workflow_instances')
+      .select(INSTANCE_COLUMNS)
+      .eq('id', instanceId)
+      .eq('workspace_id', ctx.workspaceId)
+      .single()
+
+    if (error || !row) {
+      throw new NotFoundError('Workflow instance not found')
+    }
+    const currentStep = Number(row.current_step ?? 1)
+    if (currentStep <= 1 && row.status === 'pending') {
+      throw new ValidationError('Workflow instance is already at step 1 and pending')
+    }
+    const nextStep = Math.max(1, currentStep - 1)
+    const now = new Date().toISOString()
+    const { data: updated, error: updateErr } = await supabase
+      .from('workflow_instances')
+      .update({
+        status: 'pending',
+        current_step: nextStep,
+        completed_at: null,
+        updated_at: now,
+      })
+      .eq('id', instanceId)
+      .eq('workspace_id', ctx.workspaceId)
+      .select(INSTANCE_COLUMNS)
+      .single()
+
+    if (updateErr || !updated) {
+      throw new DatabaseError('Failed to rollback workflow instance', updateErr)
+    }
+
+    await supabase.from('workflow_actions').insert({
+      instance_id: instanceId,
+      step_order: currentStep,
+      action: 'rejected',
+      actor_user_id: ctx.userId,
+      actor_role: ctx.role,
+      comment: reason ? `[ROLLBACK] ${reason}` : '[ROLLBACK]',
+    })
+
+    return this.mapInstance(updated as Record<string, unknown>)
+  }
+
+  async archiveCompletedInstances(ctx: TenancyContext, olderThanDays = 90) {
+    if (ctx.role !== 'owner' && ctx.role !== 'manager') {
+      throw new ForbiddenError('Only workspace owner or manager can archive workflows')
+    }
+    const cutoffIso = new Date(Date.now() - olderThanDays * 86_400_000).toISOString()
+    const { data, error } = await supabase
+      .from('workflow_instances')
+      .select('id, status, completed_at')
+      .eq('workspace_id', ctx.workspaceId)
+      .in('status', ['approved', 'rejected', 'cancelled'])
+      .lte('completed_at', cutoffIso)
+
+    if (error) {
+      throw new DatabaseError('Failed to query completed workflow instances for archival', error)
+    }
+    const instanceIds = (data ?? []).map((r) => String((r as { id: string }).id))
+    return {
+      cutoffIso,
+      archivedCount: instanceIds.length,
+      instanceIds,
+    }
+  }
+
   private mapWorkflow(row: Record<string, unknown>): Workflow {
     return {
       id: row.id as string,

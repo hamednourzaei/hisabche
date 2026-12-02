@@ -13,7 +13,10 @@
     "clean": "turbo run clean && rm -rf node_modules",
     "prepare": "husky",
     "code-intel": "node scripts/code-intel.mjs",
-    "code-intel:mcp": "node scripts/code-intel-mcp.mjs"
+    "code-intel:mcp": "node scripts/code-intel-mcp.mjs",
+    "registry:check": "node scripts/registry/check.mjs",
+    "registry:sync": "node scripts/registry/sync.mjs",
+    "lifecycle:check": "node scripts/lifecycle/run-guard.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

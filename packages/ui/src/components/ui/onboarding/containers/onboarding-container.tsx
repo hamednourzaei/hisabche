@@ -92,6 +92,7 @@ export const OnboardingContainer = memo(function OnboardingContainer() {
     businessType,
     primaryTradeKey,
     storeSize,
+    operatingMode,
     defaultCurrency,
     businessNote,
     savedAt: localSavedAt,
@@ -228,6 +229,7 @@ export const OnboardingContainer = memo(function OnboardingContainer() {
         ? { defaultCurrency: answers.defaultCurrency as Currency }
         : {}),
       ...(answers.operating ? { operatingAnswers: answers.operating } : {}),
+      ...(answers.operatingMode ? { operatingMode: answers.operatingMode } : {}),
       ...(typeof answers.businessNote === 'string' ? { businessNote: answers.businessNote } : {}),
     })
     markProgressSaved(serverAt >= 0 ? serverAt : Date.now())
@@ -250,6 +252,7 @@ export const OnboardingContainer = memo(function OnboardingContainer() {
           storeSize: storeSize ?? null,
           defaultCurrency: defaultCurrency || null,
           operating: ownAnswers,
+          operatingMode,
           primaryTradeKey: primaryTradeKey ?? null,
           businessNote: businessNote.trim() ? businessNote.trim() : null,
           savedAt: at,

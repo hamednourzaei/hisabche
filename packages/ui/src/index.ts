@@ -582,3 +582,9 @@ export {
   type FirstValueChecklistProps,
 } from './components/ui/dashboard/first-value-checklist'
 export { useOperationalDna, type OperationalDnaState } from './hooks/use-operational-dna'
+export { EngagementHubContainer } from './components/ui/engagement/engagement-hub-container'
+export { EngagementSettingsContainer } from './components/ui/engagement/engagement-settings-container'
+export {
+  EngagementPublicPortalContainer,
+  type EngagementPublicPortalContainerProps,
+} from './components/ui/engagement/public-portal-container'

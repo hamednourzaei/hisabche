@@ -614,7 +614,7 @@ export const scenarios: Scenario[] = [
       )
       await run(`UPDATE public.journal_entries SET status = 'posted' WHERE id = $1`, [sale])
       // a window that holds neither the sale nor the deliveries sees nothing
-      assert.equal(await probe('2026-12-01', '2026-12-31'), 0)
+      assert.equal(await probe('2027-01-01', '2027-01-31'), 0)
       // another workspace's ledger is never read
       const other = await run(
         `SELECT public.accounting_deferred_revenue_change($1::uuid, '2026-11-20', '2026-11-30') AS c`,
