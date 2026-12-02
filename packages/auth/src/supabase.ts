@@ -60,6 +60,18 @@ function createSupabaseClient(): SupabaseClient {
   })
 }
 
+export function isSupabaseConfigured(): boolean {
+  if (!supabaseUrl || !supabaseKey) return false
+  if (
+    supabaseUrl.includes('production-project.supabase.co') ||
+    supabaseUrl.includes('example.supabase.co') ||
+    supabaseKey === 'production-key'
+  ) {
+    return false
+  }
+  return true
+}
+
 export const supabaseClient: SupabaseClient =
   globalThis.__hisabche_supabase_client__ ?? createSupabaseClient()
 

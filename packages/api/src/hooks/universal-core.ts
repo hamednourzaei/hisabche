@@ -1054,7 +1054,7 @@ export function useCreateAppointment() {
 
 // ─── 11. Agriculture (G-17) ─────────────────────────────────────
 
-export function useCropCycles() {
+export function useCropCycles(options?: { enabled?: boolean }) {
   const authReady = useAuthReady()
   return useQuery({
     queryKey: universalCoreKeys.crops(),
@@ -1069,7 +1069,7 @@ export function useCropCycles() {
       const { data } = await apiClient.get<{ data?: CropCycleRecord[] }>('/agriculture/crops')
       return asList<CropCycleRecord>(data?.data, '/agriculture/crops')
     },
-    enabled: authReady,
+    enabled: authReady && options?.enabled !== false,
   })
 }
 

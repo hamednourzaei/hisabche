@@ -24,12 +24,20 @@ export function AgriculturePanel({
   industryOnly?: boolean
   compactTrigger?: boolean
 } = {}) {
-  const { profile, declared, businessTypes } = useBusinessProfile()
+  const { profile, declared, businessTypes, settled } = useBusinessProfile()
   const t = useTranslations('extendedOps')
   const tCommon = useTranslations('common')
   const [open, setOpen] = useState(false)
-  const cropsQuery = useCropCycles()
-  const livestockQuery = useLivestockGroups()
+  const allowCrops = profileAllowsCapability(profile, 'crop_cycle', { declared, businessTypes })
+  const allowLivestock = profileAllowsCapability(profile, 'livestock_register', {
+    declared,
+    businessTypes,
+  })
+  const canRender =
+    !(industryOnly && !declared) && !((industryOnly || declared) && !allowCrops && !allowLivestock)
+  const shouldFetch = settled && declared && canRender
+  const cropsQuery = useCropCycles({ enabled: shouldFetch && allowCrops })
+  const livestockQuery = useLivestockGroups({ enabled: shouldFetch && allowLivestock })
   const createCrop = useCreateCropCycle()
   const recordLivestock = useRecordLivestockGroup()
 
@@ -40,15 +48,7 @@ export function AgriculturePanel({
   const [category, setCategory] = useState('')
   const [headCount, setHeadCount] = useState('10')
 
-  const allowCrops = profileAllowsCapability(profile, 'crop_cycle', { declared, businessTypes })
-  const allowLivestock = profileAllowsCapability(profile, 'livestock_register', {
-    declared,
-    businessTypes,
-  })
-  if (industryOnly && !declared) {
-    return null
-  }
-  if ((industryOnly || declared) && !allowCrops && !allowLivestock) {
+  if (!canRender) {
     return null
   }
 

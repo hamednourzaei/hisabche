@@ -69,7 +69,7 @@
 
 import type { RealtimeChannel } from '@supabase/supabase-js'
 
-import { onSignedOut, supabaseClient } from './client'
+import { isSupabaseConfigured, onSignedOut, supabaseClient } from './client'
 
 type Listener = () => void
 
@@ -190,7 +190,10 @@ export async function subscribeToChannel(
   workspaceId: string | null | undefined,
   callback: Listener,
 ): Promise<{ unsubscribe: () => void }> {
-  if (typeof window === 'undefined') {
+  if (
+    typeof window === 'undefined' ||
+    (typeof isSupabaseConfigured === 'function' && !isSupabaseConfigured())
+  ) {
     return { unsubscribe: () => {} }
   }
 

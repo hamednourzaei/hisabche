@@ -8,7 +8,11 @@
 // supabase-js, which the realtime code loads lazily.
 // ============================================
 
-import { setSupabaseTokenSource, supabaseClient } from '../../../auth/src/supabase'
+import {
+  isSupabaseConfigured,
+  setSupabaseTokenSource,
+  supabaseClient,
+} from '../../../auth/src/supabase'
 import { getToken } from '../lib/tokenProvider'
 
 const signedOutListeners = new Set<() => void>()
@@ -29,4 +33,4 @@ setSupabaseTokenSource(() => {
   return token
 })
 
-export { supabaseClient }
+export { isSupabaseConfigured, supabaseClient }

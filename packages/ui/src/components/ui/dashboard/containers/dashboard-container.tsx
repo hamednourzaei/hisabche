@@ -100,7 +100,7 @@ export function DashboardContainer() {
   const look = usePageLook('dashboard')
   // A saved look is the person's own arrangement and must win. Only without
   // one does the selected industry decide which section comes first.
-  const { profile, declared, businessTypes } = useBusinessProfile()
+  const { profile, declared, businessTypes, settled } = useBusinessProfile()
   const operationalProfile = useOperationalProfile()
   const { term, isUnresolved: terminologyUnresolved } = useTerminology()
   const authRole = useAuthStore((s) => s.user?.role)
@@ -247,15 +247,14 @@ export function DashboardContainer() {
   const hasSessions = Boolean(sess.data && sess.data.length > 0)
 
   const canUseManufacturing =
-    !declared ||
-    profileAllowsCapability(profile, 'recipe_bom', { declared, businessTypes }) ||
-    profileAllowsCapability(profile, 'production_batch', { declared, businessTypes }) ||
-    profileAllowsCapability(profile, 'quality_inspection', { declared, businessTypes }) ||
-    profileAllowsCapability(profile, 'cost_allocation', { declared, businessTypes }) ||
-    (operationalProfile.data?.dna?.inventory.some(
-      (inv) => inv === 'RAW_MATERIALS' || inv === 'FINISHED_GOODS',
-    ) ??
-      false)
+    settled &&
+    declared &&
+    may('inventory.read') &&
+    !(access?.blockedModules ?? []).includes('/manufacturing') &&
+    (profileAllowsCapability(profile, 'recipe_bom', { declared, businessTypes }) ||
+      profileAllowsCapability(profile, 'production_batch', { declared, businessTypes }) ||
+      profileAllowsCapability(profile, 'quality_inspection', { declared, businessTypes }) ||
+      profileAllowsCapability(profile, 'cost_allocation', { declared, businessTypes }))
   const showManufacturing = canUseManufacturing && look.shows('manufacturing')
   const showLowStockVariants =
     profile.dashboard.includes('lowStockVariants') && look.shows('lowStockVariants')
@@ -266,8 +265,9 @@ export function DashboardContainer() {
   const showOpenRepairTickets =
     profile.dashboard.includes('openRepairTickets') && look.shows('openRepairTickets')
   const showSalonOperations =
-    (!declared ||
-      profileAllowsCapability(profile, 'resource_capacity', { declared, businessTypes })) &&
+    settled &&
+    declared &&
+    profileAllowsCapability(profile, 'resource_capacity', { declared, businessTypes }) &&
     (operationalProfile.data?.dna?.archetypeHint === 'SALON_MULTI_STAFF' ||
       operationalProfile.data?.dna?.archetypeHint === 'NAIL_TECH_BEAUTY' ||
       profile.primary === 'beautySalon') &&

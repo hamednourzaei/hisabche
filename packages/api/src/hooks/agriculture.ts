@@ -28,7 +28,7 @@ export const agricultureKeys = {
   livestock: () => [...agricultureKeys.all, 'livestock'] as const,
 }
 
-export function useLivestockGroups() {
+export function useLivestockGroups(options?: { enabled?: boolean }) {
   const ready = useAuthReady()
   return useQuery({
     queryKey: agricultureKeys.livestock(),
@@ -43,7 +43,7 @@ export function useLivestockGroups() {
       const { data } = await apiClient.get<{ data?: LivestockGroupRow[] }>('/agriculture/livestock')
       return asList<LivestockGroupRow>(data?.data ?? data)
     },
-    enabled: ready,
+    enabled: ready && options?.enabled !== false,
     staleTime: 30_000,
   })
 }

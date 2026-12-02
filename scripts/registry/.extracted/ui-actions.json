@@ -3207,7 +3207,7 @@
           "snippet": "const sizeStyles: Record<ButtonSize, string> = {"
         },
         {
-          "line": 98,
+          "line": 99,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -7884,42 +7884,42 @@
       ],
       "sampleActions": [
         {
-          "line": 65,
+          "line": 64,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 68,
+          "line": 67,
           "kind": "action",
           "i18n": null,
           "handler": "setOpen",
           "snippet": "onClick={() => setOpen(true)}"
         },
         {
-          "line": 113,
+          "line": 112,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 117,
+          "line": 116,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() =>"
         },
         {
-          "line": 157,
+          "line": 156,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 162,
+          "line": 161,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -9195,21 +9195,21 @@
           "snippet": "onClick={() => onView(emp.id)}"
         },
         {
-          "line": 723,
+          "line": 725,
           "kind": "action",
           "i18n": null,
           "handler": "e",
           "snippet": "onClick={(e) => {"
         },
         {
-          "line": 749,
+          "line": 751,
           "kind": "action",
           "i18n": null,
           "handler": "onPageChange",
           "snippet": "onClick={() => onPageChange(page - 1)}"
         },
         {
-          "line": 759,
+          "line": 761,
           "kind": "action",
           "i18n": null,
           "handler": "onPageChange",
@@ -10278,42 +10278,42 @@
           "snippet": "<Button size=\"sm\" variant=\"ghost\" onClick={() => setOpen((value) => !value)}>"
         },
         {
-          "line": 180,
+          "line": 184,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 184,
+          "line": 188,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() =>"
         },
         {
-          "line": 190,
+          "line": 194,
           "kind": "action",
           "i18n": null,
           "handler": "setConfirmingClear",
           "snippet": "<Button size=\"sm\" variant=\"ghost\" onClick={() => setConfirmingClear(false)}>"
         },
         {
-          "line": 195,
+          "line": 199,
           "kind": "action",
           "i18n": null,
           "handler": "setConfirmingClear",
           "snippet": "<Button size=\"sm\" variant=\"outline\" onClick={() => setConfirmingClear(true)}>"
         },
         {
-          "line": 239,
+          "line": 243,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 242,
+          "line": 246,
           "kind": "action",
           "i18n": null,
           "handler": "save",
@@ -10344,49 +10344,49 @@
           "snippet": "<Button size=\"sm\" variant=\"ghost\" onClick={() => setOpen((value) => !value)}>"
         },
         {
-          "line": 264,
+          "line": 266,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 267,
+          "line": 269,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() =>"
         },
         {
-          "line": 273,
+          "line": 275,
           "kind": "action",
           "i18n": null,
           "handler": "setConfirming",
           "snippet": "<Button size=\"sm\" variant=\"ghost\" onClick={() => setConfirming(false)}>"
         },
         {
-          "line": 278,
+          "line": 280,
           "kind": "action",
           "i18n": null,
           "handler": "setConfirming",
           "snippet": "<Button size=\"sm\" onClick={() => setConfirming(true)}>"
         },
         {
-          "line": 301,
+          "line": 303,
           "kind": "action",
           "i18n": null,
           "handler": "setEditingPolicy",
           "snippet": "<Button size=\"sm\" variant=\"outline\" onClick={() => setEditingPolicy(true)}>"
         },
         {
-          "line": 467,
+          "line": 469,
           "kind": "action",
           "i18n": null,
           "handler": "submit",
           "snippet": "<Button size=\"sm\" disabled={save.isPending} onClick={submit}>"
         },
         {
-          "line": 470,
+          "line": 472,
           "kind": "action",
           "i18n": null,
           "handler": "onDone",
@@ -16366,14 +16366,14 @@
           "snippet": "// handling are the shared `HubTabs` / `SegmentedControl` / `useHubTab` /"
         },
         {
-          "line": 240,
+          "line": 244,
           "kind": "tab",
           "i18n": null,
           "handler": null,
           "snippet": "<HubTabs"
         },
         {
-          "line": 288,
+          "line": 292,
           "kind": "tab",
           "i18n": null,
           "handler": null,
