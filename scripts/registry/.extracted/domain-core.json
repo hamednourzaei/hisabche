@@ -2698,15 +2698,19 @@
       "exports": [
         {
           "symbol": "hashPublicToken",
-          "line": 16
+          "line": 25
         },
         {
           "symbol": "generatePublicToken",
-          "line": 20
+          "line": 29
+        },
+        {
+          "symbol": "deriveIdempotentPublicToken",
+          "line": 34
         },
         {
           "symbol": "AppointmentService",
-          "line": 25
+          "line": 45
         }
       ]
     },
@@ -5881,15 +5885,15 @@
       "exports": [
         {
           "symbol": "PublicExperienceError",
-          "line": 35
+          "line": 37
         },
         {
           "symbol": "PublicExperienceService",
-          "line": 63
+          "line": 65
         },
         {
           "symbol": "publicExperienceService",
-          "line": 891
+          "line": 1058
         }
       ]
     },
@@ -7115,6 +7119,7 @@
     "packages/api/src/hooks/two-factor.ts",
     "packages/api/src/hooks/units.ts",
     "packages/api/src/hooks/universal-core.ts",
+    "packages/api/src/hooks/unwired-capabilities.ts",
     "packages/api/src/hooks/use-workflow.ts",
     "packages/api/src/hooks/useActivities.ts",
     "packages/api/src/hooks/useAuthReady.ts",

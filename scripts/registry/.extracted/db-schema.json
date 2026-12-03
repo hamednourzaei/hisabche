@@ -1,7 +1,7 @@
 {
-  "sqlFileCount": 362,
+  "sqlFileCount": 363,
   "tableCount": 421,
-  "functionCount": 304,
+  "functionCount": 310,
   "triggerCount": 175,
   "rlsTableCount": 342,
   "tables": [
@@ -4204,17 +4204,53 @@
     {
       "name": "expire_stale_public_bookings",
       "definedIn": "docs/public-experience-01-migration.sql:282",
-      "migrations": ["docs/public-experience-01-migration.sql:282"]
+      "migrations": [
+        "docs/public-experience-01-migration.sql:282",
+        "docs/public-experience-02-migration.sql:111"
+      ]
     },
     {
       "name": "create_public_booking",
       "definedIn": "docs/public-experience-01-migration.sql:303",
-      "migrations": ["docs/public-experience-01-migration.sql:303"]
+      "migrations": [
+        "docs/public-experience-01-migration.sql:303",
+        "docs/public-experience-02-migration.sql:287"
+      ]
     },
     {
       "name": "decide_public_booking",
       "definedIn": "docs/public-experience-01-migration.sql:393",
       "migrations": ["docs/public-experience-01-migration.sql:393"]
+    },
+    {
+      "name": "hold_public_slot",
+      "definedIn": "docs/public-experience-02-migration.sql:132",
+      "migrations": ["docs/public-experience-02-migration.sql:132"]
+    },
+    {
+      "name": "convert_hold_to_public_booking",
+      "definedIn": "docs/public-experience-02-migration.sql:213",
+      "migrations": ["docs/public-experience-02-migration.sql:213"]
+    },
+    {
+      "name": "cancel_public_booking_by_token",
+      "definedIn": "docs/public-experience-02-migration.sql:376",
+      "migrations": ["docs/public-experience-02-migration.sql:376"]
+    },
+    {
+      "name": "upsert_showcase_items",
+      "definedIn": "docs/public-experience-02-migration.sql:418",
+      "migrations": ["docs/public-experience-02-migration.sql:418"]
+    },
+    {
+      "name": "upsert_booking_page_services",
+      "definedIn": "docs/public-experience-02-migration.sql:500",
+      "migrations": ["docs/public-experience-02-migration.sql:500"]
+    },
+    {
+      "name": "replace_availability_rules",
+      "definedIn": "docs/public-experience-02-migration.sql:586",
+      "migrations": ["docs/public-experience-02-migration.sql:586"]
     },
     {
       "name": "purchase_order_write",

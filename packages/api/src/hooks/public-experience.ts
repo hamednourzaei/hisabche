@@ -176,12 +176,34 @@ export function useUpdateShowcase() {
   })
 }
 
+export function useShowcaseItems(showcaseId: string, enabled = true) {
+  const ready = useAuthReady()
+  return useQuery({
+    queryKey: [...publicExperienceKeys.showcases(), 'items', showcaseId] as const,
+    queryFn: async () =>
+      asList<{
+        id: string
+        product_id: string
+        sort_order: number
+        category_override: string | null
+        custom_title: string | null
+        price_override: number | null
+      }>((await apiClient.get(`/showcases/${showcaseId}/items`)).data?.data),
+    enabled: ready && enabled && Boolean(showcaseId),
+  })
+}
+
 export function useUpsertShowcaseItems() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: async ({ showcaseId, items }: { showcaseId: string; items: ShowcaseItemInput[] }) =>
       (await apiClient.put(`/showcases/${showcaseId}/items`, { items })).data.data,
-    onSuccess: () => void qc.invalidateQueries({ queryKey: publicExperienceKeys.showcases() }),
+    onSuccess: (_data, vars) => {
+      void qc.invalidateQueries({ queryKey: publicExperienceKeys.showcases() })
+      void qc.invalidateQueries({
+        queryKey: [...publicExperienceKeys.showcases(), 'items', vars.showcaseId],
+      })
+    },
   })
 }
 
@@ -213,6 +235,26 @@ export function useUpdateBookingPage() {
   })
 }
 
+export function useBookingPageServices(bookingPageId: string, enabled = true) {
+  const ready = useAuthReady()
+  return useQuery({
+    queryKey: [...publicExperienceKeys.bookingPages(), 'services', bookingPageId] as const,
+    queryFn: async () =>
+      asList<{
+        id: string
+        service_product_id: string
+        resource_id: string | null
+        duration_min: number
+        buffer_before_min: number
+        buffer_after_min: number
+        price_display: 'live' | 'hidden' | 'from'
+        allowed_staff_ids: string[]
+        sort_order: number
+      }>((await apiClient.get(`/booking-pages/${bookingPageId}/services`)).data?.data),
+    enabled: ready && enabled && Boolean(bookingPageId),
+  })
+}
+
 export function useUpsertBookingPageServices() {
   const qc = useQueryClient()
   return useMutation({
@@ -223,7 +265,12 @@ export function useUpsertBookingPageServices() {
       bookingPageId: string
       services: BookingPageServiceInput[]
     }) => (await apiClient.put(`/booking-pages/${bookingPageId}/services`, { services })).data.data,
-    onSuccess: () => void qc.invalidateQueries({ queryKey: publicExperienceKeys.bookingPages() }),
+    onSuccess: (_data, vars) => {
+      void qc.invalidateQueries({ queryKey: publicExperienceKeys.bookingPages() })
+      void qc.invalidateQueries({
+        queryKey: [...publicExperienceKeys.bookingPages(), 'services', vars.bookingPageId],
+      })
+    },
   })
 }
 

@@ -16,6 +16,13 @@
     },
     {
       "surface": "web",
+      "route": "/advanced-engines",
+      "file": "apps/web/app/[lang]/(dashboard)/advanced-engines/page.tsx",
+      "symbol": "AdvancedEnginesPage",
+      "line": 5
+    },
+    {
+      "surface": "web",
       "route": "/analysis",
       "file": "apps/web/app/[lang]/(dashboard)/analysis/page.tsx",
       "symbol": "AnalysisPage",
@@ -48,6 +55,13 @@
       "file": "apps/web/app/[lang]/(dashboard)/billing/page.tsx",
       "symbol": "BillingPage",
       "line": 24
+    },
+    {
+      "surface": "web",
+      "route": "/capabilities-workbench",
+      "file": "apps/web/app/[lang]/(dashboard)/capabilities-workbench/page.tsx",
+      "symbol": "CapabilitiesWorkbenchPage",
+      "line": 5
     },
     {
       "surface": "web",
@@ -170,6 +184,13 @@
     },
     {
       "surface": "web",
+      "route": "/rolls",
+      "file": "apps/web/app/[lang]/(dashboard)/rolls/page.tsx",
+      "symbol": "RollsPage",
+      "line": 5
+    },
+    {
+      "surface": "web",
       "route": "/settings/engagement",
       "file": "apps/web/app/[lang]/(dashboard)/settings/engagement/page.tsx",
       "symbol": "EngagementSettingsPage",
@@ -195,6 +216,13 @@
       "file": "apps/web/app/[lang]/(dashboard)/sync-center/page.tsx",
       "symbol": "Page",
       "line": 64
+    },
+    {
+      "surface": "web",
+      "route": "/table-service",
+      "file": "apps/web/app/[lang]/(dashboard)/table-service/page.tsx",
+      "symbol": "TableServicePage",
+      "line": 5
     },
     {
       "surface": "web",

@@ -1,5 +1,14 @@
 # Hisabche V13 — Implementation Progress
 
+## Final Integrity Repair & Public Experience Acceptance (2026-12-03)
+
+- **Status:** `VERIFIED_WITH_LIMITATIONS` (`84 / 100`, up from `72 / 100`)
+- **Reports:** `docs/audits/HISABCHE-FINAL-INTEGRITY-BASELINE.md`, `docs/audits/HISABCHE-FINAL-INTEGRITY-REPORT.md`, `docs/audits/HISABCHE-FINAL-REMAINING-BLOCKERS.md`, `docs/audits/HISABCHE-PUBLIC-EXPERIENCE-ACCEPTANCE.md`
+- **Migration:** `docs/public-experience-02-migration.sql` + `docs/VERIFY-public-experience-02.sql` (verified on Docker `postgres:17` `DOCKER_PG17_PROOF_OK`; **PENDING HUMAN CONFIRMATION** on live Supabase)
+- **Ledger & Registries:** `pending-ledger.mjs --check`, `generate-registry.mjs --check`, `generate-consumer-registry.mjs --check` all `OK` (`334` migrations, `1240` endpoints)
+
+---
+
 | Slice                                                                            | Status                  | Notes & Evidence                                                                                                                                                                                                                                   |
 | -------------------------------------------------------------------------------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **S0** Baseline, Evidence, Owner Decisions, Compatibility Matrix                 | **Done (Desk-Checked)** | `docs/audits/evidence/s0-baseline-measurements.json`, `docs/architecture/OWNER-DECISIONS.md`, `docs/architecture/SELF-UPDATING-BASELINE.md`, `docs/architecture/UPDATE-COMPATIBILITY-MATRIX.md`.                                                   |

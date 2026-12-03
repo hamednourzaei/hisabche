@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "totalMigrations": 329,
-  "withVerifyScript": 199,
+  "totalMigrations": 334,
+  "withVerifyScript": 204,
   "withoutVerifyScript": 130,
-  "withPgTest": 215,
+  "withPgTest": 220,
   "withoutPgTest": 114,
   "migrations": [
     {
@@ -1546,6 +1546,32 @@
       "destructiveClassification": "DESTRUCTIVE_DROP_TABLE"
     },
     {
+      "id": "core-ops-extensions-01",
+      "filename": "docs/core-ops-extensions-01-migration.sql",
+      "dependencies": ["base-schema-migration.sql"],
+      "tablesChanged": ["cold_storage_logs", "joint_cost_allocations", "operational_checklists"],
+      "columnsAdded": [],
+      "functionsChanged": [],
+      "triggersChanged": [],
+      "rlsChanges": [
+        "cold_storage_logs_ws_isolation ON public",
+        "joint_cost_allocations_ws_isolation ON public",
+        "operational_checklists_ws_isolation ON public"
+      ],
+      "constraintsAndIndexes": [
+        "idx_cold_storage_logs_ws_recorded",
+        "idx_joint_cost_allocations_ws_created",
+        "idx_operational_checklists_ws_date"
+      ],
+      "backfillBehavior": "DDL_ONLY",
+      "verificationScript": "docs/VERIFY-core-ops-extensions-01.sql",
+      "pgTest": "backend/src/__tests__/core-ops-extensions-01.pg.test.ts",
+      "rollbackPolicy": "EXPLICIT_ROLLBACK_BLOCK",
+      "minBackendVersion": "0.0.1",
+      "minClientVersion": "0.0.1",
+      "destructiveClassification": "DESTRUCTIVE_DROP_TABLE"
+    },
+    {
       "id": "credit-concurrency-01",
       "filename": "docs/credit-concurrency-01-migration.sql",
       "dependencies": ["base-schema-migration.sql"],
@@ -2406,6 +2432,47 @@
       "backfillBehavior": "CONTAINS_DML_BACKFILL",
       "verificationScript": null,
       "pgTest": "backend/src/__tests__/email-outbox.pg.test.ts",
+      "rollbackPolicy": "EXPLICIT_ROLLBACK_BLOCK",
+      "minBackendVersion": "0.0.1",
+      "minClientVersion": "0.0.1",
+      "destructiveClassification": "DESTRUCTIVE_DROP_TABLE"
+    },
+    {
+      "id": "engagement-micro-engines-01",
+      "filename": "docs/engagement-micro-engines-01-migration.sql",
+      "dependencies": ["base-schema-migration.sql"],
+      "tablesChanged": [
+        "engagement_chat_confirm_cards",
+        "engagement_demand_queue",
+        "engagement_group_sessions",
+        "engagement_inquiries",
+        "engagement_peer_links",
+        "engagement_public_links",
+        "engagement_visual_approvals",
+        "public",
+        "workspace_engagement_settings"
+      ],
+      "columnsAdded": [],
+      "functionsChanged": ["engagement_join_group_buy"],
+      "triggersChanged": [],
+      "rlsChanges": [],
+      "constraintsAndIndexes": [
+        "idx_engagement_chat_confirm_cards_token",
+        "idx_engagement_chat_confirm_cards_ws",
+        "idx_engagement_demand_queue_ws",
+        "idx_engagement_group_sessions_token",
+        "idx_engagement_group_sessions_ws",
+        "idx_engagement_inquiries_ws",
+        "idx_engagement_peer_links_pair",
+        "idx_engagement_public_links_token",
+        "idx_engagement_public_links_ws",
+        "idx_engagement_visual_approvals_token",
+        "idx_engagement_visual_approvals_ws",
+        "idx_workspace_engagement_slug"
+      ],
+      "backfillBehavior": "CONTAINS_DML_BACKFILL",
+      "verificationScript": "docs/VERIFY-engagement-micro-engines-01.sql",
+      "pgTest": "backend/src/__tests__/engagement-micro-engines-01.pg.test.ts",
       "rollbackPolicy": "EXPLICIT_ROLLBACK_BLOCK",
       "minBackendVersion": "0.0.1",
       "minClientVersion": "0.0.1",
@@ -4047,6 +4114,43 @@
       "destructiveClassification": "ADDITIVE_OR_IDEMPOTENT"
     },
     {
+      "id": "omega-core-engines-01",
+      "filename": "docs/omega-core-engines-01-migration.sql",
+      "dependencies": ["base-schema-migration.sql"],
+      "tablesChanged": [
+        "omega_carbon_records",
+        "omega_customs_declarations",
+        "omega_dropship_orders",
+        "omega_fraud_scans",
+        "omega_ifrs16_leases",
+        "omega_ssp_allocations",
+        "omega_transfer_pricing_records",
+        "omega_utility_bills",
+        "public"
+      ],
+      "columnsAdded": [],
+      "functionsChanged": [],
+      "triggersChanged": [],
+      "rlsChanges": [],
+      "constraintsAndIndexes": [
+        "idx_omega_carbon_ws_idem",
+        "idx_omega_customs_decl_ws_idem",
+        "idx_omega_dropship_ws_idem",
+        "idx_omega_fraud_scans_ws_idem",
+        "idx_omega_ifrs16_leases_ws_idem",
+        "idx_omega_ssp_alloc_ws_idem",
+        "idx_omega_tp_ws_idem",
+        "idx_omega_utility_ws_idem"
+      ],
+      "backfillBehavior": "DDL_ONLY",
+      "verificationScript": "docs/VERIFY-omega-core-engines-01.sql",
+      "pgTest": "backend/src/__tests__/omega-core-engines-01.pg.test.ts",
+      "rollbackPolicy": "EXPLICIT_ROLLBACK_BLOCK",
+      "minBackendVersion": "0.0.1",
+      "minClientVersion": "0.0.1",
+      "destructiveClassification": "ADDITIVE_OR_IDEMPOTENT"
+    },
+    {
       "id": "onboarding-server-state",
       "filename": "docs/onboarding-server-state-migration.sql",
       "dependencies": ["base-schema-migration.sql"],
@@ -5558,6 +5662,102 @@
       "minBackendVersion": "0.0.1",
       "minClientVersion": "0.0.1",
       "destructiveClassification": "DESTRUCTIVE_DROP_TABLE"
+    },
+    {
+      "id": "public-experience-01",
+      "filename": "docs/public-experience-01-migration.sql",
+      "dependencies": ["base-schema-migration.sql"],
+      "tablesChanged": [
+        "appointments",
+        "availability_exceptions",
+        "availability_rules",
+        "booking_page_services",
+        "booking_pages",
+        "public",
+        "public_links",
+        "showcase_items",
+        "showcases"
+      ],
+      "columnsAdded": [
+        "booking_page_id",
+        "cancellation_token_hash",
+        "confirmed_at",
+        "confirmed_by",
+        "customer_snapshot",
+        "decline_reason",
+        "declined_at",
+        "declined_by",
+        "hold_expires_at",
+        "idempotency_key",
+        "resource_id",
+        "source"
+      ],
+      "functionsChanged": [
+        "create_public_booking",
+        "decide_public_booking",
+        "expire_stale_public_bookings"
+      ],
+      "triggersChanged": [],
+      "rlsChanges": [],
+      "constraintsAndIndexes": [
+        "appointments_booking_page_status_idx",
+        "appointments_cancellation_token_hash_uq",
+        "appointments_no_resource_overlap",
+        "appointments_no_staff_overlap",
+        "appointments_source_check",
+        "appointments_status_check",
+        "appointments_workspace_idempotency_uq",
+        "availability_exceptions_workspace_idx",
+        "availability_rules_workspace_idx",
+        "booking_page_services_page_product_uq",
+        "booking_page_services_workspace_idx",
+        "booking_pages_slug_uq",
+        "booking_pages_workspace_idx",
+        "public_links_token_hash_uq",
+        "public_links_workspace_target_idx",
+        "showcase_items_showcase_product_uq",
+        "showcase_items_workspace_sort_idx",
+        "showcases_slug_uq",
+        "showcases_workspace_idx"
+      ],
+      "backfillBehavior": "CONTAINS_DML_BACKFILL",
+      "verificationScript": "docs/VERIFY-public-experience-01.sql",
+      "pgTest": "backend/src/__tests__/public-experience-01.pg.test.ts",
+      "rollbackPolicy": "EXPLICIT_ROLLBACK_BLOCK",
+      "minBackendVersion": "0.0.1",
+      "minClientVersion": "0.0.1",
+      "destructiveClassification": "DESTRUCTIVE_DROP_TABLE"
+    },
+    {
+      "id": "public-experience-02",
+      "filename": "docs/public-experience-02-migration.sql",
+      "dependencies": ["base-schema-migration.sql", "public-experience-01-migration.sql"],
+      "tablesChanged": ["appointments", "booking_page_services", "booking_pages", "showcases"],
+      "columnsAdded": ["cancel_reason", "cancelled_at", "resource_id", "visibility_mode"],
+      "functionsChanged": [
+        "cancel_public_booking_by_token",
+        "convert_hold_to_public_booking",
+        "create_public_booking",
+        "expire_stale_public_bookings",
+        "hold_public_slot",
+        "replace_availability_rules",
+        "upsert_booking_page_services",
+        "upsert_showcase_items"
+      ],
+      "triggersChanged": [],
+      "rlsChanges": [],
+      "constraintsAndIndexes": [
+        "appointments_no_resource_overlap",
+        "appointments_no_staff_overlap",
+        "appointments_status_check"
+      ],
+      "backfillBehavior": "CONTAINS_DML_BACKFILL",
+      "verificationScript": "docs/VERIFY-public-experience-02.sql",
+      "pgTest": "backend/src/__tests__/public-experience-02.pg.test.ts",
+      "rollbackPolicy": "FORWARD_RECOVERY_ONLY",
+      "minBackendVersion": "0.0.1",
+      "minClientVersion": "0.0.1",
+      "destructiveClassification": "DATA_MUTATION_DELETE"
     },
     {
       "id": "purchase-order-write",

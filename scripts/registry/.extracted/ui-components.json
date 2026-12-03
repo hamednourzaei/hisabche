@@ -1,5 +1,5 @@
 {
-  "count": 478,
+  "count": 482,
   "components": [
     {
       "file": "packages/ui/src/components/ui/accounting/AccountingEmptyState.tsx",
@@ -4047,7 +4047,7 @@
       "exports": [
         {
           "symbol": "PublicExperienceHubContainer",
-          "line": 34
+          "line": 42
         }
       ]
     },
@@ -4856,6 +4856,42 @@
       ]
     },
     {
+      "file": "packages/ui/src/components/ui/unwired/advanced-engines-hub.tsx",
+      "exports": [
+        {
+          "symbol": "AdvancedEnginesHubContainer",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/unwired/capabilities-workbench-container.tsx",
+      "exports": [
+        {
+          "symbol": "CapabilitiesWorkbenchContainer",
+          "line": 158
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/unwired/rolls-container.tsx",
+      "exports": [
+        {
+          "symbol": "RollsContainer",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/unwired/table-service-container.tsx",
+      "exports": [
+        {
+          "symbol": "TableServiceContainer",
+          "line": 20
+        }
+      ]
+    },
+    {
       "file": "packages/ui/src/components/ui/updates/runtime-update-center.tsx",
       "exports": [
         {
@@ -5467,6 +5503,10 @@
     "packages/app-shell/src/features/sync/use-sync.ts",
     "packages/app-shell/src/features/team-and-payroll/tap-page.tsx",
     "packages/app-shell/src/features/ui-lab/ui-lab-page.tsx",
+    "packages/app-shell/src/features/unwired/advanced-engines-page.tsx",
+    "packages/app-shell/src/features/unwired/capabilities-workbench-page.tsx",
+    "packages/app-shell/src/features/unwired/rolls-page.tsx",
+    "packages/app-shell/src/features/unwired/table-service-page.tsx",
     "packages/app-shell/src/main.tsx",
     "packages/app-shell/src/shared/hooks/use-platform.ts",
     "packages/app-shell/src/shared/hooks/use-search-focus.ts",

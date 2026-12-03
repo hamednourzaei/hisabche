@@ -9,21 +9,20 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 import QRCode from 'qrcode'
-import {
-  getAvailableSlots,
-  publicShowcaseItemDtoSchema,
-  type AvailabilityExceptionInput,
-  type AvailabilityRuleInput,
-  type BookingPageServiceInput,
-  type CreateBookingPageInput,
-  type CreatePublicLinkInput,
-  type CreateShowcaseInput,
-  type PublicCreateBookingInput,
-  type PublicShowcaseItemDto,
-  type ShowcaseItemInput,
-  type UpdateBookingPageInput,
-  type UpdateShowcaseInput,
+import type {
+  AvailabilityExceptionInput,
+  AvailabilityRuleInput,
+  BookingPageServiceInput,
+  CreateBookingPageInput,
+  CreatePublicLinkInput,
+  CreateShowcaseInput,
+  PublicCreateBookingInput,
+  PublicShowcaseItemDto,
+  ShowcaseItemInput,
+  UpdateBookingPageInput,
+  UpdateShowcaseInput,
 } from '@hisabche/validation'
+import { getAvailableSlots, publicShowcaseItemDtoSchema } from '@hisabche/validation'
 import { supabase } from '../../db'
 import { AuditService } from '../audit.service'
 import {
@@ -68,6 +67,16 @@ export class PublicExperienceService {
     this.appointmentService = new AppointmentService(db)
   }
 
+  private async readWorkspaceCurrency(workspaceId: string): Promise<string | null> {
+    const { data } = await this.db
+      .from('workspaces')
+      .select('base_currency')
+      .eq('id', workspaceId)
+      .maybeSingle()
+    const currency = (data as { base_currency?: string | null } | null)?.base_currency
+    return typeof currency === 'string' && currency.trim() !== '' ? currency : null
+  }
+
   // ─── Showcases (Authenticated) ───────────────────────────────────────────
 
   async listShowcases(workspaceId: string) {
@@ -88,6 +97,7 @@ export class PublicExperienceService {
         name: input.name,
         slug: input.slug,
         status: input.status,
+        visibility_mode: input.visibilityMode ?? 'public',
         layout: input.layout,
         show_price: input.showPrice,
         stock_display: input.stockDisplay,
@@ -111,6 +121,7 @@ export class PublicExperienceService {
     if (input.name !== undefined) patch.name = input.name
     if (input.slug !== undefined) patch.slug = input.slug
     if (input.status !== undefined) patch.status = input.status
+    if (input.visibilityMode !== undefined) patch.visibility_mode = input.visibilityMode
     if (input.layout !== undefined) patch.layout = input.layout
     if (input.showPrice !== undefined) patch.show_price = input.showPrice
     if (input.stockDisplay !== undefined) patch.stock_display = input.stockDisplay
@@ -129,51 +140,49 @@ export class PublicExperienceService {
     return data
   }
 
+  async getShowcaseItems(workspaceId: string, showcaseId: string) {
+    const { data, error } = await this.db
+      .from('showcase_items')
+      .select('*')
+      .eq('workspace_id', workspaceId)
+      .eq('showcase_id', showcaseId)
+      .order('sort_order', { ascending: true })
+    if (error) throw new PublicExperienceError(500, 'SHOWCASE_ITEMS_READ_FAILED', error.message)
+    return data ?? []
+  }
+
   async upsertShowcaseItems(
     workspaceId: string,
     showcaseId: string,
     items: readonly ShowcaseItemInput[],
   ) {
-    const { data: showcase } = await this.db
-      .from('showcases')
-      .select('id')
-      .eq('id', showcaseId)
-      .eq('workspace_id', workspaceId)
-      .maybeSingle()
-    if (!showcase) throw new PublicExperienceError(404, 'SHOWCASE_NOT_FOUND')
-
-    const { error: delErr } = await this.db
-      .from('showcase_items')
-      .delete()
-      .eq('showcase_id', showcaseId)
-      .eq('workspace_id', workspaceId)
-    if (delErr) throw new PublicExperienceError(500, 'SHOWCASE_ITEMS_SAVE_FAILED', delErr.message)
-
-    if (items.length === 0) return []
-
-    const rows = items.map((item, idx) => ({
-      workspace_id: workspaceId,
-      showcase_id: showcaseId,
-      product_id: item.productId,
-      sort_order: item.sortOrder ?? idx,
-      category_override: item.categoryOverride ?? null,
-      custom_title: item.customTitle ?? null,
-      custom_images: item.customImages ?? [],
-      price_override: item.priceOverride ?? null,
-    }))
-
-    const { data, error } = await this.db.from('showcase_items').insert(rows).select('*')
-    if (error) throw new PublicExperienceError(500, 'SHOWCASE_ITEMS_SAVE_FAILED', error.message)
+    const { data, error } = await this.db.rpc('upsert_showcase_items', {
+      p_workspace_id: workspaceId,
+      p_showcase_id: showcaseId,
+      p_items: items,
+    })
+    if (error) {
+      if (error.message?.includes('SHOWCASE_NOT_FOUND')) {
+        throw new PublicExperienceError(404, 'SHOWCASE_NOT_FOUND')
+      }
+      if (error.message?.includes('PRODUCT_NOT_IN_WORKSPACE')) {
+        throw new PublicExperienceError(400, 'PRODUCT_NOT_IN_WORKSPACE')
+      }
+      if (error.code === '23505') {
+        throw new PublicExperienceError(409, 'DUPLICATE_SHOWCASE_ITEM')
+      }
+      throw new PublicExperienceError(500, 'SHOWCASE_ITEMS_SAVE_FAILED', error.message)
+    }
     return data ?? []
   }
 
   // ─── Public Showcase Read (Whitelisted DTO, Live Inventory/Price) ────────
 
-  async getPublicShowcaseBySlug(slug: string, page = 1, limit = 24) {
+  async getPublicShowcaseBySlug(slug: string, page = 1, limit = 24, linkToken?: string) {
     const { data: showcase, error } = await this.db
       .from('showcases')
       .select(
-        'id, workspace_id, name, slug, status, layout, show_price, stock_display, contact_cta',
+        'id, workspace_id, name, slug, status, visibility_mode, layout, show_price, stock_display, contact_cta',
       )
       .eq('slug', slug)
       .eq('status', 'active')
@@ -181,6 +190,15 @@ export class PublicExperienceService {
 
     if (error) throw new PublicExperienceError(500, 'SHOWCASE_READ_FAILED', error.message)
     if (!showcase) throw new PublicExperienceError(404, 'SHOWCASE_NOT_FOUND')
+
+    if (linkToken) {
+      await this.resolvePublicLinkToken(linkToken, {
+        targetType: 'showcase',
+        targetId: String(showcase.id),
+      })
+    } else if (showcase.visibility_mode === 'link_only') {
+      throw new PublicExperienceError(403, 'PUBLIC_LINK_REQUIRED', 'A valid share link is required')
+    }
 
     const safeLimit = Math.min(Math.max(1, limit), 100)
     const offset = (Math.max(1, page) - 1) * safeLimit
@@ -210,7 +228,7 @@ export class PublicExperienceService {
       const { data: products, error: prodErr } = await this.db
         .from('products')
         .select(
-          'id, name, category, sell_price, stock_quantity, min_stock, unit, image_url, currency, is_active',
+          'id, name, category, sell_price, quantity, min_stock_level, unit, image_url, is_active',
         )
         .eq('workspace_id', showcase.workspace_id)
         .in('id', productIds)
@@ -220,13 +238,18 @@ export class PublicExperienceService {
       }
     }
 
+    const workspaceCurrency =
+      showcase.show_price === false
+        ? null
+        : await this.readWorkspaceCurrency(showcase.workspace_id as string)
+
     const items: PublicShowcaseItemDto[] = []
     for (const row of rawItems ?? []) {
       const prod = productsById.get(row.product_id as string)
       if (!prod || prod.is_active === false) continue
 
-      const stockQty = Number(prod.stock_quantity ?? 0)
-      const minStock = Number(prod.min_stock ?? 0)
+      const stockQty = Number(prod.quantity ?? 0)
+      const minStock = Number(prod.min_stock_level ?? 0)
       const stockMode = showcase.stock_display as 'none' | 'status' | 'count'
       const stockStatus: PublicShowcaseItemDto['stockStatus'] =
         stockMode === 'none'
@@ -255,7 +278,7 @@ export class PublicExperienceService {
               : typeof prod.sell_price === 'number'
                 ? Math.round(prod.sell_price)
                 : null,
-        currency: showcase.show_price === false ? null : ((prod.currency as string | null) ?? null),
+        currency: showcase.show_price === false ? null : workspaceCurrency,
         stockStatus,
         stockCount: stockMode === 'count' ? stockQty : null,
         unit: (prod.unit as string | null) ?? null,
@@ -290,6 +313,8 @@ export class PublicExperienceService {
   }
 
   async createBookingPage(workspaceId: string, actorId: string, input: CreateBookingPageInput) {
+    const currency = await this.readWorkspaceCurrency(workspaceId)
+    const defaultTimezone = currency === 'AFN' ? 'Asia/Kabul' : 'Asia/Tehran'
     const { data, error } = await this.db
       .from('booking_pages')
       .insert({
@@ -297,6 +322,7 @@ export class PublicExperienceService {
         name: input.name,
         slug: input.slug,
         status: input.status,
+        visibility_mode: input.visibilityMode ?? 'public',
         confirmation_mode: input.confirmationMode,
         lead_time_min: input.leadTimeMin,
         horizon_days: input.horizonDays,
@@ -305,7 +331,7 @@ export class PublicExperienceService {
         require_phone_otp: input.requirePhoneOtp,
         collect_fields: input.collectFields,
         cancel_policy: input.cancelPolicy ?? null,
-        timezone: input.timezone,
+        timezone: input.timezone ?? defaultTimezone,
         branch_id: input.branchId ?? null,
         created_by: actorId,
       })
@@ -325,6 +351,7 @@ export class PublicExperienceService {
     if (input.name !== undefined) patch.name = input.name
     if (input.slug !== undefined) patch.slug = input.slug
     if (input.status !== undefined) patch.status = input.status
+    if (input.visibilityMode !== undefined) patch.visibility_mode = input.visibilityMode
     if (input.confirmationMode !== undefined) patch.confirmation_mode = input.confirmationMode
     if (input.leadTimeMin !== undefined) patch.lead_time_min = input.leadTimeMin
     if (input.horizonDays !== undefined) patch.horizon_days = input.horizonDays
@@ -348,40 +375,39 @@ export class PublicExperienceService {
     return data
   }
 
+  async getBookingPageServices(workspaceId: string, bookingPageId: string) {
+    const { data, error } = await this.db
+      .from('booking_page_services')
+      .select('*')
+      .eq('workspace_id', workspaceId)
+      .eq('booking_page_id', bookingPageId)
+      .order('sort_order', { ascending: true })
+    if (error) throw new PublicExperienceError(500, 'BOOKING_SERVICES_READ_FAILED', error.message)
+    return data ?? []
+  }
+
   async upsertBookingPageServices(
     workspaceId: string,
     bookingPageId: string,
     services: readonly BookingPageServiceInput[],
   ) {
-    const { data: page } = await this.db
-      .from('booking_pages')
-      .select('id')
-      .eq('id', bookingPageId)
-      .eq('workspace_id', workspaceId)
-      .maybeSingle()
-    if (!page) throw new PublicExperienceError(404, 'BOOKING_PAGE_NOT_FOUND')
-
-    const { error: delErr } = await this.db
-      .from('booking_page_services')
-      .delete()
-      .eq('booking_page_id', bookingPageId)
-      .eq('workspace_id', workspaceId)
-    if (delErr) throw new PublicExperienceError(500, 'BOOKING_SERVICES_SAVE_FAILED', delErr.message)
-
-    if (services.length === 0) return []
-    const rows = services.map((s, idx) => ({
-      workspace_id: workspaceId,
-      booking_page_id: bookingPageId,
-      service_product_id: s.serviceProductId,
-      duration_min: s.durationMin,
-      buffer_before_min: s.bufferBeforeMin,
-      buffer_after_min: s.bufferAfterMin,
-      price_display: s.priceDisplay,
-      allowed_staff_ids: s.allowedStaffIds,
-      sort_order: s.sortOrder ?? idx,
-    }))
-    const { data, error } = await this.db.from('booking_page_services').insert(rows).select('*')
-    if (error) throw new PublicExperienceError(500, 'BOOKING_SERVICES_SAVE_FAILED', error.message)
+    const { data, error } = await this.db.rpc('upsert_booking_page_services', {
+      p_workspace_id: workspaceId,
+      p_booking_page_id: bookingPageId,
+      p_services: services,
+    })
+    if (error) {
+      if (error.message?.includes('BOOKING_PAGE_NOT_FOUND')) {
+        throw new PublicExperienceError(404, 'BOOKING_PAGE_NOT_FOUND')
+      }
+      if (error.message?.includes('SERVICE_PRODUCT_NOT_IN_WORKSPACE')) {
+        throw new PublicExperienceError(400, 'SERVICE_PRODUCT_NOT_IN_WORKSPACE')
+      }
+      if (error.code === '23505') {
+        throw new PublicExperienceError(409, 'DUPLICATE_BOOKING_SERVICE')
+      }
+      throw new PublicExperienceError(500, 'BOOKING_SERVICES_SAVE_FAILED', error.message)
+    }
     return data ?? []
   }
 
@@ -409,22 +435,10 @@ export class PublicExperienceService {
   }
 
   async replaceAvailabilityRules(workspaceId: string, rules: readonly AvailabilityRuleInput[]) {
-    const { error: delErr } = await this.db
-      .from('availability_rules')
-      .delete()
-      .eq('workspace_id', workspaceId)
-    if (delErr) throw new PublicExperienceError(500, 'AVAILABILITY_SAVE_FAILED', delErr.message)
-    if (rules.length === 0) return []
-    const rows = rules.map((r) => ({
-      workspace_id: workspaceId,
-      staff_employee_id: r.staffEmployeeId ?? null,
-      resource_id: r.resourceId ?? null,
-      weekday: r.weekday,
-      start_minute: r.startMinute,
-      end_minute: r.endMinute,
-      branch_id: r.branchId ?? null,
-    }))
-    const { data, error } = await this.db.from('availability_rules').insert(rows).select('*')
+    const { data, error } = await this.db.rpc('replace_availability_rules', {
+      p_workspace_id: workspaceId,
+      p_rules: rules,
+    })
     if (error) throw new PublicExperienceError(500, 'AVAILABILITY_SAVE_FAILED', error.message)
     return data ?? []
   }
@@ -472,12 +486,20 @@ export class PublicExperienceService {
     return page as Record<string, unknown>
   }
 
-  async getPublicBookingPage(slug: string) {
+  async getPublicBookingPage(slug: string, linkToken?: string) {
     const page = await this.loadActiveBookingPage(slug)
+    if (linkToken) {
+      await this.resolvePublicLinkToken(linkToken, {
+        targetType: 'booking_page',
+        targetId: String(page.id),
+      })
+    } else if (page.visibility_mode === 'link_only') {
+      throw new PublicExperienceError(403, 'PUBLIC_LINK_REQUIRED', 'A valid share link is required')
+    }
     const { data: services, error: svcErr } = await this.db
       .from('booking_page_services')
       .select(
-        'id, service_product_id, duration_min, buffer_before_min, buffer_after_min, price_display, allowed_staff_ids, sort_order',
+        'id, service_product_id, resource_id, duration_min, buffer_before_min, buffer_after_min, price_display, allowed_staff_ids, sort_order',
       )
       .eq('booking_page_id', page.id)
       .eq('workspace_id', page.workspace_id)
@@ -489,17 +511,18 @@ export class PublicExperienceService {
       string,
       { name: string; sell_price: number | null; currency: string | null }
     >()
+    const workspaceCurrency = await this.readWorkspaceCurrency(page.workspace_id as string)
     if (productIds.length > 0) {
       const { data: prods } = await this.db
         .from('products')
-        .select('id, name, sell_price, currency')
+        .select('id, name, sell_price')
         .eq('workspace_id', page.workspace_id)
         .in('id', productIds)
       for (const p of prods ?? []) {
         prodMap.set(p.id as string, {
           name: String(p.name ?? ''),
           sell_price: typeof p.sell_price === 'number' ? Math.round(p.sell_price) : null,
-          currency: (p.currency as string | null) ?? null,
+          currency: workspaceCurrency,
         })
       }
     }
@@ -519,6 +542,7 @@ export class PublicExperienceService {
         const priceDisplay = s.price_display as 'live' | 'hidden' | 'from'
         return {
           serviceProductId: s.service_product_id as string,
+          resourceId: (s.resource_id as string | null) ?? null,
           title: prod?.name ?? '',
           durationMin: Number(s.duration_min),
           priceDisplay,
@@ -566,10 +590,17 @@ export class PublicExperienceService {
         .from('appointments')
         .select('staff_employee_id, resource_id, start_time, end_time, status, hold_expires_at')
         .eq('workspace_id', page.workspace_id)
-        .in('status', ['scheduled', 'confirmed', 'pending'])
+        .in('status', ['scheduled', 'held', 'confirmed', 'pending'])
         .lt('start_time', rangeEnd.toISOString())
         .gt('end_time', rangeStart.toISOString()),
     ])
+
+    const rulesList = rulesRes.data ?? []
+    const configuredResourceId =
+      (serviceRow.resource_id as string | null) ??
+      (rulesList.find((r) => !r.staff_employee_id && r.resource_id)?.resource_id as
+        string | null) ??
+      null
 
     const slots = getAvailableSlots({
       page: {
@@ -584,6 +615,7 @@ export class PublicExperienceService {
         bufferBeforeMin: Number(serviceRow.buffer_before_min ?? 0),
         bufferAfterMin: Number(serviceRow.buffer_after_min ?? 0),
         allowedStaffIds: (serviceRow.allowed_staff_ids as string[]) ?? [],
+        resourceId: configuredResourceId,
       },
       staffEmployeeId: query.staffEmployeeId ?? 'any',
       dateRange: { from: query.dateFrom, to: query.dateTo },
@@ -610,6 +642,7 @@ export class PublicExperienceService {
         endTime: String(b.end_time),
         status: b.status as
           | 'scheduled'
+          | 'held'
           | 'pending'
           | 'confirmed'
           | 'completed'
@@ -629,11 +662,19 @@ export class PublicExperienceService {
     }
   }
 
-  async bookPublicSlot(slug: string, input: PublicCreateBookingInput) {
+  async holdPublicSlot(
+    slug: string,
+    input: {
+      serviceProductId: string
+      staffEmployeeId?: string | null | undefined
+      startTime: string
+      idempotencyKey: string
+      honeypot?: string | undefined
+    },
+  ) {
     if (input.honeypot && input.honeypot.length > 0) {
       throw new PublicExperienceError(400, 'INVALID_SUBMISSION')
     }
-    checkPhoneRateLimit(`book:${slug}`, input.customerPhone)
 
     const page = await this.loadActiveBookingPage(slug)
     const dayStr = input.startTime.slice(0, 10)
@@ -653,6 +694,65 @@ export class PublicExperienceService {
       })
     }
 
+    const holdTtlSec = Number(page.hold_ttl_sec ?? 300)
+    const holdExpiresAt = new Date(Date.now() + holdTtlSec * 1000).toISOString()
+
+    try {
+      const held = await this.appointmentService.holdPublicSlot({
+        workspaceId: page.workspace_id as string,
+        bookingPageId: page.id as string,
+        serviceProductId: input.serviceProductId,
+        staffEmployeeId: matched.staffEmployeeId,
+        resourceId: matched.resourceId,
+        startTime: matched.startTime,
+        endTime: matched.endTime,
+        holdExpiresAt,
+        idempotencyKey: input.idempotencyKey,
+      })
+
+      return {
+        appointmentId: String(held.appointment.id ?? ''),
+        status: String(held.appointment.status ?? 'held'),
+        startTime: matched.startTime,
+        endTime: matched.endTime,
+        holdExpiresAt: String(held.appointment.hold_expires_at ?? holdExpiresAt),
+        holdToken: held.holdToken,
+      }
+    } catch (err) {
+      const code = (err as { code?: string })?.code
+      if (code === 'SLOT_CONFLICT') {
+        const refreshed = await this.getPublicSlots(slug, {
+          serviceProductId: input.serviceProductId,
+          staffEmployeeId: input.staffEmployeeId ?? undefined,
+          dateFrom: dayStr,
+          dateTo: dayStr,
+        })
+        throw new PublicExperienceError(409, 'SLOT_CONFLICT', 'Slot just held or booked', {
+          alternatives: refreshed.slots.slice(0, 5),
+        })
+      }
+      if (code === 'HOLD_EXPIRED') {
+        throw new PublicExperienceError(410, 'HOLD_EXPIRED', 'Hold has expired')
+      }
+      throw err
+    }
+  }
+
+  async bookPublicSlot(slug: string, input: PublicCreateBookingInput) {
+    if (input.honeypot && input.honeypot.length > 0) {
+      throw new PublicExperienceError(400, 'INVALID_SUBMISSION')
+    }
+    checkPhoneRateLimit(`book:${slug}`, input.customerPhone)
+
+    const page = await this.loadActiveBookingPage(slug)
+    if (page.require_phone_otp === true) {
+      throw new PublicExperienceError(
+        503,
+        'PHONE_OTP_PROVIDER_UNCONFIGURED',
+        'Phone OTP verification is required by this booking page, but no SMS OTP provider is configured',
+      )
+    }
+
     const confirmationMode = page.confirmation_mode as 'manual' | 'automatic'
     const bookingStatus = confirmationMode === 'automatic' ? 'confirmed' : 'pending'
     const pendingExpireMin = Number(page.pending_expire_min ?? 1440)
@@ -661,13 +761,69 @@ export class PublicExperienceService {
         ? new Date(Date.now() + pendingExpireMin * 60_000).toISOString()
         : null
 
+    if (input.holdToken) {
+      try {
+        const converted = await this.appointmentService.convertHoldToPublicBooking({
+          workspaceId: page.workspace_id as string,
+          holdToken: input.holdToken,
+          customerSnapshot: {
+            name: input.customerName,
+            phone: input.customerPhone,
+          },
+          status: bookingStatus,
+          holdExpiresAt,
+          idempotencyKey: input.idempotencyKey,
+          notes: input.notes,
+          notifyUserId: page.created_by as string,
+        })
+        return {
+          appointmentId: String(converted.appointment.id ?? ''),
+          status: String(converted.appointment.status ?? bookingStatus),
+          confirmationMode,
+          startTime: String(converted.appointment.start_time ?? input.startTime),
+          endTime: String(converted.appointment.end_time ?? input.startTime),
+          bookingToken: converted.bookingToken,
+        }
+      } catch (err) {
+        const code = (err as { code?: string })?.code
+        if (code === 'HOLD_EXPIRED') {
+          throw new PublicExperienceError(410, 'HOLD_EXPIRED', 'Hold expired before confirmation')
+        }
+        if (code === 'HOLD_NOT_FOUND') {
+          throw new PublicExperienceError(
+            404,
+            'HOLD_NOT_FOUND',
+            'Hold token is invalid or inactive',
+          )
+        }
+        throw err
+      }
+    }
+
+    const dayStr = input.startTime.slice(0, 10)
+    const slotCheck = await this.getPublicSlots(slug, {
+      serviceProductId: input.serviceProductId,
+      staffEmployeeId: input.staffEmployeeId ?? undefined,
+      dateFrom: dayStr,
+      dateTo: dayStr,
+    })
+
+    const matched = slotCheck.slots.find(
+      (s) => new Date(s.startTime).getTime() === new Date(input.startTime).getTime(),
+    )
+    if (!matched) {
+      throw new PublicExperienceError(409, 'SLOT_UNAVAILABLE', 'Selected slot is no longer free', {
+        alternatives: slotCheck.slots.slice(0, 5),
+      })
+    }
+
     try {
       const created = await this.appointmentService.createPublicBooking({
         workspaceId: page.workspace_id as string,
         bookingPageId: page.id as string,
         serviceProductId: input.serviceProductId,
         staffEmployeeId: matched.staffEmployeeId,
-        resourceId: input.resourceId ?? matched.resourceId,
+        resourceId: matched.resourceId,
         customerSnapshot: {
           name: input.customerName,
           phone: input.customerPhone,
@@ -724,7 +880,7 @@ export class PublicExperienceService {
     workspaceId: string,
     actorId: string,
     input: CreatePublicLinkInput,
-    baseUrl = 'https://hisabche.com',
+    baseUrl = process.env.PUBLIC_APP_URL || 'https://hisabche.com',
   ) {
     const table = input.targetType === 'showcase' ? 'showcases' : 'booking_pages'
     const { data: target } = await this.db
@@ -762,7 +918,9 @@ export class PublicExperienceService {
 
     const slug = target.slug as string
     const routeSegment = input.targetType === 'showcase' ? 'showcase' : 'book'
-    const shareUrl = `${baseUrl}/fa/p/${slug}/${routeSegment}?l=${encodeURIComponent(rawToken)}`
+    const locale = input.locale ?? 'fa'
+    const normalizedBase = baseUrl.replace(/\/+$/, '')
+    const shareUrl = `${normalizedBase}/${locale}/p/${slug}/${routeSegment}?l=${encodeURIComponent(rawToken)}`
     const qrSvg = await QRCode.toString(shareUrl, { type: 'svg', margin: 1 })
     const qrDataUrl = await QRCode.toDataURL(shareUrl, { width: 320, margin: 1 })
 
@@ -811,7 +969,10 @@ export class PublicExperienceService {
     return data
   }
 
-  async resolvePublicLinkToken(rawToken: string) {
+  async resolvePublicLinkToken(
+    rawToken: string,
+    expected?: { targetType: 'showcase' | 'booking_page'; targetId: string },
+  ) {
     const tokenHash = hashPublicToken(rawToken)
     const { data: link, error } = await this.db
       .from('public_links')
@@ -823,6 +984,16 @@ export class PublicExperienceService {
     if (link.revoked_at) throw new PublicExperienceError(410, 'PUBLIC_LINK_REVOKED')
     if (link.expires_at && new Date(String(link.expires_at)).getTime() <= Date.now()) {
       throw new PublicExperienceError(410, 'PUBLIC_LINK_EXPIRED')
+    }
+    if (
+      expected &&
+      (link.target_type !== expected.targetType || link.target_id !== expected.targetId)
+    ) {
+      throw new PublicExperienceError(
+        403,
+        'PUBLIC_LINK_SCOPE_MISMATCH',
+        'Link does not match target',
+      )
     }
 
     await this.db

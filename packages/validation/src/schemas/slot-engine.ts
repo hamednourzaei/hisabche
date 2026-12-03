@@ -48,6 +48,7 @@ export interface SlotExistingBooking {
   readonly endTime: string
   readonly status:
     | 'scheduled'
+    | 'held'
     | 'pending'
     | 'confirmed'
     | 'completed'
@@ -73,7 +74,7 @@ interface TimeRange {
   readonly endMs: number
 }
 
-const ACTIVE_BOOKING_STATUSES = new Set(['scheduled', 'confirmed', 'pending'])
+const ACTIVE_BOOKING_STATUSES = new Set(['scheduled', 'held', 'confirmed', 'pending'])
 
 function getZonedParts(
   utcMs: number,
@@ -174,7 +175,7 @@ function rangesOverlap(aStart: number, aEnd: number, bStart: number, bEnd: numbe
 
 function isBookingActive(b: SlotExistingBooking, nowMs: number): boolean {
   if (!ACTIVE_BOOKING_STATUSES.has(b.status)) return false
-  if (b.status === 'pending' && b.holdExpiresAt) {
+  if ((b.status === 'held' || b.status === 'pending') && b.holdExpiresAt) {
     const exp = new Date(b.holdExpiresAt).getTime()
     if (Number.isFinite(exp) && exp <= nowMs) return false
   }

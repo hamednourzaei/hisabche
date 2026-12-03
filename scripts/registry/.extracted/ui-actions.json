@@ -1,5 +1,5 @@
 {
-  "fileCount": 392,
+  "fileCount": 396,
   "containers": [
     {
       "file": "packages/ui/src/components/ui/accounting/AccountingPage.tsx",
@@ -13544,7 +13544,7 @@
     },
     {
       "file": "packages/ui/src/components/ui/public-experience/public-experience-hub.tsx",
-      "actionCount": 30,
+      "actionCount": 41,
       "apiHooks": [
         "useMemo",
         "useState",
@@ -13552,117 +13552,117 @@
         "useTranslations",
         "useAvailability",
         "useBookingPages",
+        "useBookingPageServices",
         "useCreateBookingPage",
         "useCreatePublicLink",
         "useCreateShowcase",
         "useDecidePublicBooking",
+        "useDeleteAvailabilityException",
         "useMyCapabilities",
         "usePendingBookings",
-        "useProducts",
-        "usePublicLinks",
-        "useReplaceAvailabilityRules"
+        "useProducts"
       ],
       "sampleActions": [
         {
-          "line": 25,
+          "line": 33,
           "kind": "tab",
           "i18n": null,
           "handler": null,
           "snippet": "import { SegmentedControl } from '../segmented-control'"
         },
         {
-          "line": 142,
+          "line": 191,
           "kind": "tab",
           "i18n": null,
           "handler": null,
           "snippet": "<SegmentedControl"
         },
         {
-          "line": 186,
+          "line": 253,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 189,
+          "line": 256,
           "kind": "action",
           "i18n": null,
           "handler": "async",
           "snippet": "onClick={async () => {"
         },
         {
-          "line": 190,
+          "line": 258,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "const created = await createShowcase.mutateAsync({"
         },
         {
-          "line": 246,
+          "line": 304,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 252,
+          "line": 308,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 255,
+          "line": 315,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
-          "snippet": "void upsertShowcaseItems.mutateAsync({"
+          "snippet": ".mutateAsync({ id: current.id, status: nextStatus })"
         },
         {
-          "line": 299,
+          "line": 378,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 302,
+          "line": 381,
           "kind": "action",
           "i18n": null,
           "handler": "async",
           "snippet": "onClick={async () => {"
         },
         {
-          "line": 303,
+          "line": 384,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
-          "snippet": "const created = await createBookingPage.mutateAsync({"
+          "snippet": "await upsertShowcaseItems.mutateAsync({"
         },
         {
-          "line": 359,
+          "line": 452,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 362,
+          "line": 455,
           "kind": "action",
           "i18n": null,
-          "handler": null,
-          "snippet": "onClick={() => {"
+          "handler": "async",
+          "snippet": "onClick={async () => {"
         },
         {
-          "line": 365,
+          "line": 457,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
-          "snippet": "void upsertServices.mutateAsync({"
+          "snippet": "const created = await createBookingPage.mutateAsync({"
         },
         {
-          "line": 431,
+          "line": 505,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -16323,6 +16323,443 @@
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/unwired/advanced-engines-hub.tsx",
+      "actionCount": 24,
+      "apiHooks": [
+        "useState",
+        "useTranslations",
+        "useAllocateJointCost",
+        "useColdStorageLogs",
+        "useCreateColdStorageLog",
+        "useCreateOperationalChecklist",
+        "useCrossSellPairs",
+        "useGenerateShelfLabels",
+        "useMyCapabilities",
+        "useOmegaAllergensPropagate",
+        "useOmegaCarbonScope",
+        "useOmegaCustomsLandedCost",
+        "useOmegaDropshipRoute",
+        "useOmegaMinorityInterest",
+        "useOmegaSspAllocate"
+      ],
+      "sampleActions": [
+        {
+          "line": 102,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 106,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": "void",
+          "snippet": "onClick={() => void runAction(allocateJoint.mutateAsync)}"
+        },
+        {
+          "line": 110,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 114,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": "void",
+          "snippet": "onClick={() => void runAction(addColdLog.mutateAsync)}"
+        },
+        {
+          "line": 118,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 122,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": "void",
+          "snippet": "onClick={() => void runAction(addChecklist.mutateAsync)}"
+        },
+        {
+          "line": 126,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 130,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": "void",
+          "snippet": "onClick={() => void runAction(shelfLabels.mutateAsync)}"
+        },
+        {
+          "line": 134,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 138,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": "void",
+          "snippet": "onClick={() => void runAction(customsLanded.mutateAsync)}"
+        },
+        {
+          "line": 142,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 146,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": "void",
+          "snippet": "onClick={() => void runAction(sspAllocate.mutateAsync)}"
+        },
+        {
+          "line": 150,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 154,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": "void",
+          "snippet": "onClick={() => void runAction(dropshipRoute.mutateAsync)}"
+        },
+        {
+          "line": 158,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/unwired/capabilities-workbench-container.tsx",
+      "actionCount": 170,
+      "apiHooks": [
+        "useState",
+        "useTranslations",
+        "useAbandonedSessions",
+        "useAddServiceSessionParticipant",
+        "useAiConfig",
+        "useAiQuery",
+        "useAppointments",
+        "useApproveProjectTime",
+        "useAssignUserRole",
+        "useAuditCleanup",
+        "useAuditEntityHistory",
+        "useAuditExport",
+        "useAuditStats",
+        "useAuditUserHistory",
+        "useRevokeUserRole"
+      ],
+      "sampleActions": [
+        {
+          "line": 151,
+          "kind": "tab",
+          "i18n": null,
+          "handler": null,
+          "snippet": "import { SegmentedControl } from '../segmented-control'"
+        },
+        {
+          "line": 356,
+          "kind": "tab",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<SegmentedControl"
+        },
+        {
+          "line": 383,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 387,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": "void",
+          "snippet": "onClick={() => void createRole.mutateAsync({ name: noteInput || 'Custom' })}"
+        },
+        {
+          "line": 391,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 395,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "onClick={() =>"
+        },
+        {
+          "line": 397,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "void renameRole.mutateAsync({ roleId: targetId, name: noteInput || 'Renamed' })"
+        },
+        {
+          "line": 402,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 406,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": "targetId",
+          "snippet": "onClick={() => targetId && void deleteRole.mutateAsync(targetId)}"
+        },
+        {
+          "line": 410,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 414,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "onClick={() =>"
+        },
+        {
+          "line": 417,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "void assignUserRole.mutateAsync({ userId: targetId, roleId: noteInput })"
+        },
+        {
+          "line": 422,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 426,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "onClick={() =>"
+        },
+        {
+          "line": 429,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "void revokeUserRole.mutateAsync({ userId: targetId, roleId: noteInput })"
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/unwired/rolls-container.tsx",
+      "actionCount": 10,
+      "apiHooks": [
+        "useState",
+        "useTranslations",
+        "useCreateRoll",
+        "useLocalRoll",
+        "useMyCapabilities",
+        "useRollAction",
+        "useRollDetail",
+        "useRolls",
+        "useRollsReport"
+      ],
+      "sampleActions": [
+        {
+          "line": 77,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 80,
+          "kind": "action",
+          "i18n": null,
+          "handler": "async",
+          "snippet": "onClick={async () => {"
+        },
+        {
+          "line": 81,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "await createRoll.mutateAsync({"
+        },
+        {
+          "line": 102,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setSelectedId",
+          "snippet": "onClick={() => setSelectedId(id)}"
+        },
+        {
+          "line": 108,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 112,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": "void",
+          "snippet": "onClick={() => void cutRoll.mutateAsync({ id, meters: 1 })}"
+        },
+        {
+          "line": 116,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 120,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": "void",
+          "snippet": "onClick={() => void consumeRoll.mutateAsync({ id, meters: 1 })}"
+        },
+        {
+          "line": 124,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 128,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": "void",
+          "snippet": "onClick={() => void returnRoll.mutateAsync({ id, meters: 1 })}"
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/unwired/table-service-container.tsx",
+      "actionCount": 11,
+      "apiHooks": [
+        "useState",
+        "useTranslations",
+        "useCreateTableServiceSession",
+        "useCreateTableServiceTable",
+        "useDeleteTableServiceSession",
+        "useMyCapabilities",
+        "useTableServiceSessions",
+        "useTableServiceTables",
+        "useUpdateTableServiceSession"
+      ],
+      "sampleActions": [
+        {
+          "line": 75,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 78,
+          "kind": "action",
+          "i18n": null,
+          "handler": "async",
+          "snippet": "onClick={async () => {"
+        },
+        {
+          "line": 79,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "await createTable.mutateAsync({"
+        },
+        {
+          "line": 99,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 103,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "onClick={() => {"
+        },
+        {
+          "line": 105,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "void createSession.mutateAsync({ tableId: tid, guests: 2 })"
+        },
+        {
+          "line": 134,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 138,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "onClick={() =>"
+        },
+        {
+          "line": 139,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "void updateSession.mutateAsync({ id: sid, status: 'closed' })"
+        },
+        {
+          "line": 144,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 148,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": "void",
+          "snippet": "onClick={() => void deleteSession.mutateAsync(sid)}"
         }
       ]
     },
@@ -19571,42 +20008,42 @@
           "snippet": "HubTabs,"
         },
         {
-          "line": 57,
+          "line": 58,
           "kind": "tab",
           "i18n": null,
           "handler": null,
           "snippet": "<HubTabs"
         },
         {
-          "line": 166,
+          "line": 168,
           "kind": "action",
           "i18n": null,
           "handler": "void",
           "snippet": "<Button variant=\"outline\" size=\"sm\" onClick={() => void refetch()}>"
         },
         {
-          "line": 228,
+          "line": 230,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "const { mutateAsync: retryJob } = useRetryBackgroundJob()"
         },
         {
-          "line": 295,
+          "line": 297,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 299,
+          "line": 301,
           "kind": "action",
           "i18n": null,
           "handler": "setTargetJob",
           "snippet": "onClick={() => setTargetJob(j)}"
         },
         {
-          "line": 334,
+          "line": 336,
           "kind": "action",
           "i18n": null,
           "handler": null,

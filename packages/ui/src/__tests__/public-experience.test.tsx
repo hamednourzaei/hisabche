@@ -17,18 +17,22 @@ vi.mock('next-intl', () => ({
 }))
 
 vi.mock('@hisabche/api', () => ({
+  apiErrorMessage: (_e: unknown, fallback: string) => fallback,
   useMyCapabilities: () => ({
     isLoading: false,
     can: (cap: string) => cap === 'publiclink.send' || cap === 'booking.view_own',
   }),
+  useWorkspaceProfile: () => ({ data: { businessTypes: [] }, isLoading: false }),
   useShowcases: (enabled = true) => {
     apiSpies.showcasesEnabled.push(enabled)
     return { data: [], isLoading: false }
   },
+  useShowcaseItems: () => ({ data: [], isLoading: false }),
   useBookingPages: (enabled = true) => {
     apiSpies.bookingPagesEnabled.push(enabled)
     return { data: [], isLoading: false }
   },
+  useBookingPageServices: () => ({ data: [], isLoading: false }),
   useProducts: () => ({ data: { products: [] }, isLoading: false }),
   useAvailability: () => ({ data: { rules: [], exceptions: [] }, isLoading: false }),
   usePublicLinks: () => ({ data: [], isLoading: false }),
@@ -37,9 +41,12 @@ vi.mock('@hisabche/api', () => ({
     return { data: [], isLoading: false }
   },
   useCreateShowcase: () => ({ mutateAsync: vi.fn(), isPending: false }),
+  useUpdateShowcase: () => ({ mutateAsync: vi.fn(), isPending: false }),
   useUpsertShowcaseItems: () => ({ mutateAsync: vi.fn(), isPending: false }),
   useCreateBookingPage: () => ({ mutateAsync: vi.fn(), isPending: false }),
+  useUpdateBookingPage: () => ({ mutateAsync: vi.fn(), isPending: false }),
   useUpsertBookingPageServices: () => ({ mutateAsync: vi.fn(), isPending: false }),
+  useDeleteAvailabilityException: () => ({ mutateAsync: vi.fn(), isPending: false }),
   useReplaceAvailabilityRules: () => ({ mutateAsync: vi.fn(), isPending: false }),
   useCreatePublicLink: () => ({ mutateAsync: vi.fn(), isPending: false }),
   useRevokePublicLink: () => ({ mutateAsync: vi.fn(), isPending: false }),

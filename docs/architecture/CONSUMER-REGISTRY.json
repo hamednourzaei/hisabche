@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "totalEndpoints": 1127,
+  "totalEndpoints": 1240,
   "counts": {
-    "NO_DIRECT_UI_CALLER": 557,
-    "CONNECTED_TO_UI": 336,
-    "ADMIN_OR_INTERNAL": 172,
-    "PUBLIC_OR_WEBHOOK": 50,
+    "NO_DIRECT_UI_CALLER": 547,
+    "CONNECTED_TO_UI": 437,
+    "ADMIN_OR_INTERNAL": 173,
+    "PUBLIC_OR_WEBHOOK": 71,
     "HEALTH_OR_INFRA": 3,
     "SYNC_OR_OFFLINE": 9
   },
@@ -1188,6 +1188,13 @@
     },
     {
       "routeFile": "backend/src/routes/admin.routes.ts",
+      "method": "PUT",
+      "path": "/api/admin/workspaces/:id/subscription",
+      "classification": "ADMIN_OR_INTERNAL",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/admin.routes.ts",
       "method": "GET",
       "path": "/api/admin/webhook-events",
       "classification": "PUBLIC_OR_WEBHOOK",
@@ -1309,7 +1316,7 @@
       "routeFile": "backend/src/routes/ai.routes.ts",
       "method": "POST",
       "path": "/api/ai/query",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
@@ -1386,14 +1393,14 @@
       "routeFile": "backend/src/routes/analytics.routes.ts",
       "method": "GET",
       "path": "/api/analytics/inventory",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
       "routeFile": "backend/src/routes/analytics.routes.ts",
       "method": "GET",
       "path": "/api/analytics/financial",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
@@ -1708,35 +1715,35 @@
       "routeFile": "backend/src/routes/audit.routes.ts",
       "method": "GET",
       "path": "/api/audit/entity/:type/:id",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
       "routeFile": "backend/src/routes/audit.routes.ts",
       "method": "GET",
       "path": "/api/audit/user/:userId",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
       "routeFile": "backend/src/routes/audit.routes.ts",
       "method": "GET",
       "path": "/api/audit/stats",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
       "routeFile": "backend/src/routes/audit.routes.ts",
       "method": "GET",
       "path": "/api/audit/export",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
       "routeFile": "backend/src/routes/audit.routes.ts",
       "method": "POST",
       "path": "/api/audit/cleanup",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
@@ -1827,6 +1834,27 @@
       "routeFile": "backend/src/routes/auth.routes.ts",
       "method": "PUT",
       "path": "/api/auth/mfa/policy",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/auth.routes.ts",
+      "method": "GET",
+      "path": "/api/auth/sessions",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/auth.routes.ts",
+      "method": "POST",
+      "path": "/api/auth/sessions/revoke-all",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/auth.routes.ts",
+      "method": "DELETE",
+      "path": "/api/auth/account",
       "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
@@ -1988,14 +2016,14 @@
       "routeFile": "backend/src/routes/billing.routes.ts",
       "method": "POST",
       "path": "/api/billing/offline-license",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
       "routeFile": "backend/src/routes/billing.routes.ts",
       "method": "GET",
       "path": "/api/billing/offline-license",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
@@ -2009,56 +2037,56 @@
       "routeFile": "backend/src/routes/billing.routes.ts",
       "method": "GET",
       "path": "/api/billing/offline-license/revocations",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
       "routeFile": "backend/src/routes/billing.routes.ts",
       "method": "POST",
       "path": "/api/billing/offline-license/activate-seat",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
       "routeFile": "backend/src/routes/billing.routes.ts",
       "method": "POST",
       "path": "/api/billing/offline-license/connect",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
       "routeFile": "backend/src/routes/billing.routes.ts",
       "method": "POST",
       "path": "/api/billing/offline-license/tier1-report",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
       "routeFile": "backend/src/routes/billing.routes.ts",
       "method": "POST",
       "path": "/api/billing/offline-license/tier2-report",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
       "routeFile": "backend/src/routes/billing.routes.ts",
       "method": "GET",
       "path": "/api/billing/offline-license/logs",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
       "routeFile": "backend/src/routes/billing.routes.ts",
       "method": "GET",
       "path": "/api/billing/offline-license/review-queue",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
       "routeFile": "backend/src/routes/billing.routes.ts",
       "method": "POST",
       "path": "/api/billing/devices/activate",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
@@ -2072,14 +2100,14 @@
       "routeFile": "backend/src/routes/billing.routes.ts",
       "method": "GET",
       "path": "/api/billing/devices",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
       "routeFile": "backend/src/routes/billing.routes.ts",
       "method": "GET",
       "path": "/api/billing/upgrade-credit",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
@@ -2443,7 +2471,7 @@
       "routeFile": "backend/src/routes/cloud-migration.routes.ts",
       "method": "POST",
       "path": "/api/cloud-migration/jobs",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
@@ -2471,7 +2499,7 @@
       "routeFile": "backend/src/routes/cloud-migration.routes.ts",
       "method": "GET",
       "path": "/api/cloud-migration/jobs/:id",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
@@ -2626,6 +2654,55 @@
       "method": "POST",
       "path": "/api/contracts/:id/e-sign",
       "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/core-ops-extensions.routes.ts",
+      "method": "GET",
+      "path": "/api/ops/cross-sell",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/core-ops-extensions.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/joint-cost/allocate",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/core-ops-extensions.routes.ts",
+      "method": "GET",
+      "path": "/api/ops/cold-storage-logs",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/core-ops-extensions.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/cold-storage-logs",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/core-ops-extensions.routes.ts",
+      "method": "GET",
+      "path": "/api/ops/checklists",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/core-ops-extensions.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/checklists",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/core-ops-extensions.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/shelf-labels",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
@@ -3150,22 +3227,218 @@
       "routeFile": "backend/src/routes/email-otp.routes.ts",
       "method": "GET",
       "path": "/api/auth/email-otp/status",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
       "routeFile": "backend/src/routes/email-otp.routes.ts",
       "method": "POST",
       "path": "/api/auth/email-otp/request",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
       "routeFile": "backend/src/routes/email-otp.routes.ts",
       "method": "POST",
       "path": "/api/auth/email-otp/verify",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/engagement.routes.ts",
+      "method": "GET",
+      "path": "/api/settings/engagement",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/engagement.routes.ts",
+      "method": "PUT",
+      "path": "/api/settings/engagement",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/engagement.routes.ts",
+      "method": "GET",
+      "path": "/api/engagement/overview",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/engagement.routes.ts",
+      "method": "PUT",
+      "path": "/api/engagement/live-pulse",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/engagement.routes.ts",
+      "method": "GET",
+      "path": "/api/engagement/inquiries",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/engagement.routes.ts",
+      "method": "GET",
+      "path": "/api/engagement/visual-approvals",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/engagement.routes.ts",
+      "method": "POST",
+      "path": "/api/engagement/visual-approvals",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/engagement.routes.ts",
+      "method": "GET",
+      "path": "/api/engagement/notify-me",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/engagement.routes.ts",
+      "method": "POST",
+      "path": "/api/engagement/notify-me",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/engagement.routes.ts",
+      "method": "POST",
+      "path": "/api/engagement/notify-me/:id/notify",
       "classification": "NO_DIRECT_UI_CALLER",
       "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/engagement.routes.ts",
+      "method": "GET",
+      "path": "/api/engagement/confirmation-cards",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/engagement.routes.ts",
+      "method": "POST",
+      "path": "/api/engagement/confirmation-cards",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/engagement.routes.ts",
+      "method": "POST",
+      "path": "/api/engagement/confirmation-cards/:id/lock",
+      "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/engagement.routes.ts",
+      "method": "GET",
+      "path": "/api/engagement/group-sessions",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/engagement.routes.ts",
+      "method": "POST",
+      "path": "/api/engagement/group-sessions",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/engagement.routes.ts",
+      "method": "GET",
+      "path": "/api/engagement/peer-links",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/engagement.routes.ts",
+      "method": "POST",
+      "path": "/api/engagement/peer-links",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/engagement.routes.ts",
+      "method": "DELETE",
+      "path": "/api/engagement/peer-links/:id",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/engagement.routes.ts",
+      "method": "POST",
+      "path": "/api/engagement/peer-links/check",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/engagement.routes.ts",
+      "method": "GET",
+      "path": "/api/public/p/:slug",
+      "classification": "PUBLIC_OR_WEBHOOK",
+      "tenantScoped": false
+    },
+    {
+      "routeFile": "backend/src/routes/engagement.routes.ts",
+      "method": "POST",
+      "path": "/api/public/p/:slug/book",
+      "classification": "PUBLIC_OR_WEBHOOK",
+      "tenantScoped": false
+    },
+    {
+      "routeFile": "backend/src/routes/engagement.routes.ts",
+      "method": "POST",
+      "path": "/api/public/p/:slug/inquire",
+      "classification": "PUBLIC_OR_WEBHOOK",
+      "tenantScoped": false
+    },
+    {
+      "routeFile": "backend/src/routes/engagement.routes.ts",
+      "method": "GET",
+      "path": "/api/public/p/:slug/approve/:token",
+      "classification": "PUBLIC_OR_WEBHOOK",
+      "tenantScoped": false
+    },
+    {
+      "routeFile": "backend/src/routes/engagement.routes.ts",
+      "method": "POST",
+      "path": "/api/public/p/:slug/approve/:token",
+      "classification": "PUBLIC_OR_WEBHOOK",
+      "tenantScoped": false
+    },
+    {
+      "routeFile": "backend/src/routes/engagement.routes.ts",
+      "method": "GET",
+      "path": "/api/public/p/:slug/group/:token",
+      "classification": "PUBLIC_OR_WEBHOOK",
+      "tenantScoped": false
+    },
+    {
+      "routeFile": "backend/src/routes/engagement.routes.ts",
+      "method": "POST",
+      "path": "/api/public/p/:slug/group/:token",
+      "classification": "PUBLIC_OR_WEBHOOK",
+      "tenantScoped": false
+    },
+    {
+      "routeFile": "backend/src/routes/engagement.routes.ts",
+      "method": "GET",
+      "path": "/api/public/p/:slug/passport/:token",
+      "classification": "PUBLIC_OR_WEBHOOK",
+      "tenantScoped": false
+    },
+    {
+      "routeFile": "backend/src/routes/engagement.routes.ts",
+      "method": "POST",
+      "path": "/api/public/p/:slug/passport/:token/transfer",
+      "classification": "PUBLIC_OR_WEBHOOK",
+      "tenantScoped": false
     },
     {
       "routeFile": "backend/src/routes/escalation.routes.ts",
@@ -3185,7 +3458,7 @@
       "routeFile": "backend/src/routes/escalation.routes.ts",
       "method": "GET",
       "path": "/api/v1/workflow-escalations",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
@@ -3269,7 +3542,7 @@
       "routeFile": "backend/src/routes/event.routes.ts",
       "method": "GET",
       "path": "/api/events/stats",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
@@ -4046,7 +4319,7 @@
       "routeFile": "backend/src/routes/intelligence.routes.ts",
       "method": "GET",
       "path": "/api/duplicates/:entity/compare",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
@@ -4102,7 +4375,7 @@
       "routeFile": "backend/src/routes/inventory-costing.routes.ts",
       "method": "POST",
       "path": "/api/layers/:layerId/variant",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
@@ -4466,7 +4739,7 @@
       "routeFile": "backend/src/routes/manufacturing.routes.ts",
       "method": "POST",
       "path": "/api/manufacturing/mrp/plan",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
@@ -5107,6 +5380,216 @@
       "tenantScoped": true
     },
     {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "GET",
+      "path": "/api/ops/omega/records",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/fraud-scan",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/ifrs16-schedule",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/customs-landed-cost",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/ssp-allocate",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/dropship-route",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/transfer-price",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/minority-interest",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/utility-validate",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/allergens-propagate",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/carbon-scope",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/approval-delay-penalty",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/reverse-charge-vat",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/tax-jurisdiction",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/asset-revaluation",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/asset-maintenance-roa",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/project-poc",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/project-evm",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/project-retainage",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/inter-project-billing",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/regional-branch-price",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/inter-company-loan",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/branch-stock-rebalance",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/wave-picking",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/cross-docking",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/what-if-simulation",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/workforce-demand",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/balanced-scorecard",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/esg-scorecard",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/omega-core-engines.routes.ts",
+      "method": "POST",
+      "path": "/api/ops/omega/hse-compliance",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
       "routeFile": "backend/src/routes/operations.routes.ts",
       "method": "GET",
       "path": "/api/budgets",
@@ -5313,14 +5796,14 @@
       "routeFile": "backend/src/routes/operations.routes.ts",
       "method": "GET",
       "path": "/api/timesheets/:projectId/billing-preview",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
       "routeFile": "backend/src/routes/operations.routes.ts",
       "method": "GET",
       "path": "/api/timesheets/:projectId/profitability",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
@@ -6356,7 +6839,7 @@
       "routeFile": "backend/src/routes/promotions.routes.ts",
       "method": "POST",
       "path": "/api/promotions/quote",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
@@ -6370,6 +6853,202 @@
       "routeFile": "backend/src/routes/promotions.routes.ts",
       "method": "PATCH",
       "path": "/api/promotions/:id/active",
+      "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "GET",
+      "path": "/api/public/showcase/:slug",
+      "classification": "PUBLIC_OR_WEBHOOK",
+      "tenantScoped": false
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "GET",
+      "path": "/api/public/booking-page/:slug",
+      "classification": "PUBLIC_OR_WEBHOOK",
+      "tenantScoped": false
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "GET",
+      "path": "/api/public/booking-page/:slug/slots",
+      "classification": "PUBLIC_OR_WEBHOOK",
+      "tenantScoped": false
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "POST",
+      "path": "/api/public/booking-page/:slug/hold",
+      "classification": "PUBLIC_OR_WEBHOOK",
+      "tenantScoped": false
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "POST",
+      "path": "/api/public/booking-page/:slug/book",
+      "classification": "PUBLIC_OR_WEBHOOK",
+      "tenantScoped": false
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "GET",
+      "path": "/api/public/booking/:token",
+      "classification": "PUBLIC_OR_WEBHOOK",
+      "tenantScoped": false
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "POST",
+      "path": "/api/public/booking/:token/cancel",
+      "classification": "PUBLIC_OR_WEBHOOK",
+      "tenantScoped": false
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "GET",
+      "path": "/api/showcases",
+      "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "POST",
+      "path": "/api/showcases",
+      "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "PATCH",
+      "path": "/api/showcases/:id",
+      "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "GET",
+      "path": "/api/showcases/:id/items",
+      "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "PUT",
+      "path": "/api/showcases/:id/items",
+      "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "GET",
+      "path": "/api/booking-pages",
+      "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "POST",
+      "path": "/api/booking-pages",
+      "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "PATCH",
+      "path": "/api/booking-pages/:id",
+      "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "GET",
+      "path": "/api/booking-pages/:id/services",
+      "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "PUT",
+      "path": "/api/booking-pages/:id/services",
+      "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "GET",
+      "path": "/api/availability",
+      "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "PUT",
+      "path": "/api/availability/rules",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "POST",
+      "path": "/api/availability/exceptions",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "DELETE",
+      "path": "/api/availability/exceptions/:id",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "GET",
+      "path": "/api/public-links",
+      "classification": "PUBLIC_OR_WEBHOOK",
+      "tenantScoped": false
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "POST",
+      "path": "/api/public-links",
+      "classification": "PUBLIC_OR_WEBHOOK",
+      "tenantScoped": false
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "POST",
+      "path": "/api/public-links/:id/revoke",
+      "classification": "PUBLIC_OR_WEBHOOK",
+      "tenantScoped": false
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "POST",
+      "path": "/api/public-links/:id/send",
+      "classification": "PUBLIC_OR_WEBHOOK",
+      "tenantScoped": false
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "GET",
+      "path": "/api/bookings/pending",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "POST",
+      "path": "/api/bookings/:id/approve",
+      "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "POST",
+      "path": "/api/bookings/:id/decline",
       "classification": "NO_DIRECT_UI_CALLER",
       "tenantScoped": true
     },
@@ -6943,9 +7622,9 @@
     {
       "routeFile": "backend/src/routes/storefront.routes.ts",
       "method": "GET",
-      "path": "/api/${STOREFRONT_PREFIX}/catalog/qr-whatsapp",
-      "classification": "CONNECTED_TO_UI",
-      "tenantScoped": true
+      "path": "/api/public/v1/catalog/qr-whatsapp",
+      "classification": "PUBLIC_OR_WEBHOOK",
+      "tenantScoped": false
     },
     {
       "routeFile": "backend/src/routes/supplier.routes.ts",
@@ -7046,6 +7725,48 @@
       "tenantScoped": true
     },
     {
+      "routeFile": "backend/src/routes/table-service.routes.ts",
+      "method": "GET",
+      "path": "/api/table-service/tables",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/table-service.routes.ts",
+      "method": "POST",
+      "path": "/api/table-service/tables",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/table-service.routes.ts",
+      "method": "GET",
+      "path": "/api/table-service/sessions",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/table-service.routes.ts",
+      "method": "POST",
+      "path": "/api/table-service/sessions",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/table-service.routes.ts",
+      "method": "PATCH",
+      "path": "/api/table-service/sessions/:id",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/table-service.routes.ts",
+      "method": "DELETE",
+      "path": "/api/table-service/sessions/:id",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
       "routeFile": "backend/src/routes/tax.routes.ts",
       "method": "GET",
       "path": "/api/config",
@@ -7126,7 +7847,7 @@
       "routeFile": "backend/src/routes/transaction.routes.ts",
       "method": "GET",
       "path": "/api/transactions/balance/:customerId",
-      "classification": "NO_DIRECT_UI_CALLER",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {
@@ -7270,6 +7991,41 @@
       "tenantScoped": true
     },
     {
+      "routeFile": "backend/src/routes/updates-v2.routes.ts",
+      "method": "GET",
+      "path": "/api/updates/v2/check",
+      "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/updates-v2.routes.ts",
+      "method": "POST",
+      "path": "/api/updates/v2/telemetry",
+      "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/updates-v2.routes.ts",
+      "method": "POST",
+      "path": "/api/updates/v2/releases",
+      "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/updates-v2.routes.ts",
+      "method": "POST",
+      "path": "/api/updates/v2/releases/:releaseId/promote",
+      "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/updates-v2.routes.ts",
+      "method": "POST",
+      "path": "/api/updates/v2/releases/:releaseId/halt",
+      "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
       "routeFile": "backend/src/routes/updates.routes.ts",
       "method": "GET",
       "path": "/api/updates/:platform/latest.yml",
@@ -7351,6 +8107,27 @@
       "method": "POST",
       "path": "/api/products/:id/variants/:variantId/stock",
       "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/vertical-ops.routes.ts",
+      "method": "GET",
+      "path": "/api/vertical-ops",
+      "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/vertical-ops.routes.ts",
+      "method": "POST",
+      "path": "/api/vertical-ops",
+      "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/vertical-ops.routes.ts",
+      "method": "PATCH",
+      "path": "/api/vertical-ops/:id",
+      "classification": "NO_DIRECT_UI_CALLER",
       "tenantScoped": true
     },
     {
@@ -7715,6 +8492,20 @@
       "method": "POST",
       "path": "/api/v1/workflows/instances/:id/action",
       "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/workflow.routes.ts",
+      "method": "POST",
+      "path": "/api/v1/workflows/instances/:id/rollback",
+      "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/workflow.routes.ts",
+      "method": "POST",
+      "path": "/api/v1/workflows/instances/archive",
+      "classification": "CONNECTED_TO_UI",
       "tenantScoped": true
     },
     {

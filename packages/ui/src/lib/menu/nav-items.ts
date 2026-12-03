@@ -33,6 +33,7 @@ import {
   type LucideIcon,
   Store,
   LineChart,
+  Globe,
 } from 'lucide-react'
 import {
   COMMAND_CONTRACT,
@@ -90,6 +91,7 @@ const NAV_ICONS: Record<NavId, LucideIcon> = {
   coworkers: Wallet,
   billing: CreditCard,
   'market-seller': Store,
+  'public-experience': Globe,
   analysis: LineChart,
   governance: ShieldCheck,
   assistant: Sparkles,

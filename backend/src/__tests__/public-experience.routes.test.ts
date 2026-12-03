@@ -26,6 +26,7 @@ vi.mock('../middleware/workspace.middleware', () => ({
 describe('Public Experience HTTP routes', () => {
   const buildApp = async (overrides?: {
     getPublicShowcaseBySlug?: PublicExperienceService['getPublicShowcaseBySlug']
+    holdPublicSlot?: PublicExperienceService['holdPublicSlot']
     bookPublicSlot?: PublicExperienceService['bookPublicSlot']
     resolvePublicLinkToken?: PublicExperienceService['resolvePublicLinkToken']
   }) => {
@@ -60,6 +61,16 @@ describe('Public Experience HTTP routes', () => {
       resolvePublicLinkToken:
         overrides?.resolvePublicLinkToken ??
         vi.fn(async () => ({ valid: true, targetType: 'showcase' as const, targetId: 'id-1' })),
+      holdPublicSlot:
+        overrides?.holdPublicSlot ??
+        vi.fn(async (_slug, input) => ({
+          appointmentId: '77777777-7777-4777-8777-777777777777',
+          status: 'held',
+          startTime: input.startTime,
+          endTime: '2026-12-10T10:30:00.000Z',
+          holdExpiresAt: '2026-12-10T10:05:00.000Z',
+          holdToken: 'hold-tok-default',
+        })),
       bookPublicSlot:
         overrides?.bookPublicSlot ??
         vi.fn(async (_slug, input) => ({
@@ -186,5 +197,321 @@ describe('Public Experience HTTP routes', () => {
     const [r1, r2] = await Promise.all([req('race-key-1'), req('race-key-2')])
     const statuses = [r1.statusCode, r2.statusCode].sort()
     expect(statuses).toEqual([201, 409])
+  })
+
+  it('reads real product columns (quantity, min_stock_level) and workspace base_currency end-to-end', async () => {
+    const { PublicExperienceService } =
+      await import('../services/public-experience/public-experience.service')
+    const REAL_PRODUCT_COLS = new Set([
+      'id',
+      'workspace_id',
+      'name',
+      'category',
+      'sell_price',
+      'quantity',
+      'min_stock_level',
+      'unit',
+      'image_url',
+      'is_active',
+    ])
+
+    const dbState = {
+      workspaces: [{ id: '11111111-1111-4111-8111-111111111111', base_currency: 'IRT' }],
+      showcases: [
+        {
+          id: '55555555-5555-4555-8555-555555555555',
+          workspace_id: '11111111-1111-4111-8111-111111111111',
+          name: 'حسابچه گالری',
+          slug: 'gallery',
+          status: 'active',
+          layout: 'grid',
+          show_price: true,
+          stock_display: 'count',
+          contact_cta: {},
+        },
+      ],
+      showcase_items: [
+        {
+          id: '22222222-2222-4222-8222-222222222222',
+          workspace_id: '11111111-1111-4111-8111-111111111111',
+          showcase_id: '55555555-5555-4555-8555-555555555555',
+          product_id: '33333333-3333-4333-8333-333333333333',
+          sort_order: 0,
+          category_override: null,
+          custom_title: null,
+          custom_images: [],
+          price_override: null,
+        },
+      ],
+      products: [
+        {
+          id: '33333333-3333-4333-8333-333333333333',
+          workspace_id: '11111111-1111-4111-8111-111111111111',
+          name: 'لپ‌تاپ',
+          category: 'الکترونیک',
+          sell_price: 45_000_000,
+          quantity: 5,
+          min_stock_level: 2,
+          unit: 'عدد',
+          image_url: null,
+          is_active: true,
+        },
+      ],
+      booking_pages: [
+        {
+          id: 'bp-1',
+          workspace_id: '11111111-1111-4111-8111-111111111111',
+          slug: 'clinic',
+          name: 'کلینیک',
+          status: 'active',
+          confirmation_mode: 'manual',
+          lead_time_min: 30,
+          horizon_days: 14,
+          require_phone_otp: false,
+          collect_fields: [],
+          cancel_policy: null,
+        },
+      ],
+      booking_page_services: [
+        {
+          id: '44444444-4444-4444-8444-444444444444',
+          workspace_id: '11111111-1111-4111-8111-111111111111',
+          booking_page_id: 'bp-1',
+          service_product_id: '33333333-3333-4333-8333-333333333333',
+          duration_min: 30,
+          buffer_before_min: 0,
+          buffer_after_min: 0,
+          price_display: true,
+          allowed_staff_ids: [],
+          sort_order: 0,
+        },
+      ],
+      public_links: [] as Array<Record<string, unknown>>,
+    }
+
+    const makeBuilder = (table: keyof typeof dbState) => {
+      const filters: Array<[string, unknown, 'eq' | 'in']> = []
+      let selectCols = ''
+      let pendingInsert: Record<string, unknown> | null = null
+      let pendingUpdate: Record<string, unknown> | null = null
+
+      const run = () => {
+        if (pendingInsert) {
+          const row = { id: 'lnk-1', view_count: 0, ...pendingInsert }
+          dbState[table].push(row as never)
+          return { data: row, error: null, count: 1 }
+        }
+        let rows = [...(dbState[table] as Array<Record<string, unknown>>)]
+        for (const [col, val, op] of filters) {
+          rows =
+            op === 'eq'
+              ? rows.filter((r) => r[col] === val)
+              : rows.filter((r) => (val as unknown[]).includes(r[col]))
+        }
+        if (pendingUpdate) {
+          for (const r of rows) Object.assign(r, pendingUpdate)
+          return { data: rows, error: null, count: rows.length }
+        }
+        if (table === 'products' && selectCols) {
+          for (const col of selectCols
+            .split(',')
+            .map((s) => s.trim())
+            .filter(Boolean)) {
+            if (!REAL_PRODUCT_COLS.has(col)) {
+              return {
+                data: null,
+                error: { message: `column products.${col} does not exist` },
+                count: null,
+              }
+            }
+          }
+        }
+        return { data: rows, error: null, count: rows.length }
+      }
+
+      const builder: Record<string, unknown> = {
+        select: (cols: string) => {
+          selectCols = cols
+          return builder
+        },
+        insert: (row: Record<string, unknown>) => {
+          pendingInsert = row
+          return builder
+        },
+        update: (patch: Record<string, unknown>) => {
+          pendingUpdate = patch
+          return builder
+        },
+        eq: (col: string, val: unknown) => {
+          filters.push([col, val, 'eq'])
+          return builder
+        },
+        in: (col: string, vals: unknown[]) => {
+          filters.push([col, vals, 'in'])
+          return builder
+        },
+        order: () => builder,
+        range: () => builder,
+        maybeSingle: async () => {
+          const res = run()
+          if (res.error) return { data: null, error: res.error }
+          const arr = Array.isArray(res.data) ? res.data : [res.data]
+          return { data: arr[0] ?? null, error: null }
+        },
+        single: async () => {
+          const res = run()
+          if (res.error) return { data: null, error: res.error }
+          const arr = Array.isArray(res.data) ? res.data : [res.data]
+          return { data: arr[0] ?? null, error: null }
+        },
+        then: (resolve: (v: unknown) => void) => resolve(run()),
+      }
+      return builder
+    }
+
+    const fakeDb = { from: (t: keyof typeof dbState) => makeBuilder(t) }
+    const realService = new PublicExperienceService(fakeDb as never)
+    const app = Fastify()
+    await app.register(
+      buildPublicExperienceRoutes(realService, {} as unknown as AppointmentService),
+    )
+
+    const linkRes = await app.inject({
+      method: 'POST',
+      url: '/api/public-links',
+      payload: {
+        targetType: 'showcase',
+        targetId: '55555555-5555-4555-8555-555555555555',
+        channel: 'qr',
+      },
+    })
+    expect(linkRes.statusCode).toBe(201)
+    const createdUrl = new URL(linkRes.json().data.shareUrl, 'https://hisabche.com')
+    const token = createdUrl.searchParams.get('l')
+    expect(token).toBeTruthy()
+
+    const showcaseRes = await app.inject({
+      method: 'GET',
+      url: `/api/public/showcase/gallery?page=1&limit=24&l=${encodeURIComponent(token!)}`,
+    })
+    expect(showcaseRes.statusCode).toBe(200)
+    const scBody = showcaseRes.json()
+    expect(scBody.name).toBe('حسابچه گالری')
+    expect(scBody.items).toHaveLength(1)
+    expect(scBody.items[0].priceMinor).toBe(45_000_000)
+    expect(scBody.items[0].currency).toBe('IRT')
+    expect(scBody.items[0].stockStatus).toBe('in_stock')
+    expect(scBody.items[0].stockCount).toBe(5)
+
+    const bpRes = await app.inject({
+      method: 'GET',
+      url: '/api/public/booking-page/clinic',
+    })
+    expect(bpRes.statusCode).toBe(200)
+    expect(bpRes.json().services[0].currency).toBe('IRT')
+  })
+
+  it('POST /hold delegates to holdPublicSlot (held status, no fake customer) and rejects scoped link mismatches', async () => {
+    const holdSpy = vi.fn(async () => ({
+      appointmentId: '77777777-7777-4777-8777-777777777777',
+      status: 'held',
+      startTime: '2026-12-10T10:00:00.000Z',
+      endTime: '2026-12-10T10:30:00.000Z',
+      holdExpiresAt: '2026-12-10T10:05:00.000Z',
+      holdToken: 'hold-tok-1',
+    }))
+    const bookSpy = vi.fn()
+    const { PublicExperienceError } =
+      await import('../services/public-experience/public-experience.service')
+    const getShowcaseSpy = vi.fn(async (_slug: string, _p = 1, _l = 24, token?: string) => {
+      if (token === 'wrong-target-token') {
+        throw new PublicExperienceError(403, 'PUBLIC_LINK_SCOPE_MISMATCH', 'Link does not match')
+      }
+      return {
+        slug: 'showcase-1',
+        name: 'S1',
+        layout: 'grid',
+        showPrice: true,
+        stockDisplay: 'status',
+        contactCta: {},
+        items: [],
+        total: 0,
+        page: 1,
+        limit: 24,
+      }
+    })
+
+    const app = await buildApp({
+      holdPublicSlot: holdSpy,
+      bookPublicSlot: bookSpy,
+      getPublicShowcaseBySlug: getShowcaseSpy,
+    })
+
+    const holdRes = await app.inject({
+      method: 'POST',
+      url: '/api/public/booking-page/salon-1/hold',
+      payload: {
+        serviceProductId: '44444444-4444-4444-8444-444444444444',
+        startTime: '2026-12-10T10:00:00.000Z',
+        idempotencyKey: 'hold-key-1234',
+      },
+    })
+    expect(holdRes.statusCode).toBe(201)
+    expect(holdRes.json().status).toBe('held')
+    expect(holdSpy).toHaveBeenCalledTimes(1)
+    expect(bookSpy).not.toHaveBeenCalled()
+
+    const mismatchRes = await app.inject({
+      method: 'GET',
+      url: '/api/public/showcase/showcase-1?l=wrong-target-token',
+    })
+    expect(mismatchRes.statusCode).toBe(403)
+    expect(mismatchRes.json().code).toBe('PUBLIC_LINK_SCOPE_MISMATCH')
+  })
+
+  it('derives deterministic idempotent booking tokens and fails closed when requirePhoneOtp is enabled without SMS provider', async () => {
+    const { deriveIdempotentPublicToken, hashPublicToken } =
+      await import('../services/crm/appointment.service')
+    const t1 = deriveIdempotentPublicToken('ws-1', 'idem-abc-123', 'booking')
+    const t2 = deriveIdempotentPublicToken('ws-1', 'idem-abc-123', 'booking')
+    const tOtherWs = deriveIdempotentPublicToken('ws-2', 'idem-abc-123', 'booking')
+    expect(t1.rawToken).toBe(t2.rawToken)
+    expect(hashPublicToken(t1.rawToken)).toBe(t1.tokenHash)
+    expect(t1.rawToken).not.toBe(tOtherWs.rawToken)
+
+    const { PublicExperienceService } =
+      await import('../services/public-experience/public-experience.service')
+    const fakeDb = {
+      from: () => ({
+        select: () => ({
+          eq: () => ({
+            eq: () => ({
+              maybeSingle: async () => ({
+                data: {
+                  id: 'page-otp',
+                  workspace_id: 'ws-1',
+                  slug: 'otp-salon',
+                  status: 'active',
+                  require_phone_otp: true,
+                  confirmation_mode: 'manual',
+                },
+                error: null,
+              }),
+            }),
+          }),
+        }),
+      }),
+    }
+    const svc = new PublicExperienceService(fakeDb as never)
+    await expect(
+      svc.bookPublicSlot('otp-salon', {
+        serviceProductId: '44444444-4444-4444-8444-444444444444',
+        startTime: '2026-12-10T10:00:00.000Z',
+        customerName: 'Ali',
+        customerPhone: '09120000001',
+        otpCode: '123456',
+        idempotencyKey: 'otp-idem-key-1',
+      }),
+    ).rejects.toMatchObject({ statusCode: 503, code: 'PHONE_OTP_PROVIDER_UNCONFIGURED' })
   })
 })

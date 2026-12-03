@@ -1615,7 +1615,9 @@
     "campaigns": "کمپین‌ها",
     "campaigns_description": "پیام و نظرسنجی ایمیلی برای مشتریان",
     "developers": "توسعه‌دهندگان",
-    "marketplace": "بازارچه"
+    "marketplace": "بازارچه",
+    "public_experience": "ویترین و رزرو عمومی",
+    "public_experience_description": "ساخت گالری محصولات، صفحه رزرو نوبت، لینک و کد QR"
   },
   "dateRange": {
     "today": "امروز",

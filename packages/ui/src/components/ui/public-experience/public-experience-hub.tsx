@@ -2,24 +2,42 @@
 
 import { useMemo, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
-import { Check, Copy, Download, Link2, QrCode, Send, XCircle } from 'lucide-react'
 import {
+  Check,
+  Copy,
+  Download,
+  ExternalLink,
+  Link2,
+  QrCode,
+  Send,
+  Trash2,
+  XCircle,
+} from 'lucide-react'
+import { toast } from 'sonner'
+import { PUBLIC_EXPERIENCE_BY_INDUSTRY, type IndustryKey } from '@hisabche/validation'
+import {
+  apiErrorMessage,
   useAvailability,
   useBookingPages,
+  useBookingPageServices,
   useCreateBookingPage,
   useCreatePublicLink,
   useCreateShowcase,
   useDecidePublicBooking,
+  useDeleteAvailabilityException,
   useMyCapabilities,
   usePendingBookings,
   useProducts,
   usePublicLinks,
-  useReplaceAvailabilityRules,
   useRevokePublicLink,
   useSendPublicLink,
+  useShowcaseItems,
   useShowcases,
+  useUpdateBookingPage,
+  useUpdateShowcase,
   useUpsertBookingPageServices,
   useUpsertShowcaseItems,
+  useWorkspaceProfile,
 } from '@hisabche/api'
 import { PageShellHeader, PageTemplate } from '../page-template'
 import { SegmentedControl } from '../segmented-control'
@@ -35,15 +53,37 @@ export function PublicExperienceHubContainer() {
   const t = useTranslations('publicExperience')
   const locale = useLocale()
   const caps = useMyCapabilities()
+  const profileQuery = useWorkspaceProfile()
 
-  const canManageShowcases = caps.can('showcase.manage') === true
-  const canManageBookingPages = caps.can('bookingpage.manage') === true
+  const industryGating = useMemo(() => {
+    const types = (profileQuery.data?.businessTypes ?? []) as IndustryKey[]
+    if (types.length === 0) return { allowShowcase: true, allowBooking: true }
+    let allowShowcase = false
+    let allowBooking = false
+    for (const key of types) {
+      const rule = PUBLIC_EXPERIENCE_BY_INDUSTRY[key]
+      if (!rule) {
+        allowShowcase = true
+        allowBooking = true
+        continue
+      }
+      if (rule.showcaseState !== 'not_applicable') allowShowcase = true
+      if (rule.bookingState !== 'not_applicable') allowBooking = true
+    }
+    return { allowShowcase, allowBooking }
+  }, [profileQuery.data?.businessTypes])
+
+  const canManageShowcases = caps.can('showcase.manage') === true && industryGating.allowShowcase
+  const canManageBookingPages =
+    caps.can('bookingpage.manage') === true && industryGating.allowBooking
   const canCreateLinks = caps.can('publiclink.create') === true
   const canSendLinks = caps.can('publiclink.send') === true
-  const canApproveBookings = caps.can('booking.approve') === true
+  const canApproveBookings = caps.can('booking.approve') === true && industryGating.allowBooking
   const canViewBookings =
-    caps.can('booking.view_all') === true || caps.can('booking.view_own') === true
-  const canManageAvailability = caps.can('availability.manage_own') === true
+    (caps.can('booking.view_all') === true || caps.can('booking.view_own') === true) &&
+    industryGating.allowBooking
+  const canManageAvailability =
+    caps.can('availability.manage_own') === true && industryGating.allowBooking
 
   const availableTabs = useMemo(() => {
     const list: Array<{ value: HubTab; label: string }> = []
@@ -80,10 +120,12 @@ export function PublicExperienceHubContainer() {
   const pendingQuery = usePendingBookings(canViewBookings)
 
   const createShowcase = useCreateShowcase()
+  const updateShowcase = useUpdateShowcase()
   const upsertShowcaseItems = useUpsertShowcaseItems()
   const createBookingPage = useCreateBookingPage()
+  const updateBookingPage = useUpdateBookingPage()
   const upsertServices = useUpsertBookingPageServices()
-  const replaceRules = useReplaceAvailabilityRules()
+  const deleteException = useDeleteAvailabilityException()
   const createLink = useCreatePublicLink()
   const revokeLink = useRevokePublicLink()
   const sendLink = useSendPublicLink()
@@ -93,18 +135,36 @@ export function PublicExperienceHubContainer() {
   const [scSlug, setScSlug] = useState('')
   const [scLayout, setScLayout] = useState<'grid' | 'list' | 'menu'>('grid')
   const [scStockDisplay, setScStockDisplay] = useState<'none' | 'status' | 'count'>('status')
+  const [scShowPrice, setScShowPrice] = useState(true)
+  const [scVisibility, setScVisibility] = useState<'public' | 'link_only'>('public')
   const [selectedShowcaseId, setSelectedShowcaseId] = useState('')
-  const [pickedProductIds, setPickedProductIds] = useState<string[]>([])
+  const [productSearch, setProductSearch] = useState('')
+  const [pickedProductIds, setPickedProductIds] = useState<string[] | null>(null)
+
+  const effectiveShowcaseId = selectedShowcaseId || showcasesQuery.data?.[0]?.id || ''
+  const showcaseItemsQuery = useShowcaseItems(effectiveShowcaseId, canManageShowcases)
+  const effectivePickedProductIds =
+    pickedProductIds ?? (showcaseItemsQuery.data ?? []).map((i) => i.product_id)
 
   const [bpName, setBpName] = useState('')
   const [bpSlug, setBpSlug] = useState('')
   const [bpMode, setBpMode] = useState<'manual' | 'automatic'>('manual')
+  const [bpTimezone, setBpTimezone] = useState(locale === 'af' ? 'Asia/Kabul' : 'Asia/Tehran')
+  const [bpVisibility, setBpVisibility] = useState<'public' | 'link_only'>('public')
   const [selectedPageId, setSelectedPageId] = useState('')
   const [bpServiceId, setBpServiceId] = useState('')
   const [bpDuration, setBpDuration] = useState('30')
+  const [bpBufferBefore, setBpBufferBefore] = useState('0')
+  const [bpBufferAfter, setBpBufferAfter] = useState('0')
+
+  const effectivePageId = selectedPageId || bookingPagesQuery.data?.[0]?.id || ''
+  const pageServicesQuery = useBookingPageServices(effectivePageId, canManageBookingPages)
 
   const [linkTargetType, setLinkTargetType] = useState<'showcase' | 'booking_page'>('showcase')
   const [linkTargetId, setLinkTargetId] = useState('')
+  const [linkLocale, setLinkLocale] = useState<'fa' | 'af' | 'en'>(
+    locale === 'af' || locale === 'en' ? locale : 'fa',
+  )
   const [generatedQr, setGeneratedQr] = useState<{
     shareUrl: string
     qrDataUrl: string
@@ -183,22 +243,47 @@ export function PublicExperienceHubContainer() {
                     ]}
                   />
                 </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <SelectField
+                    value={scVisibility}
+                    onChange={(v) => setScVisibility(v as 'public' | 'link_only')}
+                    options={[
+                      { value: 'public', label: 'Public' },
+                      { value: 'link_only', label: 'Link Only' },
+                    ]}
+                  />
+                  <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-[hsl(var(--border-default))] px-3 py-2 text-xs">
+                    <input
+                      type="checkbox"
+                      checked={scShowPrice}
+                      onChange={(e) => setScShowPrice(e.target.checked)}
+                    />
+                    <span>{t('cta.order')} / Price</span>
+                  </label>
+                </div>
                 <Button
                   type="button"
                   disabled={!scName.trim() || !scSlug.trim() || createShowcase.isPending}
                   onClick={async () => {
-                    const created = await createShowcase.mutateAsync({
-                      name: scName.trim(),
-                      slug: scSlug.trim(),
-                      status: 'active',
-                      layout: scLayout,
-                      showPrice: true,
-                      stockDisplay: scStockDisplay,
-                      contactCta: {},
-                    })
-                    setSelectedShowcaseId(created.id)
-                    setScName('')
-                    setScSlug('')
+                    try {
+                      const created = await createShowcase.mutateAsync({
+                        name: scName.trim(),
+                        slug: scSlug.trim(),
+                        status: 'active',
+                        visibilityMode: scVisibility,
+                        layout: scLayout,
+                        showPrice: scShowPrice,
+                        stockDisplay: scStockDisplay,
+                        contactCta: {},
+                      })
+                      setSelectedShowcaseId(created.id)
+                      setPickedProductIds([])
+                      setScName('')
+                      setScSlug('')
+                      toast.success(t('hub.showcase.save'))
+                    } catch (err) {
+                      toast.error(apiErrorMessage(err, t('errors.forbidden')))
+                    }
                   }}
                 >
                   {t('hub.showcase.save')}
@@ -211,55 +296,114 @@ export function PublicExperienceHubContainer() {
                 <CardTitle>{t('hub.showcase.itemsTitle')}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
-                <SelectField
-                  value={selectedShowcaseId || showcasesQuery.data?.[0]?.id || ''}
-                  onChange={setSelectedShowcaseId}
-                  options={(showcasesQuery.data ?? []).map((s) => ({
-                    value: s.id,
-                    label: `${s.name} (/${s.slug})`,
-                  }))}
-                  placeholder={t('hub.showcase.pickShowcase')}
+                <div className="flex items-center gap-2">
+                  <div className="flex-1">
+                    <SelectField
+                      value={effectiveShowcaseId}
+                      onChange={(v) => {
+                        setSelectedShowcaseId(v)
+                        setPickedProductIds(null)
+                      }}
+                      options={(showcasesQuery.data ?? []).map((s) => ({
+                        value: s.id,
+                        label: `${s.name} (/${s.slug}) [${s.status}]`,
+                      }))}
+                      placeholder={t('hub.showcase.pickShowcase')}
+                    />
+                  </div>
+                  {effectiveShowcaseId ? (
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={() => {
+                        const current = (showcasesQuery.data ?? []).find(
+                          (s) => s.id === effectiveShowcaseId,
+                        )
+                        if (!current) return
+                        const nextStatus = current.status === 'active' ? 'draft' : 'active'
+                        void updateShowcase
+                          .mutateAsync({ id: current.id, status: nextStatus })
+                          .then(() => toast.success(nextStatus))
+                          .catch((err) => toast.error(apiErrorMessage(err, t('errors.forbidden'))))
+                      }}
+                    >
+                      {(showcasesQuery.data ?? []).find((s) => s.id === effectiveShowcaseId)
+                        ?.status === 'active'
+                        ? 'Archive/Draft'
+                        : 'Activate'}
+                    </Button>
+                  ) : null}
+                  {(() => {
+                    const current = (showcasesQuery.data ?? []).find(
+                      (s) => s.id === effectiveShowcaseId,
+                    )
+                    return current ? (
+                      <a
+                        href={`/${locale}/p/${current.slug}/showcase`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex min-h-[36px] items-center rounded-lg border border-[hsl(var(--border-default))] px-2"
+                      >
+                        <ExternalLink className="size-4" aria-hidden="true" />
+                      </a>
+                    ) : null
+                  })()}
+                </div>
+                <Input
+                  value={productSearch}
+                  onChange={(e) => setProductSearch(e.target.value)}
+                  placeholder="..."
                 />
                 <div className="max-h-48 space-y-1 overflow-y-auto rounded-xl border border-[hsl(var(--border-default))] p-2">
-                  {(productsQuery.data?.products ?? []).map((p) => {
-                    const pid = p.id ?? ''
-                    const checked = pickedProductIds.includes(pid)
-                    return (
-                      <label
-                        key={pid}
-                        className="flex cursor-pointer items-center justify-between rounded-lg px-2 py-1.5 text-sm hover:bg-[hsl(var(--surface-muted))]"
-                      >
-                        <span>{p.name}</span>
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          onChange={() =>
-                            setPickedProductIds((prev) =>
-                              checked ? prev.filter((x) => x !== pid) : [...prev, pid],
-                            )
-                          }
-                        />
-                      </label>
+                  {(productsQuery.data?.products ?? [])
+                    .filter((p) =>
+                      !productSearch.trim()
+                        ? true
+                        : p.name.toLowerCase().includes(productSearch.trim().toLowerCase()),
                     )
-                  })}
+                    .map((p) => {
+                      const pid = p.id ?? ''
+                      const checked = effectivePickedProductIds.includes(pid)
+                      return (
+                        <label
+                          key={pid}
+                          className="flex cursor-pointer items-center justify-between rounded-lg px-2 py-1.5 text-sm hover:bg-[hsl(var(--surface-muted))]"
+                        >
+                          <span>{p.name}</span>
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() =>
+                              setPickedProductIds(
+                                checked
+                                  ? effectivePickedProductIds.filter((x) => x !== pid)
+                                  : [...effectivePickedProductIds, pid],
+                              )
+                            }
+                          />
+                        </label>
+                      )
+                    })}
                 </div>
                 <Button
                   type="button"
-                  disabled={
-                    !(selectedShowcaseId || showcasesQuery.data?.[0]?.id) ||
-                    upsertShowcaseItems.isPending
-                  }
-                  onClick={() => {
-                    const sid = selectedShowcaseId || showcasesQuery.data?.[0]?.id
-                    if (!sid) return
-                    void upsertShowcaseItems.mutateAsync({
-                      showcaseId: sid,
-                      items: pickedProductIds.map((productId, sortOrder) => ({
-                        productId,
-                        sortOrder,
-                        customImages: [],
-                      })),
-                    })
+                  disabled={!effectiveShowcaseId || upsertShowcaseItems.isPending}
+                  onClick={async () => {
+                    if (!effectiveShowcaseId) return
+                    try {
+                      await upsertShowcaseItems.mutateAsync({
+                        showcaseId: effectiveShowcaseId,
+                        items: effectivePickedProductIds.map((productId, sortOrder) => ({
+                          productId,
+                          sortOrder,
+                          customImages: [],
+                        })),
+                      })
+                      toast.success(t('hub.showcase.saveItems'))
+                    } catch (err) {
+                      toast.error(apiErrorMessage(err, t('errors.forbidden')))
+                    }
                   }}
                 >
                   {t('hub.showcase.saveItems')}
@@ -288,34 +432,60 @@ export function PublicExperienceHubContainer() {
                     onChange={(e) => setBpSlug(e.target.value)}
                     placeholder={t('hub.booking.slugPlaceholder')}
                   />
+                  <div className="grid grid-cols-2 gap-2">
+                    <SelectField
+                      value={bpMode}
+                      onChange={(v) => setBpMode(v as 'manual' | 'automatic')}
+                      options={[
+                        { value: 'manual', label: t('hub.booking.modeManual') },
+                        { value: 'automatic', label: t('hub.booking.modeAutomatic') },
+                      ]}
+                    />
+                    <SelectField
+                      value={bpTimezone}
+                      onChange={setBpTimezone}
+                      options={[
+                        { value: 'Asia/Tehran', label: 'Asia/Tehran' },
+                        { value: 'Asia/Kabul', label: 'Asia/Kabul' },
+                        { value: 'Asia/Dubai', label: 'Asia/Dubai' },
+                        { value: 'UTC', label: 'UTC' },
+                      ]}
+                    />
+                  </div>
                   <SelectField
-                    value={bpMode}
-                    onChange={(v) => setBpMode(v as 'manual' | 'automatic')}
+                    value={bpVisibility}
+                    onChange={(v) => setBpVisibility(v as 'public' | 'link_only')}
                     options={[
-                      { value: 'manual', label: t('hub.booking.modeManual') },
-                      { value: 'automatic', label: t('hub.booking.modeAutomatic') },
+                      { value: 'public', label: 'Public' },
+                      { value: 'link_only', label: 'Link Only' },
                     ]}
                   />
                   <Button
                     type="button"
                     disabled={!bpName.trim() || !bpSlug.trim() || createBookingPage.isPending}
                     onClick={async () => {
-                      const created = await createBookingPage.mutateAsync({
-                        name: bpName.trim(),
-                        slug: bpSlug.trim(),
-                        status: 'active',
-                        confirmationMode: bpMode,
-                        leadTimeMin: 60,
-                        horizonDays: 30,
-                        holdTtlSec: 300,
-                        pendingExpireMin: 1440,
-                        requirePhoneOtp: false,
-                        collectFields: { name: true, phone: true, notes: true },
-                        timezone: 'Asia/Tehran',
-                      })
-                      setSelectedPageId(created.id)
-                      setBpName('')
-                      setBpSlug('')
+                      try {
+                        const created = await createBookingPage.mutateAsync({
+                          name: bpName.trim(),
+                          slug: bpSlug.trim(),
+                          status: 'active',
+                          visibilityMode: bpVisibility,
+                          confirmationMode: bpMode,
+                          leadTimeMin: 60,
+                          horizonDays: 30,
+                          holdTtlSec: 300,
+                          pendingExpireMin: 1440,
+                          requirePhoneOtp: false,
+                          collectFields: { name: true, phone: true, notes: true },
+                          timezone: bpTimezone,
+                        })
+                        setSelectedPageId(created.id)
+                        setBpName('')
+                        setBpSlug('')
+                        toast.success(t('hub.booking.save'))
+                      } catch (err) {
+                        toast.error(apiErrorMessage(err, t('errors.forbidden')))
+                      }
                     }}
                   >
                     {t('hub.booking.save')}
@@ -331,63 +501,186 @@ export function PublicExperienceHubContainer() {
               <CardContent className="space-y-3">
                 {canManageBookingPages ? (
                   <>
-                    <SelectField
-                      value={selectedPageId || bookingPagesQuery.data?.[0]?.id || ''}
-                      onChange={setSelectedPageId}
-                      options={(bookingPagesQuery.data ?? []).map((b) => ({
-                        value: b.id,
-                        label: `${b.name} (/${b.slug})`,
-                      }))}
-                    />
-                    <div className="grid grid-cols-2 gap-2">
-                      <SelectField
-                        value={bpServiceId}
-                        onChange={setBpServiceId}
-                        options={(productsQuery.data?.products ?? []).map((p) => ({
-                          value: p.id ?? '',
-                          label: p.name,
-                        }))}
-                        placeholder={t('hub.booking.pickService')}
-                      />
+                    <div className="flex items-center gap-2">
+                      <div className="flex-1">
+                        <SelectField
+                          value={effectivePageId}
+                          onChange={setSelectedPageId}
+                          options={(bookingPagesQuery.data ?? []).map((b) => ({
+                            value: b.id,
+                            label: `${b.name} (/${b.slug}) [${b.status}]`,
+                          }))}
+                        />
+                      </div>
+                      {effectivePageId ? (
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          onClick={() => {
+                            const current = (bookingPagesQuery.data ?? []).find(
+                              (b) => b.id === effectivePageId,
+                            )
+                            if (!current) return
+                            const nextMode =
+                              current.confirmation_mode === 'manual' ? 'automatic' : 'manual'
+                            void updateBookingPage
+                              .mutateAsync({ id: current.id, confirmationMode: nextMode })
+                              .then(() => toast.success(nextMode))
+                              .catch((err) =>
+                                toast.error(apiErrorMessage(err, t('errors.forbidden'))),
+                              )
+                          }}
+                        >
+                          {(bookingPagesQuery.data ?? []).find((b) => b.id === effectivePageId)
+                            ?.confirmation_mode === 'manual'
+                            ? t('hub.booking.modeAutomatic')
+                            : t('hub.booking.modeManual')}
+                        </Button>
+                      ) : null}
+                    </div>
+                    <div className="grid grid-cols-4 gap-2">
+                      <div className="col-span-2">
+                        <SelectField
+                          value={bpServiceId}
+                          onChange={setBpServiceId}
+                          options={(productsQuery.data?.products ?? []).map((p) => ({
+                            value: p.id ?? '',
+                            label: p.name,
+                          }))}
+                          placeholder={t('hub.booking.pickService')}
+                        />
+                      </div>
                       <Input
                         type="number"
                         value={bpDuration}
                         onChange={(e) => setBpDuration(e.target.value)}
                         placeholder="30"
                       />
+                      <Input
+                        type="number"
+                        value={bpBufferAfter}
+                        onChange={(e) => setBpBufferAfter(e.target.value)}
+                        placeholder="0"
+                      />
                     </div>
                     <Button
                       type="button"
-                      disabled={!bpServiceId || upsertServices.isPending}
-                      onClick={() => {
-                        const pid = selectedPageId || bookingPagesQuery.data?.[0]?.id
-                        if (!pid || !bpServiceId) return
-                        void upsertServices.mutateAsync({
-                          bookingPageId: pid,
-                          services: [
-                            {
-                              serviceProductId: bpServiceId,
-                              durationMin: Math.max(5, Number(bpDuration) || 30),
-                              bufferBeforeMin: 0,
-                              bufferAfterMin: 0,
-                              priceDisplay: 'live',
-                              allowedStaffIds: [],
-                              sortOrder: 0,
-                            },
-                          ],
-                        })
+                      disabled={!effectivePageId || !bpServiceId || upsertServices.isPending}
+                      onClick={async () => {
+                        if (!effectivePageId || !bpServiceId) return
+                        const existing = (pageServicesQuery.data ?? []).filter(
+                          (s) => s.service_product_id !== bpServiceId,
+                        )
+                        const merged = [
+                          ...existing.map((s, idx) => ({
+                            serviceProductId: s.service_product_id,
+                            resourceId: s.resource_id ?? undefined,
+                            durationMin: s.duration_min,
+                            bufferBeforeMin: s.buffer_before_min,
+                            bufferAfterMin: s.buffer_after_min,
+                            priceDisplay: s.price_display,
+                            allowedStaffIds: s.allowed_staff_ids,
+                            sortOrder: idx,
+                          })),
+                          {
+                            serviceProductId: bpServiceId,
+                            durationMin: Math.max(5, Number(bpDuration) || 30),
+                            bufferBeforeMin: Math.max(0, Number(bpBufferBefore) || 0),
+                            bufferAfterMin: Math.max(0, Number(bpBufferAfter) || 0),
+                            priceDisplay: 'live' as const,
+                            allowedStaffIds: [],
+                            sortOrder: existing.length,
+                          },
+                        ]
+                        try {
+                          await upsertServices.mutateAsync({
+                            bookingPageId: effectivePageId,
+                            services: merged,
+                          })
+                          setBpServiceId('')
+                          setBpBufferBefore('0')
+                          toast.success(t('hub.booking.saveService'))
+                        } catch (err) {
+                          toast.error(apiErrorMessage(err, t('errors.forbidden')))
+                        }
                       }}
                     >
                       {t('hub.booking.saveService')}
                     </Button>
+                    {(pageServicesQuery.data ?? []).length > 0 ? (
+                      <div className="space-y-1">
+                        {(pageServicesQuery.data ?? []).map((svc) => {
+                          const prodName =
+                            (productsQuery.data?.products ?? []).find(
+                              (p) => p.id === svc.service_product_id,
+                            )?.name ?? svc.service_product_id
+                          return (
+                            <div
+                              key={svc.id}
+                              className="flex items-center justify-between rounded-lg border border-[hsl(var(--border-default))] px-2.5 py-1.5 text-xs"
+                            >
+                              <span>
+                                {prodName} · {svc.duration_min}m
+                              </span>
+                              <Button
+                                type="button"
+                                size="sm"
+                                variant="ghost"
+                                onClick={() => {
+                                  const remaining = (pageServicesQuery.data ?? [])
+                                    .filter((x) => x.service_product_id !== svc.service_product_id)
+                                    .map((s, idx) => ({
+                                      serviceProductId: s.service_product_id,
+                                      resourceId: s.resource_id ?? undefined,
+                                      durationMin: s.duration_min,
+                                      bufferBeforeMin: s.buffer_before_min,
+                                      bufferAfterMin: s.buffer_after_min,
+                                      priceDisplay: s.price_display,
+                                      allowedStaffIds: s.allowed_staff_ids,
+                                      sortOrder: idx,
+                                    }))
+                                  void upsertServices.mutateAsync({
+                                    bookingPageId: effectivePageId,
+                                    services: remaining,
+                                  })
+                                }}
+                              >
+                                <Trash2 className="size-3.5" aria-hidden="true" />
+                              </Button>
+                            </div>
+                          )
+                        })}
+                      </div>
+                    ) : null}
                   </>
                 ) : null}
                 {canManageAvailability ? (
-                  <p className="text-xs text-[hsl(var(--fg-secondary))]">
-                    {t('hub.booking.rulesCount', {
-                      count: availabilityQuery.data?.rules.length ?? 0,
-                    })}
-                  </p>
+                  <div className="space-y-2 border-t border-[hsl(var(--border-default))] pt-2">
+                    <p className="text-xs text-[hsl(var(--fg-secondary))]">
+                      {t('hub.booking.rulesCount', {
+                        count: availabilityQuery.data?.rules.length ?? 0,
+                      })}
+                    </p>
+                    {(availabilityQuery.data?.exceptions ?? []).map((ex) => (
+                      <div
+                        key={ex.id}
+                        className="flex items-center justify-between rounded-lg border border-[hsl(var(--border-default))] px-2 py-1 text-xs"
+                      >
+                        <span>
+                          {ex.type}: {new Date(ex.startAt).toLocaleDateString(locale)}
+                        </span>
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => void deleteException.mutateAsync(ex.id)}
+                        >
+                          <Trash2 className="size-3" aria-hidden="true" />
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
                 ) : null}
               </CardContent>
             </Card>
@@ -428,20 +721,34 @@ export function PublicExperienceHubContainer() {
                     }))}
                     placeholder={t('hub.links.pickTarget')}
                   />
+                  <SelectField
+                    value={linkLocale}
+                    onChange={(v) => setLinkLocale(v as 'fa' | 'af' | 'en')}
+                    options={[
+                      { value: 'fa', label: 'فارسی (fa)' },
+                      { value: 'af', label: 'دری (af)' },
+                      { value: 'en', label: 'English (en)' },
+                    ]}
+                  />
                   <Button
                     type="button"
                     disabled={!linkTargetId || createLink.isPending}
                     onClick={async () => {
-                      const res = await createLink.mutateAsync({
-                        targetType: linkTargetType,
-                        targetId: linkTargetId,
-                        channel: 'qr',
-                      })
-                      setGeneratedQr({
-                        shareUrl: res.shareUrl,
-                        qrDataUrl: res.qrDataUrl,
-                        qrSvg: res.qrSvg,
-                      })
+                      try {
+                        const res = await createLink.mutateAsync({
+                          targetType: linkTargetType,
+                          targetId: linkTargetId,
+                          channel: 'qr',
+                          locale: linkLocale,
+                        })
+                        setGeneratedQr({
+                          shareUrl: res.shareUrl,
+                          qrDataUrl: res.qrDataUrl,
+                          qrSvg: res.qrSvg,
+                        })
+                      } catch (err) {
+                        toast.error(apiErrorMessage(err, t('errors.forbidden')))
+                      }
                     }}
                   >
                     <Link2 className="me-1 size-4" aria-hidden="true" />

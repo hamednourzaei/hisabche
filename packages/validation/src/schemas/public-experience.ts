@@ -32,8 +32,12 @@ export type AvailabilityExceptionType = (typeof AVAILABILITY_EXCEPTION_TYPES)[nu
 export const PUBLIC_LINK_TARGET_TYPES = ['showcase', 'booking_page'] as const
 export type PublicLinkTargetType = (typeof PUBLIC_LINK_TARGET_TYPES)[number]
 
+export const VISIBILITY_MODES = ['public', 'link_only'] as const
+export type VisibilityMode = (typeof VISIBILITY_MODES)[number]
+
 export const PUBLIC_BOOKING_STATUSES = [
   'scheduled',
+  'held',
   'pending',
   'confirmed',
   'completed',
@@ -74,6 +78,7 @@ export const createShowcaseSchema = z.object({
   name: z.string().trim().min(1).max(120),
   slug: slugSchema,
   status: z.enum(SHOWCASE_STATUSES).default('draft'),
+  visibilityMode: z.enum(VISIBILITY_MODES).default('public'),
   layout: z.enum(SHOWCASE_LAYOUTS).default('grid'),
   showPrice: z.boolean().default(true),
   stockDisplay: z.enum(STOCK_DISPLAY_MODES).default('status'),
@@ -108,6 +113,7 @@ export const createBookingPageSchema = z.object({
   name: z.string().trim().min(1).max(120),
   slug: slugSchema,
   status: z.enum(SHOWCASE_STATUSES).default('draft'),
+  visibilityMode: z.enum(VISIBILITY_MODES).default('public'),
   confirmationMode: z.enum(BOOKING_CONFIRMATION_MODES).default('manual'),
   leadTimeMin: z.number().int().min(0).max(43_200).default(60),
   horizonDays: z.number().int().min(1).max(365).default(30),
@@ -116,7 +122,23 @@ export const createBookingPageSchema = z.object({
   requirePhoneOtp: z.boolean().default(false),
   collectFields: bookingCollectFieldsSchema.default({ name: true, phone: true, notes: true }),
   cancelPolicy: z.string().trim().max(500).nullable().optional(),
-  timezone: z.string().trim().min(1).max(64).default('Asia/Tehran'),
+  timezone: z
+    .string()
+    .trim()
+    .min(1)
+    .max(64)
+    .refine(
+      (tz) => {
+        try {
+          Intl.DateTimeFormat(undefined, { timeZone: tz })
+          return true
+        } catch {
+          return false
+        }
+      },
+      { message: 'Invalid IANA timezone identifier' },
+    )
+    .optional(),
   branchId: z.string().uuid().nullable().optional(),
 })
 
@@ -124,6 +146,7 @@ export const updateBookingPageSchema = createBookingPageSchema.partial()
 
 export const bookingPageServiceInputSchema = z.object({
   serviceProductId: z.string().uuid(),
+  resourceId: z.string().uuid().nullable().optional(),
   durationMin: z.number().int().min(5).max(1440).default(30),
   bufferBeforeMin: z.number().int().min(0).max(240).default(0),
   bufferAfterMin: z.number().int().min(0).max(240).default(0),
@@ -191,6 +214,7 @@ export const publicCreateBookingSchema = z.object({
   customerPhone: z.string().trim().min(6).max(32),
   notes: z.string().trim().max(500).optional(),
   otpCode: z.string().trim().min(4).max(10).optional(),
+  holdToken: z.string().trim().min(8).max(128).optional(),
   idempotencyKey: z.string().trim().min(8).max(128),
   honeypot: z.string().max(0).optional(),
 })
@@ -207,6 +231,7 @@ export const createPublicLinkSchema = z.object({
   targetType: z.enum(PUBLIC_LINK_TARGET_TYPES),
   targetId: z.string().uuid(),
   channel: z.enum(['link', 'whatsapp', 'sms', 'qr']).default('link'),
+  locale: z.enum(['fa', 'af', 'en']).default('fa'),
   expiresInDays: z.number().int().min(1).max(365).nullable().optional(),
   branchId: z.string().uuid().nullable().optional(),
 })

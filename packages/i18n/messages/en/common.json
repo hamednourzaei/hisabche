@@ -1615,7 +1615,9 @@
     "campaigns": "Campaigns",
     "campaigns_description": "Email messages and surveys for customers",
     "developers": "Developers",
-    "marketplace": "Marketplace"
+    "marketplace": "Marketplace",
+    "public_experience": "Showcase & Booking",
+    "public_experience_description": "Build shareable product galleries, booking pages, links and QR"
   },
   "dateRange": {
     "today": "Today",

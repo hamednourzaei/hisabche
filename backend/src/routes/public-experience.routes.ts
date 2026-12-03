@@ -100,10 +100,9 @@ export function buildPublicExperienceRoutes(
             l: z.string().trim().min(8).max(128).optional(),
           })
           .parse(request.query)
-        if (query.l) {
-          await service.resolvePublicLinkToken(query.l)
-        }
-        return reply.send(await service.getPublicShowcaseBySlug(slug, query.page, query.limit))
+        return reply.send(
+          await service.getPublicShowcaseBySlug(slug, query.page, query.limit, query.l),
+        )
       }),
     )
 
@@ -115,10 +114,7 @@ export function buildPublicExperienceRoutes(
         const query = z
           .object({ l: z.string().trim().min(8).max(128).optional() })
           .parse(request.query)
-        if (query.l) {
-          await service.resolvePublicLinkToken(query.l)
-        }
-        return reply.send(await service.getPublicBookingPage(slug))
+        return reply.send(await service.getPublicBookingPage(slug, query.l))
       }),
     )
 
@@ -139,13 +135,10 @@ export function buildPublicExperienceRoutes(
         const { slug } = slugParams.parse(request.params)
         const body = publicHoldBookingSchema.parse(request.body)
         return reply.code(201).send(
-          await service.bookPublicSlot(slug, {
+          await service.holdPublicSlot(slug, {
             serviceProductId: body.serviceProductId,
             staffEmployeeId: body.staffEmployeeId,
-            resourceId: body.resourceId,
             startTime: body.startTime,
-            customerName: 'Hold',
-            customerPhone: '00000000',
             idempotencyKey: body.idempotencyKey,
             honeypot: body.honeypot,
           }),
@@ -223,6 +216,17 @@ export function buildPublicExperienceRoutes(
       }),
     )
 
+    fastify.get(
+      '/api/showcases/:id/items',
+      { preHandler: [...auth, requireCapability('product.read')] },
+      handle(async (request, reply) => {
+        const { id } = idParams.parse(request.params)
+        return reply.send({
+          data: await service.getShowcaseItems(request.tenancy.workspaceId, id),
+        })
+      }),
+    )
+
     fastify.put(
       '/api/showcases/:id/items',
       { preHandler: [...auth, requireCapability('showcase.manage')] },
@@ -262,6 +266,17 @@ export function buildPublicExperienceRoutes(
         const body = updateBookingPageSchema.parse(request.body)
         return reply.send({
           data: await service.updateBookingPage(request.tenancy.workspaceId, id, body),
+        })
+      }),
+    )
+
+    fastify.get(
+      '/api/booking-pages/:id/services',
+      { preHandler: [...auth, requireCapability('booking.view_own')] },
+      handle(async (request, reply) => {
+        const { id } = idParams.parse(request.params)
+        return reply.send({
+          data: await service.getBookingPageServices(request.tenancy.workspaceId, id),
         })
       }),
     )

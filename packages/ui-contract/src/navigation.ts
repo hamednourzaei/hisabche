@@ -36,6 +36,7 @@ export type NavId =
   | 'approvals'
   | 'billing'
   | 'market-seller'
+  | 'public-experience'
   | 'analysis'
   | 'governance'
   // The till. Somewhere a person STANDS, which is why it is primary and the
@@ -256,6 +257,14 @@ export const NAV_CONTRACT: readonly NavItemContract[] = [
     labelKey: 'nav.market_seller',
     descriptionKey: 'nav.market_seller_description',
     path: '/market-seller',
+    group: 'work',
+  },
+  {
+    id: 'public-experience',
+    emoji: '🌐',
+    labelKey: 'nav.public_experience',
+    descriptionKey: 'nav.public_experience_description',
+    path: '/public-experience',
     group: 'work',
   },
   {
@@ -593,6 +602,7 @@ export const NAV_PRIMARY_SECTION: Readonly<Record<NavId, PrimarySectionId>> = {
   approvals: 'control',
   billing: 'control',
   'market-seller': 'sales_orders',
+  'public-experience': 'sales_orders',
   analysis: 'insights',
   governance: 'control',
   'data-and-sync': 'control',
