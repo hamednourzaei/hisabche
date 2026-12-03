@@ -187,10 +187,18 @@ export function syncRegistry({ force = false, quiet = false } = {}) {
     content = keptLines.join('\n')
     const actualCount = countTableRows(content)
 
-    content = content
-      .replace(/(\*?\*?last_verified_commit\*?\*?:\s*`?)[a-f0-9]+(`?)/i, `$1${head}$2`)
-      .replace(/(\*?\*?last_verified_date\*?\*?:\s*`?)[0-9-]+(`?)/i, `$1${today}$2`)
-      .replace(/(\*?\*?entry_count\*?\*?:\s*`?)\d+(`?)/i, `$1${actualCount}$2`)
+    // Two header styles are in use, and both must move:
+    //   - **last_verified_commit:** `abc1234`   (asterisks close after the colon)
+    //   - **last_verified_commit**: `abc1234`   (asterisks close before it)
+    // The old pattern assumed the second, so it matched three shards and left
+    // six pinned at a commit from weeks earlier — `registry:check` stayed STALE
+    // no matter how often this ran.
+    const stamp = (pattern, value) => {
+      content = content.replace(pattern, `$1${value}$2`)
+    }
+    stamp(/(\*?\*?last_verified_commit\*?\*?\s*:\s*\*?\*?\s*`?)[a-f0-9]+(`?)/i, head)
+    stamp(/(\*?\*?last_verified_date\*?\*?\s*:\s*\*?\*?\s*`?)[0-9-]+(`?)/i, today)
+    stamp(/(\*?\*?entry_count\*?\*?\s*:\s*\*?\*?\s*`?)\d+(`?)/i, String(actualCount))
 
     fs.writeFileSync(shard.fullPath, content, 'utf8')
     updatedShards.push({ file: shard.file, entries: actualCount, pruned })

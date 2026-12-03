@@ -5837,6 +5837,7 @@
       "hint": "Empty = the plan's default. «Unlimited» = no ceiling. Limits are enforced: once reached, new invoices or members are refused (trials are not limited).",
       "invoices": "Invoices",
       "invoicesDaily": "Invoices per day",
+      "users": "Members (users)",
       "aiMonthly": "AI questions per month",
       "unlimited": "Unlimited",
       "default": "Default: {value}",

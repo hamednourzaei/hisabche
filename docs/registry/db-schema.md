@@ -1,11 +1,11 @@
 # Database Schema Registry
 
 - **scope_paths:** `docs/*-migration.sql, docs/base-schema-migration.sql, docs/MIGRATIONS-REGISTRY.json`
-- **last_verified_commit:** `23e78bed`
-- **last_verified_date:** `2026-12-02`
-- **entry_count:** `812`
+- **last_verified_commit:** `a83d9e06`
+- **last_verified_date:** `2026-12-03`
+- **entry_count:** `813`
 
-Summary: 395 tables (339 with RLS, 56 without RLS), 300 functions/RPCs, 117 unique triggers (from 175 trigger definitions across 358 SQL files).
+Summary: 395 tables (339 with RLS, 56 without RLS), 301 functions/RPCs, 117 unique triggers (from 175 trigger definitions across 358 SQL files).
 
 | ID         | name                                           | kind     | platforms | path:symbol                                                                | canonical owner                                  | depends-on / used-by | tests                                                                                                                  | status   | last_verified |
 | ---------- | ---------------------------------------------- | -------- | --------- | -------------------------------------------------------------------------- | ------------------------------------------------ | -------------------- | ---------------------------------------------------------------------------------------------------------------------- | -------- | ------------- |
@@ -703,7 +703,8 @@ Summary: 395 tables (339 with RLS, 56 without RLS), 300 functions/RPCs, 117 uniq
 | DB-FN-297  | `storage_locations_shape`                      | function | db        | `docs/warehouse-map-01-migration.sql:L126`                                 | warehouse-map-01                                 | —                    | backend/src/**tests**/warehouse-map-01.pg.test.ts, docs/VERIFY-warehouse-map-01.sql                                    | VERIFIED | 2026-12-02    |
 | DB-FN-298  | `resolve_workspace_access`                     | function | db        | `docs/workspace-access-rpc-02-custom-role-migration.sql:L27`               | workspace-access-rpc-02-custom-role              | migs:2               | backend/src/**tests**/workspace-access-custom-role.pg.test.ts                                                          | VERIFIED | 2026-12-02    |
 | DB-FN-299  | `workspace_create_with_owner`                  | function | db        | `docs/workspace-create-01-migration.sql:L37`                               | workspace-create-01                              | —                    | backend/src/**tests**/workspace-create-01.pg.test.ts, docs/VERIFY-workspace-create-01.sql                              | VERIFIED | 2026-12-02    |
-| DB-FN-300  | `purge_workspace`                              | function | db        | `docs/workspace-purge-migration.sql:L54`                                   | workspace-purge                                  | —                    | backend/src/**tests**/workspace-purge.pg.test.ts, docs/VERIFY-workspace-purge.sql                                      | VERIFIED | 2026-12-02    |
+| DB-FN-300  | `purge_workspace`                              | function | db        | `docs/workspace-purge-migration.sql:L54`                                   | workspace-purge                                  | -                    | backend/src/**tests**/workspace-purge.pg.test.ts, docs/VERIFY-workspace-purge.sql                                      | VERIFIED | 2026-12-02    |
+| DB-FN-301  | `create_public_link_within_limit`              | function | db        | `docs/plan-limits-atomicity-01-migration.sql:L33`                          | plan-limits-atomicity-01                         | -                    | backend/src/**tests**/plan-limits-atomicity.pg.test.ts, docs/VERIFY-plan-limits-atomicity-01.sql                       | VERIFIED | 2026-12-03    |
 | DB-TRG-001 | `accounts_bump_version_trg`                    | trigger  | db        | `docs/sync-account-tenancy-coverage-migration.sql:L62`                     | sync-account-tenancy-coverage                    | —                    | backend/src/**tests**/sync-account-tenancy-coverage.pg.test.ts, docs/VERIFY-sync-account-tenancy-coverage.sql          | VERIFIED | 2026-12-02    |
 | DB-TRG-002 | `accounts_change_log_trg`                      | trigger  | db        | `docs/sync-account-tenancy-coverage-migration.sql:L66`                     | sync-account-tenancy-coverage                    | —                    | backend/src/**tests**/sync-account-tenancy-coverage.pg.test.ts, docs/VERIFY-sync-account-tenancy-coverage.sql          | VERIFIED | 2026-12-02    |
 | DB-TRG-003 | `ai_action_requests_forward_only_trg`          | trigger  | db        | `docs/ai-action-requests-01-migration.sql:L99`                             | ai-action-requests-01                            | —                    | backend/src/**tests**/ai-action-requests.pg.test.ts, docs/VERIFY-ai-action-requests-01.sql                             | VERIFIED | 2026-12-02    |

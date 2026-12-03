@@ -5953,28 +5953,28 @@
           "snippet": "onClick={() => onNavigate('/till')}"
         },
         {
-          "line": 636,
+          "line": 639,
           "kind": "action",
           "i18n": null,
           "handler": "onNavigate",
           "snippet": "onClick={() => onNavigate('/warehouse')}"
         },
         {
-          "line": 646,
+          "line": 652,
           "kind": "action",
           "i18n": null,
           "handler": "onNavigate",
           "snippet": "onClick={() => onNavigate('/customers')}"
         },
         {
-          "line": 796,
+          "line": 805,
           "kind": "action",
           "i18n": null,
           "handler": "setView",
           "snippet": "onClick={() => setView('chart')}"
         },
         {
-          "line": 802,
+          "line": 811,
           "kind": "action",
           "i18n": null,
           "handler": "setView",
@@ -22088,63 +22088,63 @@
           "snippet": "import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'"
         },
         {
-          "line": 153,
+          "line": 148,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "const save = useMutation({"
         },
         {
-          "line": 162,
+          "line": 157,
           "kind": "submit",
           "i18n": null,
           "handler": "event",
           "snippet": "onSubmit={(event) => {"
         },
         {
-          "line": 170,
+          "line": 165,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button type=\"submit\" disabled={save.isPending}>"
         },
         {
-          "line": 220,
+          "line": 215,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "const load = useMutation({"
         },
         {
-          "line": 231,
+          "line": 226,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "const save = useMutation({"
         },
         {
-          "line": 249,
+          "line": 244,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 253,
+          "line": 248,
           "kind": "action",
           "i18n": null,
           "handler": "load",
           "snippet": "onClick={() => load.mutate(workspaceId.trim())}"
         },
         {
-          "line": 261,
+          "line": 256,
           "kind": "submit",
           "i18n": null,
           "handler": "event",
           "snippet": "onSubmit={(event) => {"
         },
         {
-          "line": 272,
+          "line": 267,
           "kind": "action",
           "i18n": null,
           "handler": null,

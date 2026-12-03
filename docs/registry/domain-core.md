@@ -1,8 +1,8 @@
 # Domain Core & Shared Packages Registry
 
 - **scope_paths**: `backend/src/services/**, packages/validation/src/**, packages/formatting/src/**, packages/store/src/**, packages/api/src/**`
-- **last_verified_commit**: `23e78bed`
-- **last_verified_date**: `2026-12-02`
+- **last_verified_commit**: `a83d9e06`
+- **last_verified_date**: `2026-12-03`
 - **entry_count**: `738`
 
 | ID       | name                                   | kind              | platforms          | path:symbol                                                                                                 | canonical owner            | depends-on / used-by                                                               | tests                                                                                                             | status   | last_verified |

@@ -1,8 +1,8 @@
 # UI Routes Registry
 
 - **scope_paths:** `apps/web/app/**, apps/admin/app/**, packages/app-shell/src/app/**, apps/desktop/src/**, apps/mobile/app/**, packages/ui-contract/src/navigation.ts`
-- **last_verified_commit:** `23e78bed`
-- **last_verified_date:** `2026-12-02`
+- **last_verified_commit:** `a83d9e06`
+- **last_verified_date:** `2026-12-03`
 - **entry_count:** `169`
 
 > Canonical navigation contract: `packages/ui-contract/src/navigation.ts` (`NAV_CONTRACT`, `COMMAND_CONTRACT`, `DISABLED_PAGES`).

@@ -1,8 +1,8 @@
 # UI Components Registry
 
 - **scope_paths:** `packages/ui/src/components/ui/**, packages/app-shell/src/**`
-- **last_verified_commit:** `23e78bed`
-- **last_verified_date:** `2026-12-02`
+- **last_verified_commit:** `a83d9e06`
+- **last_verified_date:** `2026-12-03`
 - **entry_count:** `550`
 
 > Canonical shared UI primitives (`DataTable`, `TableFilterSelect`, `SelectField`, `PageHub`, `HubTabs`, `SegmentedControl`) live in `packages/ui/src/components/ui/**`.

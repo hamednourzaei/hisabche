@@ -1,6 +1,6 @@
 # Phase 0 Verification — Public Showcase & Booking Visibility Gates
 
-- **Commit SHA:** `07faf0b863391a26354add22fe715a0f12191efe`
+- **Commit SHA:** `a83d9e06669b527860b1a91904255f39f6dc5c7a`
 - **Overall Status:** `PASS` (HTTP tests + 3 Playwright screenshots verified)
 
 ## F0-1 Backend Fix

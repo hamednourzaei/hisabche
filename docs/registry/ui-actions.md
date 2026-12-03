@@ -1,8 +1,8 @@
 # UI Actions Registry
 
 - **scope_paths:** `packages/ui/src/components/ui/**`
-- **last_verified_commit:** `23e78bed`
-- **last_verified_date:** `2026-12-02`
+- **last_verified_commit:** `a83d9e06`
+- **last_verified_date:** `2026-12-03`
 - **entry_count:** `1389`
 
 > Extracted from 385 UI containers (`scripts/registry/.extracted/ui-actions.json`).
