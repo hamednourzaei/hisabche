@@ -5897,84 +5897,84 @@
       ],
       "sampleActions": [
         {
-          "line": 319,
+          "line": 316,
           "kind": "action",
           "i18n": null,
           "handler": "onAction",
           "snippet": "onClick={() => onAction(insight.action!)}"
         },
         {
-          "line": 363,
+          "line": 360,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick,"
         },
         {
-          "line": 368,
+          "line": 365,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick: () => void"
         },
         {
-          "line": 373,
+          "line": 370,
           "kind": "action",
           "i18n": null,
           "handler": "onClick",
           "snippet": "onClick={onClick}"
         },
         {
-          "line": 442,
+          "line": 439,
           "kind": "action",
           "i18n": null,
           "handler": "onNavigate",
           "snippet": "onClick={() => onNavigate('/activities')}"
         },
         {
-          "line": 498,
+          "line": 495,
           "kind": "action",
           "i18n": null,
           "handler": "a",
           "snippet": "onClick={() => a.entitySummary.route && onNavigate(a.entitySummary.route)}"
         },
         {
-          "line": 619,
+          "line": 615,
           "kind": "action",
           "i18n": null,
           "handler": "onNavigate",
           "snippet": "onClick={() => onNavigate('/invoices/new')}"
         },
         {
-          "line": 628,
+          "line": 627,
           "kind": "action",
           "i18n": null,
           "handler": "onNavigate",
           "snippet": "onClick={() => onNavigate('/till')}"
         },
         {
-          "line": 640,
+          "line": 636,
           "kind": "action",
           "i18n": null,
           "handler": "onNavigate",
           "snippet": "onClick={() => onNavigate('/warehouse')}"
         },
         {
-          "line": 653,
+          "line": 646,
           "kind": "action",
           "i18n": null,
           "handler": "onNavigate",
           "snippet": "onClick={() => onNavigate('/customers')}"
         },
         {
-          "line": 805,
+          "line": 796,
           "kind": "action",
           "i18n": null,
           "handler": "setView",
           "snippet": "onClick={() => setView('chart')}"
         },
         {
-          "line": 811,
+          "line": 802,
           "kind": "action",
           "i18n": null,
           "handler": "setView",
@@ -22088,63 +22088,63 @@
           "snippet": "import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'"
         },
         {
-          "line": 136,
+          "line": 153,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "const save = useMutation({"
         },
         {
-          "line": 145,
+          "line": 162,
           "kind": "submit",
           "i18n": null,
           "handler": "event",
           "snippet": "onSubmit={(event) => {"
         },
         {
-          "line": 153,
+          "line": 170,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button type=\"submit\" disabled={save.isPending}>"
         },
         {
-          "line": 203,
+          "line": 220,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "const load = useMutation({"
         },
         {
-          "line": 214,
+          "line": 231,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "const save = useMutation({"
         },
         {
-          "line": 232,
+          "line": 249,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 236,
+          "line": 253,
           "kind": "action",
           "i18n": null,
           "handler": "load",
           "snippet": "onClick={() => load.mutate(workspaceId.trim())}"
         },
         {
-          "line": 244,
+          "line": 261,
           "kind": "submit",
           "i18n": null,
           "handler": "event",
           "snippet": "onSubmit={(event) => {"
         },
         {
-          "line": 255,
+          "line": 272,
           "kind": "action",
           "i18n": null,
           "handler": null,

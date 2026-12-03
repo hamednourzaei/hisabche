@@ -188,6 +188,7 @@ describe('every financial route declares a capability', () => {
 
   const FINANCIAL_ROUTES = [
     'accounting.routes.ts',
+    'invoice.routes.ts',
     'payments.routes.ts',
     'inventory-costing.routes.ts',
   ]
@@ -207,5 +208,56 @@ describe('every financial route declares a capability', () => {
   it('finds the route files it claims to scan', () => {
     const present = readdirSync(ROUTES_DIR)
     for (const file of FINANCIAL_ROUTES) expect(present).toContain(file)
+  })
+
+  // ─── The invoice matrix ────────────────────────────────────────────────────
+  //
+  // A count proves a route HAS a capability; it does not prove WHICH one. A
+  // read route that says `invoice.delete`, or a retry-posting route that says
+  // `invoice.create`, keeps the count green and hands the wrong people the
+  // action. The table below is the decision, written once:
+  //
+  //   reading an invoice (list, detail, related, seller totals)   invoice.read
+  //   creating one                                                 invoice.create
+  //   changing one, or re-running its bookkeeping after a failure  invoice.update
+  //   deleting one                                                 invoice.delete
+  //
+  // Deleting is not `update`: a manager may correct an invoice and may not
+  // erase it (see `can('manager', 'invoice.delete')` above).
+  it('every invoice route declares the capability the matrix decides', () => {
+    const source = readFileSync(join(ROUTES_DIR, 'invoice.routes.ts'), 'utf8')
+
+    const expected: Array<[method: string, path: string, capability: string]> = [
+      ['get', '/api/invoices', 'invoice.read'],
+      ['get', '/api/invoices/:id/related', 'invoice.read'],
+      ['get', '/api/invoices/sales-by-seller', 'invoice.read'],
+      ['get', '/api/invoices/:id', 'invoice.read'],
+      ['post', '/api/invoices', 'invoice.create'],
+      ['post', '/api/invoices/post-unposted', 'invoice.update'],
+      ['post', '/api/invoices/:id/post-to-ledger', 'invoice.update'],
+      ['post', '/api/invoices/:id/cost', 'invoice.update'],
+      ['patch', '/api/invoices/:id', 'invoice.update'],
+      ['delete', '/api/invoices/:id', 'invoice.delete'],
+    ]
+
+    // Slice each registration to the NEXT one, so a route that lost its guard
+    // cannot borrow the capability of the route below it.
+    const registrations = [
+      ...source.matchAll(/fastify\.(get|post|put|patch|delete)\(\s*'([^']+)'/g),
+    ]
+    const found = registrations.map((match, index) => {
+      const start = match.index ?? 0
+      const end = registrations[index + 1]?.index ?? source.length
+      const block = source.slice(start, end)
+      return {
+        method: match[1]!,
+        path: match[2]!,
+        capability: /requireCapability\('([^']+)'\)/.exec(block)?.[1] ?? null,
+      }
+    })
+
+    expect(found).toEqual(
+      expected.map(([method, path, capability]) => ({ method, path, capability })),
+    )
   })
 })

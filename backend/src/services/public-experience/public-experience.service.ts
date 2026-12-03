@@ -25,7 +25,11 @@ import type {
 import { getAvailableSlots, publicShowcaseItemDtoSchema } from '@hisabche/validation'
 import { supabase } from '../../db'
 import { AuditService } from '../audit.service'
-import { assertPublicExperienceAllowed, assertWithinLimit } from '../plan-limits.service'
+import {
+  assertPublicExperienceAllowed,
+  planLimitErrorFromRpc,
+  resolvePublicLinkCeiling,
+} from '../plan-limits.service'
 import {
   AppointmentService,
   generatePublicToken,
@@ -887,7 +891,7 @@ export class PublicExperienceService {
     input: CreatePublicLinkInput,
     baseUrl = process.env.PUBLIC_APP_URL || 'https://hisabche.com',
   ) {
-    await assertWithinLimit(workspaceId, 'public_links', this.db)
+    const maxLinks = await resolvePublicLinkCeiling(workspaceId, this.db)
     const table = input.targetType === 'showcase' ? 'showcases' : 'booking_pages'
     const { data: target } = await this.db
       .from(table)
@@ -903,24 +907,32 @@ export class PublicExperienceService {
         ? new Date(Date.now() + input.expiresInDays * 86_400_000).toISOString()
         : null
 
-    const { data, error } = await this.db
-      .from('public_links')
-      .insert({
-        workspace_id: workspaceId,
-        target_type: input.targetType,
-        target_id: input.targetId,
-        token_hash: tokenHash,
-        expires_at: expiresAt,
-        created_by: actorId,
-        channel: input.channel,
-        branch_id: input.branchId ?? null,
-      })
-      .select(
-        'id, workspace_id, target_type, target_id, expires_at, revoked_at, created_by, channel, branch_id, view_count, last_viewed_at, created_at',
-      )
-      .single()
+    // Count + INSERT happen in ONE transaction inside this function: two requests
+    // arriving together can no longer both pass the ceiling check (see
+    // docs/plan-limits-atomicity-01-migration.sql).
+    const { data, error } = await this.db.rpc('create_public_link_within_limit', {
+      p_workspace_id: workspaceId,
+      p_actor_id: actorId,
+      p_target_type: input.targetType,
+      p_target_id: input.targetId,
+      p_token_hash: tokenHash,
+      p_expires_at: expiresAt,
+      p_channel: input.channel,
+      p_branch_id: input.branchId ?? null,
+      p_max_links: maxLinks,
+    })
 
-    if (error) throw new PublicExperienceError(500, 'PUBLIC_LINK_CREATE_FAILED', error.message)
+    if (error) {
+      const limitError = planLimitErrorFromRpc(error)
+      if (limitError) throw limitError
+      throw new PublicExperienceError(500, 'PUBLIC_LINK_CREATE_FAILED', error.message)
+    }
+
+    const link = (Array.isArray(data) ? data[0] : data) as {
+      id: string
+      [key: string]: unknown
+    } | null
+    if (!link) throw new PublicExperienceError(500, 'PUBLIC_LINK_CREATE_FAILED', 'empty result')
 
     const slug = target.slug as string
     const routeSegment = input.targetType === 'showcase' ? 'showcase' : 'book'
@@ -936,13 +948,13 @@ export class PublicExperienceService {
         workspaceId,
         action: 'create',
         entityType: 'public_link',
-        entityId: String(data.id),
+        entityId: String(link.id),
         newData: { targetType: input.targetType, targetId: input.targetId, channel: input.channel },
       })
       .catch(() => null)
 
     return {
-      link: data,
+      link,
       token: rawToken,
       shareUrl,
       qrSvg,

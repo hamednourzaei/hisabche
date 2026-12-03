@@ -6,6 +6,8 @@ import { ClientErrorBoundary } from './client-error-boundary'
 import '@hisabche/ui/globals.css'
 import localFont from 'next/font/local'
 import { cn } from '@hisabche/ui/utils'
+import { SpeedInsights } from '@vercel/speed-insights/next'
+import { Analytics } from '@vercel/analytics/next'
 import Script from 'next/script'
 import { AnalyticsPageview } from './analytics-pageview'
 import { Suspense } from 'react'
@@ -398,6 +400,8 @@ export default async function RootLayout({
         <Suspense fallback={null}>
           <AnalyticsPageview />
         </Suspense>
+        <SpeedInsights />
+        <Analytics />
       </body>
     </html>
   )

@@ -15,7 +15,14 @@ const pgExternalAliases = useExternalDisposablePg
         new URL('./src/__tests__/helpers/external-postgres-shim.ts', import.meta.url),
       ),
     }
-  : undefined
+  : {
+      // A bare embedded cluster has no Supabase roles; every migration that names
+      // `anon`/`authenticated` would fail with "role … does not exist". The wrapper
+      // creates them when the server starts, for every *.pg.test.ts at once.
+      'embedded-postgres': fileURLToPath(
+        new URL('./src/__tests__/helpers/embedded-postgres-with-roles.ts', import.meta.url),
+      ),
+    }
 
 export default defineConfig({
   test: {

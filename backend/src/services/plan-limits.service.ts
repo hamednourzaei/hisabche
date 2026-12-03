@@ -48,12 +48,13 @@ export function mergeLimits(base: PlanLimitValues, ...layers: LimitPatch[]): Pla
   return result
 }
 
-async function readJson(table: string, column: string, value: string): Promise<LimitPatch> {
-  const { data, error } = await supabase
-    .from(table)
-    .select('limits')
-    .eq(column, value)
-    .maybeSingle()
+async function readJson(
+  table: string,
+  column: string,
+  value: string,
+  db = supabase,
+): Promise<LimitPatch> {
+  const { data, error } = await db.from(table).select('limits').eq(column, value).maybeSingle()
   if (error) {
     if (SCHEMA_ABSENT.has(error.code)) return {}
     throw new DatabaseError(`Failed to read ${table}`, error)
@@ -61,13 +62,17 @@ async function readJson(table: string, column: string, value: string): Promise<L
   return cleanPatch((data as { limits?: unknown } | null)?.limits)
 }
 
-export async function effectiveLimits(workspaceId: string, plan: string): Promise<PlanLimitValues> {
+export async function effectiveLimits(
+  workspaceId: string,
+  plan: string,
+  db = supabase,
+): Promise<PlanLimitValues> {
   const key = `${CACHE_PREFIX}${plan}:${workspaceId}`
   const cached = await memoryCache.getShared<PlanLimitValues>(key)
   if (cached) return cached
   const [planLayer, workspaceLayer] = await Promise.all([
-    readJson('plan_limit_settings', 'plan', plan),
-    readJson('workspace_limit_overrides', 'workspace_id', workspaceId),
+    readJson('plan_limit_settings', 'plan', plan, db),
+    readJson('workspace_limit_overrides', 'workspace_id', workspaceId, db),
   ])
   const result = mergeLimits(defaultsFor(plan), planLayer, workspaceLayer)
   await memoryCache.setShared(key, result, CACHE_TTL_S)
@@ -240,9 +245,59 @@ async function readSubscriptionPlan(
   return sub as { plan?: string; is_trial?: boolean } | null
 }
 
+/**
+ * The number of live shareable links this workspace may hold, or `null` for
+ * unlimited. Throws PlanLimitError('public_links', 0, 0) when the current plan
+ * does not include the feature at all.
+ *
+ * This is the POLICY half (which plan, which settings). The atomic count + INSERT
+ * happen in public.create_public_link_within_limit(), in one transaction.
+ */
+export async function resolvePublicLinkCeiling(
+  workspaceId: string,
+  db = supabase,
+): Promise<number | null> {
+  const row = await readSubscriptionPlan(workspaceId, db)
+  if (row === 'SKIP') return null
+
+  const isFreePlan = !row?.plan || row.plan.toLowerCase() === 'free'
+  if (row?.is_trial && !isFreePlan) return null
+
+  const planName = row?.plan ?? 'FREE'
+  const limits = await effectiveLimits(workspaceId, planName, db)
+  const mode = limits.publicLinksEnabled
+  if (mode === 0 || (mode === 2 && planName.toLowerCase() !== 'enterprise')) {
+    throw new PlanLimitError('public_links', 0, 0)
+  }
+  return limits.publicLinks
+}
+
+const PLAN_LIMIT_RPC_MESSAGE = /^PLAN_LIMIT_REACHED:public_links:(\d+):(\d+)$/
+
+/**
+ * Map the SQLSTATE P0001 raised by create_public_link_within_limit() to the same
+ * PlanLimitError the routes already answer with 402. `null` means "not this error".
+ */
+export function planLimitErrorFromRpc(
+  error: { code?: string; message?: string } | null | undefined,
+): PlanLimitError | null {
+  if (!error || error.code !== 'P0001') return null
+  const match = PLAN_LIMIT_RPC_MESSAGE.exec(error.message ?? '')
+  if (!match) return null
+  return new PlanLimitError('public_links', Number(match[1]), Number(match[2]))
+}
+
+/**
+ * The limits this function can count itself. `public_links` is NOT one of them:
+ * its count and INSERT share one transaction inside
+ * public.create_public_link_within_limit() (docs/plan-limits-atomicity-01-migration.sql).
+ * A separate count here would re-open the race that function closes.
+ */
+export type CountedLimit = Exclude<EnforcedLimit, 'public_links'>
+
 export async function assertWithinLimit(
   workspaceId: string,
-  feature: EnforcedLimit,
+  feature: CountedLimit,
   db = supabase,
 ): Promise<void> {
   const row = await readSubscriptionPlan(workspaceId, db)
@@ -319,24 +374,6 @@ export async function assertWithinLimit(
     const used = count ?? 0
     if (used >= userLimit) throw new PlanLimitError('users', userLimit, used)
     return
-  }
-
-  if (feature === 'public_links') {
-    const mode = limits.publicLinksEnabled
-    if (mode === 0 || (mode === 2 && planName.toLowerCase() !== 'enterprise')) {
-      throw new PlanLimitError('public_links', 0, 0)
-    }
-    const maxLinks = limits.publicLinks
-    if (maxLinks === null) return
-
-    const { count, error } = await db
-      .from('public_links')
-      .select('id', { count: 'exact', head: true })
-      .eq('workspace_id', workspaceId)
-
-    if (error) throw new DatabaseError(`Failed to count public links for limit`, error)
-    const used = count ?? 0
-    if (used >= maxLinks) throw new PlanLimitError('public_links', maxLinks, used)
   }
 }
 

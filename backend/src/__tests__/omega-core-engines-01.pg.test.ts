@@ -156,15 +156,26 @@ describe('omega-core-engines-01 migration & RLS (real Postgres)', () => {
         expect(rows.length, `${table} should return only WS_A row`).toBe(1)
         expect(rows[0]!.workspace_id).toBe(WS_A)
       }
+    })
 
-      // Cross-workspace INSERT into WS_B must fail RLS WITH CHECK
-      await expect(
-        tx.unsafe(
+    // 2. Cross-workspace INSERT into WS_B must fail RLS WITH CHECK.
+    //    Its own transaction: a rejected statement aborts the transaction it runs in,
+    //    so the UPDATE/DELETE checks below need a clean one.
+    await expect(
+      pg.sql.begin(async (tx) => {
+        await tx.unsafe(`SET LOCAL ROLE authenticated`)
+        await tx.unsafe(`SELECT set_config('request.jwt.claim.sub', '${USER_A}', true)`)
+        await tx.unsafe(
           `INSERT INTO public.omega_fraud_scans (workspace_id, scanned_count, alerts_count) VALUES ('${WS_B}', 1, 0)`,
-        ),
-      ).rejects.toThrow()
+        )
+      }),
+    ).rejects.toThrow(/row-level security/i)
 
-      // Cross-workspace UPDATE/DELETE on WS_B affects 0 rows
+    // 3. Cross-workspace UPDATE/DELETE on WS_B affects 0 rows
+    await pg.sql.begin(async (tx) => {
+      await tx.unsafe(`SET LOCAL ROLE authenticated`)
+      await tx.unsafe(`SELECT set_config('request.jwt.claim.sub', '${USER_A}', true)`)
+
       const updated = await tx.unsafe(
         `UPDATE public.omega_ifrs16_leases SET lease_label = 'Hacked' WHERE workspace_id = '${WS_B}' RETURNING id`,
       )
@@ -176,16 +187,22 @@ describe('omega-core-engines-01 migration & RLS (real Postgres)', () => {
       expect(deleted).toHaveLength(0)
     })
 
-    // 2. anon role has zero privileges on OMEGA tables
-    await pg.sql.begin(async (tx) => {
-      await tx.unsafe(`SET LOCAL ROLE anon`)
-      await expect(tx.unsafe(`SELECT count(*) FROM public.omega_fraud_scans`)).rejects.toThrow()
-      await expect(
-        tx.unsafe(
+    // 4. anon role has zero privileges on OMEGA tables (separate transactions, same reason)
+    await expect(
+      pg.sql.begin(async (tx) => {
+        await tx.unsafe(`SET LOCAL ROLE anon`)
+        await tx.unsafe(`SELECT count(*) FROM public.omega_fraud_scans`)
+      }),
+    ).rejects.toThrow(/permission denied/i)
+
+    await expect(
+      pg.sql.begin(async (tx) => {
+        await tx.unsafe(`SET LOCAL ROLE anon`)
+        await tx.unsafe(
           `INSERT INTO public.omega_carbon_records (workspace_id, gross_kg_co2e, net_kg_co2e, shadow_carbon_cost_minor) VALUES ('${WS_A}', 1, 1, 1)`,
-        ),
-      ).rejects.toThrow()
-    })
+        )
+      }),
+    ).rejects.toThrow(/permission denied/i)
   })
 
   it('enforces idempotency_key uniqueness per workspace, CHECK constraints, and CASCADE delete', async () => {

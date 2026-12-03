@@ -23,12 +23,24 @@ vi.mock('../middleware/workspace.middleware', () => ({
   },
 }))
 
+// This suite asserts the link and the public DTO. AuditService writes through the
+// real client; in a unit run that is a DNS lookup to a documentation host, so its
+// latency — not its result — was the only thing it contributed here.
+vi.mock('../services/audit.service', () => ({
+  AuditService: class {
+    async log(): Promise<void> {
+      return undefined
+    }
+  },
+}))
+
 describe('Public Experience HTTP routes', () => {
   const buildApp = async (overrides?: {
     getPublicShowcaseBySlug?: PublicExperienceService['getPublicShowcaseBySlug']
     holdPublicSlot?: PublicExperienceService['holdPublicSlot']
     bookPublicSlot?: PublicExperienceService['bookPublicSlot']
     resolvePublicLinkToken?: PublicExperienceService['resolvePublicLinkToken']
+    deletePublicLink?: PublicExperienceService['deletePublicLink']
   }) => {
     const app = Fastify()
     const mockService = {
@@ -86,6 +98,12 @@ describe('Public Experience HTTP routes', () => {
         })),
       listShowcases: vi.fn(async () => []),
       createShowcase: vi.fn(async () => ({ id: 'sc-1' })),
+      deletePublicLink:
+        overrides?.deletePublicLink ??
+        vi.fn(async (_workspaceId: string, _actorId: string, id: string) => ({
+          deleted: true,
+          id,
+        })),
     } as unknown as PublicExperienceService
 
     const mockAppts = {
@@ -296,6 +314,7 @@ describe('Public Experience HTTP routes', () => {
       let selectCols = ''
       let pendingInsert: Record<string, unknown> | null = null
       let pendingUpdate: Record<string, unknown> | null = null
+      let pendingDelete = false
 
       const run = () => {
         if (pendingInsert) {
@@ -309,6 +328,13 @@ describe('Public Experience HTTP routes', () => {
             op === 'eq'
               ? rows.filter((r) => r[col] === val)
               : rows.filter((r) => (val as unknown[]).includes(r[col]))
+        }
+        if (pendingDelete) {
+          const arr = dbState[table] as Array<Record<string, unknown>>
+          for (let index = arr.length - 1; index >= 0; index--) {
+            if (rows.includes(arr[index]!)) arr.splice(index, 1)
+          }
+          return { data: rows, error: null, count: rows.length }
         }
         if (pendingUpdate) {
           for (const r of rows) Object.assign(r, pendingUpdate)
@@ -344,6 +370,10 @@ describe('Public Experience HTTP routes', () => {
           pendingUpdate = patch
           return builder
         },
+        delete: () => {
+          pendingDelete = true
+          return builder
+        },
         eq: (col: string, val: unknown) => {
           filters.push([col, val, 'eq'])
           return builder
@@ -371,7 +401,33 @@ describe('Public Experience HTTP routes', () => {
       return builder
     }
 
-    const fakeDb = { from: (t: keyof typeof dbState) => makeBuilder(t) }
+    const fakeDb = {
+      from: (t: keyof typeof dbState) => makeBuilder(t),
+      // The real function lives in docs/plan-limits-atomicity-01-migration.sql; here it
+      // only has to write the row the route then hands back.
+      rpc: async (name: string, args: Record<string, unknown>) => {
+        if (name !== 'create_public_link_within_limit') {
+          return { data: null, error: { code: 'PGRST202', message: `RPC ${name} not found` } }
+        }
+        const row: Record<string, unknown> = {
+          id: 'lnk-1',
+          workspace_id: args.p_workspace_id,
+          target_type: args.p_target_type,
+          target_id: args.p_target_id,
+          token_hash: args.p_token_hash,
+          expires_at: args.p_expires_at ?? null,
+          revoked_at: null,
+          created_by: args.p_actor_id,
+          channel: args.p_channel ?? 'link',
+          branch_id: args.p_branch_id ?? null,
+          view_count: 0,
+          last_viewed_at: null,
+          created_at: new Date().toISOString(),
+        }
+        dbState.public_links.push(row)
+        return { data: row, error: null }
+      },
+    }
     const realService = new PublicExperienceService(fakeDb as never)
     const app = Fastify()
     await app.register(
@@ -411,6 +467,20 @@ describe('Public Experience HTTP routes', () => {
     })
     expect(bpRes.statusCode).toBe(200)
     expect(bpRes.json().services[0].currency).toBe('IRT')
+
+    // Deleting is scoped to the workspace the caller was verified into: another
+    // workspace presenting the same id is a different row, and the row survives.
+    const linkId = String(dbState.public_links[0]?.id)
+    expect(linkId).toBe('lnk-1')
+    await expect(
+      realService.deletePublicLink('99999999-9999-4999-8999-999999999999', 'actor-x', linkId),
+    ).rejects.toMatchObject({ statusCode: 404, code: 'PUBLIC_LINK_NOT_FOUND' })
+    expect(dbState.public_links).toHaveLength(1)
+
+    await expect(
+      realService.deletePublicLink('11111111-1111-4111-8111-111111111111', 'actor-y', linkId),
+    ).resolves.toEqual({ deleted: true, id: linkId })
+    expect(dbState.public_links).toHaveLength(0)
   })
 
   it('POST /hold delegates to holdPublicSlot (held status, no fake customer) and rejects scoped link mismatches', async () => {
@@ -517,5 +587,55 @@ describe('Public Experience HTTP routes', () => {
         idempotencyKey: 'otp-idem-key-1',
       }),
     ).rejects.toMatchObject({ statusCode: 503, code: 'PHONE_OTP_PROVIDER_UNCONFIGURED' })
+  })
+
+  it('DELETE /api/public-links/:id needs publiclink.create: a seller is refused and nothing is deleted', async () => {
+    const del = vi.fn(async (_ws: string, _actor: string, id: string) => ({ deleted: true, id }))
+    const app = await buildApp({ deletePublicLink: del })
+
+    const res = await app.inject({
+      method: 'DELETE',
+      url: '/api/public-links/88888888-8888-4888-8888-888888888888',
+      headers: { 'x-test-role': 'seller' },
+    })
+
+    expect(res.statusCode).toBe(403)
+    expect(res.json()).toMatchObject({
+      code: 'CAPABILITY_REQUIRED',
+      capability: 'publiclink.create',
+      role: 'seller',
+      requiredRole: 'manager',
+    })
+    expect(del).not.toHaveBeenCalled()
+  })
+
+  it('a manager deletes with the verified workspace and user, never a workspace from the request', async () => {
+    const del = vi.fn(async (_ws: string, _actor: string, id: string) => ({ deleted: true, id }))
+    const app = await buildApp({ deletePublicLink: del })
+    const id = '88888888-8888-4888-8888-888888888888'
+
+    const res = await app.inject({
+      method: 'DELETE',
+      url: `/api/public-links/${id}`,
+      headers: { 'x-test-role': 'manager', 'x-test-user': 'user-9' },
+    })
+
+    expect(res.statusCode).toBe(200)
+    expect(res.json()).toEqual({ data: { deleted: true, id } })
+    expect(del).toHaveBeenCalledWith('11111111-1111-4111-8111-111111111111', 'user-9', id)
+  })
+
+  it('a delete with a non-uuid link id is refused at the boundary, before any work', async () => {
+    const del = vi.fn(async (_ws: string, _actor: string, id: string) => ({ deleted: true, id }))
+    const app = await buildApp({ deletePublicLink: del })
+
+    const res = await app.inject({
+      method: 'DELETE',
+      url: '/api/public-links/not-a-uuid',
+      headers: { 'x-test-role': 'manager' },
+    })
+
+    expect(res.statusCode).toBe(400)
+    expect(del).not.toHaveBeenCalled()
   })
 })

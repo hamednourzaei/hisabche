@@ -2,7 +2,7 @@
 'use client'
 
 import { KpiCard, KpiGrid } from '../kpi-card'
-import { PageTemplate } from '../page-template'
+import { PageShellHeader, PageTemplate } from '../page-template'
 import { CustomKpiCards } from './custom-kpis'
 import { memo, useEffect, useMemo, useState } from 'react'
 import type { ElementType } from 'react'
@@ -141,18 +141,15 @@ const Greeting = memo(function Greeting({ t }: { t: Translate }) {
             : 'شب بخیر'
 
   return (
-    <header className="space-y-1 sm:space-y-1.5">
-      <h1 className="flex items-center gap-1.5 sm:gap-2 text-xl sm:text-2xl md:text-3xl font-bold text-[hsl(var(--fg-primary))]">
+    <div className="space-y-1 sm:space-y-1.5">
+      <span className="flex items-center gap-1.5 text-xl font-bold text-[hsl(var(--fg-primary))] sm:gap-2 sm:text-2xl md:text-3xl">
         {t(`dashboard.greeting.${k}`, label)}
         <Sparkles
           className="size-4 sm:size-5 text-[hsl(var(--color-primary))]"
           aria-hidden="true"
         />
-      </h1>
-      <p className="text-xs sm:text-sm text-[hsl(var(--fg-secondary))]">
-        {t('dashboard.subtitle')}
-      </p>
-    </header>
+      </span>
+    </div>
   )
 })
 Greeting.displayName = 'Greeting'
@@ -606,62 +603,65 @@ export const DashboardView = memo(function DashboardView(props: DashboardViewPro
 
   return (
     <PageTemplate template="dashboard" className="gap-3 sm:gap-3.5" data-guide="dashboard-page">
-      {/* Level 1: Compact Command Header + Quick Operational Actions (~48px laptop budget) */}
-      <div
-        data-guide="dashboard-overview"
-        className="flex flex-col gap-2.5 md:flex-row md:items-center md:justify-between border-b border-[hsl(var(--border-default)/0.6)] pb-2.5"
-      >
-        <Greeting t={t} />
-        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
-          {hiddenFigures.includes('sales') ? null : (
+      {/* Level 1: Compact command header using the shared page contract. */}
+      <PageShellHeader
+        title={<Greeting t={t} />}
+        subtitle={t('dashboard.subtitle')}
+        className="border-b-0 pb-0"
+        primaryAction={
+          hiddenFigures.includes('sales') ? undefined : (
             <button
               type="button"
               onClick={() => onNavigate('/invoices/new')}
-              className="inline-flex min-h-[44px] sm:min-h-[36px] items-center justify-center gap-1.5 rounded-xl bg-[hsl(var(--color-primary))] px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[hsl(var(--color-primary-fg))] shadow-sm hover:opacity-95 transition-opacity"
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[hsl(var(--color-primary))] px-3.5 py-2 text-xs font-semibold text-[hsl(var(--color-primary-fg))] shadow-sm transition-opacity hover:opacity-95 sm:min-h-[36px] sm:text-sm"
             >
               <Plus className="size-4 shrink-0" aria-hidden="true" />
               <span>{t('nav.recordSale', 'فاکتور جدید')}</span>
             </button>
-          )}
-          <button
-            type="button"
-            onClick={() => onNavigate('/till')}
-            className="inline-flex min-h-[44px] sm:min-h-[36px] items-center justify-center gap-1.5 rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] px-3 py-1.5 text-xs sm:text-sm font-medium text-[hsl(var(--fg-primary))] hover:bg-[hsl(var(--surface-muted))] transition-colors"
-          >
-            <Receipt
-              className="size-4 shrink-0 text-[hsl(var(--color-primary))]"
-              aria-hidden="true"
-            />
-            <span>{t('nav.till', 'صندوق')}</span>
-          </button>
-          {hiddenFigures.includes('stockValue') ? null : (
+          )
+        }
+        secondaryActions={
+          <div className="grid grid-cols-3 items-center gap-1.5 sm:flex sm:flex-wrap sm:gap-2">
             <button
               type="button"
-              onClick={() => onNavigate('/warehouse')}
-              className="inline-flex min-h-[44px] sm:min-h-[36px] items-center justify-center gap-1.5 rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] px-3 py-1.5 text-xs sm:text-sm font-medium text-[hsl(var(--fg-primary))] hover:bg-[hsl(var(--surface-muted))] transition-colors"
+              onClick={() => onNavigate('/till')}
+              className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] px-2.5 py-2 text-xs font-medium text-[hsl(var(--fg-primary))] transition-colors hover:bg-[hsl(var(--surface-muted))] sm:min-h-[36px] sm:px-3"
             >
-              <Boxes
+              <Receipt
                 className="size-4 shrink-0 text-[hsl(var(--color-primary))]"
                 aria-hidden="true"
               />
-              <span>{t('nav.stock', 'انبار')}</span>
+              <span>{t('nav.till', 'صندوق')}</span>
             </button>
-          )}
-          {hiddenFigures.includes('customers') ? null : (
-            <button
-              type="button"
-              onClick={() => onNavigate('/customers')}
-              className="inline-flex min-h-[44px] sm:min-h-[36px] items-center justify-center gap-1.5 rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] px-3 py-1.5 text-xs sm:text-sm font-medium text-[hsl(var(--fg-primary))] hover:bg-[hsl(var(--surface-muted))] transition-colors"
-            >
-              <Users
-                className="size-4 shrink-0 text-[hsl(var(--color-primary))]"
-                aria-hidden="true"
-              />
-              <span>{t('nav.buyers', 'مشتریان')}</span>
-            </button>
-          )}
-        </div>
-      </div>
+            {hiddenFigures.includes('stockValue') ? null : (
+              <button
+                type="button"
+                onClick={() => onNavigate('/warehouse')}
+                className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] px-2.5 py-2 text-xs font-medium text-[hsl(var(--fg-primary))] transition-colors hover:bg-[hsl(var(--surface-muted))] sm:min-h-[36px] sm:px-3"
+              >
+                <Boxes
+                  className="size-4 shrink-0 text-[hsl(var(--color-primary))]"
+                  aria-hidden="true"
+                />
+                <span>{t('nav.stock', 'انبار')}</span>
+              </button>
+            )}
+            {hiddenFigures.includes('customers') ? null : (
+              <button
+                type="button"
+                onClick={() => onNavigate('/customers')}
+                className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] px-2.5 py-2 text-xs font-medium text-[hsl(var(--fg-primary))] transition-colors hover:bg-[hsl(var(--surface-muted))] sm:min-h-[36px] sm:px-3"
+              >
+                <Users
+                  className="size-4 shrink-0 text-[hsl(var(--color-primary))]"
+                  aria-hidden="true"
+                />
+                <span>{t('nav.buyers', 'مشتریان')}</span>
+              </button>
+            )}
+          </div>
+        }
+      />
 
       {/* Level 2: Shared KpiGrid + KpiCard(surface="none") inside a unified horizontal Financial Overview band */}
       {showHeroSales || hasFinancialPosition ? (

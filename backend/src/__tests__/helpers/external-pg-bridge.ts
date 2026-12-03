@@ -10,6 +10,7 @@ import { randomBytes } from 'node:crypto'
 import { createRequire } from 'node:module'
 import type postgres from 'postgres'
 import { assertDisposablePgTarget } from './disposable-pg'
+import { ensureSupabaseRoles } from './pg-supabase-roles'
 
 const require = createRequire(import.meta.url)
 const realPostgres = require('postgres') as typeof postgres
@@ -45,6 +46,16 @@ async function createIsolatedDb(adminUrl: URL): Promise<{ dbName: string; url: s
   const target = new URL(adminUrl.toString())
   target.pathname = `/${dbName}`
   return { dbName, url: target.toString() }
+}
+
+/** Create the Supabase roles on the isolated database (cluster-global, idempotent). */
+async function ensureIsolatedRoles(url: string): Promise<void> {
+  const sql = realPostgres(url, { max: 1, onnotice: () => undefined })
+  try {
+    await ensureSupabaseRoles(sql)
+  } finally {
+    await sql.end({ timeout: 1 }).catch(() => undefined)
+  }
 }
 
 async function dropIsolatedDb(adminUrl: URL, dbName: string): Promise<void> {
@@ -115,6 +126,7 @@ export default class ExternalEmbeddedPostgres {
   async initialise(): Promise<void> {
     this.adminUrl = getAdminUrl()
     const created = await createIsolatedDb(this.adminUrl)
+    await ensureIsolatedRoles(created.url)
     portMap.set(this.port, {
       defaultDbName: created.dbName,
       defaultUrl: created.url,

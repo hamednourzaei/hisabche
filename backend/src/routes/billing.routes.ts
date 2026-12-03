@@ -381,9 +381,12 @@ export async function billingRoutes(fastify: FastifyInstance) {
   // ─── Platform admin: plan limits ────────────────────────────
   //
   //   GET /api/admin/plan-limits                    defaults, settings, effective — per plan
-  //   PUT /api/admin/plan-limits/:plan              { invoices?, users?, aiMonthly? }
+  //   PUT /api/admin/plan-limits/:plan              any key of LIMIT_KEYS (null = unlimited)
   //   GET /api/admin/workspace-limits/:workspaceId  this workspace's override
   //   PUT /api/admin/workspace-limits/:workspaceId  { limits, note }
+  //
+  // The panel that writes these (apps/admin …/plan-limits-panel.tsx) lists the
+  // same keys, and a guard test keeps the two lists identical.
   //
   // A key sent as null = unlimited; a key left out = inherit from the layer
   // below. AI questions cost money: null is refused for aiMonthly.

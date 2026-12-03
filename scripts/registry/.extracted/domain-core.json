@@ -5618,35 +5618,43 @@
         },
         {
           "symbol": "effectiveLimits",
-          "line": 64
+          "line": 69
         },
         {
           "symbol": "listPlanSettings",
-          "line": 79
+          "line": 88
         },
         {
           "symbol": "savePlanSettings",
-          "line": 122
+          "line": 131
         },
         {
           "symbol": "getWorkspaceOverride",
-          "line": 137
+          "line": 146
         },
         {
           "symbol": "saveWorkspaceOverride",
-          "line": 153
+          "line": 162
         },
         {
           "symbol": "PlanLimitError",
-          "line": 181
+          "line": 190
+        },
+        {
+          "symbol": "resolvePublicLinkCeiling",
+          "line": 260
+        },
+        {
+          "symbol": "planLimitErrorFromRpc",
+          "line": 285
         },
         {
           "symbol": "assertWithinLimit",
-          "line": 243
+          "line": 302
         },
         {
           "symbol": "assertPublicExperienceAllowed",
-          "line": 343
+          "line": 384
         }
       ]
     },
@@ -5901,7 +5909,7 @@
         },
         {
           "symbol": "publicExperienceService",
-          "line": 1140
+          "line": 1147
         }
       ]
     },

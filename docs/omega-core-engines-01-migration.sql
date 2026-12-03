@@ -156,6 +156,27 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_omega_carbon_ws_idem
   ON public.omega_carbon_records (workspace_id, idempotency_key)
   WHERE idempotency_key IS NOT NULL;
 
+-- The membership oracle used by the RLS policies below. `tenancy-rls.sql` owns the
+-- canonical definition; it is recreated here (idempotently) so this migration also
+-- leaves a database that never ran that file with working policies instead of
+-- tables that are row-secured but have no policy at all.
+CREATE OR REPLACE FUNCTION public.auth_workspace_ids()
+RETURNS SETOF UUID
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
+  SELECT m.workspace_id
+    FROM public.workspace_members m
+   WHERE m.user_id = (SELECT auth.uid())
+     AND m.has_access = true
+     AND m.suspended_at IS NULL
+$$;
+
+REVOKE ALL ON FUNCTION public.auth_workspace_ids() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.auth_workspace_ids() TO authenticated;
+
 -- Least-privilege grants + RLS
 DO $$
 DECLARE
@@ -173,9 +194,20 @@ BEGIN
   ]
   LOOP
     EXECUTE format('REVOKE ALL ON TABLE public.%I FROM PUBLIC, anon, authenticated;', t);
+    -- Authenticated users keep CRUD, constrained by the workspace policy below.
+    -- Without this grant the tables are row-secured but unusable for a logged-in
+    -- user, which is not what a `TO authenticated` policy promises.
+    EXECUTE format(
+      'GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.%I TO authenticated;', t);
     EXECUTE format('GRANT ALL ON TABLE public.%I TO service_role;', t);
     EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY;', t);
     EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I;', t || '_ws_isolation', t);
+    EXECUTE format(
+      $f$CREATE POLICY %I ON public.%I
+           FOR ALL TO authenticated
+           USING (workspace_id IN (SELECT public.auth_workspace_ids()))
+           WITH CHECK (workspace_id IN (SELECT public.auth_workspace_ids()))$f$,
+      t || '_ws_isolation', t);
   END LOOP;
 END $$;
 

@@ -1195,6 +1195,15 @@
       ]
     },
     {
+      "file": "packages/local-engine/src/sync/residency-runtime.ts",
+      "exports": [
+        {
+          "symbol": "ResidencyRuntimeController",
+          "line": 24
+        }
+      ]
+    },
+    {
       "file": "packages/local-engine/src/sync/sync-state-machine.ts",
       "exports": [
         {

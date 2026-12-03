@@ -1,7 +1,7 @@
 {
-  "sqlFileCount": 363,
+  "sqlFileCount": 364,
   "tableCount": 421,
-  "functionCount": 310,
+  "functionCount": 311,
   "triggerCount": 175,
   "rlsTableCount": 342,
   "tables": [
@@ -4002,6 +4002,24 @@
       ]
     },
     {
+      "name": "auth_workspace_ids",
+      "definedIn": "docs/omega-core-engines-01-migration.sql:163",
+      "migrations": [
+        "docs/omega-core-engines-01-migration.sql:163",
+        "docs/rls-performance-migration.sql:65",
+        "docs/rls-recursion-fix-migration.sql:55",
+        "docs/SETUP-COMPLETE.sql:1936",
+        "docs/SETUP-COMPLETE.sql:6799",
+        "docs/SETUP-COMPLETE.sql:7033",
+        "docs/tenancy-rls.sql:159",
+        "docs/_bundle.sql:1865",
+        "docs/_bundle.sql:6728",
+        "docs/_bundle.sql:6962",
+        "docs/_combined-59-migrations.sql:13611",
+        "docs/_combined-59-migrations.sql:13859"
+      ]
+    },
+    {
       "name": "payments_record_with_fee",
       "definedIn": "docs/opening-capital-and-fees-01-migration.sql:81",
       "migrations": ["docs/opening-capital-and-fees-01-migration.sql:81"]
@@ -4155,6 +4173,11 @@
       "name": "product_units_replace",
       "definedIn": "docs/phase-t11-product-units-rpc-migration.sql:50",
       "migrations": ["docs/phase-t11-product-units-rpc-migration.sql:50"]
+    },
+    {
+      "name": "create_public_link_within_limit",
+      "definedIn": "docs/plan-limits-atomicity-01-migration.sql:33",
+      "migrations": ["docs/plan-limits-atomicity-01-migration.sql:33"]
     },
     {
       "name": "product_barcode_guard",
@@ -4315,23 +4338,6 @@
       "name": "rfq_choose_quotation",
       "definedIn": "docs/rfq-purchase-contracts-02-migration.sql:27",
       "migrations": ["docs/rfq-purchase-contracts-02-migration.sql:27"]
-    },
-    {
-      "name": "auth_workspace_ids",
-      "definedIn": "docs/rls-performance-migration.sql:65",
-      "migrations": [
-        "docs/rls-performance-migration.sql:65",
-        "docs/rls-recursion-fix-migration.sql:55",
-        "docs/SETUP-COMPLETE.sql:1936",
-        "docs/SETUP-COMPLETE.sql:6799",
-        "docs/SETUP-COMPLETE.sql:7033",
-        "docs/tenancy-rls.sql:159",
-        "docs/_bundle.sql:1865",
-        "docs/_bundle.sql:6728",
-        "docs/_bundle.sql:6962",
-        "docs/_combined-59-migrations.sql:13611",
-        "docs/_combined-59-migrations.sql:13859"
-      ]
     },
     {
       "name": "is_workspace_member",

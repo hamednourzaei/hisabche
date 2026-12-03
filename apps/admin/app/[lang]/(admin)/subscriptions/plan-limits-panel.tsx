@@ -16,8 +16,20 @@ import { Button, Card, Input } from '@/components/ui'
  * A field left EMPTY is not sent: that layer inherits. «Unlimited» sends null.
  * AI questions cannot be unlimited — the server refuses it too.
  */
-type Key = 'invoices' | 'users' | 'aiMonthly' | 'publicLinksEnabled' | 'publicLinks'
-const KEYS: Key[] = ['invoices', 'users', 'aiMonthly', 'publicLinksEnabled', 'publicLinks']
+// ⚠️ Every key of `LIMIT_KEYS` (backend/src/services/plan-limit-defaults.ts).
+// A key the server accepts but this list omits is a ceiling no administrator
+// can ever set — `invoicesDaily` was exactly that: the paid plans' 500/1000/1500
+// per-day invoice cap showed as part of the defaults and could not be changed.
+type Key =
+  'invoices' | 'invoicesDaily' | 'users' | 'aiMonthly' | 'publicLinksEnabled' | 'publicLinks'
+const KEYS: Key[] = [
+  'invoices',
+  'invoicesDaily',
+  'users',
+  'aiMonthly',
+  'publicLinksEnabled',
+  'publicLinks',
+]
 type Values = Partial<Record<Key, number | null>>
 interface PlanRow {
   plan: string
@@ -57,14 +69,14 @@ function LimitFields({
   defaults?: Record<Key, number | null> | undefined
 }) {
   const t = useTranslations()
-  const numericKeys: Key[] = ['invoices', 'users', 'aiMonthly', 'publicLinks']
+  const numericKeys: Key[] = ['invoices', 'invoicesDaily', 'users', 'aiMonthly', 'publicLinks']
   const accessLabel = (val: number | null | undefined) => {
     if (val === 0) return t('admin.limits.publicLinksModeDisabled')
     if (val === 2) return t('admin.limits.publicLinksModeEnterprise')
     return t('admin.limits.publicLinksModeEnabled')
   }
   return (
-    <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
+    <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-4">
       {numericKeys.map((key) => (
         <label key={key} className="space-y-1 text-sm">
           <span className="block text-xs text-muted-foreground">{t(`admin.limits.${key}`)}</span>

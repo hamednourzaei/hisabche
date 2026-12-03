@@ -1175,6 +1175,53 @@ export class FakeDatabase {
         checkedAt: nowIso,
       }
     })
+
+    // The atomic public-link ceiling (docs/plan-limits-atomicity-01-migration.sql).
+    // The real function serialises count + INSERT under an advisory lock; here a
+    // single-threaded fake needs only the same decision, with the same SQLSTATE so
+    // `planLimitErrorFromRpc` maps it to the identical 402.
+    this.rpc('create_public_link_within_limit', (args: Row) => {
+      const workspaceId = String(args.p_workspace_id)
+      const maxLinks =
+        args.p_max_links === null || args.p_max_links === undefined
+          ? null
+          : Number(args.p_max_links)
+      const nowIso = new Date().toISOString()
+
+      if (maxLinks !== null) {
+        const used = this.ensure('public_links').filter(
+          (row) =>
+            row.workspace_id === workspaceId &&
+            (row.revoked_at === null || row.revoked_at === undefined) &&
+            (!row.expires_at || String(row.expires_at) > nowIso),
+        ).length
+        if (used >= maxLinks) {
+          const error = new Error(
+            `PLAN_LIMIT_REACHED:public_links:${maxLinks}:${used}`,
+          ) as Error & { code?: string }
+          error.code = 'P0001'
+          throw error
+        }
+      }
+
+      const row: Row = {
+        id: fakeId('lnk'),
+        workspace_id: workspaceId,
+        target_type: String(args.p_target_type),
+        target_id: String(args.p_target_id),
+        token_hash: String(args.p_token_hash),
+        expires_at: args.p_expires_at ?? null,
+        revoked_at: null,
+        created_by: String(args.p_actor_id),
+        channel: args.p_channel ? String(args.p_channel) : 'link',
+        branch_id: args.p_branch_id ?? null,
+        view_count: 0,
+        last_viewed_at: null,
+        created_at: nowIso,
+      }
+      this.ensure('public_links').push(row)
+      return row
+    })
   }
 
   /**
@@ -1278,8 +1325,16 @@ export class FakeDatabase {
     } catch (err) {
       // Services parse a SCREAMING_CASE code out of the message, exactly as
       // they do with a real `RAISE EXCEPTION`. Preserving that shape is what
-      // makes the conflict paths testable at all.
-      return { data: null, error: { message: (err as Error).message } }
+      // makes the conflict paths testable at all. A thrown SQLSTATE (`code`) is
+      // kept too, so callers that branch on `P0001` behave as they do in Postgres.
+      const code = (err as Error & { code?: unknown }).code
+      return {
+        data: null,
+        error: {
+          ...(typeof code === 'string' ? { code } : {}),
+          message: (err as Error).message,
+        },
+      }
     }
   }
 }
