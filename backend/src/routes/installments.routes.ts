@@ -17,12 +17,24 @@ import { z } from 'zod'
 import { BaseError } from '../errors/base.error'
 import { authenticate } from '../middleware/auth.middleware'
 import { requireCapability } from '../middleware/authorize.middleware'
+import { requireProfileCapability } from '../middleware/profile-capability.middleware'
 import { requireWorkspaceContext } from '../middleware/workspace.middleware'
 import { installmentService } from '../services/commerce/installment.service'
 import { invalidateMoneyCaches } from '../utils/money-cache'
 
-const READ = [authenticate, requireWorkspaceContext, requireCapability('invoice.read')]
-const WRITE = [authenticate, requireWorkspaceContext, requireCapability('invoice.update')]
+const INSTALLMENTS_PROFILE = requireProfileCapability('installments')
+const READ = [
+  authenticate,
+  requireWorkspaceContext,
+  requireCapability('invoice.read'),
+  INSTALLMENTS_PROFILE,
+]
+const WRITE = [
+  authenticate,
+  requireWorkspaceContext,
+  requireCapability('invoice.update'),
+  INSTALLMENTS_PROFILE,
+]
 
 const idParams = z.object({ id: z.string().uuid() })
 const planBody = z.object({

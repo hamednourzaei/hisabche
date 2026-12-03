@@ -1,6 +1,6 @@
 # Reference Industry EVIDENCE — `currencyExchange`
 
-- **Commit SHA:** `ab1ca7024bd1254cbd58290979ff3067dfaa98b6`
+- **Commit SHA:** `c7ba9a866b2123f0f78b51ae9997416e3e1c5efd`
 - **Overall Status:** `BLOCKED`
 
 ## Verified Code & Test Files Present on Disk

@@ -405,4 +405,22 @@ describe('Phase 0 — Public Showcase & Booking Visibility Gates', () => {
     expect(resPrivate.statusCode).toBe(403)
     expect(resPrivate.json().code).toBe('PUBLIC_LINK_REQUIRED')
   })
+
+  it('short token (< 8 chars) is handled gracefully without raw VALIDATION_ERROR', async () => {
+    const app = buildHarness()
+    const resPublic = await app.inject({
+      method: 'GET',
+      url: '/api/public/showcase/baharslug?l=abc',
+    })
+    expect(resPublic.statusCode).toBe(200)
+    expect(resPublic.json().linkWarning).toBe(true)
+    expect(resPublic.json().linkStatus).toBe('expired')
+
+    const resPrivate = await app.inject({
+      method: 'GET',
+      url: '/api/public/showcase/privateslug?l=abc',
+    })
+    expect(resPrivate.statusCode).toBe(404)
+    expect(resPrivate.json().code).toBe('PUBLIC_LINK_NOT_FOUND')
+  })
 })

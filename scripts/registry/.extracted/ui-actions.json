@@ -14003,7 +14003,7 @@
           "snippet": "onClick={() => onDeleteRole(role.id)}"
         },
         {
-          "line": 513,
+          "line": 516,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -14624,91 +14624,91 @@
           "snippet": "import { SegmentedControl } from '../segmented-control'"
         },
         {
-          "line": 269,
+          "line": 267,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 274,
+          "line": 272,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 294,
+          "line": 292,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 299,
+          "line": 297,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() =>"
         },
         {
-          "line": 300,
+          "line": 298,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "void sendLink.mutateAsync({"
         },
         {
-          "line": 312,
+          "line": 310,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 317,
+          "line": 315,
           "kind": "mutation",
           "i18n": null,
           "handler": "void",
           "snippet": "onClick={() => void revokeLink.mutateAsync(link.id)}"
         },
         {
-          "line": 324,
+          "line": 322,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 329,
+          "line": 327,
           "kind": "action",
           "i18n": null,
           "handler": "async",
           "snippet": "onClick={async () => {"
         },
         {
-          "line": 331,
+          "line": 329,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "await deleteLink.mutateAsync(link.id)"
         },
         {
-          "line": 386,
+          "line": 384,
           "kind": "tab",
           "i18n": null,
           "handler": null,
           "snippet": "<SegmentedControl"
         },
         {
-          "line": 448,
+          "line": 446,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 451,
+          "line": 449,
           "kind": "action",
           "i18n": null,
           "handler": "async",
@@ -22088,63 +22088,63 @@
           "snippet": "import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'"
         },
         {
-          "line": 138,
+          "line": 136,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "const save = useMutation({"
         },
         {
-          "line": 147,
+          "line": 145,
           "kind": "submit",
           "i18n": null,
           "handler": "event",
           "snippet": "onSubmit={(event) => {"
         },
         {
-          "line": 155,
+          "line": 153,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button type=\"submit\" disabled={save.isPending}>"
         },
         {
-          "line": 205,
+          "line": 203,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "const load = useMutation({"
         },
         {
-          "line": 216,
+          "line": 214,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "const save = useMutation({"
         },
         {
-          "line": 234,
+          "line": 232,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 238,
+          "line": 236,
           "kind": "action",
           "i18n": null,
           "handler": "load",
           "snippet": "onClick={() => load.mutate(workspaceId.trim())}"
         },
         {
-          "line": 246,
+          "line": 244,
           "kind": "submit",
           "i18n": null,
           "handler": "event",
           "snippet": "onSubmit={(event) => {"
         },
         {
-          "line": 257,
+          "line": 255,
           "kind": "action",
           "i18n": null,
           "handler": null,

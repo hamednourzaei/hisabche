@@ -85,10 +85,28 @@ const postBody = z.object({
 export async function orderDepositRoutes(fastify: FastifyInstance) {
   const service = new OrderDepositService()
   const sessions = new ServiceDeliveryService()
-  const read = [authenticate, requireWorkspaceContext, requireCapability('invoice.read')]
-  const write = [authenticate, requireWorkspaceContext, requireCapability('invoice.create')]
+  const { requireAnyProfileCapability } =
+    await import('../middleware/profile-capability.middleware')
+  const orderProfile = requireAnyProfileCapability(['sales_orders', 'deposits_liability'])
+  const read = [
+    authenticate,
+    requireWorkspaceContext,
+    requireCapability('invoice.read'),
+    orderProfile,
+  ]
+  const write = [
+    authenticate,
+    requireWorkspaceContext,
+    requireCapability('invoice.create'),
+    orderProfile,
+  ]
   // Moving money back out to a customer is a payment, not an invoice edit.
-  const pay = [authenticate, requireWorkspaceContext, requireCapability('payment.record')]
+  const pay = [
+    authenticate,
+    requireWorkspaceContext,
+    requireCapability('payment.record'),
+    orderProfile,
+  ]
 
   fastify.get(
     '/api/orders/:id/deposits',

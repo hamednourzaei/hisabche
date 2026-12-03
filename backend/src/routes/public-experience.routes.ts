@@ -107,11 +107,16 @@ export function buildPublicExperienceRoutes(
           .object({
             page: z.coerce.number().int().min(1).default(1),
             limit: z.coerce.number().int().min(1).max(100).default(24),
-            l: z.string().trim().min(8).max(128).optional(),
+            l: z.string().trim().max(128).optional(),
           })
           .parse(request.query)
         return reply.send(
-          await service.getPublicShowcaseBySlug(slug, query.page, query.limit, query.l),
+          await service.getPublicShowcaseBySlug(
+            slug,
+            query.page,
+            query.limit,
+            query.l ? query.l : undefined,
+          ),
         )
       }),
     )
@@ -121,10 +126,8 @@ export function buildPublicExperienceRoutes(
       publicRateLimit,
       handle(async (request, reply) => {
         const { slug } = slugParams.parse(request.params)
-        const query = z
-          .object({ l: z.string().trim().min(8).max(128).optional() })
-          .parse(request.query)
-        return reply.send(await service.getPublicBookingPage(slug, query.l))
+        const query = z.object({ l: z.string().trim().max(128).optional() }).parse(request.query)
+        return reply.send(await service.getPublicBookingPage(slug, query.l ? query.l : undefined))
       }),
     )
 
