@@ -36,6 +36,7 @@ import {
   PublicExperienceError,
   PublicExperienceService,
 } from '../services/public-experience/public-experience.service'
+import { PlanLimitError } from '../services/plan-limits.service'
 
 const idParams = z.object({ id: z.string().uuid() })
 const slugParams = z.object({ slug: slugSchema })
@@ -64,6 +65,15 @@ export function buildPublicExperienceRoutes(
               error: err.message,
               code: err.code,
               ...(err.extra ?? {}),
+            })
+          }
+          if (err instanceof PlanLimitError) {
+            return reply.code(err.statusCode).send({
+              error: err.message,
+              code: err.code,
+              feature: err.feature,
+              limit: err.limit,
+              used: err.used,
             })
           }
           const code = (err as { code?: string })?.code
@@ -366,6 +376,17 @@ export function buildPublicExperienceRoutes(
         const { id } = idParams.parse(request.params)
         return reply.send({
           data: await service.revokePublicLink(request.tenancy.workspaceId, request.userId, id),
+        })
+      }),
+    )
+
+    fastify.delete(
+      '/api/public-links/:id',
+      { preHandler: [...auth, requireCapability('publiclink.create')] },
+      handle(async (request, reply) => {
+        const { id } = idParams.parse(request.params)
+        return reply.send({
+          data: await service.deletePublicLink(request.tenancy.workspaceId, request.userId, id),
         })
       }),
     )

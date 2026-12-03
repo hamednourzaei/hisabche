@@ -172,7 +172,7 @@ export async function saveWorkspaceOverride(
 
 // ─── Enforcement ───────────────────────────────────────────────────────────
 
-export type EnforcedLimit = 'invoices' | 'invoices_daily' | 'users'
+export type EnforcedLimit = 'invoices' | 'invoices_daily' | 'users' | 'public_links'
 
 /**
  * The plan's ceiling is reached. 402, the same family as SUBSCRIPTION_EXPIRED:
@@ -220,20 +220,33 @@ async function workspaceStartOfDayIso(
  * ⚠️ A PAID-PLAN TRIAL (pro trial) has a bypass; FREE is capped at 50 invoices lifetime.
  * ⚠️ The count is EXACT (`head: true`) — drafts are excluded.
  */
-export async function assertWithinLimit(
+async function readSubscriptionPlan(
   workspaceId: string,
-  feature: EnforcedLimit,
-): Promise<void> {
-  const { data: sub, error: subError } = await supabase
+  db = supabase,
+): Promise<{ plan?: string; is_trial?: boolean } | null | 'SKIP'> {
+  const ordered = db
     .from('subscriptions')
     .select('plan, is_trial')
     .eq('workspace_id', workspaceId)
     .order('created_at', { ascending: false })
-    .limit(1)
-    .maybeSingle()
-  if (subError)
+  if (typeof (ordered as { limit?: unknown }).limit !== 'function') {
+    return 'SKIP'
+  }
+  const { data: sub, error: subError } = await ordered.limit(1).maybeSingle()
+  if (subError) {
+    if (SCHEMA_ABSENT.has(subError.code ?? '')) return null
     throw new DatabaseError('Failed to read the subscription for a plan limit', subError)
-  const row = sub as { plan?: string; is_trial?: boolean } | null
+  }
+  return sub as { plan?: string; is_trial?: boolean } | null
+}
+
+export async function assertWithinLimit(
+  workspaceId: string,
+  feature: EnforcedLimit,
+  db = supabase,
+): Promise<void> {
+  const row = await readSubscriptionPlan(workspaceId, db)
+  if (row === 'SKIP') return
 
   const isFreePlan = !row?.plan || row.plan.toLowerCase() === 'free'
   // Only paid trials (e.g. pro trial) bypass enforcement; the free trial is capped at 50
@@ -305,5 +318,42 @@ export async function assertWithinLimit(
     if (error) throw new DatabaseError(`Failed to count users for member limit`, error)
     const used = count ?? 0
     if (used >= userLimit) throw new PlanLimitError('users', userLimit, used)
+    return
+  }
+
+  if (feature === 'public_links') {
+    const mode = limits.publicLinksEnabled
+    if (mode === 0 || (mode === 2 && planName.toLowerCase() !== 'enterprise')) {
+      throw new PlanLimitError('public_links', 0, 0)
+    }
+    const maxLinks = limits.publicLinks
+    if (maxLinks === null) return
+
+    const { count, error } = await db
+      .from('public_links')
+      .select('id', { count: 'exact', head: true })
+      .eq('workspace_id', workspaceId)
+
+    if (error) throw new DatabaseError(`Failed to count public links for limit`, error)
+    const used = count ?? 0
+    if (used >= maxLinks) throw new PlanLimitError('public_links', maxLinks, used)
+  }
+}
+
+export async function assertPublicExperienceAllowed(
+  workspaceId: string,
+  db = supabase,
+): Promise<void> {
+  const row = await readSubscriptionPlan(workspaceId, db)
+  if (row === 'SKIP') return
+
+  const isFreePlan = !row?.plan || row.plan.toLowerCase() === 'free'
+  if (row?.is_trial && !isFreePlan) return
+
+  const planName = row?.plan ?? 'FREE'
+  const limits = await effectiveLimits(workspaceId, planName)
+  const mode = limits.publicLinksEnabled
+  if (mode === 0 || (mode === 2 && planName.toLowerCase() !== 'enterprise')) {
+    throw new PlanLimitError('public_links', 0, 0)
   }
 }

@@ -5848,7 +5848,13 @@
       "workspaceTitle": "سقف یک کسب‌وکار خاص",
       "workspaceHint": "بر سقف پلنِ همان کسب‌وکار برتری دارد. شناسه را از فهرست اشتراک‌ها کپی کن.",
       "load": "بارگذاری",
-      "note": "یادداشت"
+      "note": "یادداشت",
+      "publicLinks": "حداکثر لینک عمومی",
+      "publicLinksEnabled": "دسترسی ویترین و لینک عمومی",
+      "inherit": "پیش‌فرض",
+      "publicLinksModeEnabled": "فعال برای این پلن",
+      "publicLinksModeDisabled": "غیرفعال (بدون دسترسی)",
+      "publicLinksModeEnterprise": "فقط سازمانی"
     },
     "servers": {
       "title": "سرورها",
@@ -15938,7 +15944,17 @@
         "recipientPhone": "شماره مشتری برای ارسال",
         "views": "{count} بازدید",
         "revoked": "لغوشده",
-        "revoke": "لغو پیوند"
+        "revoke": "لغو پیوند",
+        "delete": "حذف لینک",
+        "viewLink": "نمایش لینک",
+        "copyLink": "کاپی لینک",
+        "copied": "لینک کاپی شد.",
+        "columns": {
+          "title": "عنوان",
+          "createdAt": "تاریخ ایجاد",
+          "viewLink": "نمایش لینک",
+          "actions": "عملیات"
+        }
       },
       "approvals": {
         "title": "درخواست‌های نوبت در انتظار تأیید",

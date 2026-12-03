@@ -860,6 +860,8 @@ export async function buildServer(options: { testRuntime?: boolean } = {}): Prom
     methods: ['GET', 'POST', 'PATCH', 'OPTIONS'],
     allowedHeaders: [
       'Content-Type',
+      'Authorization',
+      'x-workspace-id',
       'Idempotency-Key',
       PUBLISHABLE_KEY_HEADER,
       // The wall display presents its scoped token as a header; a browser

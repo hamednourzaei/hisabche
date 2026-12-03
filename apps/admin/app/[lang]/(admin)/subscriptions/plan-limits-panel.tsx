@@ -16,8 +16,8 @@ import { Button, Card, Input } from '@/components/ui'
  * A field left EMPTY is not sent: that layer inherits. «Unlimited» sends null.
  * AI questions cannot be unlimited — the server refuses it too.
  */
-type Key = 'invoices' | 'users' | 'aiMonthly'
-const KEYS: Key[] = ['invoices', 'users', 'aiMonthly']
+type Key = 'invoices' | 'users' | 'aiMonthly' | 'publicLinksEnabled' | 'publicLinks'
+const KEYS: Key[] = ['invoices', 'users', 'aiMonthly', 'publicLinksEnabled', 'publicLinks']
 type Values = Partial<Record<Key, number | null>>
 interface PlanRow {
   plan: string
@@ -57,9 +57,15 @@ function LimitFields({
   defaults?: Record<Key, number | null> | undefined
 }) {
   const t = useTranslations()
+  const numericKeys: Key[] = ['invoices', 'users', 'aiMonthly', 'publicLinks']
+  const accessLabel = (val: number | null | undefined) => {
+    if (val === 0) return t('admin.limits.publicLinksModeDisabled')
+    if (val === 2) return t('admin.limits.publicLinksModeEnterprise')
+    return t('admin.limits.publicLinksModeEnabled')
+  }
   return (
-    <div className="grid gap-3 sm:grid-cols-3">
-      {KEYS.map((key) => (
+    <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      {numericKeys.map((key) => (
         <label key={key} className="space-y-1 text-sm">
           <span className="block text-xs text-muted-foreground">{t(`admin.limits.${key}`)}</span>
           <Input
@@ -94,6 +100,25 @@ function LimitFields({
           ) : null}
         </label>
       ))}
+      <label className="space-y-1 text-sm">
+        <span className="block text-xs text-muted-foreground">
+          {t('admin.limits.publicLinksEnabled')}
+        </span>
+        <select
+          className="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs text-foreground"
+          value={fields.publicLinksEnabled}
+          onChange={(event) => onChange({ ...fields, publicLinksEnabled: event.target.value })}
+        >
+          <option value="">
+            {defaults
+              ? t('admin.limits.default', { value: accessLabel(defaults.publicLinksEnabled) })
+              : t('admin.limits.inherit')}
+          </option>
+          <option value="1">{t('admin.limits.publicLinksModeEnabled')}</option>
+          <option value="0">{t('admin.limits.publicLinksModeDisabled')}</option>
+          <option value="2">{t('admin.limits.publicLinksModeEnterprise')}</option>
+        </select>
+      </label>
     </div>
   )
 }

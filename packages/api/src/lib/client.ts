@@ -621,8 +621,12 @@ export function isExpiring(token: string, now: number = Date.now()): boolean {
 // ============================================
 apiClient.interceptors.request.use(
   async (config) => {
-    // In offline edition, token readiness, edge failover, and token refresh are skipped
-    if (currentEdition !== 'offline') {
+    const requestUrl = String(config.url ?? '')
+    const isPublicEndpoint = /^(?:https?:\/\/[^/]+)?\/?(?:api\/)?public(?:\/|\?|$)/.test(requestUrl)
+
+    // In offline edition (or unauthenticated /public/* routes), token readiness,
+    // edge failover, and token refresh are skipped so public pages never leak JWTs.
+    if (currentEdition !== 'offline' && !isPublicEndpoint) {
       // ✅ صبر می‌کنیم تا Store توکن‌گیر را ثبت کند (یا سقف زمانی برسد)
       // این کار جلوی 401 کاذب ناشی از race بین mount شدن صفحه و hydrate شدن session را می‌گیرد
       await waitForTokenReady()
@@ -673,8 +677,11 @@ apiClient.interceptors.request.use(
     // notice with the way back is itself read through a refused request.
     //
     // A request, not an authorization: the server still decides.
-    const workspace = getActiveWorkspaceId()
-    if (workspace && !config.headers[WORKSPACE_HEADER]) config.headers[WORKSPACE_HEADER] = workspace
+    if (!isPublicEndpoint) {
+      const workspace = getActiveWorkspaceId()
+      if (workspace && !config.headers[WORKSPACE_HEADER])
+        config.headers[WORKSPACE_HEADER] = workspace
+    }
 
     // ✅ زبان از لایه‌ی storage خوانده می‌شود (localStorage روی وب،
     // SecureStore روی موبایل) — این فایل دیگر پلتفرم را نمی‌شناسد.

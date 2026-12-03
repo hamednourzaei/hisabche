@@ -4012,7 +4012,7 @@
       "exports": [
         {
           "symbol": "PermissionsContainer",
-          "line": 90
+          "line": 91
         }
       ]
     },
@@ -4039,7 +4039,7 @@
       "exports": [
         {
           "symbol": "PermissionMatrixView",
-          "line": 128
+          "line": 144
         }
       ]
     },
@@ -4155,7 +4155,7 @@
       "exports": [
         {
           "symbol": "PublicExperienceHubContainer",
-          "line": 54
+          "line": 59
         }
       ]
     },

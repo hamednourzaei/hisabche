@@ -5848,7 +5848,13 @@
       "workspaceTitle": "Limits for one business",
       "workspaceHint": "Wins over that business's plan. Copy the ID from the subscription list.",
       "load": "Load",
-      "note": "Note"
+      "note": "Note",
+      "publicLinks": "Max public links",
+      "publicLinksEnabled": "Public links access",
+      "inherit": "Default",
+      "publicLinksModeEnabled": "Enabled for plan",
+      "publicLinksModeDisabled": "Disabled",
+      "publicLinksModeEnterprise": "Enterprise only"
     },
     "servers": {
       "title": "Servers",
@@ -15938,7 +15944,17 @@
         "recipientPhone": "Recipient phone number",
         "views": "{count} views",
         "revoked": "Revoked",
-        "revoke": "Revoke link"
+        "revoke": "Revoke link",
+        "delete": "Delete link",
+        "viewLink": "View link",
+        "copyLink": "Copy link",
+        "copied": "Link copied.",
+        "columns": {
+          "title": "Title",
+          "createdAt": "Created at",
+          "viewLink": "View link",
+          "actions": "Actions"
+        }
       },
       "approvals": {
         "title": "Pending booking requests",

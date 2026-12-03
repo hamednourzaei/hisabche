@@ -97,6 +97,21 @@ export interface MatrixCell {
   editable: boolean
 }
 
+export const INVOICE_GRANULAR_CAPABILITIES: readonly { code: Capability; label: string }[] = [
+  { code: 'invoice.read', label: 'مشاهده فاکتورها' },
+  { code: 'invoice.create', label: 'ساخت و صدور فاکتور' },
+  { code: 'invoice.update', label: 'ویرایش فاکتور' },
+  { code: 'invoice.delete', label: 'حذف فاکتور' },
+  { code: 'credit.override', label: 'عبور از سقف اعتبار مشتری در فاکتور' },
+] as const
+
+export interface InvoiceCapabilityGrant {
+  roleId: string
+  capability: string
+  enabled: boolean
+  editable: boolean
+}
+
 export interface PermissionMatrix {
   modules: {
     key: string
@@ -106,6 +121,8 @@ export interface PermissionMatrix {
   }[]
   roles: MatrixRole[]
   cells: MatrixCell[]
+  invoiceCapabilities: { code: string; label: string }[]
+  capabilityGrants: InvoiceCapabilityGrant[]
 }
 
 const HIGHER = (a: AccessLevel, b: AccessLevel): AccessLevel =>
@@ -196,6 +213,7 @@ export class PermissionMatrixService {
     })
 
     const cells: MatrixCell[] = []
+    const capabilityGrants: InvoiceCapabilityGrant[] = []
     // This workspace's changes to owner / manager / seller, read once.
     const overrides = await roleCapabilities.overrides(ctx.workspaceId)
 
@@ -210,6 +228,16 @@ export class PermissionMatrixService {
           : [],
       )
       const granted = grantedByRole.get(role.id) ?? new Set<string>()
+
+      for (const cap of INVOICE_GRANULAR_CAPABILITIES) {
+        const enabled = role.isEnforcedBase ? base.has(cap.code) : granted.has(cap.code)
+        capabilityGrants.push({
+          roleId: role.id,
+          capability: cap.code,
+          enabled,
+          editable: !role.isTemplate && role.code !== 'owner',
+        })
+      }
 
       for (const module of PERMISSION_MODULES) {
         const baseLevel = levelOfCapabilities(module, base)
@@ -241,6 +269,11 @@ export class PermissionMatrixService {
       })),
       roles,
       cells,
+      invoiceCapabilities: INVOICE_GRANULAR_CAPABILITIES.map((c) => ({
+        code: c.code,
+        label: c.label,
+      })),
+      capabilityGrants,
     }
 
     await memoryCache.set(cacheKey, matrix, 60)
@@ -401,6 +434,111 @@ export class PermissionMatrixService {
         .upsert(addRows, { onConflict: 'role_id,permission_id', ignoreDuplicates: true })
 
       if (error) throw new DatabaseError('Failed to grant permissions', error)
+    }
+
+    await this.invalidate(ctx.workspaceId)
+    return this.matrix(ctx)
+  }
+
+  /**
+   * Toggle a single invoice-domain capability for a role.
+   */
+  async setCapability(
+    ctx: TenancyContext,
+    input: { roleId: string; capability: string; enabled: boolean },
+  ): Promise<PermissionMatrix> {
+    if (ctx.role !== 'owner') {
+      throw new ValidationError('PERMISSION_MATRIX_FORBIDDEN: only the owner may change grants.')
+    }
+
+    const capSpec = INVOICE_GRANULAR_CAPABILITIES.find((c) => c.code === input.capability)
+    if (!capSpec) throw new NotFoundError('Capability')
+
+    const { data: role, error: roleError } = await supabase
+      .from('roles')
+      .select('id, code, workspace_id')
+      .eq('id', input.roleId)
+      .or(`workspace_id.is.null,workspace_id.eq.${ctx.workspaceId}`)
+      .maybeSingle()
+
+    if (roleError) throw new DatabaseError('Failed to fetch the role', roleError)
+    if (!role) throw new NotFoundError('Role')
+
+    const roleRow = rowOf(role) ?? {}
+    const roleCode = String(roleRow.code ?? '')
+
+    if (isEnforcedRole(roleCode)) {
+      let change
+      try {
+        change = await roleCapabilities.setForRole(
+          ctx.workspaceId,
+          ctx.userId,
+          roleCode as WorkspaceRole,
+          [capSpec.code],
+          input.enabled ? new Set([capSpec.code]) : new Set(),
+        )
+      } catch (err) {
+        const message = err instanceof Error ? err.message : ''
+        if (message.startsWith('PERMISSION_')) throw new ValidationError(message)
+        throw err
+      }
+
+      void logBusinessEvent({
+        userId: ctx.userId,
+        workspaceId: ctx.workspaceId,
+        entityType: 'role',
+        entityId: String(roleRow.id),
+        action: 'permissions_changed',
+        title: `دسترسی ${capSpec.label} نقش ${roleCode} تغییر کرد`,
+        metadata: {
+          role: roleCode,
+          capability: capSpec.code,
+          enabled: input.enabled,
+          before: change.before,
+          after: change.after,
+        },
+        notify: false,
+      })
+
+      await this.invalidate(ctx.workspaceId)
+      return this.matrix(ctx)
+    }
+
+    if (rowOf(role)?.workspace_id !== ctx.workspaceId) {
+      throw new ValidationError(
+        'PERMISSION_TEMPLATE_READONLY: this is a shared template; make your own role from it.',
+      )
+    }
+
+    const { data: permRows, error: permError } = await supabase
+      .from('permissions')
+      .select('id, code')
+      .eq('code', capSpec.code)
+
+    if (permError) throw new DatabaseError('Failed to fetch permissions', permError)
+    const permRow = rowsOf(permRows)[0]
+    if (!permRow) {
+      throw new ValidationError(
+        `PERMISSION_CATALOGUE_INCOMPLETE: no permissions row for ${capSpec.code}. Run docs/phase-e-01-rbac-2.0-migration.sql.`,
+      )
+    }
+
+    const permId = String(permRow.id)
+    if (input.enabled) {
+      const { error } = await supabase
+        .from('role_permissions')
+        .upsert([{ role_id: input.roleId, permission_id: permId }], {
+          onConflict: 'role_id,permission_id',
+          ignoreDuplicates: true,
+        })
+      if (error) throw new DatabaseError('Failed to grant permission', error)
+    } else {
+      const { error } = await supabase
+        .from('role_permissions')
+        .delete()
+        .eq('role_id', input.roleId)
+        .eq('permission_id', permId)
+      if (error) throw new DatabaseError('Failed to revoke permission', error)
     }
 
     await this.invalidate(ctx.workspaceId)

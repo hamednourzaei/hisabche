@@ -25,8 +25,9 @@ export function PublicShowcaseView({ slug, linkToken }: PublicShowcaseViewProps)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const { data, isLoading, isError, error } = usePublicShowcase(slug, page, linkToken)
 
-  const errCode = (error as { response?: { data?: { code?: string } } } | null)?.response?.data
-    ?.code
+  const errCode =
+    (error as { code?: string; response?: { data?: { code?: string } } } | null)?.code ??
+    (error as { response?: { data?: { code?: string } } } | null)?.response?.data?.code
 
   const filtered = useMemo(() => {
     const items = data?.items ?? []

@@ -26,6 +26,7 @@ import {
   useCreateShowcase,
   useDecidePublicBooking,
   useDeleteAvailabilityException,
+  useDeletePublicLink,
   useMyCapabilities,
   usePendingBookings,
   useProducts,
@@ -40,7 +41,11 @@ import {
   useUpsertBookingPageServices,
   useUpsertShowcaseItems,
   useWorkspaceProfile,
+  type PublicLinkRecord,
 } from '@hisabche/api'
+import { useDateFormat } from '../../../hooks/use-date-format'
+import { DataTable } from '../data-table/data-table'
+import type { TableColumn } from '../data-table/table-types'
 import { PageShellHeader, PageTemplate } from '../page-template'
 import { SegmentedControl } from '../segmented-control'
 import { SelectField } from '../select-field'
@@ -53,6 +58,7 @@ type HubTab = 'showcases' | 'bookingPages' | 'links' | 'approvals'
 
 export function PublicExperienceHubContainer() {
   const t = useTranslations('publicExperience')
+  const tRoot = useTranslations()
   const locale = useLocale()
   const caps = useMyCapabilities()
   const profileQuery = useWorkspaceProfile()
@@ -132,8 +138,10 @@ export function PublicExperienceHubContainer() {
   const deleteException = useDeleteAvailabilityException()
   const createLink = useCreatePublicLink()
   const revokeLink = useRevokePublicLink()
+  const deleteLink = useDeletePublicLink()
   const sendLink = useSendPublicLink()
   const decideBooking = useDecidePublicBooking()
+  const { date: formatDate } = useDateFormat()
 
   const [scName, setScName] = useState('')
   const [scSlug, setScSlug] = useState('')
@@ -174,8 +182,178 @@ export function PublicExperienceHubContainer() {
     qrDataUrl: string
     qrSvg: string
   } | null>(null)
+  const [recentShareUrls, setRecentShareUrls] = useState<Record<string, string>>({})
   const [sendPhone, setSendPhone] = useState('')
   const [declineReason, setDeclineReason] = useState('')
+
+  const linkTargetsById = useMemo(() => {
+    const map = new Map<string, { name: string; slug: string }>()
+    for (const sc of showcasesQuery.data ?? []) {
+      map.set(sc.id, { name: sc.name, slug: sc.slug })
+    }
+    for (const bp of bookingPagesQuery.data ?? []) {
+      map.set(bp.id, { name: bp.name, slug: bp.slug })
+    }
+    return map
+  }, [showcasesQuery.data, bookingPagesQuery.data])
+
+  const linkColumns = useMemo<TableColumn<PublicLinkRecord>[]>(
+    () => [
+      {
+        id: 'title',
+        labelKey: 'publicExperience.hub.links.columns.title',
+        labelFallback: 'عنوان',
+        locked: true,
+        sortValue: (link) => linkTargetsById.get(link.target_id)?.name ?? link.target_type,
+        render: (link) => {
+          const target = linkTargetsById.get(link.target_id)
+          const targetLabel =
+            link.target_type === 'showcase' ? t('hub.tabs.showcases') : t('hub.tabs.bookingPages')
+          return (
+            <div className="space-y-0.5">
+              <div className="font-medium text-[hsl(var(--fg-primary))]">
+                {target ? target.name : targetLabel}
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5 text-xs text-[hsl(var(--fg-secondary))]">
+                <span>{target ? `/${target.slug}` : link.target_type}</span>
+                <span>·</span>
+                <span>{t('hub.links.views', { count: link.view_count })}</span>
+                {link.revoked_at ? (
+                  <Badge variant="destructive">{t('hub.links.revoked')}</Badge>
+                ) : null}
+              </div>
+            </div>
+          )
+        },
+      },
+      {
+        id: 'createdAt',
+        labelKey: 'publicExperience.hub.links.columns.createdAt',
+        labelFallback: 'تاریخ ایجاد',
+        sortValue: (link) => link.created_at,
+        render: (link) => (
+          <span className="text-xs text-[hsl(var(--fg-secondary))]">
+            {formatDate(link.created_at)}
+          </span>
+        ),
+      },
+      {
+        id: 'viewLink',
+        labelKey: 'publicExperience.hub.links.columns.viewLink',
+        labelFallback: 'نمایش لینک',
+        render: (link) => {
+          const target = linkTargetsById.get(link.target_id)
+          const directShareUrl = recentShareUrls[link.id]
+          const routeSegment = link.target_type === 'showcase' ? 'showcase' : 'book'
+          const fallbackUrl = target ? `/${locale}/p/${target.slug}/${routeSegment}` : null
+          const href = directShareUrl ?? fallbackUrl
+
+          if (!href) {
+            return <span className="text-xs text-[hsl(var(--fg-tertiary))]">—</span>
+          }
+
+          return (
+            <div className="flex items-center gap-1.5">
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[hsl(var(--border-default))] px-2.5 py-1 text-xs font-medium text-[hsl(var(--fg-primary))] hover:bg-[hsl(var(--surface-muted))]"
+              >
+                <ExternalLink className="size-3.5" aria-hidden="true" />
+                <span>{t('hub.links.viewLink')}</span>
+              </a>
+              {directShareUrl ? (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="ghost"
+                  aria-label={t('hub.links.copyLink')}
+                  onClick={() => {
+                    void navigator.clipboard?.writeText(directShareUrl)
+                    toast.success(t('hub.links.copied'))
+                  }}
+                >
+                  <Copy className="size-3.5" aria-hidden="true" />
+                </Button>
+              ) : null}
+            </div>
+          )
+        },
+      },
+      {
+        id: 'actions',
+        labelKey: 'publicExperience.hub.links.columns.actions',
+        labelFallback: 'عملیات',
+        locked: true,
+        render: (link) => (
+          <div className="flex flex-wrap items-center gap-1.5">
+            {canSendLinks && !link.revoked_at ? (
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                disabled={!sendPhone.trim() || sendLink.isPending}
+                onClick={() =>
+                  void sendLink.mutateAsync({
+                    linkId: link.id,
+                    recipientPhone: sendPhone.trim(),
+                    channel: 'whatsapp',
+                  })
+                }
+              >
+                <Send className="me-1 size-3" aria-hidden="true" />
+                {t('cta.whatsapp')}
+              </Button>
+            ) : null}
+            {canCreateLinks && !link.revoked_at ? (
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                disabled={revokeLink.isPending}
+                onClick={() => void revokeLink.mutateAsync(link.id)}
+              >
+                <XCircle className="me-1 size-3" aria-hidden="true" />
+                {t('hub.links.revoke')}
+              </Button>
+            ) : null}
+            {canCreateLinks ? (
+              <Button
+                type="button"
+                size="sm"
+                variant="destructive"
+                disabled={deleteLink.isPending}
+                onClick={async () => {
+                  try {
+                    await deleteLink.mutateAsync(link.id)
+                  } catch (err) {
+                    toast.error(apiErrorMessage(err, t('errors.forbidden')))
+                  }
+                }}
+              >
+                <Trash2 className="me-1 size-3" aria-hidden="true" />
+                {t('hub.links.delete')}
+              </Button>
+            ) : null}
+          </div>
+        ),
+      },
+    ],
+    [
+      canCreateLinks,
+      canSendLinks,
+      deleteLink,
+      formatDate,
+      linkTargetsById,
+      locale,
+      recentShareUrls,
+      revokeLink,
+      sendLink,
+      sendPhone,
+      t,
+    ],
+  )
 
   if (caps.isLoading) {
     return (
@@ -801,6 +979,10 @@ export function PublicExperienceHubContainer() {
                           qrDataUrl: res.qrDataUrl,
                           qrSvg: res.qrSvg,
                         })
+                        setRecentShareUrls((prev) => ({
+                          ...prev,
+                          [res.link.id]: res.shareUrl,
+                        }))
                       } catch (err) {
                         toast.error(apiErrorMessage(err, t('errors.forbidden')))
                       }
@@ -853,51 +1035,17 @@ export function PublicExperienceHubContainer() {
                     placeholder={t('hub.links.recipientPhone')}
                   />
                 ) : null}
-                {(linksQuery.data ?? []).map((link) => (
-                  <div
-                    key={link.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[hsl(var(--border-default))] p-3 text-xs"
-                  >
-                    <div>
-                      <div className="font-medium">
-                        {link.target_type} · {t('hub.links.views', { count: link.view_count })}
-                      </div>
-                      {link.revoked_at ? (
-                        <Badge variant="destructive">{t('hub.links.revoked')}</Badge>
-                      ) : null}
-                    </div>
-                    <div className="flex gap-2">
-                      {canSendLinks && !link.revoked_at ? (
-                        <Button
-                          type="button"
-                          size="sm"
-                          variant="outline"
-                          disabled={!sendPhone.trim() || sendLink.isPending}
-                          onClick={() =>
-                            void sendLink.mutateAsync({
-                              linkId: link.id,
-                              recipientPhone: sendPhone.trim(),
-                              channel: 'whatsapp',
-                            })
-                          }
-                        >
-                          <Send className="me-1 size-3" aria-hidden="true" />
-                          {t('cta.whatsapp')}
-                        </Button>
-                      ) : null}
-                      {canCreateLinks && !link.revoked_at ? (
-                        <Button
-                          type="button"
-                          size="sm"
-                          variant="destructive"
-                          onClick={() => void revokeLink.mutateAsync(link.id)}
-                        >
-                          {t('hub.links.revoke')}
-                        </Button>
-                      ) : null}
-                    </div>
-                  </div>
-                ))}
+                <DataTable
+                  tableId="public-experience-links"
+                  t={(key, fallback) => {
+                    const v = tRoot(key as Parameters<typeof tRoot>[0])
+                    return v && v !== key ? v : (fallback ?? key)
+                  }}
+                  rows={linksQuery.data ?? []}
+                  columns={linkColumns}
+                  rowKey={(link) => link.id}
+                  cardOrder={['title', 'createdAt', 'viewLink', 'actions']}
+                />
               </CardContent>
             </Card>
           </div>

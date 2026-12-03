@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "totalEndpoints": 1240,
+  "totalEndpoints": 1242,
   "counts": {
     "NO_DIRECT_UI_CALLER": 549,
-    "CONNECTED_TO_UI": 435,
+    "CONNECTED_TO_UI": 436,
     "ADMIN_OR_INTERNAL": 173,
-    "PUBLIC_OR_WEBHOOK": 71,
+    "PUBLIC_OR_WEBHOOK": 72,
     "HEALTH_OR_INFRA": 3,
     "SYNC_OR_OFFLINE": 9
   },
@@ -6270,6 +6270,13 @@
     },
     {
       "routeFile": "backend/src/routes/permission.routes.ts",
+      "method": "PUT",
+      "path": "/api/permissions/matrix/capability",
+      "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/permission.routes.ts",
       "method": "POST",
       "path": "/api/permissions/profiles/assign",
       "classification": "CONNECTED_TO_UI",
@@ -7021,6 +7028,13 @@
       "routeFile": "backend/src/routes/public-experience.routes.ts",
       "method": "POST",
       "path": "/api/public-links/:id/revoke",
+      "classification": "PUBLIC_OR_WEBHOOK",
+      "tenantScoped": false
+    },
+    {
+      "routeFile": "backend/src/routes/public-experience.routes.ts",
+      "method": "DELETE",
+      "path": "/api/public-links/:id",
       "classification": "PUBLIC_OR_WEBHOOK",
       "tenantScoped": false
     },

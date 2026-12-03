@@ -13950,57 +13950,64 @@
     },
     {
       "file": "packages/ui/src/components/ui/permissions/permission-matrix-view.tsx",
-      "actionCount": 7,
+      "actionCount": 8,
       "apiHooks": ["useMemo", "useState"],
       "sampleActions": [
         {
-          "line": 197,
+          "line": 222,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 199,
+          "line": 224,
           "kind": "action",
           "i18n": null,
           "handler": "setNewRoleOpen",
           "snippet": "onClick={() => setNewRoleOpen(true)}"
         },
         {
-          "line": 254,
+          "line": 279,
           "kind": "submit",
           "i18n": null,
           "handler": "event",
           "snippet": "onSubmit={(event) => {"
         },
         {
-          "line": 299,
+          "line": 324,
           "kind": "action",
           "i18n": null,
           "handler": "setNewRoleOpen",
           "snippet": "<Button type=\"button\" variant=\"outline\" onClick={() => setNewRoleOpen(false)}>"
         },
         {
-          "line": 302,
+          "line": 327,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 336,
+          "line": 361,
           "kind": "action",
           "i18n": null,
           "handler": "onSelectRole",
           "snippet": "onClick={() => onSelectRole?.(role.id)}"
         },
         {
-          "line": 348,
+          "line": 373,
           "kind": "action",
           "i18n": null,
           "handler": "onDeleteRole",
           "snippet": "onClick={() => onDeleteRole(role.id)}"
+        },
+        {
+          "line": 513,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "onClick={() =>"
         }
       ]
     },
@@ -14510,70 +14517,70 @@
           "snippet": "const res = await bookMutation.mutateAsync({"
         },
         {
-          "line": 211,
+          "line": 210,
           "kind": "submit",
           "i18n": null,
           "handler": "handleSubmit",
           "snippet": "<form onSubmit={handleSubmit} className=\"space-y-5\">"
         },
         {
-          "line": 223,
+          "line": 222,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 259,
+          "line": 258,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 263,
+          "line": 262,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 271,
+          "line": 270,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 276,
+          "line": 275,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 326,
+          "line": 325,
           "kind": "action",
           "i18n": null,
           "handler": "setSelectedSlot",
           "snippet": "onClick={() => setSelectedSlot(slot)}"
         },
         {
-          "line": 344,
+          "line": 343,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 349,
+          "line": 348,
           "kind": "action",
           "i18n": null,
           "handler": "setSelectedSlot",
           "snippet": "onClick={() => setSelectedSlot(alt)}"
         },
         {
-          "line": 401,
+          "line": 400,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -14583,7 +14590,7 @@
     },
     {
       "file": "packages/ui/src/components/ui/public-experience/public-experience-hub.tsx",
-      "actionCount": 47,
+      "actionCount": 54,
       "apiHooks": [
         "useMemo",
         "useState",
@@ -14598,114 +14605,114 @@
         "useCreateShowcase",
         "useDecidePublicBooking",
         "useDeleteAvailabilityException",
-        "useMyCapabilities",
-        "usePendingBookings"
+        "useDeletePublicLink",
+        "useMyCapabilities"
       ],
       "sampleActions": [
         {
-          "line": 45,
+          "line": 47,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "import { DataTable } from '../data-table/data-table'"
+        },
+        {
+          "line": 50,
           "kind": "tab",
           "i18n": null,
           "handler": null,
           "snippet": "import { SegmentedControl } from '../segmented-control'"
         },
         {
-          "line": 206,
-          "kind": "tab",
-          "i18n": null,
-          "handler": null,
-          "snippet": "<SegmentedControl"
-        },
-        {
-          "line": 268,
+          "line": 269,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 271,
-          "kind": "action",
-          "i18n": null,
-          "handler": "async",
-          "snippet": "onClick={async () => {"
-        },
-        {
-          "line": 273,
-          "kind": "mutation",
-          "i18n": null,
-          "handler": null,
-          "snippet": "const created = await createShowcase.mutateAsync({"
-        },
-        {
-          "line": 319,
-          "kind": "action",
-          "i18n": null,
-          "handler": null,
-          "snippet": "<Button"
-        },
-        {
-          "line": 323,
+          "line": 274,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 330,
-          "kind": "mutation",
-          "i18n": null,
-          "handler": null,
-          "snippet": ".mutateAsync({ id: current.id, status: nextStatus })"
-        },
-        {
-          "line": 393,
+          "line": 294,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 396,
+          "line": 299,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "onClick={() =>"
+        },
+        {
+          "line": 300,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "void sendLink.mutateAsync({"
+        },
+        {
+          "line": 312,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 317,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": "void",
+          "snippet": "onClick={() => void revokeLink.mutateAsync(link.id)}"
+        },
+        {
+          "line": 324,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 329,
           "kind": "action",
           "i18n": null,
           "handler": "async",
           "snippet": "onClick={async () => {"
         },
         {
-          "line": 399,
+          "line": 331,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
-          "snippet": "await upsertShowcaseItems.mutateAsync({"
+          "snippet": "await deleteLink.mutateAsync(link.id)"
         },
         {
-          "line": 467,
+          "line": 386,
+          "kind": "tab",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<SegmentedControl"
+        },
+        {
+          "line": 448,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 470,
+          "line": 451,
           "kind": "action",
           "i18n": null,
           "handler": "async",
           "snippet": "onClick={async () => {"
-        },
-        {
-          "line": 472,
-          "kind": "mutation",
-          "i18n": null,
-          "handler": null,
-          "snippet": "const created = await createBookingPage.mutateAsync({"
-        },
-        {
-          "line": 520,
-          "kind": "action",
-          "i18n": null,
-          "handler": null,
-          "snippet": "<Button"
         }
       ]
     },
@@ -14715,42 +14722,42 @@
       "apiHooks": ["useMemo", "useState", "useLocale", "useTranslations", "usePublicShowcase"],
       "sampleActions": [
         {
-          "line": 210,
+          "line": 211,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 214,
+          "line": 215,
           "kind": "action",
           "i18n": null,
           "handler": "setSelectedId",
           "snippet": "onClick={() => setSelectedId(item.itemId)}"
         },
         {
-          "line": 228,
+          "line": 229,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 233,
+          "line": 234,
           "kind": "action",
           "i18n": null,
           "handler": "setPage",
           "snippet": "onClick={() => setPage((p) => Math.max(1, p - 1))}"
         },
         {
-          "line": 240,
+          "line": 241,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 245,
+          "line": 246,
           "kind": "action",
           "i18n": null,
           "handler": "setPage",
@@ -22081,63 +22088,63 @@
           "snippet": "import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'"
         },
         {
-          "line": 111,
+          "line": 138,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "const save = useMutation({"
         },
         {
-          "line": 120,
+          "line": 147,
           "kind": "submit",
           "i18n": null,
           "handler": "event",
           "snippet": "onSubmit={(event) => {"
         },
         {
-          "line": 128,
+          "line": 155,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button type=\"submit\" disabled={save.isPending}>"
         },
         {
-          "line": 178,
+          "line": 205,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "const load = useMutation({"
         },
         {
-          "line": 189,
+          "line": 216,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "const save = useMutation({"
         },
         {
-          "line": 207,
+          "line": 234,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 211,
+          "line": 238,
           "kind": "action",
           "i18n": null,
           "handler": "load",
           "snippet": "onClick={() => load.mutate(workspaceId.trim())}"
         },
         {
-          "line": 219,
+          "line": 246,
           "kind": "submit",
           "i18n": null,
           "handler": "event",
           "snippet": "onSubmit={(event) => {"
         },
         {
-          "line": 230,
+          "line": 257,
           "kind": "action",
           "i18n": null,
           "handler": null,

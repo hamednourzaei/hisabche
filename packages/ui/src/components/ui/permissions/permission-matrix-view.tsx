@@ -74,15 +74,31 @@ export interface RoleMember {
   position: string | null
 }
 
+export interface InvoiceCapabilitySpec {
+  code: string
+  label: string
+}
+
+export interface InvoiceCapabilityGrant {
+  roleId: string
+  capability: string
+  enabled: boolean
+  editable: boolean
+}
+
 interface PermissionMatrixViewProps {
   t: (key: string, fallback?: string) => string
   modules: MatrixModule[]
   roles: MatrixRole[]
   cells: MatrixCell[]
+  invoiceCapabilities?: InvoiceCapabilitySpec[] | undefined
+  capabilityGrants?: InvoiceCapabilityGrant[] | undefined
   isLoading?: boolean
   isSaving?: boolean
   error?: string | null
   onSetCell: (input: { roleId: string; moduleKey: string; level: AccessLevel }) => void
+  onToggleCapability?:
+    ((input: { roleId: string; capability: string; enabled: boolean }) => void) | undefined
   onCreateRole?:
     ((input: { name: string; templateRoleId?: string | undefined }) => void) | undefined
   onDeleteRole?: ((roleId: string) => void) | undefined
@@ -130,10 +146,13 @@ export const PermissionMatrixView = memo(function PermissionMatrixView({
   modules,
   roles,
   cells,
+  invoiceCapabilities = [],
+  capabilityGrants = [],
   isLoading = false,
   isSaving = false,
   error,
   onSetCell,
+  onToggleCapability,
   onCreateRole,
   onDeleteRole,
   isCreatingRole = false,
@@ -147,6 +166,12 @@ export const PermissionMatrixView = memo(function PermissionMatrixView({
     for (const cell of cells) map.set(`${cell.roleId}:${cell.moduleKey}`, cell)
     return map
   }, [cells])
+
+  const grantByKey = useMemo(() => {
+    const map = new Map<string, InvoiceCapabilityGrant>()
+    for (const grant of capabilityGrants) map.set(`${grant.roleId}:${grant.capability}`, grant)
+    return map
+  }, [capabilityGrants])
 
   // Columns: the three base roles, then this business's own. Templates are not
   // columns — they cannot be changed here and nobody holds them.
@@ -428,6 +453,94 @@ export const PermissionMatrixView = memo(function PermissionMatrixView({
           </tbody>
         </table>
       </div>
+
+      {/* Granular invoice permissions: create, edit, delete, credit override. */}
+      {invoiceCapabilities.length > 0 && columns.length > 0 && (
+        <div className="overflow-x-auto rounded-2xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))]">
+          <div className="border-b border-[hsl(var(--border-default))] px-4 py-3">
+            <h2 className="text-sm font-semibold text-[hsl(var(--fg-primary))]">
+              {t(
+                'permissions.invoiceGranularTitle',
+                'تنظیمات جزئی دسترسی‌های فاکتور (صدور، ویرایش، حذف، سقف اعتبار)',
+              )}
+            </h2>
+            <p className="mt-0.5 text-xs text-[hsl(var(--fg-tertiary))]">
+              {t(
+                'permissions.invoiceGranularSubtitle',
+                'مالک کسب‌وکار می‌تواند هر یک از عملیات فاکتور را به صورت جداگانه برای هر نقش فعال یا غیرفعال کند.',
+              )}
+            </p>
+          </div>
+          <table className="w-full min-w-[540px] border-collapse text-sm">
+            <thead>
+              <tr className="border-b border-[hsl(var(--border-default))] bg-[hsl(var(--surface-muted)/0.5)]">
+                <th className="px-4 py-3 text-start text-xs font-semibold text-[hsl(var(--fg-secondary))]">
+                  {t('permissions.invoiceActionColumn', 'عملیات فاکتور')}
+                </th>
+                {columns.map((role) => (
+                  <th
+                    key={role.id}
+                    className="px-3 py-3 text-center text-xs font-semibold text-[hsl(var(--fg-primary))]"
+                  >
+                    {roleName(role)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {invoiceCapabilities.map((cap) => (
+                <tr
+                  key={cap.code}
+                  className="border-b border-[hsl(var(--border-default))] last:border-b-0"
+                >
+                  <td className="px-4 py-3 text-start font-medium text-[hsl(var(--fg-primary))]">
+                    {t(`permissions.invoiceCap.${cap.code}`, cap.label)}
+                  </td>
+                  {columns.map((role) => {
+                    const grant = grantByKey.get(`${role.id}:${cap.code}`)
+                    const enabled = grant?.enabled ?? false
+                    const editable = (grant?.editable ?? false) && Boolean(onToggleCapability)
+                    return (
+                      <td key={role.id} className="px-3 py-2 text-center">
+                        {!editable ? (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[hsl(var(--surface-muted))] px-2.5 py-1 text-xs font-medium text-[hsl(var(--fg-secondary))]">
+                            <Lock className="size-3" aria-hidden />
+                            {enabled
+                              ? t('permissions.enabled', 'فعال')
+                              : t('permissions.disabled', 'غیرفعال')}
+                          </span>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled={isSaving}
+                            onClick={() =>
+                              onToggleCapability?.({
+                                roleId: role.id,
+                                capability: cap.code,
+                                enabled: !enabled,
+                              })
+                            }
+                            className={cn(
+                              'inline-flex min-h-[32px] items-center gap-1 rounded-full px-3 py-1 text-xs font-medium transition-colors',
+                              enabled
+                                ? 'bg-[hsl(var(--color-success)/0.14)] text-[hsl(var(--color-success))] hover:bg-[hsl(var(--color-success)/0.22)]'
+                                : 'bg-[hsl(var(--surface-muted))] text-[hsl(var(--fg-tertiary))] hover:bg-[hsl(var(--surface-muted)/0.8)]',
+                            )}
+                          >
+                            {enabled
+                              ? t('permissions.enabled', 'فعال')
+                              : t('permissions.disabled', 'غیرفعال')}
+                          </button>
+                        )}
+                      </td>
+                    )
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
 
       {/* Who actually holds the selected role. */}
       {selectedRoleId && (

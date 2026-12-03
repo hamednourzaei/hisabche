@@ -180,7 +180,9 @@ export {
 // ─── Permission Matrix (G3) ───────────────────────────────
 export {
   usePermissionMatrix,
+  useSetPermissionCapability,
   useSetPermissionCell,
+  type InvoiceCapabilityGrant,
   useAssignProfile,
   useRoleMembers,
   useCreateCustomRole,

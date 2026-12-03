@@ -52,10 +52,19 @@ export interface MatrixCell {
   editable: boolean
 }
 
+export interface InvoiceCapabilityGrant {
+  roleId: string
+  capability: string
+  enabled: boolean
+  editable: boolean
+}
+
 export interface PermissionMatrix {
   modules: MatrixModule[]
   roles: MatrixRole[]
   cells: MatrixCell[]
+  invoiceCapabilities?: Array<{ code: string; label: string }> | undefined
+  capabilityGrants?: InvoiceCapabilityGrant[] | undefined
 }
 
 export interface RoleMember {
@@ -106,6 +115,12 @@ export function useSetPermissionCell() {
       queryClient.invalidateQueries({ queryKey: ['permissions'] })
     },
   })
+}
+
+export function useSetPermissionCapability() {
+  return useMatrixMutation<{ roleId: string; capability: string; enabled: boolean }>((input) =>
+    apiClient.put('/permissions/matrix/capability', input),
+  )
 }
 
 /** The server answers every role change with the whole matrix, recomputed. */

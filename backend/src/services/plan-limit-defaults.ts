@@ -27,6 +27,10 @@ export interface PlanLimitValues {
   users: number | null
   /** AI questions per calendar month. */
   aiMonthly: number | null
+  /** Public Experience access mode: 0 = disabled, 1 = enabled, 2 = enterprise only. */
+  publicLinksEnabled: number | null
+  /** Maximum total public links a workspace may create (`null` = unlimited). */
+  publicLinks: number | null
 }
 
 export const LIMIT_KEYS = [
@@ -34,6 +38,8 @@ export const LIMIT_KEYS = [
   'invoicesDaily',
   'users',
   'aiMonthly',
+  'publicLinksEnabled',
+  'publicLinks',
 ] as const satisfies readonly (keyof PlanLimitValues)[]
 
 /**
@@ -45,25 +51,71 @@ export const LIMIT_KEYS = [
 export const ONLINE_DEFAULT_USERS = 20
 
 export const PLAN_LIMIT_DEFAULTS: Record<LimitedPlan, PlanLimitValues> = {
-  FREE: { invoices: 50, invoicesDaily: null, users: 1, aiMonthly: 20 },
-  OFFLINE: { invoices: null, invoicesDaily: null, users: 1, aiMonthly: 0 },
-  ONLINE_500: { invoices: null, invoicesDaily: 500, users: ONLINE_DEFAULT_USERS, aiMonthly: 500 },
+  FREE: {
+    invoices: 50,
+    invoicesDaily: null,
+    users: 1,
+    aiMonthly: 20,
+    publicLinksEnabled: 1,
+    publicLinks: 5,
+  },
+  OFFLINE: {
+    invoices: null,
+    invoicesDaily: null,
+    users: 1,
+    aiMonthly: 0,
+    publicLinksEnabled: 0,
+    publicLinks: 0,
+  },
+  ONLINE_500: {
+    invoices: null,
+    invoicesDaily: 500,
+    users: ONLINE_DEFAULT_USERS,
+    aiMonthly: 500,
+    publicLinksEnabled: 1,
+    publicLinks: 10,
+  },
   ONLINE_1000: {
     invoices: null,
     invoicesDaily: 1000,
     users: ONLINE_DEFAULT_USERS,
     aiMonthly: 1000,
+    publicLinksEnabled: 1,
+    publicLinks: 25,
   },
   ONLINE_1500: {
     invoices: null,
     invoicesDaily: 1500,
     users: ONLINE_DEFAULT_USERS,
     aiMonthly: 1500,
+    publicLinksEnabled: 1,
+    publicLinks: 100,
   },
   // Legacy aliases
-  free: { invoices: 50, invoicesDaily: null, users: 1, aiMonthly: 20 },
-  pro: { invoices: null, invoicesDaily: null, users: null, aiMonthly: 500 },
-  enterprise: { invoices: null, invoicesDaily: null, users: null, aiMonthly: 5000 },
+  free: {
+    invoices: 50,
+    invoicesDaily: null,
+    users: 1,
+    aiMonthly: 20,
+    publicLinksEnabled: 1,
+    publicLinks: 5,
+  },
+  pro: {
+    invoices: null,
+    invoicesDaily: null,
+    users: null,
+    aiMonthly: 500,
+    publicLinksEnabled: 1,
+    publicLinks: 25,
+  },
+  enterprise: {
+    invoices: null,
+    invoicesDaily: null,
+    users: null,
+    aiMonthly: 5000,
+    publicLinksEnabled: 1,
+    publicLinks: null,
+  },
 }
 
 export function defaultsFor(plan: string): PlanLimitValues {

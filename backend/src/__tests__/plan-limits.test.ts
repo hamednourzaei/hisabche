@@ -65,6 +65,8 @@ describe('layers', () => {
       invoicesDaily: null,
       users: 1,
       aiMonthly: 20,
+      publicLinksEnabled: 1,
+      publicLinks: 5,
     })
   })
 
@@ -75,6 +77,8 @@ describe('layers', () => {
       invoicesDaily: null,
       users: null,
       aiMonthly: 20,
+      publicLinksEnabled: 1,
+      publicLinks: 5,
     })
   })
 
@@ -86,6 +90,8 @@ describe('layers', () => {
       invoicesDaily: null,
       users: 1,
       aiMonthly: 20,
+      publicLinksEnabled: 1,
+      publicLinks: 5,
     })
   })
 

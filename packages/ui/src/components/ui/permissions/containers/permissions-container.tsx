@@ -24,6 +24,7 @@ import {
   useDeleteCustomRole,
   usePermissionMatrix,
   useRoleMembers,
+  useSetPermissionCapability,
   useSetPermissionCell,
   type AccessLevel,
   apiErrorMessage,
@@ -123,6 +124,7 @@ const PermissionsContainerContent = memo(function PermissionsContainerContent({
 }) {
   const { data: matrix, isLoading, error: loadError } = usePermissionMatrix()
   const setCell = useSetPermissionCell()
+  const setCapability = useSetPermissionCapability()
   const createRole = useCreateCustomRole()
   const deleteRole = useDeleteCustomRole()
 
@@ -144,6 +146,17 @@ const PermissionsContainerContent = memo(function PermissionsContainerContent({
       })
     },
     [setCell, t],
+  )
+
+  const handleToggleCapability = useCallback(
+    (input: { roleId: string; capability: string; enabled: boolean }) => {
+      setSaveError(null)
+      setCapability.mutate(input, {
+        onError: (error) =>
+          setSaveError(messageOf(error, t('common.saveError', 'ذخیره ناموفق بود'), t)),
+      })
+    },
+    [setCapability, t],
   )
 
   const handleCreateRole = useCallback(
@@ -182,13 +195,16 @@ const PermissionsContainerContent = memo(function PermissionsContainerContent({
         modules={matrix?.modules ?? []}
         roles={matrix?.roles ?? []}
         cells={matrix?.cells ?? []}
+        invoiceCapabilities={matrix?.invoiceCapabilities ?? []}
+        capabilityGrants={matrix?.capabilityGrants ?? []}
         isLoading={isLoading}
-        isSaving={setCell.isPending || deleteRole.isPending}
+        isSaving={setCell.isPending || setCapability.isPending || deleteRole.isPending}
         onCreateRole={handleCreateRole}
         onDeleteRole={handleDeleteRole}
         isCreatingRole={createRole.isPending}
         error={saveError ?? (loadError ? messageOf(loadError, '', t) : null)}
         onSetCell={handleSetCell}
+        onToggleCapability={handleToggleCapability}
         onSelectRole={toggleRole}
         selectedRoleId={selectedRoleId}
         roleMembers={roleMembers}

@@ -1248,12 +1248,16 @@
       "file": "backend/src/services/authorization/permission-matrix.service.ts",
       "exports": [
         {
+          "symbol": "INVOICE_GRANULAR_CAPABILITIES",
+          "line": 100
+        },
+        {
           "symbol": "PermissionMatrixService",
-          "line": 114
+          "line": 131
         },
         {
           "symbol": "permissionMatrix",
-          "line": 705
+          "line": 843
         }
       ]
     },
@@ -5585,19 +5589,19 @@
       "exports": [
         {
           "symbol": "LIMIT_KEYS",
-          "line": 32
+          "line": 36
         },
         {
           "symbol": "ONLINE_DEFAULT_USERS",
-          "line": 45
+          "line": 51
         },
         {
           "symbol": "PLAN_LIMIT_DEFAULTS",
-          "line": 47
+          "line": 53
         },
         {
           "symbol": "defaultsFor",
-          "line": 69
+          "line": 121
         }
       ]
     },
@@ -5638,7 +5642,11 @@
         },
         {
           "symbol": "assertWithinLimit",
-          "line": 223
+          "line": 243
+        },
+        {
+          "symbol": "assertPublicExperienceAllowed",
+          "line": 343
         }
       ]
     },
@@ -5885,15 +5893,15 @@
       "exports": [
         {
           "symbol": "PublicExperienceError",
-          "line": 34
+          "line": 35
         },
         {
           "symbol": "PublicExperienceService",
-          "line": 62
+          "line": 63
         },
         {
           "symbol": "publicExperienceService",
-          "line": 1112
+          "line": 1140
         }
       ]
     },

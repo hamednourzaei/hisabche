@@ -1,6 +1,6 @@
 # Reference Industry SPEC — `pharmacy` (داروخانه)
 
-- **Commit SHA:** `259b96046ce9db104323819ca705e8ddb15d5f29`
+- **Commit SHA:** `ab1ca7024bd1254cbd58290979ff3067dfaa98b6`
 - **Status:** `BLOCKED`
 - **Showcase Profile:** `packages/validation/src/schemas/showcase-profiles.ts` (`sensitivityClass: 'phi_restricted'`)
 

@@ -29,6 +29,18 @@ const setCellSchema = z.object({
   level: z.enum(['none', 'read', 'write', 'full']),
 })
 
+const setCapabilitySchema = z.object({
+  roleId: z.string().uuid(),
+  capability: z.enum([
+    'invoice.read',
+    'invoice.create',
+    'invoice.update',
+    'invoice.delete',
+    'credit.override',
+  ]),
+  enabled: z.boolean(),
+})
+
 const assignProfileSchema = z.object({
   /**
    * A USER id, not an employee id. Grants live in `user_roles`, which is about
@@ -453,6 +465,26 @@ export async function permissionRoutes(fastify: FastifyInstance) {
         return reply.send(await permissionMatrix.setCell(request.tenancy, body))
       } catch (err) {
         return failMatrix(reply, err, 'Failed to change the permission')
+      }
+    },
+  )
+
+  // ─── PUT /api/permissions/matrix/capability ─────────────
+  fastify.put(
+    '/api/permissions/matrix/capability',
+    {
+      preHandler: [authenticate, requireWorkspaceContext, requireCapability('member.manage')],
+      schema: {
+        body: toJsonSchema(setCapabilitySchema),
+        response: { 200: toJsonSchema(z.any()) },
+      },
+    },
+    async (request: FastifyRequest, reply: FastifyReply) => {
+      try {
+        const body = setCapabilitySchema.parse(request.body)
+        return reply.send(await permissionMatrix.setCapability(request.tenancy, body))
+      } catch (err) {
+        return failMatrix(reply, err, 'Failed to change the invoice permission')
       }
     },
   )

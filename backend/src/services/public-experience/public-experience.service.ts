@@ -25,6 +25,7 @@ import type {
 import { getAvailableSlots, publicShowcaseItemDtoSchema } from '@hisabche/validation'
 import { supabase } from '../../db'
 import { AuditService } from '../audit.service'
+import { assertPublicExperienceAllowed, assertWithinLimit } from '../plan-limits.service'
 import {
   AppointmentService,
   generatePublicToken,
@@ -90,6 +91,7 @@ export class PublicExperienceService {
   }
 
   async createShowcase(workspaceId: string, actorId: string, input: CreateShowcaseInput) {
+    await assertPublicExperienceAllowed(workspaceId, this.db)
     const { data, error } = await this.db
       .from('showcases')
       .insert({
@@ -312,6 +314,7 @@ export class PublicExperienceService {
   }
 
   async createBookingPage(workspaceId: string, actorId: string, input: CreateBookingPageInput) {
+    await assertPublicExperienceAllowed(workspaceId, this.db)
     const currency = await this.readWorkspaceCurrency(workspaceId)
     const defaultTimezone = currency === 'AFN' ? 'Asia/Kabul' : 'Asia/Tehran'
     const { data, error } = await this.db
@@ -884,6 +887,7 @@ export class PublicExperienceService {
     input: CreatePublicLinkInput,
     baseUrl = process.env.PUBLIC_APP_URL || 'https://hisabche.com',
   ) {
+    await assertWithinLimit(workspaceId, 'public_links', this.db)
     const table = input.targetType === 'showcase' ? 'showcases' : 'booking_pages'
     const { data: target } = await this.db
       .from(table)
@@ -969,6 +973,30 @@ export class PublicExperienceService {
       .catch(() => null)
 
     return data
+  }
+
+  async deletePublicLink(workspaceId: string, actorId: string, linkId: string) {
+    const { data, error } = await this.db
+      .from('public_links')
+      .delete()
+      .eq('id', linkId)
+      .eq('workspace_id', workspaceId)
+      .select('id')
+      .maybeSingle()
+    if (error) throw new PublicExperienceError(500, 'PUBLIC_LINK_DELETE_FAILED', error.message)
+    if (!data) throw new PublicExperienceError(404, 'PUBLIC_LINK_NOT_FOUND')
+
+    await this.auditService
+      .log({
+        userId: actorId,
+        workspaceId,
+        action: 'delete',
+        entityType: 'public_link',
+        entityId: linkId,
+      })
+      .catch(() => null)
+
+    return { deleted: true, id: linkId }
   }
 
   private async resolveVisibilityAccess(

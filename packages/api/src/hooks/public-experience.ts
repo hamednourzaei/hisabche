@@ -359,6 +359,14 @@ export function useRevokePublicLink() {
   })
 }
 
+export function useDeletePublicLink() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (id: string) => (await apiClient.delete(`/public-links/${id}`)).data,
+    onSuccess: () => void qc.invalidateQueries({ queryKey: publicExperienceKeys.links() }),
+  })
+}
+
 export function useSendPublicLink() {
   return useMutation({
     mutationFn: async ({
