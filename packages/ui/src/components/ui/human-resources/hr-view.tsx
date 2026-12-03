@@ -639,7 +639,7 @@ export const HumanResourcesView = memo(function HumanResourcesView({
                 <div
                   key={emp.id}
                   onClick={() => onView(emp.id)}
-                  className="cursor-pointer rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-card))] p-3 space-y-2"
+                  className="cursor-pointer rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] p-3 space-y-2"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="min-w-0">

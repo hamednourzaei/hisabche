@@ -41,6 +41,12 @@ const PAGES: Record<string, Mode> = {
   'team-and-payroll': 'own-gates',
   till: 'runs-offline',
   warehouse: 'own-gates',
+  'advanced-engines': 'own-gates',
+  engagement: 'own-gates',
+  'public-experience': 'own-gates',
+  rolls: 'own-gates',
+  'table-service': 'own-gates',
+  'ui-lab': 'own-gates',
 }
 
 describe('every page has an offline entry mode', () => {

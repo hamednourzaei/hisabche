@@ -18,6 +18,10 @@
 | `/manufacturing` | ✓ | ✓ | `manufacturing` |
 | `/billing` | ✓ | ✓ | `core` |
 | `/market-seller` | ✓ | ✓ | `marketplace` |
+| `/public-experience` | ✓ | ✓ | `core` |
+| `/table-service` | ✓ | ✓ | `operations` |
+| `/rolls` | ✓ | ✓ | `manufacturing` |
+| `/advanced-engines` | ✓ | ✓ | `operations` |
 | `/analysis` | ✓ | ✓ | `intelligence` |
 | `/assistant` | ✓ | ✓ | `intelligence` |
 | `/governance` | ✓ | ✓ | `core` |
@@ -28,9 +32,9 @@
 
 | بسته | نشانی‌ها | جدول‌های همگام‌سازی | وابسته به |
 | --- | --- | --- | --- |
-| `core` | 26 | `invoice`، `customer`، `product`، `transaction`، `warehouse`، `branch`، `exchange_rate`، `product_stock`، `product_variants`، `cost_layer`، `stock_batches`، `stock_serials`، `inventory_settings`، `account` | — |
-| `operations` | 2 | `order_deposits`، `order_deposit_applications`، `order_deposit_refunds` | `core` |
-| `manufacturing` | 1 | — | `core` |
+| `core` | 30 | `invoice`، `customer`، `product`، `transaction`، `warehouse`، `branch`، `exchange_rate`، `product_stock`، `product_variants`، `cost_layer`، `stock_batches`، `stock_serials`، `inventory_settings`، `account` | — |
+| `operations` | 4 | `order_deposits`، `order_deposit_applications`، `order_deposit_refunds` | `core` |
+| `manufacturing` | 2 | — | `core` |
 | `workforce` | 2 | `time_entry`، `service_delivery_sessions`، `package_credit_ledger`، `repair_tickets` | `core` |
 | `approvals` | 1 | — | `core` |
 | `intelligence` | 2 | — | `core` |

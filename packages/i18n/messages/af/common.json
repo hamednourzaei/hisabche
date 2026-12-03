@@ -1752,6 +1752,7 @@
     "demoLogin": "ورود دمو"
   },
   "common": {
+    "designSystem": "سیستم طراحی",
     "appointment": "نوبت",
     "class": "کلاس",
     "client": "مراجعه‌کننده",
@@ -4197,7 +4198,8 @@
       "stocktake": "شمارش گدام",
       "workspace": "کسب‌وکار و اعضا",
       "clinical": "پرونده درمانی",
-      "pharmacy": "دواخانه"
+      "pharmacy": "دواخانه",
+      "publicExperience": "نمایشگاه و نوبت‌گیری آنلاین"
     },
     "lockedCell": "این خانه قابل تغییر نیست.",
     "noRoleMembers": "هیچ‌کس این نقش را ندارد.",
@@ -15709,7 +15711,7 @@
       "projectPocBtn": "محاسبه عواید PoC",
       "esgTitle": "کارت امتیاز اداره و ESG",
       "esgBtn": "محاسبه امتیاز ESG",
-      "savedCount": "ریکارډهای ثبت‌شده"
+      "savedCount": "ریکاردهای ثبت‌شده"
     }
   },
   "runtimeUpdate": {
@@ -15808,16 +15810,31 @@
     "utilityValidateTitle": "کنترول میتر و بل انرژی",
     "carbonScopeTitle": "ردپای کاربن دامنه ۱/۲/۳"
   },
+  "publicShowcase": {
+    "errors": {
+      "linkNotFound": "پیوند اشتراک‌گذاری پیدا نشد.",
+      "linkExpired": "این پیوند منقضی یا غیرفعال شده است.",
+      "linkRevoked": "این پیوند توسط دوکان لغو شده است.",
+      "linkRequired": "برای دیدن این صفحه، پیوند معتبر نیاز است."
+    },
+    "banner": {
+      "expiredWarning": "این پیوند منقضی شده است. از کسب‌وکار پیوند جدید بخواهید.",
+      "revokedWarning": "این پیوند لغو شده است. از کسب‌وکار پیوند جدید بخواهید.",
+      "createNewLink": "ساخت پیوند جدید در این محیط"
+    }
+  },
   "publicExperience": {
     "errors": {
       "notFound": "صفحه مورد نظر یافت نشد یا غیرفعال است.",
       "linkRevoked": "این پیوند از سوی کسب‌وکار لغو شده است.",
       "linkExpired": "اعتبار این پیوند به پایان رسیده است.",
+      "slotConflict": "این زمان با نوبت دیگری تداخل دارد.",
       "forbidden": "دسترسی به این بخش برای نقش شما فعال نیست."
     },
     "cta": {
       "call": "تماس",
       "whatsapp": "واتساپ",
+      "order": "ثبت سفارش",
       "inquireItem": "پُرسان در واتساپ"
     },
     "stock": {

@@ -20,6 +20,10 @@
 | ساخت و تولید | `/manufacturing` | work | `inventory` | `manufacturing` | فعال |
 | پلن و اشتراک | `/billing` | system | — | `core` | فعال |
 | فروشگاه من در بازار | `/market-seller` | work | — | `marketplace` | خاموش |
+| ویترین و رزرو عمومی | `/public-experience` | work | — | `core` | فعال |
+| سرویس میز و سالن | `/table-service` | work | — | `operations` | فعال |
+| طاقه و برش متراژ | `/rolls` | work | — | `manufacturing` | فعال |
+| موتورهای پیشرفته | `/advanced-engines` | system | — | `operations` | فعال |
 | تحلیل کسب‌وکار | `/analysis` | work | — | `intelligence` | فعال |
 | دستیار هوشمند | `/assistant` | system | — | `intelligence` | فعال |
 | تفکیک وظایف | `/governance` | system | `workspace` | `core` | فعال |
@@ -32,6 +36,7 @@
 | `/accounting` | مقصد منو |
 | `/accounting-workspace` | نشانی قدیمی → `/accounting` |
 | `/activities` | مقصد منو |
+| `/advanced-engines` | مقصد منو |
 | `/analysis` | مقصد منو |
 | `/approvals` | مقصد منو |
 | `/assets` | نشانی قدیمی → `/accounting?tab=treasury&view=assets` |
@@ -51,6 +56,7 @@
 | `/data-and-sync` | مقصد منو |
 | `/data-migration` | نشانی قدیمی → `/data-and-sync?view=migration` |
 | `/developers` | صفحه |
+| `/engagement` | صفحه |
 | `/expiry` | نشانی قدیمی → `/warehouse?tab=expiry` |
 | `/governance` | مقصد منو |
 | `/human-resources` | نشانی قدیمی → `/team-and-payroll` |
@@ -74,27 +80,32 @@
 | `/portal/:token` | صفحه‌ی عمومی با لینک |
 | `/product-list` | نشانی قدیمی → `/warehouse?tab=products` |
 | `/promotions` | نشانی قدیمی → `/invoices?tab=pricing` |
+| `/public-experience` | مقصد منو |
 | `/public-invoice/:token` | صفحه‌ی عمومی با لینک |
 | `/public-task/:token` | صفحه‌ی عمومی با لینک |
 | `/purchasing` | نشانی قدیمی → `/invoices?type=purchase` |
 | `/quick-invoice` | نشانی قدیمی → `/invoices/new` |
 | `/referrals` | نشانی قدیمی → `/billing?tab=money&view=referrals` |
 | `/reports` | نشانی قدیمی → `/accounting?tab=reports` |
+| `/rolls` | مقصد منو |
 | `/sales` | صفحه |
 | `/sales-followup` | نشانی قدیمی → `/customers?tab=outreach` |
 | `/sales-workspace` | نشانی قدیمی → `/invoices` |
 | `/sales/:id` | صفحه‌ی جزئیات یا ساخت |
 | `/sales/new` | صفحه‌ی جزئیات یا ساخت |
 | `/settings` | مقصد منو |
+| `/settings/engagement` | صفحه |
 | `/stock-count` | صفحه |
 | `/sync` | صفحه |
 | `/sync-center` | صفحه |
+| `/table-service` | مقصد منو |
 | `/tasks` | نشانی قدیمی → `/customers?tab=outreach` |
 | `/team` | نشانی قدیمی → `/team-and-payroll` |
 | `/team-and-payroll` | مقصد منو |
 | `/team-and-payroll/:id` | صفحه‌ی جزئیات یا ساخت |
 | `/till` | مقصد منو |
 | `/timesheets` | نشانی قدیمی → `/team-and-payroll?tab=pay&view=timesheets` |
+| `/ui-lab` | صفحه |
 | `/wallet` | نشانی قدیمی → `/billing?tab=money` |
 | `/warehouse` | مقصد منو |
 | `/warehouse/:id` | صفحه‌ی جزئیات یا ساخت |

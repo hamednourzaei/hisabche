@@ -1,7 +1,6 @@
-import type { Metadata } from 'next'
-import { UiLabContainer } from '@hisabche/ui/screens'
+import { UiLabContainer } from '@hisabche/ui'
 
-export const metadata: Metadata = {
+export const metadata = {
   title: 'UI Lab — Hisabche',
   robots: { index: false, follow: false },
 }

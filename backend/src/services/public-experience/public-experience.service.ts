@@ -191,14 +191,11 @@ export class PublicExperienceService {
     if (error) throw new PublicExperienceError(500, 'SHOWCASE_READ_FAILED', error.message)
     if (!showcase) throw new PublicExperienceError(404, 'SHOWCASE_NOT_FOUND')
 
-    if (linkToken) {
-      await this.resolvePublicLinkToken(linkToken, {
-        targetType: 'showcase',
-        targetId: String(showcase.id),
-      })
-    } else if (showcase.visibility_mode === 'link_only') {
-      throw new PublicExperienceError(403, 'PUBLIC_LINK_REQUIRED', 'A valid share link is required')
-    }
+    const { linkWarning, linkStatus } = await this.resolveVisibilityAccess(
+      String(showcase.visibility_mode ?? 'public'),
+      { targetType: 'showcase', targetId: String(showcase.id) },
+      linkToken,
+    )
 
     const safeLimit = Math.min(Math.max(1, limit), 100)
     const offset = (Math.max(1, page) - 1) * safeLimit
@@ -297,6 +294,8 @@ export class PublicExperienceService {
       total: count ?? items.length,
       page,
       limit: safeLimit,
+      linkWarning,
+      linkStatus,
     }
   }
 
@@ -489,14 +488,11 @@ export class PublicExperienceService {
   async getPublicBookingPage(slug: string, linkToken?: string) {
     const page = await this.loadActiveBookingPage(slug)
     await this.appointmentService.expireStalePublicBookings().catch(() => 0)
-    if (linkToken) {
-      await this.resolvePublicLinkToken(linkToken, {
-        targetType: 'booking_page',
-        targetId: String(page.id),
-      })
-    } else if (page.visibility_mode === 'link_only') {
-      throw new PublicExperienceError(403, 'PUBLIC_LINK_REQUIRED', 'A valid share link is required')
-    }
+    const { linkWarning, linkStatus } = await this.resolveVisibilityAccess(
+      String(page.visibility_mode ?? 'public'),
+      { targetType: 'booking_page', targetId: String(page.id) },
+      linkToken,
+    )
     const { data: services, error: svcErr } = await this.db
       .from('booking_page_services')
       .select(
@@ -538,6 +534,8 @@ export class PublicExperienceService {
       collectFields: page.collect_fields,
       cancelPolicy: (page.cancel_policy as string | null) ?? null,
       timezone: String(page.timezone ?? 'Asia/Tehran'),
+      linkWarning,
+      linkStatus,
       services: (services ?? []).map((s) => {
         const prod = prodMap.get(s.service_product_id as string)
         const priceDisplay = s.price_display as 'live' | 'hidden' | 'from'
@@ -971,6 +969,49 @@ export class PublicExperienceService {
       .catch(() => null)
 
     return data
+  }
+
+  private async resolveVisibilityAccess(
+    visibilityMode: string,
+    target: { targetType: 'showcase' | 'booking_page'; targetId: string },
+    linkToken?: string,
+  ): Promise<{
+    linkWarning: boolean | null
+    linkStatus: 'valid' | 'expired' | 'revoked' | 'none'
+  }> {
+    if (visibilityMode === 'link_only') {
+      if (!linkToken) {
+        throw new PublicExperienceError(
+          403,
+          'PUBLIC_LINK_REQUIRED',
+          'A valid share link is required',
+        )
+      }
+      await this.resolvePublicLinkToken(linkToken, target)
+      return { linkWarning: false, linkStatus: 'valid' }
+    }
+
+    if (!linkToken) {
+      return { linkWarning: null, linkStatus: 'none' }
+    }
+
+    try {
+      await this.resolvePublicLinkToken(linkToken, target)
+      return { linkWarning: false, linkStatus: 'valid' }
+    } catch (err) {
+      if (err instanceof PublicExperienceError && err.code === 'PUBLIC_LINK_REVOKED') {
+        return { linkWarning: true, linkStatus: 'revoked' }
+      }
+      if (
+        err instanceof PublicExperienceError &&
+        (err.code === 'PUBLIC_LINK_EXPIRED' ||
+          err.code === 'PUBLIC_LINK_NOT_FOUND' ||
+          err.code === 'PUBLIC_LINK_SCOPE_MISMATCH')
+      ) {
+        return { linkWarning: true, linkStatus: 'expired' }
+      }
+      throw err
+    }
   }
 
   async resolvePublicLinkToken(

@@ -1752,6 +1752,7 @@
     "demoLogin": "Demo Login"
   },
   "common": {
+    "designSystem": "Design system",
     "appointment": "Appointment",
     "class": "Class",
     "client": "Client",
@@ -4197,7 +4198,8 @@
       "stocktake": "Stock counts",
       "workspace": "Business & members",
       "clinical": "Clinical records",
-      "pharmacy": "Pharmacy"
+      "pharmacy": "Pharmacy",
+      "publicExperience": "Public Showcase & Booking"
     },
     "lockedCell": "This cell cannot be changed.",
     "noRoleMembers": "Nobody has this role.",
@@ -15808,16 +15810,31 @@
     "utilityValidateTitle": "Utility Meter & Bill Validation",
     "carbonScopeTitle": "Scope 1/2/3 Carbon Footprint"
   },
+  "publicShowcase": {
+    "errors": {
+      "linkNotFound": "Share link not found.",
+      "linkExpired": "This link has expired or is inactive.",
+      "linkRevoked": "This link has been revoked by the business.",
+      "linkRequired": "A valid share link is required to view this page."
+    },
+    "banner": {
+      "expiredWarning": "This link has expired. Ask the business for a new one.",
+      "revokedWarning": "This link has been revoked. Ask the business for a new one.",
+      "createNewLink": "Create a new link in this environment"
+    }
+  },
   "publicExperience": {
     "errors": {
       "notFound": "This page is unavailable or could not be found.",
       "linkRevoked": "This share link has been revoked by the business.",
       "linkExpired": "This share link has expired.",
+      "slotConflict": "This slot conflicts with another booking.",
       "forbidden": "You do not have permission to access this section."
     },
     "cta": {
       "call": "Call",
       "whatsapp": "WhatsApp",
+      "order": "Order",
       "inquireItem": "Inquire on WhatsApp"
     },
     "stock": {

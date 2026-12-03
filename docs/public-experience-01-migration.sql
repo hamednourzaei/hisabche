@@ -478,20 +478,7 @@ BEGIN
     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN
       EXECUTE format('GRANT ALL ON public.%I TO service_role', tbl);
     END IF;
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated')
-       AND EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'user_workspace_ids') THEN
-      EXECUTE format('GRANT SELECT, INSERT, UPDATE, DELETE ON public.%I TO authenticated', tbl);
-      IF NOT EXISTS (
-        SELECT 1 FROM pg_policies
-         WHERE schemaname = 'public' AND tablename = tbl AND policyname = tbl || '_ws_policy'
-      ) THEN
-        EXECUTE format(
-          'CREATE POLICY %I ON public.%I FOR ALL TO authenticated USING (workspace_id IN (SELECT public.user_workspace_ids())) WITH CHECK (workspace_id IN (SELECT public.user_workspace_ids()))',
-          tbl || '_ws_policy',
-          tbl
-        );
-      END IF;
-    END IF;
+    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', tbl || '_ws_policy', tbl);
   END LOOP;
 END $$;
 

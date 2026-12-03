@@ -18,7 +18,7 @@ import type {
   WorkflowFilters,
   InstanceFilters,
 } from '@hisabche/validation'
-import { ConflictError, DatabaseError, NotFoundError } from '../errors/database.error'
+import { ConflictError, DatabaseError, NotFoundError, isFailedRead } from '../errors/database.error'
 import { ForbiddenError } from '../errors/auth.error'
 import { escalationService } from './workflow/escalation.service'
 import { refusesSelfApproval } from './workflow/approval-gate.domain'
@@ -850,7 +850,10 @@ export class WorkflowService {
       .eq('workspace_id', ctx.workspaceId)
       .single()
 
-    if (error || !row) {
+    if (isFailedRead(error)) {
+      throw new DatabaseError('Failed to fetch workflow instance', error)
+    }
+    if (!row) {
       throw new NotFoundError('Workflow instance not found')
     }
     const currentStep = Number(row.current_step ?? 1)

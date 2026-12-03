@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Users } from 'lucide-react'
+import { toIsoDay } from '@hisabche/formatting'
 import {
   useAbandonedSessions,
   useAddServiceSessionParticipant,
@@ -107,7 +108,7 @@ export function CustomerCrmOpsPanel() {
                 year: 2025,
                 colour: 'White',
                 odometer: 0,
-                receivedDate: new Date().toISOString().slice(0, 10),
+                receivedDate: toIsoDay(new Date()),
                 basePurchaseCostMinor: 0,
               })
             }

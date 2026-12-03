@@ -370,6 +370,26 @@ describe('everything under /api/public/ is public by design', () => {
     // The offline licence's PUBLIC key (admin-offline.routes.ts): it only
     // verifies; the private half never leaves offline_license_signing_keys.
     'GET /api/public/offline/licence-key',
+    // Public Experience (public-experience.routes.ts): showcase, booking page,
+    // slots, token-scoped booking status/cancel; rate-limited + zod-validated.
+    'GET /api/public/showcase/:slug',
+    'GET /api/public/booking-page/:slug',
+    'GET /api/public/booking-page/:slug/slots',
+    'POST /api/public/booking-page/:slug/hold',
+    'POST /api/public/booking-page/:slug/book',
+    'GET /api/public/booking/:token',
+    'POST /api/public/booking/:token/cancel',
+    // Engagement micro-engines (engagement.routes.ts): public portal, visual
+    // approvals, group sessions, product passport, inquiry & booking requests.
+    'GET /api/public/p/:slug',
+    'POST /api/public/p/:slug/inquire',
+    'POST /api/public/p/:slug/book',
+    'GET /api/public/p/:slug/approve/:token',
+    'POST /api/public/p/:slug/approve/:token',
+    'GET /api/public/p/:slug/group/:token',
+    'POST /api/public/p/:slug/group/:token',
+    'GET /api/public/p/:slug/passport/:token',
+    'POST /api/public/p/:slug/passport/:token/transfer',
   ]
 
   const routeFiles = readdirSync(join(SRC, 'routes')).filter((f) => f.endsWith('.ts'))

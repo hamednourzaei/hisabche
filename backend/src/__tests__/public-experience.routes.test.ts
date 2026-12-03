@@ -57,6 +57,8 @@ describe('Public Experience HTTP routes', () => {
           total: 1,
           page: 1,
           limit: 24,
+          linkWarning: null,
+          linkStatus: 'none' as const,
         })),
       resolvePublicLinkToken:
         overrides?.resolvePublicLinkToken ??
@@ -438,6 +440,8 @@ describe('Public Experience HTTP routes', () => {
         total: 0,
         page: 1,
         limit: 24,
+        linkWarning: false,
+        linkStatus: 'valid' as const,
       }
     })
 

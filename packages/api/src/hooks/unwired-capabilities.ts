@@ -369,13 +369,16 @@ export function useProductVariantStock(productId: string | undefined) {
   })
 }
 
-export function useProductCostTrail(productId: string | undefined) {
+export function useProductCostTrail(
+  productId: string | undefined,
+  consumerType: 'invoice' | 'adjustment' | 'transfer' | 'production' = 'invoice',
+) {
   const ready = useAuthReady()
   return useQuery({
-    queryKey: ['products', productId, 'cost-trail'],
+    queryKey: ['products', productId, 'cost-trail', consumerType],
     queryFn: async () =>
       asList<Record<string, unknown>>(
-        (await apiClient.get(`/products/${productId}/cost-trail`)).data,
+        (await apiClient.get(`/inventory/cost-trail/${consumerType}/${productId}`)).data,
       ),
     enabled: ready && Boolean(productId),
   })
@@ -386,19 +389,22 @@ export function useProductLayersByVariant(productId: string | undefined) {
   return useQuery({
     queryKey: ['products', productId, 'layers-variant'],
     queryFn: async () =>
-      asList<Record<string, unknown>>(
-        (await apiClient.get(`/products/${productId}/layers/variant`)).data,
-      ),
+      asList<Record<string, unknown>>((await apiClient.get(`/inventory/layers/${productId}`)).data),
     enabled: ready && Boolean(productId),
   })
 }
 
-export function useProductDuplicatesCompare(enabled = true) {
+export function useProductDuplicatesCompare(
+  enabled = true,
+  entity: 'product' | 'customer' | 'supplier' = 'product',
+) {
   const ready = useAuthReady()
   return useQuery({
-    queryKey: ['products', 'duplicates-compare'],
+    queryKey: ['products', 'duplicates-compare', entity],
     queryFn: async () =>
-      asList<Record<string, unknown>>((await apiClient.get('/products/duplicates/compare')).data),
+      asList<Record<string, unknown>>(
+        (await apiClient.get(`/intelligence/duplicates/${entity}/compare`)).data,
+      ),
     enabled: ready && enabled,
   })
 }
@@ -415,8 +421,13 @@ export function useUpdateProductTranslations() {
 export function useSerialAction(action: 'hold' | 'return') {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: async ({ serialId, ...body }: { serialId: string; [k: string]: unknown }) =>
-      (await apiClient.post(`/serials/${serialId}/${action}`, body)).data,
+    mutationFn: async ({ serialId, ...body }: { serialId: string; [k: string]: unknown }) => {
+      const path =
+        action === 'hold'
+          ? `/operations/serials/${serialId}/hold`
+          : `/operations/serials/${serialId}/return`
+      return (await apiClient.post(path, body)).data
+    },
     onSuccess: () => void qc.invalidateQueries({ queryKey: ['serials'] }),
   })
 }

@@ -311,20 +311,21 @@ const PROOF_RULES = [
 function filesReachedBy(routeFile) {
   if (!routeFile) return []
   const out = new Set([routeFile])
-  const source = read(routeFile)
-  for (const m of source.matchAll(/from\s+'(\.[^']+)'/g)) {
-    const spec = m[1]
-    const base = path.posix.join(path.posix.dirname(routeFile), spec)
-    for (const candidate of [`${base}.ts`, `${base}/index.ts`, base]) {
-      if (fs.existsSync(path.join(ROOT, candidate)) && candidate.endsWith('.ts')) {
-        out.add(candidate)
-        // one hop further, into the service the route delegates to
-        const inner = read(candidate)
-        for (const j of inner.matchAll(/from\s+'(\.\.?\/[^']+)'/g)) {
-          const jbase = path.posix.join(path.posix.dirname(candidate), j[1])
-          for (const jc of [`${jbase}.ts`, `${jbase}/index.ts`]) {
-            if (fs.existsSync(path.join(ROOT, jc)) && jc.endsWith('.ts')) out.add(jc)
-          }
+  const queue = [{ file: routeFile, depth: 0 }]
+  while (queue.length > 0) {
+    const { file, depth } = queue.shift()
+    if (depth >= 3) continue
+    const source = read(file)
+    for (const m of source.matchAll(/from\s+['"](\.\.?\/[^'"]+)['"]/g)) {
+      const base = path.posix.join(path.posix.dirname(file), m[1])
+      for (const candidate of [`${base}.ts`, `${base}/index.ts`, base]) {
+        if (
+          !out.has(candidate) &&
+          candidate.endsWith('.ts') &&
+          fs.existsSync(path.join(ROOT, candidate))
+        ) {
+          out.add(candidate)
+          queue.push({ file: candidate, depth: depth + 1 })
         }
       }
     }
@@ -416,7 +417,10 @@ function classifyReason(feature, endpoint, status, scopedFiles) {
   }
   if (/email|sms|invite|notification/i.test(feature)) order.push('sms-email')
   if (/image|document|media|screenshot|receipt/i.test(feature)) order.push('file-storage')
-  if (feature.startsWith('marketplace.') || feature.startsWith('storefront.'))
+  if (
+    (feature.startsWith('marketplace.') || feature.startsWith('storefront.')) &&
+    /image|document|media|screenshot|receipt|upload|avatar|logo|file/i.test(endpoint)
+  )
     order.push('file-storage')
   if (/notification|email/i.test(endpoint)) order.push('sms-email')
 

@@ -22,6 +22,7 @@ export interface PublicBookingViewProps {
 
 export function PublicBookingView({ slug, linkToken }: PublicBookingViewProps) {
   const t = useTranslations('publicExperience')
+  const tShowcase = useTranslations('publicShowcase')
   const locale = useLocale()
   const pageQuery = usePublicBookingPage(slug, linkToken)
 
@@ -97,14 +98,32 @@ export function PublicBookingView({ slug, linkToken }: PublicBookingViewProps) {
   }
 
   if (pageQuery.isError || !pageQuery.data) {
+    const errCode = (pageQuery.error as { response?: { data?: { code?: string } } } | null)
+      ?.response?.data?.code
+    const msg =
+      errCode === 'PUBLIC_LINK_REVOKED'
+        ? tShowcase('errors.linkRevoked')
+        : errCode === 'PUBLIC_LINK_EXPIRED'
+          ? tShowcase('errors.linkExpired')
+          : errCode === 'PUBLIC_LINK_NOT_FOUND'
+            ? tShowcase('errors.linkNotFound')
+            : errCode === 'PUBLIC_LINK_REQUIRED'
+              ? tShowcase('errors.linkRequired')
+              : t('errors.notFound')
     return (
       <main className="mx-auto max-w-xl p-4">
         <Card>
           <CardHeader>
             <CardTitle>{t('booking.unavailableTitle')}</CardTitle>
           </CardHeader>
-          <CardContent className="text-sm text-[hsl(var(--fg-secondary))]">
-            {t('errors.notFound')}
+          <CardContent className="space-y-3 text-sm text-[hsl(var(--fg-secondary))]">
+            <p>{msg}</p>
+            <a
+              href={`/${locale}/public-experience`}
+              className="inline-flex min-h-[40px] items-center rounded-xl border border-[hsl(var(--border-default))] px-3 py-2 text-xs font-medium text-[hsl(var(--fg-primary))]"
+            >
+              {tShowcase('banner.createNewLink')}
+            </a>
           </CardContent>
         </Card>
       </main>
@@ -160,6 +179,24 @@ export function PublicBookingView({ slug, linkToken }: PublicBookingViewProps) {
 
   return (
     <main className="mx-auto max-w-2xl space-y-4 p-4">
+      {pageQuery.data.linkWarning === true ? (
+        <div
+          role="status"
+          className="flex flex-col gap-2 rounded-2xl border border-[hsl(var(--color-warning))] bg-[hsl(var(--color-warning)/0.1)] p-3 text-sm text-[hsl(var(--fg-primary))] sm:flex-row sm:items-center sm:justify-between"
+        >
+          <span>
+            {pageQuery.data.linkStatus === 'revoked'
+              ? tShowcase('banner.revokedWarning')
+              : tShowcase('banner.expiredWarning')}
+          </span>
+          <a
+            href={`/${locale}/public-experience`}
+            className="inline-flex min-h-[36px] shrink-0 items-center rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] px-3 py-1.5 text-xs font-medium"
+          >
+            {tShowcase('banner.createNewLink')}
+          </a>
+        </div>
+      ) : null}
       <Card>
         <CardHeader>
           <CardTitle>{pageQuery.data.name}</CardTitle>

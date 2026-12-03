@@ -18,6 +18,7 @@ export interface PublicShowcaseViewProps {
 
 export function PublicShowcaseView({ slug, linkToken }: PublicShowcaseViewProps) {
   const t = useTranslations('publicExperience')
+  const tShowcase = useTranslations('publicShowcase')
   const locale = useLocale()
   const [page, setPage] = useState(1)
   const [search, setSearch] = useState('')
@@ -59,17 +60,29 @@ export function PublicShowcaseView({ slug, linkToken }: PublicShowcaseViewProps)
   if (isError || !data) {
     const msg =
       errCode === 'PUBLIC_LINK_REVOKED'
-        ? t('errors.linkRevoked')
+        ? tShowcase('errors.linkRevoked')
         : errCode === 'PUBLIC_LINK_EXPIRED'
-          ? t('errors.linkExpired')
-          : t('errors.notFound')
+          ? tShowcase('errors.linkExpired')
+          : errCode === 'PUBLIC_LINK_NOT_FOUND'
+            ? tShowcase('errors.linkNotFound')
+            : errCode === 'PUBLIC_LINK_REQUIRED'
+              ? tShowcase('errors.linkRequired')
+              : t('errors.notFound')
     return (
       <main className="mx-auto max-w-xl p-4">
         <Card>
           <CardHeader>
             <CardTitle>{t('showcase.unavailableTitle')}</CardTitle>
           </CardHeader>
-          <CardContent className="text-sm text-[hsl(var(--fg-secondary))]">{msg}</CardContent>
+          <CardContent className="space-y-3 text-sm text-[hsl(var(--fg-secondary))]">
+            <p>{msg}</p>
+            <a
+              href={`/${locale}/public-experience`}
+              className="inline-flex min-h-[40px] items-center rounded-xl border border-[hsl(var(--border-default))] px-3 py-2 text-xs font-medium text-[hsl(var(--fg-primary))]"
+            >
+              {tShowcase('banner.createNewLink')}
+            </a>
+          </CardContent>
         </Card>
       </main>
     )
@@ -79,6 +92,24 @@ export function PublicShowcaseView({ slug, linkToken }: PublicShowcaseViewProps)
 
   return (
     <main className="mx-auto max-w-5xl space-y-5 p-4">
+      {data.linkWarning === true ? (
+        <div
+          role="status"
+          className="flex flex-col gap-2 rounded-2xl border border-[hsl(var(--color-warning))] bg-[hsl(var(--color-warning)/0.1)] p-3 text-sm text-[hsl(var(--fg-primary))] sm:flex-row sm:items-center sm:justify-between"
+        >
+          <span>
+            {data.linkStatus === 'revoked'
+              ? tShowcase('banner.revokedWarning')
+              : tShowcase('banner.expiredWarning')}
+          </span>
+          <a
+            href={`/${locale}/public-experience`}
+            className="inline-flex min-h-[36px] shrink-0 items-center rounded-xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] px-3 py-1.5 text-xs font-medium"
+          >
+            {tShowcase('banner.createNewLink')}
+          </a>
+        </div>
+      ) : null}
       <header className="flex flex-col gap-3 rounded-2xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] p-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-xl font-bold text-[hsl(var(--fg-primary))]">{data.name}</h1>

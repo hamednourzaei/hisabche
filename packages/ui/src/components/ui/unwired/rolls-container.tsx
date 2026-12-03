@@ -105,7 +105,7 @@ export function RollsContainer() {
                   </Button>
                 </div>
                 {formError ? (
-                  <p role="alert" className="text-xs text-[hsl(var(--color-danger))]">
+                  <p role="alert" className="text-xs text-[hsl(var(--color-destructive))]">
                     {formError}
                   </p>
                 ) : null}

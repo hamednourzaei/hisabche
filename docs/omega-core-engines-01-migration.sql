@@ -173,18 +173,9 @@ BEGIN
   ]
   LOOP
     EXECUTE format('REVOKE ALL ON TABLE public.%I FROM PUBLIC, anon, authenticated;', t);
-    EXECUTE format('GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.%I TO authenticated, service_role;', t);
+    EXECUTE format('GRANT ALL ON TABLE public.%I TO service_role;', t);
     EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY;', t);
-    IF NOT EXISTS (
-      SELECT 1 FROM pg_policies
-      WHERE schemaname = 'public' AND tablename = t AND policyname = t || '_ws_isolation'
-    ) THEN
-      EXECUTE format(
-        'CREATE POLICY %I ON public.%I USING (workspace_id IN (SELECT workspace_id FROM public.workspace_members WHERE user_id = auth.uid())) WITH CHECK (workspace_id IN (SELECT workspace_id FROM public.workspace_members WHERE user_id = auth.uid()));',
-        t || '_ws_isolation',
-        t
-      );
-    END IF;
+    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I;', t || '_ws_isolation', t);
   END LOOP;
 END $$;
 

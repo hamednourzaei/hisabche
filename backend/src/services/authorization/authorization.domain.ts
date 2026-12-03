@@ -597,6 +597,19 @@ export const PERMISSION_MODULES: readonly ModuleSpec[] = [
     write: ['pharmacy.prescription.write', 'pharmacy.dispense'],
     full: [],
   },
+  {
+    key: 'publicExperience',
+    label: 'ویترین و رزرواسیون عمومی',
+    read: ['booking.view_own'],
+    write: [
+      'booking.view_all',
+      'availability.manage_own',
+      'publiclink.create',
+      'publiclink.send',
+      'booking.approve',
+    ],
+    full: ['showcase.manage', 'bookingpage.manage'],
+  },
 ] as const
 
 /** Every capability a module grants at this level, cumulatively. */

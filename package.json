@@ -16,6 +16,8 @@
     "code-intel:mcp": "node scripts/code-intel-mcp.mjs",
     "registry:check": "node scripts/registry/check.mjs",
     "registry:sync": "node scripts/registry/sync.mjs",
+    "industry:reports": "node scripts/industry/generate-100-completeness-reports.mjs",
+    "industry:reports:check": "node scripts/industry/generate-100-completeness-reports.mjs --check",
     "lifecycle:check": "node scripts/lifecycle/run-guard.mjs"
   },
   "devDependencies": {

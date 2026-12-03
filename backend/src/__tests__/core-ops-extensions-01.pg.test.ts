@@ -17,7 +17,7 @@ describe('core-ops-extensions-01 migration (real Postgres)', () => {
         CREATE TABLE IF NOT EXISTS public.workspace_members (workspace_id UUID NOT NULL, user_id UUID NOT NULL);
       `)
 
-      const sqlPath = path.resolve(__dirname, '../../docs/core-ops-extensions-01-migration.sql')
+      const sqlPath = path.resolve(__dirname, '../../../docs/core-ops-extensions-01-migration.sql')
       const migrationSql = fs.readFileSync(sqlPath, 'utf8')
       await pg.sql.unsafe(migrationSql)
       await pg.sql.unsafe(migrationSql)
@@ -52,5 +52,5 @@ describe('core-ops-extensions-01 migration (real Postgres)', () => {
     } finally {
       if (pg) await stopPg(pg)
     }
-  })
+  }, 30_000)
 })

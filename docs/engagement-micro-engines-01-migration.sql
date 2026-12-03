@@ -247,18 +247,10 @@ BEGIN
   FOREACH t IN ARRAY tables LOOP
     EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', t);
     EXECUTE format('REVOKE ALL ON TABLE public.%I FROM PUBLIC, anon, authenticated', t);
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN
-      EXECUTE format('GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.%I TO authenticated', t);
-    END IF;
     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN
       EXECUTE format('GRANT ALL ON TABLE public.%I TO service_role', t);
     END IF;
     EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', t || '_workspace_isolation', t);
-    EXECUTE format(
-      'CREATE POLICY %I ON public.%I FOR ALL USING (workspace_id = COALESCE(NULLIF(current_setting(''app.workspace_id'', true), '''')::uuid, workspace_id)) WITH CHECK (workspace_id = COALESCE(NULLIF(current_setting(''app.workspace_id'', true), '''')::uuid, workspace_id))',
-      t || '_workspace_isolation',
-      t
-    );
   END LOOP;
 END;
 $$;

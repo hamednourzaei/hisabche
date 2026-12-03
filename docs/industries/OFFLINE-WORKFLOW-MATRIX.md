@@ -2,7 +2,7 @@
 
 <!-- GENERATED from code by packages/ui/src/__tests__/industry-docs — do not edit by hand. Update: `node scripts/industry/generate-industry-docs.mjs` -->
 
-756 endpoint: 233 آفلاین در دسترس · 500 فقط آنلاین · 23 در نسخه‌ی آفلاین نیست.
+849 endpoint: 233 آفلاین در دسترس · 593 فقط آنلاین · 23 در نسخه‌ی آفلاین نیست.
 
 | قابلیت | در دسترس | فقط آنلاین | نیست |
 | --- | ---: | ---: | ---: |
@@ -27,7 +27,7 @@
 | `ai.cashflow_forecast` | 0 | 1 | 0 |
 | `analysis.benchmark` | 0 | 1 | 0 |
 | `analysis.reports` | 5 | 0 | 0 |
-| `approvals.workflows` | 0 | 17 | 0 |
+| `approvals.workflows` | 0 | 22 | 0 |
 | `asset.fixed` | 0 | 5 | 0 |
 | `audit.trail` | 0 | 5 | 0 |
 | `auth.cloud_session` | 0 | 0 | 13 |
@@ -41,7 +41,7 @@
 | `crm.loyalty` | 0 | 2 | 0 |
 | `crm.rfm` | 0 | 1 | 0 |
 | `custom.fields` | 0 | 4 | 0 |
-| `custom.reports` | 0 | 8 | 0 |
+| `custom.reports` | 0 | 28 | 0 |
 | `customer.accounting` | 5 | 0 | 0 |
 | `customer.crm` | 0 | 12 | 0 |
 | `customer.delete` | 0 | 1 | 0 |
@@ -85,15 +85,15 @@
 | `hr.shifts` | 6 | 0 | 0 |
 | `inventory.batch_items` | 4 | 0 | 0 |
 | `inventory.consignment` | 0 | 2 | 0 |
-| `inventory.costing_method` | 2 | 2 | 0 |
+| `inventory.costing_method` | 2 | 3 | 0 |
 | `inventory.insights` | 2 | 0 | 0 |
 | `inventory.reservations` | 0 | 5 | 0 |
 | `inventory.serial_holds` | 0 | 3 | 0 |
 | `inventory.serial_items` | 3 | 0 | 0 |
 | `inventory.serial_returns` | 0 | 2 | 0 |
-| `inventory.transfer_requests` | 0 | 4 | 0 |
+| `inventory.transfer_requests` | 0 | 12 | 0 |
 | `inventory.variant_stock` | 0 | 3 | 0 |
-| `inventory.waste` | 0 | 1 | 0 |
+| `inventory.waste` | 0 | 6 | 0 |
 | `invoice.create` | 7 | 0 | 0 |
 | `invoice.delete` | 1 | 0 | 0 |
 | `invoice.detail` | 1 | 0 | 0 |
@@ -152,8 +152,8 @@
 | `sales.by_seller` | 0 | 1 | 0 |
 | `sales.orders` | 0 | 11 | 0 |
 | `saved.views` | 0 | 4 | 0 |
-| `settings.business_profile` | 0 | 1 | 0 |
-| `settings.business_profile_edit` | 0 | 3 | 0 |
+| `settings.business_profile` | 0 | 2 | 0 |
+| `settings.business_profile_edit` | 0 | 4 | 0 |
 | `settings.currencies` | 5 | 0 | 0 |
 | `settings.currency_catalogue` | 0 | 1 | 0 |
 | `settings.custom_units` | 0 | 2 | 0 |
@@ -172,7 +172,7 @@
 | `stockcount.create` | 0 | 2 | 0 |
 | `stockcount.list` | 0 | 1 | 0 |
 | `stockcount.record_line` | 0 | 1 | 0 |
-| `storefront.public` | 0 | 3 | 0 |
+| `storefront.public` | 0 | 44 | 0 |
 | `sync.conflicts` | 0 | 3 | 0 |
 | `sync.overview` | 0 | 1 | 0 |
 | `team.members` | 0 | 8 | 0 |
@@ -187,7 +187,7 @@
 | `till.suspend` | 2 | 0 | 0 |
 | `timesheet.manage` | 0 | 5 | 0 |
 | `trade.agriculture` | 0 | 4 | 0 |
-| `trade.appointments` | 0 | 4 | 0 |
+| `trade.appointments` | 0 | 15 | 0 |
 | `trade.courier` | 0 | 3 | 0 |
 | `trade.delivery_notes` | 0 | 3 | 0 |
 | `trade.freight` | 0 | 3 | 0 |

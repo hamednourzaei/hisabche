@@ -97,7 +97,7 @@ const STORY_STEPS: StoryStep[] = [
     labelFallback: 'نسیه',
     descriptionKey: 'landing.transformStep.debt.desc',
     descriptionFallback: 'بدهی مشتری ثبت می‌شود',
-    color: 'text-[hsl(var(--color-danger))]',
+    color: 'text-[hsl(var(--color-destructive))]',
     beforeLabelKey: 'landing.transformStep.debt.before',
     beforeLabelFallback: 'نسیه در دفترچه',
   },

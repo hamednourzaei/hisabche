@@ -1173,31 +1173,31 @@
         },
         {
           "symbol": "capabilitiesForLevel",
-          "line": 603
+          "line": 616
         },
         {
           "symbol": "levelOfCapabilities",
-          "line": 618
+          "line": 631
         },
         {
           "symbol": "MODULE_READ_DEPENDENCIES",
-          "line": 651
+          "line": 664
         },
         {
           "symbol": "BLOCK_FLOOR",
-          "line": 663
+          "line": 676
         },
         {
           "symbol": "customRoleAccess",
-          "line": 697
+          "line": 710
         },
         {
           "symbol": "BLOCKABLE_MODULES",
-          "line": 720
+          "line": 733
         },
         {
           "symbol": "restrictByModuleBlocks",
-          "line": 727
+          "line": 740
         }
       ]
     },
@@ -4730,27 +4730,27 @@
         },
         {
           "symbol": "coreById",
-          "line": 557
+          "line": 569
         },
         {
           "symbol": "coreForRoute",
-          "line": 566
+          "line": 578
         },
         {
           "symbol": "operationGroupFor",
-          "line": 574
+          "line": 586
         },
         {
           "symbol": "PRESSURE_FORMULA_VERSION",
-          "line": 594
+          "line": 606
         },
         {
           "symbol": "PRESSURE_WEIGHTS",
-          "line": 596
+          "line": 608
         },
         {
           "symbol": "PRESSURE_THRESHOLDS",
-          "line": 604
+          "line": 616
         }
       ]
     },
@@ -5893,7 +5893,7 @@
         },
         {
           "symbol": "publicExperienceService",
-          "line": 1071
+          "line": 1112
         }
       ]
     },
@@ -7294,6 +7294,7 @@
     "packages/validation/src/schemas/salon.ts",
     "packages/validation/src/schemas/saved-views.schema.ts",
     "packages/validation/src/schemas/shift-plan.ts",
+    "packages/validation/src/schemas/showcase-profiles.ts",
     "packages/validation/src/schemas/slot-engine.ts",
     "packages/validation/src/schemas/specialized-vertical-ops.ts",
     "packages/validation/src/schemas/standard-accounts.ts",

@@ -146,7 +146,7 @@ export function AdvancedOmegaEnginesPanel() {
           />
         </div>
         {fieldError ? (
-          <p role="alert" className="text-xs text-[hsl(var(--color-danger))]">
+          <p role="alert" className="text-xs text-[hsl(var(--color-destructive))]">
             {fieldError}
           </p>
         ) : null}

@@ -2267,98 +2267,98 @@
           "snippet": "ReturnType<typeof useCreateSubscriptionOrder>['mutateAsync']"
         },
         {
-          "line": 72,
+          "line": 68,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 77,
+          "line": 73,
           "kind": "mutation",
           "i18n": null,
           "handler": "void",
           "snippet": "onClick={() => void deviceAction.mutateAsync({ deviceId: deviceId.trim() })}"
         },
         {
-          "line": 81,
+          "line": 77,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 86,
+          "line": 82,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() =>"
         },
         {
-          "line": 87,
+          "line": 83,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "void createOrder.mutateAsync({"
         },
         {
-          "line": 98,
+          "line": 95,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 103,
+          "line": 100,
           "kind": "mutation",
           "i18n": null,
           "handler": "void",
           "snippet": "onClick={() => void verifyPayment.mutateAsync({ id: orderId.trim() })}"
         },
         {
-          "line": 107,
+          "line": 104,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 112,
+          "line": 109,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() =>"
         },
         {
-          "line": 113,
+          "line": 110,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "void claimOrder.mutateAsync({"
         },
         {
-          "line": 123,
+          "line": 120,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 128,
+          "line": 125,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() =>"
         },
         {
-          "line": 129,
+          "line": 126,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "void provisionOrder.mutateAsync({"
         },
         {
-          "line": 139,
+          "line": 136,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -4761,7 +4761,7 @@
     },
     {
       "file": "packages/ui/src/components/ui/customers/customer-crm-ops-panel.tsx",
-      "actionCount": 20,
+      "actionCount": 19,
       "apiHooks": [
         "useState",
         "useTranslations",
@@ -4780,105 +4780,105 @@
       ],
       "sampleActions": [
         {
-          "line": 80,
+          "line": 81,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 84,
+          "line": 85,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() =>"
         },
         {
-          "line": 85,
+          "line": 86,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "void createOpp.mutateAsync({"
         },
         {
-          "line": 96,
+          "line": 97,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 101,
+          "line": 102,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() =>"
         },
         {
-          "line": 102,
+          "line": 103,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "void createVehicle.mutateAsync({"
         },
         {
-          "line": 117,
+          "line": 118,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 122,
+          "line": 123,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() =>"
         },
         {
-          "line": 123,
+          "line": 124,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "void addParticipant.mutateAsync({"
         },
         {
-          "line": 131,
+          "line": 132,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 136,
+          "line": 137,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() =>"
         },
         {
-          "line": 137,
+          "line": 138,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "void removeParticipant.mutateAsync({"
         },
         {
-          "line": 145,
+          "line": 146,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 150,
+          "line": 151,
           "kind": "mutation",
           "i18n": null,
           "handler": "void",
           "snippet": "onClick={() => void checkPeerLinks.mutateAsync({ workspace_ids: [] })}"
         },
         {
-          "line": 154,
+          "line": 155,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -12947,38 +12947,38 @@
           "kind": "mutation",
           "i18n": null,
           "handler": null,
-          "snippet": "void createTask.mutateAsync({ projectId: projectId.trim(), title: projectName.trim() })"
+          "snippet": "void createTask.mutateAsync({"
         },
         {
-          "line": 117,
+          "line": 120,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 122,
+          "line": 125,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() =>"
         },
         {
-          "line": 123,
+          "line": 126,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "void updateTask.mutateAsync({"
         },
         {
-          "line": 132,
+          "line": 135,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 137,
+          "line": 140,
           "kind": "mutation",
           "i18n": null,
           "handler": "void",
@@ -14503,77 +14503,77 @@
       ],
       "sampleActions": [
         {
-          "line": 69,
+          "line": 70,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "const res = await bookMutation.mutateAsync({"
         },
         {
-          "line": 173,
+          "line": 211,
           "kind": "submit",
           "i18n": null,
           "handler": "handleSubmit",
           "snippet": "<form onSubmit={handleSubmit} className=\"space-y-5\">"
         },
         {
-          "line": 185,
+          "line": 223,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 221,
+          "line": 259,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 225,
+          "line": 263,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 233,
+          "line": 271,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 238,
+          "line": 276,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 288,
+          "line": 326,
           "kind": "action",
           "i18n": null,
           "handler": "setSelectedSlot",
           "snippet": "onClick={() => setSelectedSlot(slot)}"
         },
         {
-          "line": 306,
+          "line": 344,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 311,
+          "line": 349,
           "kind": "action",
           "i18n": null,
           "handler": "setSelectedSlot",
           "snippet": "onClick={() => setSelectedSlot(alt)}"
         },
         {
-          "line": 363,
+          "line": 401,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -14715,35 +14715,7 @@
       "apiHooks": ["useMemo", "useState", "useLocale", "useTranslations", "usePublicShowcase"],
       "sampleActions": [
         {
-          "line": 179,
-          "kind": "action",
-          "i18n": null,
-          "handler": null,
-          "snippet": "<Button"
-        },
-        {
-          "line": 183,
-          "kind": "action",
-          "i18n": null,
-          "handler": "setSelectedId",
-          "snippet": "onClick={() => setSelectedId(item.itemId)}"
-        },
-        {
-          "line": 197,
-          "kind": "action",
-          "i18n": null,
-          "handler": null,
-          "snippet": "<Button"
-        },
-        {
-          "line": 202,
-          "kind": "action",
-          "i18n": null,
-          "handler": "setPage",
-          "snippet": "onClick={() => setPage((p) => Math.max(1, p - 1))}"
-        },
-        {
-          "line": 209,
+          "line": 210,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -14751,6 +14723,34 @@
         },
         {
           "line": 214,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setSelectedId",
+          "snippet": "onClick={() => setSelectedId(item.itemId)}"
+        },
+        {
+          "line": 228,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 233,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setPage",
+          "snippet": "onClick={() => setPage((p) => Math.max(1, p - 1))}"
+        },
+        {
+          "line": 240,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 245,
           "kind": "action",
           "i18n": null,
           "handler": "setPage",
@@ -17623,63 +17623,63 @@
       ],
       "sampleActions": [
         {
-          "line": 71,
+          "line": 72,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
-          "snippet": "setOutput(await customsLanded.mutateAsync({ cifMinor: amountMinor, dutyPct: ratePercent } as never))"
+          "snippet": "await customsLanded.mutateAsync({ cifMinor: amountMinor, dutyPct: ratePercent } as never),"
         },
         {
-          "line": 73,
+          "line": 76,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
-          "snippet": "setOutput(await sspAllocate.mutateAsync({ contractTotalMinor: amountMinor, items: [] } as never))"
-        },
-        {
-          "line": 75,
-          "kind": "mutation",
-          "i18n": null,
-          "handler": null,
-          "snippet": "setOutput(await dropshipRoute.mutateAsync({ orderValueMinor: amountMinor } as never))"
-        },
-        {
-          "line": 77,
-          "kind": "mutation",
-          "i18n": null,
-          "handler": null,
-          "snippet": "setOutput(await transferPrice.mutateAsync({ costMinor: amountMinor, markupPct: ratePercent } as neve"
+          "snippet": "await sspAllocate.mutateAsync({ contractTotalMinor: amountMinor, items: [] } as never),"
         },
         {
           "line": 79,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
-          "snippet": "setOutput(await utilityValidate.mutateAsync({ units: amountMinor, tariffPct: ratePercent } as never)"
+          "snippet": "setOutput(await dropshipRoute.mutateAsync({ orderValueMinor: amountMinor } as never))"
         },
         {
-          "line": 81,
+          "line": 82,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
-          "snippet": "setOutput(await carbonScope.mutateAsync({ fuelUnits: amountMinor, factor: ratePercent } as never))"
+          "snippet": "await transferPrice.mutateAsync({"
         },
         {
-          "line": 83,
+          "line": 89,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
-          "snippet": "setOutput(await minorityInterest.mutateAsync({ netIncomeMinor: amountMinor, nciPct: ratePercent } as"
+          "snippet": "await utilityValidate.mutateAsync({ units: amountMinor, tariffPct: ratePercent } as never),"
         },
         {
-          "line": 85,
+          "line": 93,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "await carbonScope.mutateAsync({ fuelUnits: amountMinor, factor: ratePercent } as never),"
+        },
+        {
+          "line": 97,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "await minorityInterest.mutateAsync({"
+        },
+        {
+          "line": 103,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "setOutput(await allergens.mutateAsync({ productId: String(amountMinor) } as never))"
         },
         {
-          "line": 136,
+          "line": 154,
           "kind": "action",
           "i18n": null,
           "handler": "void",
@@ -17732,14 +17732,14 @@
           "snippet": "setOutput(await shelfLabels.mutateAsync(payload as never))"
         },
         {
-          "line": 184,
+          "line": 180,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 187,
+          "line": 183,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -19130,91 +19130,91 @@
       ],
       "sampleActions": [
         {
-          "line": 66,
+          "line": 67,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 71,
+          "line": 72,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() =>"
         },
         {
-          "line": 72,
+          "line": 73,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "void serialAction.mutateAsync({ serialId: serialId.trim(), action: 'release' })"
         },
         {
-          "line": 77,
+          "line": 78,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 82,
+          "line": 83,
           "kind": "mutation",
           "i18n": null,
           "handler": "void",
           "snippet": "onClick={() => void receiveGoods.mutateAsync(poId.trim())}"
         },
         {
-          "line": 86,
+          "line": 87,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 91,
+          "line": 92,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() =>"
         },
         {
-          "line": 92,
+          "line": 93,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "void draftPo.mutateAsync(["
         },
         {
-          "line": 103,
+          "line": 104,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 108,
+          "line": 109,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() =>"
         },
         {
-          "line": 109,
+          "line": 110,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "void registerWarranty.mutateAsync({"
         },
         {
-          "line": 120,
+          "line": 121,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 125,
+          "line": 126,
           "kind": "mutation",
           "i18n": null,
           "handler": "void",

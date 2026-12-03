@@ -601,3 +601,4 @@ export { PublicBookingStatusView } from './components/ui/public-experience/publi
 export { TableServiceContainer } from './components/ui/unwired/table-service-container'
 export { RollsContainer } from './components/ui/unwired/rolls-container'
 export { AdvancedEnginesHubContainer } from './components/ui/unwired/advanced-engines-hub'
+export { UiLabContainer } from './components/ui/ui-lab/ui-lab-container'

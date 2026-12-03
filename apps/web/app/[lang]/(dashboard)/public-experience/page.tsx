@@ -1,7 +1,6 @@
-import type { Metadata } from 'next'
 import { PublicExperienceHubContainer } from '@hisabche/ui'
 
-export const metadata: Metadata = {
+export const metadata = {
   title: 'Public Experience',
 }
 

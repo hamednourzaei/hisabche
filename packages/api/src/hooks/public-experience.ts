@@ -92,6 +92,8 @@ export interface PublicShowcaseResponse {
   total: number
   page: number
   limit: number
+  linkWarning: boolean | null
+  linkStatus: 'valid' | 'expired' | 'revoked' | 'none'
 }
 
 export interface PublicBookingPageResponse {
@@ -104,6 +106,8 @@ export interface PublicBookingPageResponse {
   collectFields: { name: boolean; phone: boolean; notes: boolean }
   cancelPolicy: string | null
   timezone: string
+  linkWarning: boolean | null
+  linkStatus: 'valid' | 'expired' | 'revoked' | 'none'
   services: Array<{
     serviceProductId: string
     title: string

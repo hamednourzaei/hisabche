@@ -1553,11 +1553,7 @@
       "columnsAdded": [],
       "functionsChanged": [],
       "triggersChanged": [],
-      "rlsChanges": [
-        "cold_storage_logs_ws_isolation ON public",
-        "joint_cost_allocations_ws_isolation ON public",
-        "operational_checklists_ws_isolation ON public"
-      ],
+      "rlsChanges": [],
       "constraintsAndIndexes": [
         "idx_cold_storage_logs_ws_recorded",
         "idx_joint_cost_allocations_ws_created",

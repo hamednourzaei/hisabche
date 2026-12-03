@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "totalEndpoints": 1240,
   "counts": {
-    "NO_DIRECT_UI_CALLER": 547,
-    "CONNECTED_TO_UI": 437,
+    "NO_DIRECT_UI_CALLER": 549,
+    "CONNECTED_TO_UI": 435,
     "ADMIN_OR_INTERNAL": 173,
     "PUBLIC_OR_WEBHOOK": 71,
     "HEALTH_OR_INFRA": 3,
@@ -4319,7 +4319,7 @@
       "routeFile": "backend/src/routes/intelligence.routes.ts",
       "method": "GET",
       "path": "/api/duplicates/:entity/compare",
-      "classification": "CONNECTED_TO_UI",
+      "classification": "NO_DIRECT_UI_CALLER",
       "tenantScoped": true
     },
     {
@@ -4375,7 +4375,7 @@
       "routeFile": "backend/src/routes/inventory-costing.routes.ts",
       "method": "POST",
       "path": "/api/layers/:layerId/variant",
-      "classification": "CONNECTED_TO_UI",
+      "classification": "NO_DIRECT_UI_CALLER",
       "tenantScoped": true
     },
     {

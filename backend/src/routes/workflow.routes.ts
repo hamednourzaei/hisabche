@@ -329,7 +329,7 @@ export async function workflowRoutes(fastify: FastifyInstance) {
   fastify.post(
     '/api/v1/workflows/instances/:id/rollback',
     {
-      preHandler: [authenticate, requireWorkspaceContext],
+      preHandler: [authenticate, requireWorkspaceContext, requireCapability('workflow.manage')],
       schema: {
         params: toJsonSchema(z.object({ id: z.string().uuid() })),
         body: toJsonSchema(z.object({ reason: z.string().max(500).optional() }).optional()),
@@ -357,7 +357,7 @@ export async function workflowRoutes(fastify: FastifyInstance) {
   fastify.post(
     '/api/v1/workflows/instances/archive',
     {
-      preHandler: [authenticate, requireWorkspaceContext],
+      preHandler: [authenticate, requireWorkspaceContext, requireCapability('workflow.manage')],
       schema: {
         body: toJsonSchema(
           z.object({ olderThanDays: z.number().int().min(1).max(3650).optional() }).optional(),

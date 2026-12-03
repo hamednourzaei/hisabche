@@ -18,6 +18,7 @@
 import { CodeIntelQueryEngine } from './lib/code-intel-query.mjs'
 import { IncrementalIndexer } from './lib/incremental-indexer.mjs'
 import { syncRegistry } from './registry/sync.mjs'
+import { syncCompletenessReports } from './industry/generate-100-completeness-reports.mjs'
 
 const args = process.argv.slice(2)
 
@@ -497,8 +498,13 @@ async function run() {
       const regRes = isDryRun
         ? { skipped: true, reason: 'dry-run' }
         : syncRegistry({ quiet: isJson })
+      const reportsRes = isDryRun
+        ? { skipped: true, reason: 'dry-run' }
+        : syncCompletenessReports({ quiet: isJson })
       if (isJson) {
-        printJsonContract('update', 'repository', [{ ...res, registry: regRes }])
+        printJsonContract('update', 'repository', [
+          { ...res, registry: regRes, reports: reportsRes },
+        ])
       } else {
         console.log(`\nIndex update completed: ${res.mode} (${res.status || 'DONE'})`)
         if (res.reason) console.log(`Reason: ${res.reason}`)

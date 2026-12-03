@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { PackageCheck } from 'lucide-react'
+import { toIsoDay } from '@hisabche/formatting'
 import {
   useDraftPOFromReorder,
   useMyCapabilities,
@@ -110,7 +111,7 @@ export function WarehouseReceivingPanel() {
                 invoiceId: poId.trim() || 'inv-1',
                 productId: productId.trim() || 'prod-1',
                 serialNumber: serialId.trim(),
-                startDate: new Date().toISOString().slice(0, 10),
+                startDate: toIsoDay(new Date()),
                 warrantyMonths: 12,
               })
             }

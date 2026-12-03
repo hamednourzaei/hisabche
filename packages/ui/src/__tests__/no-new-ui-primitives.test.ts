@@ -69,6 +69,7 @@ const APPROVED_TOP_LEVEL_PRIMITIVES = [
   'page-customizer.tsx',
   'page-hub.tsx',
   'page-skeleton.tsx',
+  'page-template.tsx',
   'pagination.tsx',
   'phone-input.tsx',
   'product-picker.tsx',

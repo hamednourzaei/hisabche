@@ -67,48 +67,22 @@ CREATE TABLE IF NOT EXISTS public.joint_cost_allocations (
 CREATE INDEX IF NOT EXISTS idx_joint_cost_allocations_ws_created
   ON public.joint_cost_allocations (workspace_id, created_at DESC);
 
--- Least-privilege grants
+-- Least-privilege grants (backend service_role only; client direct writes locked down)
 REVOKE ALL ON TABLE public.cold_storage_logs FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON TABLE public.operational_checklists FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON TABLE public.joint_cost_allocations FROM PUBLIC, anon, authenticated;
 
-GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.cold_storage_logs TO authenticated, service_role;
-GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.operational_checklists TO authenticated, service_role;
-GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.joint_cost_allocations TO authenticated, service_role;
+GRANT ALL ON TABLE public.cold_storage_logs TO service_role;
+GRANT ALL ON TABLE public.operational_checklists TO service_role;
+GRANT ALL ON TABLE public.joint_cost_allocations TO service_role;
 
 ALTER TABLE public.cold_storage_logs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.operational_checklists ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.joint_cost_allocations ENABLE ROW LEVEL SECURITY;
 
-DO $$
-BEGIN
-  IF NOT EXISTS (
-    SELECT 1 FROM pg_policies
-    WHERE schemaname = 'public' AND tablename = 'cold_storage_logs' AND policyname = 'cold_storage_logs_ws_isolation'
-  ) THEN
-    CREATE POLICY cold_storage_logs_ws_isolation ON public.cold_storage_logs
-      USING (workspace_id IN (SELECT workspace_id FROM public.workspace_members WHERE user_id = auth.uid()))
-      WITH CHECK (workspace_id IN (SELECT workspace_id FROM public.workspace_members WHERE user_id = auth.uid()));
-  END IF;
-
-  IF NOT EXISTS (
-    SELECT 1 FROM pg_policies
-    WHERE schemaname = 'public' AND tablename = 'operational_checklists' AND policyname = 'operational_checklists_ws_isolation'
-  ) THEN
-    CREATE POLICY operational_checklists_ws_isolation ON public.operational_checklists
-      USING (workspace_id IN (SELECT workspace_id FROM public.workspace_members WHERE user_id = auth.uid()))
-      WITH CHECK (workspace_id IN (SELECT workspace_id FROM public.workspace_members WHERE user_id = auth.uid()));
-  END IF;
-
-  IF NOT EXISTS (
-    SELECT 1 FROM pg_policies
-    WHERE schemaname = 'public' AND tablename = 'joint_cost_allocations' AND policyname = 'joint_cost_allocations_ws_isolation'
-  ) THEN
-    CREATE POLICY joint_cost_allocations_ws_isolation ON public.joint_cost_allocations
-      USING (workspace_id IN (SELECT workspace_id FROM public.workspace_members WHERE user_id = auth.uid()))
-      WITH CHECK (workspace_id IN (SELECT workspace_id FROM public.workspace_members WHERE user_id = auth.uid()));
-  END IF;
-END $$;
+DROP POLICY IF EXISTS cold_storage_logs_ws_isolation ON public.cold_storage_logs;
+DROP POLICY IF EXISTS operational_checklists_ws_isolation ON public.operational_checklists;
+DROP POLICY IF EXISTS joint_cost_allocations_ws_isolation ON public.joint_cost_allocations;
 
 COMMIT;
 

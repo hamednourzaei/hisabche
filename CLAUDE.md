@@ -149,7 +149,8 @@ When adding or modifying a capability:
 
 ### Rule 4: Mandatory Cross-Harness Update After Every Prompt / Task
 1. **After finishing edits in ANY prompt or task, EVERY harness (Antigravity, Claude Code, Cursor, OpenCode, Codex) MUST run `pnpm code-intel update`** and confirm `pnpm code-intel status` reports `FRESH`.
-2. Never manually edit `graph.json`, `cache.json`, or `lexical.json`. Never claim `fixed`, `verified`, or `production-ready` without executing real checks. Label statuses honestly (`VERIFIED_COMPLETE`, `IMPLEMENTED_NOT_LIVE_VERIFIED`, `VERIFIED_WITH_LIMITATIONS`, `BLOCKED`).
+2. `pnpm code-intel update` also **automatically syncs all 13 industry completeness reports** in `docs/architecture/industry/` (`pnpm industry:reports`, guarded in CI by `completeness-reports-sync.test.ts` and `pnpm industry:reports:check`). **No manual audit is needed to keep those reports up to date** — never hand-edit generated completeness reports.
+3. Never manually edit `graph.json`, `cache.json`, or `lexical.json`. Never claim `fixed`, `verified`, or `production-ready` without executing real checks. Label statuses honestly (`VERIFIED_COMPLETE`, `IMPLEMENTED_NOT_LIVE_VERIFIED`, `VERIFIED_WITH_LIMITATIONS`, `BLOCKED`).
 
 ---
 

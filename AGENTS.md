@@ -283,9 +283,10 @@ Access interfaces (**Single Query Engine** `CodeIntelQueryEngine` in `scripts/li
    - From each modified package: `npx tsc --noEmit` and `npx vitest run <relevant-tests>`.
    - Run `npx eslint <modified-file>`: **0 errors**.
    - Do not claim tests passed unless the exit code was 0.
-3. **MANDATORY Index Sync After Every Edit (`update` always):**
+3. **MANDATORY Index Sync & Completeness Reports After Every Edit (`update` always):**
    - **Every agent and every harness (Antigravity, Claude Code, Cursor, OpenCode, Codex) MUST run `pnpm code-intel update` after finishing edits in ANY prompt or task** (and then verify `pnpm code-intel status` reports `FRESH`).
-   - This keeps `.ai/codebase/{graph.json,cache.json,lexical.json,CODEBASE_MAP.md}` permanently fresh across switches between harnesses.
+   - This keeps `.ai/codebase/{graph.json,cache.json,lexical.json,CODEBASE_MAP.md}` permanently fresh across switches between harnesses **and automatically regenerates all 13 industry completeness reports** in `docs/architecture/industry/` (`PHASE0-VERIFICATION.md`, `{jewellery,pharmacy,restaurant,mechanic,currencyExchange}-{SPEC,EVIDENCE}.md`, `HISABCHE-100-COMPLETENESS-GAP-BASELINE.md`, `HISABCHE-100-READINESS-REPORT.md`) via `syncCompletenessReports()` (`pnpm industry:reports`).
+   - Because `completeness-reports-sync.test.ts` (and `pnpm industry:reports:check`) enforces exact parity with the live codebase in CI, **no manual audit is needed to keep completeness reports up to date** — never hand-edit generated completeness reports; always let `pnpm code-intel update` or `pnpm industry:reports` update them.
    - Never manually hand-edit `.ai/codebase/graph.json`, `cache.json`, or `lexical.json` — always use `pnpm code-intel update` (or `node scripts/build-ai-index.mjs --full` if `doctor` requests a full rebuild).
 4. **Standardized Status Reporting (Rule 9 Parity):**
    - Report exactly one of: `VERIFIED_COMPLETE` (only with live HTTP/DB verification) · `IMPLEMENTED_NOT_LIVE_VERIFIED` · `VERIFIED_WITH_LIMITATIONS` · `BLOCKED` · `NOT_IMPLEMENTED`.

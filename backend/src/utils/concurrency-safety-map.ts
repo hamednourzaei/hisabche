@@ -2711,7 +2711,9 @@ export const CONCURRENCY_SAFETY_MAP: readonly RouteSafety[] = [
     routeFile: 'engagement.routes.ts',
     route: 'POST /api/public/p/:slug/group/:token',
     mechanisms: ['db-function'],
-    evidence: [{ file: `${SVC}/engagement.service.ts`, text: "rpc('engagement_join_group_buy'" }],
+    evidence: [
+      { file: `${SVC}/engagement/engagement.service.ts`, text: "rpc('engagement_join_group_buy'" },
+    ],
   },
   {
     routeFile: 'engagement.routes.ts',
