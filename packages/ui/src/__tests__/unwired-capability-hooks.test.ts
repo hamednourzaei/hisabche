@@ -63,37 +63,7 @@ const consumersOf = (hook: string): string[] => {
  * Hooks with no consumer today, and the honest reason. `capability` names the registry entry a person
  * would expect to find them behind; it is asserted NOT to be `available`.
  */
-const UNWIRED: Record<string, { capability?: CapabilityKey; reason: string }> = {
-  useVehicles: {
-    capability: 'auto_fitments',
-    reason: 'vehicle records exist for fitment; no vehicle screen is wired',
-  },
-  useCreateVehicle: {
-    capability: 'auto_fitments',
-    reason: 'vehicle records exist for fitment; no vehicle screen is wired',
-  },
-  useRegisterWarranty: {
-    capability: 'serialized_items',
-    reason: 'warranties are listed on the invoice; the registration button is not wired',
-  },
-  useOrderDeposits: {
-    reason: 'the customer screen uses useCustomerDeposits; the order-scoped list has no screen',
-  },
-  useAppointments: { reason: 'appointment API only; no scheduling screen' },
-  useCreateAppointment: { reason: 'appointment API only; no scheduling screen' },
-  useConsumePackageCredit: { reason: 'package credits are consumed by the service-delivery path' },
-  useReversePackageCredit: { reason: 'package credit API only; no screen' },
-  useExpirePackageCredit: { reason: 'package credit API only; no screen' },
-  usePackageCreditLedger: { reason: 'package credit ledger API only; no screen' },
-  useAddServiceSessionParticipant: {
-    reason:
-      'multi-participant session management API exists; group session participant list is not yet wired to a UI screen',
-  },
-  useRemoveServiceSessionParticipant: {
-    reason:
-      'multi-participant session management API exists; group session participant list is not yet wired to a UI screen',
-  },
-}
+const UNWIRED: Record<string, { capability?: CapabilityKey; reason: string }> = {}
 
 describe('every universal-core hook is either wired or honestly unwired', () => {
   it('finds the hooks it is supposed to check', () => {

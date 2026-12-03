@@ -1591,3 +1591,29 @@ export * from './hooks/agriculture'
 export * from './hooks/engagement'
 export * from './hooks/core-ops-extensions'
 export * from './hooks/omega-core-engines'
+export * from './hooks/public-experience'
+export * from './hooks/unwired-capabilities'
+export { useDocumentRevisions } from './hooks/audit-trail'
+export {
+  useCreateSubscriptionOrder,
+  useClaimSubscriptionOrder,
+  useProvisionFromOrder,
+} from './hooks/billing'
+export { useDraftPOFromReorder } from './hooks/inventory-operations'
+export {
+  useSalesOrderDrafts,
+  useSalesOrderDraft,
+  useCreateSalesOrderDraft,
+  useUpdateSalesOrderDraft,
+  useSubmitSalesOrderDraft,
+  useCancelSalesOrderDraft,
+} from './hooks/orders'
+export {
+  useLocalProjects,
+  useLocalProjectTime,
+  useLocalProjectCost,
+  useLocalProjectBilling,
+  useRecordProjectTime,
+  useApproveProjectTime,
+} from './hooks/projects'
+export { useTaxReturn } from './hooks/tax'

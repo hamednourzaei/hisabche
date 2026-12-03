@@ -122,6 +122,15 @@ export const CAPABILITIES = [
   'pharmacy.prescription.read',
   'pharmacy.prescription.write',
   'pharmacy.dispense',
+  // Public Experience
+  'showcase.manage',
+  'bookingpage.manage',
+  'publiclink.create',
+  'publiclink.send',
+  'booking.approve',
+  'booking.view_own',
+  'booking.view_all',
+  'availability.manage_own',
 ] as const
 
 export type Capability = (typeof CAPABILITIES)[number]
@@ -196,6 +205,15 @@ const MIN_ROLE: Record<Capability, WorkspaceRole> = {
   'pharmacy.prescription.read': CAPABILITY_CONTRACTS['pharmacy.prescription.read'].minRole,
   'pharmacy.prescription.write': CAPABILITY_CONTRACTS['pharmacy.prescription.write'].minRole,
   'pharmacy.dispense': CAPABILITY_CONTRACTS['pharmacy.dispense'].minRole,
+
+  'showcase.manage': CAPABILITY_CONTRACTS['showcase.manage'].minRole,
+  'bookingpage.manage': CAPABILITY_CONTRACTS['bookingpage.manage'].minRole,
+  'publiclink.create': CAPABILITY_CONTRACTS['publiclink.create'].minRole,
+  'publiclink.send': CAPABILITY_CONTRACTS['publiclink.send'].minRole,
+  'booking.approve': CAPABILITY_CONTRACTS['booking.approve'].minRole,
+  'booking.view_own': CAPABILITY_CONTRACTS['booking.view_own'].minRole,
+  'booking.view_all': CAPABILITY_CONTRACTS['booking.view_all'].minRole,
+  'availability.manage_own': CAPABILITY_CONTRACTS['availability.manage_own'].minRole,
 }
 
 /**

@@ -1,5 +1,5 @@
 {
-  "serviceCount": 387,
+  "serviceCount": 388,
   "services": [
     {
       "file": "backend/src/services/accounting/accounting.domain.ts",
@@ -1117,87 +1117,87 @@
         },
         {
           "symbol": "minRoleFor",
-          "line": 208
+          "line": 226
         },
         {
           "symbol": "can",
-          "line": 212
+          "line": 230
         },
         {
           "symbol": "capabilitiesOf",
-          "line": 216
+          "line": 234
         },
         {
           "symbol": "OWNER_LOCKED_CAPABILITIES",
-          "line": 237
+          "line": 255
         },
         {
           "symbol": "effectiveCapabilities",
-          "line": 242
+          "line": 260
         },
         {
           "symbol": "holds",
-          "line": 261
+          "line": 279
         },
         {
           "symbol": "recordScope",
-          "line": 291
+          "line": 309
         },
         {
           "symbol": "mayTouchRecord",
-          "line": 324
+          "line": 342
         },
         {
           "symbol": "deniedFields",
-          "line": 376
+          "line": 394
         },
         {
           "symbol": "maskForRead",
-          "line": 390
+          "line": 408
         },
         {
           "symbol": "maskRowsForRead",
-          "line": 405
+          "line": 423
         },
         {
           "symbol": "rejectedWriteFields",
-          "line": 419
+          "line": 437
         },
         {
           "symbol": "ACCESS_LEVELS",
-          "line": 460
+          "line": 478
         },
         {
           "symbol": "PERMISSION_MODULES",
-          "line": 471
+          "line": 489
         },
         {
           "symbol": "capabilitiesForLevel",
-          "line": 585
+          "line": 603
         },
         {
           "symbol": "levelOfCapabilities",
-          "line": 600
+          "line": 618
         },
         {
           "symbol": "MODULE_READ_DEPENDENCIES",
-          "line": 633
+          "line": 651
         },
         {
           "symbol": "BLOCK_FLOOR",
-          "line": 645
+          "line": 663
         },
         {
           "symbol": "customRoleAccess",
-          "line": 679
+          "line": 697
         },
         {
           "symbol": "BLOCKABLE_MODULES",
-          "line": 702
+          "line": 720
         },
         {
           "symbol": "restrictByModuleBlocks",
-          "line": 709
+          "line": 727
         }
       ]
     },
@@ -2697,8 +2697,16 @@
       "file": "backend/src/services/crm/appointment.service.ts",
       "exports": [
         {
+          "symbol": "hashPublicToken",
+          "line": 16
+        },
+        {
+          "symbol": "generatePublicToken",
+          "line": 20
+        },
+        {
           "symbol": "AppointmentService",
-          "line": 13
+          "line": 25
         }
       ]
     },
@@ -5869,6 +5877,23 @@
       ]
     },
     {
+      "file": "backend/src/services/public-experience/public-experience.service.ts",
+      "exports": [
+        {
+          "symbol": "PublicExperienceError",
+          "line": 35
+        },
+        {
+          "symbol": "PublicExperienceService",
+          "line": 63
+        },
+        {
+          "symbol": "publicExperienceService",
+          "line": 891
+        }
+      ]
+    },
+    {
       "file": "backend/src/services/purchasing/rfq-contracts.service.ts",
       "exports": [
         {
@@ -7073,6 +7098,7 @@
     "packages/api/src/hooks/products.ts",
     "packages/api/src/hooks/projects.ts",
     "packages/api/src/hooks/promotions.ts",
+    "packages/api/src/hooks/public-experience.ts",
     "packages/api/src/hooks/purchasing-rfq.ts",
     "packages/api/src/hooks/purchasing.ts",
     "packages/api/src/hooks/quality.ts",
@@ -7247,6 +7273,8 @@
     "packages/validation/src/schemas/profit-report.domain.ts",
     "packages/validation/src/schemas/project-rules.ts",
     "packages/validation/src/schemas/project.schema.ts",
+    "packages/validation/src/schemas/public-experience-industries.ts",
+    "packages/validation/src/schemas/public-experience.ts",
     "packages/validation/src/schemas/purchasing.domain.ts",
     "packages/validation/src/schemas/purchasing.schema.ts",
     "packages/validation/src/schemas/quality.ts",
@@ -7261,6 +7289,7 @@
     "packages/validation/src/schemas/salon.ts",
     "packages/validation/src/schemas/saved-views.schema.ts",
     "packages/validation/src/schemas/shift-plan.ts",
+    "packages/validation/src/schemas/slot-engine.ts",
     "packages/validation/src/schemas/specialized-vertical-ops.ts",
     "packages/validation/src/schemas/standard-accounts.ts",
     "packages/validation/src/schemas/stock-summary.ts",

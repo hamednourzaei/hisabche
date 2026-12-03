@@ -1,5 +1,5 @@
 {
-  "count": 474,
+  "count": 478,
   "components": [
     {
       "file": "packages/ui/src/components/ui/accounting/AccountingEmptyState.tsx",
@@ -4025,6 +4025,42 @@
       ]
     },
     {
+      "file": "packages/ui/src/components/ui/public-experience/public-booking-status-view.tsx",
+      "exports": [
+        {
+          "symbol": "PublicBookingStatusView",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/public-experience/public-booking-view.tsx",
+      "exports": [
+        {
+          "symbol": "PublicBookingView",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/public-experience/public-experience-hub.tsx",
+      "exports": [
+        {
+          "symbol": "PublicExperienceHubContainer",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/public-experience/public-showcase-view.tsx",
+      "exports": [
+        {
+          "symbol": "PublicShowcaseView",
+          "line": 19
+        }
+      ]
+    },
+    {
       "file": "packages/ui/src/components/ui/realtime-indicator.tsx",
       "exports": [
         {
@@ -5413,6 +5449,7 @@
     "packages/app-shell/src/features/public/public-invoice-page.tsx",
     "packages/app-shell/src/features/public/public-portal-page.tsx",
     "packages/app-shell/src/features/public/public-task-page.tsx",
+    "packages/app-shell/src/features/public-experience/public-experience-page.tsx",
     "packages/app-shell/src/features/sales/invoice-builder-page.tsx",
     "packages/app-shell/src/features/sales/invoice-detail-page.tsx",
     "packages/app-shell/src/features/sales/invoice-draft.ts",

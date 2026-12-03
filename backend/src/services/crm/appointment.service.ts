@@ -7,10 +7,25 @@
 // Enforces workspace_id tenancy boundary on every query.
 // ============================================
 
+import { createHash, randomBytes } from 'node:crypto'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { supabase } from '../../db'
+import { AuditService } from '../audit.service'
+import { NotificationService } from '../notification.service'
+
+export function hashPublicToken(rawToken: string): string {
+  return createHash('sha256').update(rawToken).digest('hex')
+}
+
+export function generatePublicToken(): { rawToken: string; tokenHash: string } {
+  const rawToken = randomBytes(24).toString('base64url')
+  return { rawToken, tokenHash: hashPublicToken(rawToken) }
+}
 
 export class AppointmentService {
+  private readonly auditService = new AuditService()
+  private readonly notificationService = new NotificationService()
+
   constructor(private readonly db: SupabaseClient = supabase) {}
 
   async getAppointments(workspaceId: string) {
@@ -81,5 +96,204 @@ export class AppointmentService {
     }
     if (error) throw error
     return data
+  }
+
+  async createPublicBooking(input: {
+    workspaceId: string
+    bookingPageId: string
+    serviceProductId: string
+    staffEmployeeId: string | null
+    resourceId: string | null
+    customerSnapshot: { name: string; phone: string }
+    startTime: string
+    endTime: string
+    status: 'pending' | 'confirmed'
+    holdExpiresAt: string | null
+    idempotencyKey: string
+    notes?: string | undefined
+    notifyUserId?: string | undefined
+  }) {
+    const { rawToken, tokenHash } = generatePublicToken()
+    const { data, error } = await this.db.rpc('create_public_booking', {
+      p_workspace_id: input.workspaceId,
+      p_booking_page_id: input.bookingPageId,
+      p_service_product_id: input.serviceProductId,
+      p_staff_employee_id: input.staffEmployeeId,
+      p_resource_id: input.resourceId,
+      p_customer_id: null,
+      p_customer_snapshot: input.customerSnapshot,
+      p_start_time: input.startTime,
+      p_end_time: input.endTime,
+      p_status: input.status,
+      p_hold_expires_at: input.holdExpiresAt,
+      p_idempotency_key: input.idempotencyKey,
+      p_cancellation_token_hash: tokenHash,
+      p_notes: input.notes ?? null,
+    })
+
+    if ((error as { code?: string } | null)?.code === '23P01') {
+      const clash = new Error('SLOT_CONFLICT: Selected slot was just reserved by another booking.')
+      ;(clash as { code?: string }).code = 'SLOT_CONFLICT'
+      throw clash
+    }
+    if (error) throw error
+
+    const row = data as Record<string, unknown>
+    if (input.notifyUserId) {
+      await this.notificationService
+        .create(input.workspaceId, {
+          user_id: input.notifyUserId,
+          title:
+            input.status === 'confirmed'
+              ? 'رزرو جدید ثبت و تایید شد'
+              : 'درخواست رزرو جدید دریافت شد',
+          body: `${input.customerSnapshot.name} · ${input.startTime}`,
+          type: 'info',
+          entity_type: 'appointment',
+          entity_id: String(row.id ?? ''),
+        })
+        .catch(() => null)
+    }
+
+    return {
+      appointment: row,
+      bookingToken: rawToken,
+    }
+  }
+
+  async getPublicBookingByToken(rawToken: string) {
+    const tokenHash = hashPublicToken(rawToken)
+    const { data, error } = await this.db
+      .from('appointments')
+      .select(
+        'id, status, start_time, end_time, hold_expires_at, decline_reason, customer_snapshot, booking_page_id',
+      )
+      .eq('cancellation_token_hash', tokenHash)
+      .maybeSingle()
+
+    if (error) throw error
+    if (!data) return null
+    const snap = (data.customer_snapshot ?? {}) as { name?: string }
+    return {
+      appointmentId: data.id as string,
+      status: data.status as string,
+      startTime: data.start_time as string,
+      endTime: data.end_time as string,
+      holdExpiresAt: (data.hold_expires_at as string | null) ?? null,
+      declineReason: (data.decline_reason as string | null) ?? null,
+      customerName: snap.name ?? null,
+    }
+  }
+
+  async cancelPublicBookingByToken(rawToken: string, reason?: string) {
+    const tokenHash = hashPublicToken(rawToken)
+    const { data: existing, error: fetchErr } = await this.db
+      .from('appointments')
+      .select('id, workspace_id, status')
+      .eq('cancellation_token_hash', tokenHash)
+      .maybeSingle()
+
+    if (fetchErr) throw fetchErr
+    if (!existing) return null
+    if (!['scheduled', 'pending', 'confirmed'].includes(String(existing.status))) {
+      const err = new Error('BOOKING_CANNOT_CANCEL')
+      ;(err as { code?: string }).code = 'BOOKING_CANNOT_CANCEL'
+      throw err
+    }
+
+    const { data, error } = await this.db
+      .from('appointments')
+      .update({
+        status: 'cancelled',
+        hold_expires_at: null,
+        notes: reason ?? null,
+      })
+      .eq('id', existing.id)
+      .eq('workspace_id', existing.workspace_id)
+      .select('id, status')
+      .single()
+
+    if (error) throw error
+    return { appointmentId: data.id as string, status: data.status as string }
+  }
+
+  async listPendingBookings(workspaceId: string, staffEmployeeId?: string) {
+    await this.expireStalePublicBookings().catch(() => 0)
+    let query = this.db
+      .from('appointments')
+      .select(
+        'id, workspace_id, booking_page_id, service_product_id, staff_employee_id, resource_id, customer_id, customer_snapshot, start_time, end_time, status, hold_expires_at, notes, created_at',
+      )
+      .eq('workspace_id', workspaceId)
+      .eq('status', 'pending')
+      .order('start_time', { ascending: true })
+
+    if (staffEmployeeId) {
+      query = query.eq('staff_employee_id', staffEmployeeId)
+    }
+
+    const { data, error } = await query
+    if (error) throw error
+    return data ?? []
+  }
+
+  async decidePublicBooking(
+    workspaceId: string,
+    appointmentId: string,
+    actorId: string,
+    decision: 'approve' | 'decline',
+    reason?: string,
+  ) {
+    const { data, error } = await this.db.rpc('decide_public_booking', {
+      p_workspace_id: workspaceId,
+      p_appointment_id: appointmentId,
+      p_actor_id: actorId,
+      p_decision: decision,
+      p_reason: reason ?? null,
+    })
+
+    if (error) {
+      const msg = error.message || ''
+      if (msg.includes('BOOKING_NOT_FOUND')) {
+        const e = new Error('BOOKING_NOT_FOUND')
+        ;(e as { code?: string }).code = 'BOOKING_NOT_FOUND'
+        throw e
+      }
+      if (msg.includes('BOOKING_EXPIRED')) {
+        const e = new Error('BOOKING_EXPIRED')
+        ;(e as { code?: string }).code = 'BOOKING_EXPIRED'
+        throw e
+      }
+      if (msg.includes('BOOKING_NOT_PENDING')) {
+        const e = new Error('BOOKING_NOT_PENDING')
+        ;(e as { code?: string }).code = 'BOOKING_NOT_PENDING'
+        throw e
+      }
+      if (error.code === '23P01') {
+        const e = new Error('SLOT_CONFLICT')
+        ;(e as { code?: string }).code = 'SLOT_CONFLICT'
+        throw e
+      }
+      throw error
+    }
+
+    await this.auditService
+      .log({
+        userId: actorId,
+        workspaceId,
+        action: 'update',
+        entityType: 'appointment',
+        entityId: appointmentId,
+        newData: { decision, reason: reason ?? null },
+      })
+      .catch(() => null)
+
+    return data as Record<string, unknown>
+  }
+
+  async expireStalePublicBookings(): Promise<number> {
+    const { data, error } = await this.db.rpc('expire_stale_public_bookings')
+    if (error) throw error
+    return typeof data === 'number' ? data : 0
   }
 }

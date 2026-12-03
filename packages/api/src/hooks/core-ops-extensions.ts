@@ -24,7 +24,7 @@ export function useCrossSellPairs(options?: {
       if (options?.limit !== undefined) params.set('limit', String(options.limit))
       const qs = params.toString()
       const res = await apiClient.get<{ pairs: CrossSellPair[] }>(
-        `/api/ops/cross-sell${qs ? `?${qs}` : ''}`,
+        qs ? `/api/ops/cross-sell?${qs}` : '/api/ops/cross-sell',
       )
       return res.data.pairs
     },

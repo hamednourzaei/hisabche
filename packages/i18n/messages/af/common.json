@@ -15799,5 +15799,174 @@
     "transferPriceTitle": "نرخ‌گذاری انتقالی بین‌شرکتی",
     "utilityValidateTitle": "کنترول میتر و بل انرژی",
     "carbonScopeTitle": "ردپای کاربن دامنه ۱/۲/۳"
+  },
+  "publicExperience": {
+    "errors": {
+      "notFound": "صفحه مورد نظر یافت نشد یا غیرفعال است.",
+      "linkRevoked": "این پیوند از سوی کسب‌وکار لغو شده است.",
+      "linkExpired": "اعتبار این پیوند به پایان رسیده است.",
+      "forbidden": "دسترسی به این بخش برای نقش شما فعال نیست."
+    },
+    "cta": {
+      "call": "تماس",
+      "whatsapp": "واتساپ",
+      "inquireItem": "پُرسان در واتساپ"
+    },
+    "stock": {
+      "in_stock": "موجود",
+      "low_stock": "موجودی کم",
+      "out_of_stock": "تمام‌شده",
+      "hidden": ""
+    },
+    "pagination": {
+      "prev": "قبلی",
+      "next": "بعدی"
+    },
+    "showcase": {
+      "unavailableTitle": "نمایشگاه در دسترس نیست",
+      "itemsCount": "{count} قلم",
+      "searchPlaceholder": "جستجو در نمایشگاه...",
+      "empty": "جنسی در این نمایشگاه ثبت نشده است.",
+      "priceOnRequest": "پرسان قیمت",
+      "details": "جزئیات"
+    },
+    "booking": {
+      "unavailableTitle": "صفحه نوبت‌گیری در دسترس نیست",
+      "autoConfirmHint": "نوبت‌های این صفحه پس از ثبت به‌گونه خودکار تأیید می‌شوند.",
+      "manualConfirmHint": "درخواست نوبت شما ثبت شد و پس از تأیید مدیر نهایی می‌شود.",
+      "stepService": "۱. انتخاب خدمت",
+      "stepStaff": "۲. انتخاب کارمند (اختیاری)",
+      "stepDate": "۳. انتخاب تاریخ",
+      "stepSlot": "۴. انتخاب وقت آزاد",
+      "anyStaff": "فرق نمی‌کند (اولین نفر آزاد)",
+      "staffOption": "کارمند {index}",
+      "minutes": "{count} دقیقه",
+      "noSlots": "در این تاریخ وقت آزادی موجود نیست.",
+      "slotTakenAlternatives": "این وقت پر شده است. نزدیک‌ترین وقت‌های آزاد:",
+      "customerName": "نام مکمل",
+      "customerPhone": "شماره تماس",
+      "notes": "یادداشت (اختیاری)",
+      "submitAuto": "ثبت و تأیید فوری نوبت",
+      "submitManual": "ثبت درخواست نوبت",
+      "submitError": "ثبت نوبت انجام نشد. لطفاً دوباره کوشش کنید.",
+      "confirmedTitle": "نوبت شما تأیید شد",
+      "confirmedBody": "نوبت شما با موفقیت ثبت و خودکار تأیید شد.",
+      "pendingTitle": "درخواست نوبت ثبت شد",
+      "pendingBody": "درخواست شما در صف تأیید است و پس از بررسی خبر داده می‌شود.",
+      "statusTitle": "وضعیت نوبت",
+      "statusLabel": "وضعیت فعلی",
+      "manageBooking": "دیدن یا لغو نوبت",
+      "cancelButton": "لغو نوبت",
+      "status": {
+        "scheduled": "زمان‌بندی‌شده",
+        "pending": "در انتظار تأیید",
+        "confirmed": "تأییدشده",
+        "completed": "انجام‌شده",
+        "cancelled": "لغوشده",
+        "declined": "ردشده",
+        "expired": "منقضی‌شده",
+        "no_show": "حاضر نشد"
+      }
+    },
+    "hub": {
+      "title": "تجربه عمومی و نوبت‌گیری آنلاین",
+      "subtitle": "ساخت نمایشگاه جنس، صفحه نوبت‌گیری، پیوند و QR با کنترل دسترسی",
+      "tabs": {
+        "showcases": "نمایشگاه‌ها",
+        "bookingPages": "صفحات نوبت‌گیری",
+        "links": "پیوند و QR",
+        "approvals": "صف تأیید نوبت‌ها"
+      },
+      "showcase": {
+        "createTitle": "ساخت نمایشگاه نو",
+        "namePlaceholder": "نام نمایشگاه",
+        "slugPlaceholder": "اسلاگ انگلیسی (مثلاً spring-catalog)",
+        "layoutGrid": "شبکه‌ای",
+        "layoutList": "فهرستی",
+        "layoutMenu": "منوی QR",
+        "stockStatus": "نمایش وضعیت موجودی",
+        "stockCount": "نمایش تعداد دقیق",
+        "stockNone": "پنهان کردن موجودی",
+        "save": "ایجاد نمایشگاه",
+        "itemsTitle": "اجناس نمایشگاه (زنده از گدام)",
+        "pickShowcase": "انتخاب نمایشگاه",
+        "saveItems": "ذخیره اجناس"
+      },
+      "booking": {
+        "createTitle": "ساخت صفحه نوبت‌گیری نو",
+        "modeExplain": "تأیید دستی درخواست را در صف نگه می‌دارد؛ تأیید خودکار فوراً نوبت را قطعی می‌سازد.",
+        "namePlaceholder": "نام صفحه نوبت‌گیری",
+        "slugPlaceholder": "اسلاگ انگلیسی (مثلاً salon-booking)",
+        "modeManual": "تأیید دستی",
+        "modeAutomatic": "تأیید خودکار وقت‌های آزاد",
+        "save": "ایجاد صفحه",
+        "serviceAndHoursTitle": "خدمات و ساعت کاری",
+        "pickService": "انتخاب خدمت",
+        "saveService": "افزودن خدمت",
+        "rulesCount": "تعداد قوانین ساعت کاری: {count}"
+      },
+      "links": {
+        "createTitle": "ساخت پیوند و QR شریک‌سازی",
+        "pickTarget": "انتخاب نمایشگاه یا صفحه نوبت‌گیری",
+        "generate": "ساخت پیوند و QR",
+        "listTitle": "پیوندهای ساخته‌شده",
+        "recipientPhone": "شماره مشتری برای ارسال",
+        "views": "{count} بازدید",
+        "revoked": "لغوشده",
+        "revoke": "لغو پیوند"
+      },
+      "approvals": {
+        "title": "درخواست‌های نوبت در انتظار تأیید",
+        "declineReasonPlaceholder": "دلیل رد (اختیاری)",
+        "empty": "درخواست در انتظاری نیست.",
+        "approve": "تأیید",
+        "decline": "رد"
+      }
+    }
+  },
+  "unwired": {
+    "common": {
+      "forbidden": "دسترسی به این بخش برای نقش شما فعال نیست."
+    },
+    "tableService": {
+      "title": "مدیریت میزها و سالن",
+      "subtitle": "میزها و نشست‌های فعال رستورانت و کافه",
+      "tablesTitle": "میزها",
+      "tableName": "نام یا شماره میز",
+      "openSession": "گشودن میز",
+      "sessionsTitle": "نشست‌های فعال",
+      "closeSession": "بستن نشست"
+    },
+    "rolls": {
+      "title": "مدیریت رول و برش",
+      "subtitle": "ثبت، برش، مصرف و بازگشت رول‌های تکه و قالین",
+      "listTitle": "فهرست رول‌ها",
+      "codePlaceholder": "کد رول",
+      "create": "ثبت رول",
+      "cut": "برش",
+      "consume": "مصرف",
+      "return": "بازگشت",
+      "reportTitle": "گزارش و جزئیات رول"
+    },
+    "engines": {
+      "title": "موتورهای پیشرفته کسب‌وکار",
+      "subtitle": "اجرای محاسبات تخصصی بر اساس رجیستری قابلیت‌ها",
+      "runnerTitle": "اجرای موتور تخصصی",
+      "runnerHelp": "ورودی JSON معتبر مطابق اسکیما را وارد کنید.",
+      "payloadLabel": "ورودی JSON"
+    },
+    "workbench": {
+      "title": "میزکار قابلیت‌های تکمیلی",
+      "subtitle": "دسترسی به نقش‌ها، تفتیش، بودجه، گدام، لایسنس آفلاین و تحلیل‌ها",
+      "targetIdPlaceholder": "شناسه رکورد / کاربر / گدام (اختیاری)",
+      "notePlaceholder": "نام، کد یا یادداشت (اختیاری)",
+      "tabs": {
+        "governance": "حاکمیت و امنیت",
+        "finance": "مالی و پروژه‌ها",
+        "inventory": "گدام و خدمات",
+        "licensing": "دستگاه‌ها و آفلاین",
+        "analytics": "تحلیل و هوش مصنوعی"
+      }
+    }
   }
 }

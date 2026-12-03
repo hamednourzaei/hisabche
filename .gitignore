@@ -46,14 +46,17 @@ dist/
 
 # Environment
 .env
+**/.env
 .env.local
 .env.production
 .env.staging
 .env.*
+**/.env.*
 # Holds a database password with DDL rights over every table. Never committed.
 .env.migrate
 .env.*.local
 !.env.example
+!**/.env.example
 
 # IDE
 .vscode/*

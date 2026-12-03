@@ -1,5 +1,5 @@
 {
-  "fileCount": 388,
+  "fileCount": 392,
   "containers": [
     {
       "file": "packages/ui/src/components/ui/accounting/AccountingPage.tsx",
@@ -7884,42 +7884,42 @@
       ],
       "sampleActions": [
         {
-          "line": 64,
+          "line": 65,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 67,
+          "line": 68,
           "kind": "action",
           "i18n": null,
           "handler": "setOpen",
           "snippet": "onClick={() => setOpen(true)}"
         },
         {
-          "line": 112,
+          "line": 113,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 116,
+          "line": 117,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() =>"
         },
         {
-          "line": 156,
+          "line": 157,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 161,
+          "line": 162,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -13421,6 +13421,301 @@
           "i18n": null,
           "handler": "onChange",
           "snippet": "onClick={() => onChange([...picked, item])}"
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/public-experience/public-booking-status-view.tsx",
+      "actionCount": 2,
+      "apiHooks": [
+        "useLocale",
+        "useTranslations",
+        "useCancelPublicBooking",
+        "usePublicBookingStatus"
+      ],
+      "sampleActions": [
+        {
+          "line": 61,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 66,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": "void",
+          "snippet": "onClick={() => void cancelMutation.mutateAsync(undefined)}"
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/public-experience/public-booking-view.tsx",
+      "actionCount": 11,
+      "apiHooks": [
+        "useMemo",
+        "useState",
+        "useLocale",
+        "useTranslations",
+        "useCreatePublicBooking",
+        "usePublicBookingPage",
+        "usePublicBookingSlots"
+      ],
+      "sampleActions": [
+        {
+          "line": 69,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "const res = await bookMutation.mutateAsync({"
+        },
+        {
+          "line": 173,
+          "kind": "submit",
+          "i18n": null,
+          "handler": "handleSubmit",
+          "snippet": "<form onSubmit={handleSubmit} className=\"space-y-5\">"
+        },
+        {
+          "line": 185,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "onClick={() => {"
+        },
+        {
+          "line": 221,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 225,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "onClick={() => {"
+        },
+        {
+          "line": 233,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 238,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "onClick={() => {"
+        },
+        {
+          "line": 288,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setSelectedSlot",
+          "snippet": "onClick={() => setSelectedSlot(slot)}"
+        },
+        {
+          "line": 306,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 311,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setSelectedSlot",
+          "snippet": "onClick={() => setSelectedSlot(alt)}"
+        },
+        {
+          "line": 363,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/public-experience/public-experience-hub.tsx",
+      "actionCount": 30,
+      "apiHooks": [
+        "useMemo",
+        "useState",
+        "useLocale",
+        "useTranslations",
+        "useAvailability",
+        "useBookingPages",
+        "useCreateBookingPage",
+        "useCreatePublicLink",
+        "useCreateShowcase",
+        "useDecidePublicBooking",
+        "useMyCapabilities",
+        "usePendingBookings",
+        "useProducts",
+        "usePublicLinks",
+        "useReplaceAvailabilityRules"
+      ],
+      "sampleActions": [
+        {
+          "line": 25,
+          "kind": "tab",
+          "i18n": null,
+          "handler": null,
+          "snippet": "import { SegmentedControl } from '../segmented-control'"
+        },
+        {
+          "line": 142,
+          "kind": "tab",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<SegmentedControl"
+        },
+        {
+          "line": 186,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 189,
+          "kind": "action",
+          "i18n": null,
+          "handler": "async",
+          "snippet": "onClick={async () => {"
+        },
+        {
+          "line": 190,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "const created = await createShowcase.mutateAsync({"
+        },
+        {
+          "line": 246,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 252,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "onClick={() => {"
+        },
+        {
+          "line": 255,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "void upsertShowcaseItems.mutateAsync({"
+        },
+        {
+          "line": 299,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 302,
+          "kind": "action",
+          "i18n": null,
+          "handler": "async",
+          "snippet": "onClick={async () => {"
+        },
+        {
+          "line": 303,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "const created = await createBookingPage.mutateAsync({"
+        },
+        {
+          "line": 359,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 362,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "onClick={() => {"
+        },
+        {
+          "line": 365,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "void upsertServices.mutateAsync({"
+        },
+        {
+          "line": 431,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/public-experience/public-showcase-view.tsx",
+      "actionCount": 6,
+      "apiHooks": ["useMemo", "useState", "useLocale", "useTranslations", "usePublicShowcase"],
+      "sampleActions": [
+        {
+          "line": 179,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 183,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setSelectedId",
+          "snippet": "onClick={() => setSelectedId(item.itemId)}"
+        },
+        {
+          "line": 197,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 202,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setPage",
+          "snippet": "onClick={() => setPage((p) => Math.max(1, p - 1))}"
+        },
+        {
+          "line": 209,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 214,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setPage",
+          "snippet": "onClick={() => setPage((p) => p + 1)}"
         }
       ]
     },

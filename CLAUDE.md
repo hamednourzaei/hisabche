@@ -35,9 +35,10 @@ Write: `Post-migration verification query generated — PENDING HUMAN CONFIRMATI
 
 ## 0.5. Working Method — Constant Requirements of the Project Owner
 
-- **Do not commit or push.** The project owner commits and pushes himself.
+- **Do not commit, push, force-push, or rewrite git history (`git filter-repo`, `reset`, `rebase`).** The project owner handles all git mutations himself. If asked to run one, refuse and list safe manual precautions (backup, secret rotation, `.gitignore`).
 - **Do not create subagents.** Perform the task directly yourself.
 - **Do not run builds** until all work is completed, and do not ask "which phase" midway through the task.
+- **Evidence-only answers:** For analytical, valuation, or architecture questions, cite only observed repo files, counts, and symbols—never fabricate metrics.
 
 ---
 
@@ -353,7 +354,7 @@ Respond to the project owner in **Persian**, structured with:
 2. **Files Changed**: Each path with a clear explanation of modifications.
 3. **Measured Numbers**: Real test command outputs, exit codes, and counts.
 4. **Scope Boundaries**: What was done and what was excluded.
-5. **Assumptions & Human Action Items**: Required migrations and human steps.
+5. **Assumptions & «کارهای سمت شما» (Human Action Items)**: Ordered migrations/scripts, env vars, deploy order, and `files edited: N, total edit operations: M`.
 
 ---
 
@@ -464,3 +465,15 @@ Nested `AGENTS.md` / `CLAUDE.md` files (e.g., `documents/CLAUDE.md`, `hisabche-p
 - [ ] Update evidence and verification status honestly.
 - [ ] Report remaining blockers.
 - [ ] Do not claim unverified work is complete.
+
+---
+
+## Owner Acceptance & Response Algorithm (Canonical Summary of `AGENTS.md` §14)
+
+- **Closed-loop & gated execution:** Honor explicit gate stops (`RUN R0 ONLY`, Dashboard `OWNER_GATE`), run `pnpm code-intel prepare` → single-pass inspect → root-cause fix → post-edit verification (`tsc --noEmit` → `vitest`/`jest`/Playwright → `eslint` → `pnpm code-intel update`), and never mark PostgreSQL checks passed without live DB execution.
+- **Source-verified claims, parity & type-skew safety:** Verify locale codes (`fa`, `af`, `en`), paths, and guards before citing; fix transitive type skew structurally (no `any`/`@ts-ignore`); maintain single-engine parity across `sale`/`purchase`/`pre_sale`/`pre_purchase` (`sellBooksPrice`/`buyBooksPrice`, clearing incompatible `partyType`).
+- **67-industry, console & DB truth guards:** Gate `requireProfileCapability` hooks strictly on `=== true` + profile checks; avoid focusable controls inside `aria-hidden="true"`; guard Realtime sockets with `isSupabaseConfigured()`; keep subscription/entitlement reads uncached against PostgreSQL, pass `workspaceId` to `AuditService.log()`, and keep admin reset/expiry controls reachable.
+- **Real app screenshots & domain seeding:** Use the real Docker `hisabche-qa-pg17` + `journey-server` (`4100`) + `next dev` (`localhost:3039`, never `127.0.0.1` for CORS) stack — never UI mockups — verify `2xx` seeds across all core domains (`openapi.json`), visually inspect screenshots with `read_file`, keep Before untouched, and bundle multi-view captures into one self-contained HTML atlas.
+- **Windows host, Web responsive & boundary hygiene:** Never run `*.pg.test.ts` in an elevated Windows shell (`pg-binaries.ts`); classify unresolvable Windows native/Defender blocks (`initdb` `3221225794`, `electron.exe`/`adb.exe`) strictly as `BLOCKED`; run `@hisabche/local-engine` with `--no-file-parallelism` and headless Web Playwright on `NEXT_STANDALONE=0` (`next start --workers=1`, `finally` tree kill); enforce viewport-clamped drawers/popovers, `>=44px` touch targets `< lg`, `768px` `IdentityMenu` width clamp, `grid-cols-1 sm:grid-cols-2`, `[touch-action:pan-x_pan-y]`, and never claim Web replaces native Windows/Android or live-DB coverage. Use `;` + `Select-String` in PowerShell 5.1.
+- **Git, secrets, CI & skills parity:** Keep `**/.env*` ignored (`!**/.env.example`), **never execute** pasted `git filter-repo` or `git push --force --all` (§0 — warn owner to mirror-backup, isolate dirty local edits, scrub only on a clean clone, and rotate keys), verify `audit_logs_immutable_guard`/`accounts_role_check` via `*.pg.test.ts`, Prettier-format `.agents/skills/` before byte-mirroring to `.claude/skills/`, and keep `netlify.toml` `.p` symlink checks intact.
+- **5-Step Response Gate (`AGENTS.md` §14):** Reply concisely in Persian with `file:///` links → exact observed root cause & scope boundaries → real post-edit exit codes/counts & `files edited / edit operations` → honest standardized status & blockers → minimal ordered «کارهای سمت شما» when owner action is required.

@@ -15799,5 +15799,174 @@
     "transferPriceTitle": "قیمت‌گذاری انتقالی بین‌شرکتی",
     "utilityValidateTitle": "کنترل کنتور و اعتبارسنجی قبض انرژی",
     "carbonScopeTitle": "ردپای کربن دامنه ۱/۲/۳"
+  },
+  "publicExperience": {
+    "errors": {
+      "notFound": "صفحه مورد نظر یافت نشد یا غیرفعال است.",
+      "linkRevoked": "این لینک توسط کسب‌وکار لغو شده است.",
+      "linkExpired": "اعتبار این لینک به پایان رسیده است.",
+      "forbidden": "دسترسی به این بخش برای نقش شما فعال نیست."
+    },
+    "cta": {
+      "call": "تماس",
+      "whatsapp": "واتساپ",
+      "inquireItem": "استعلام در واتساپ"
+    },
+    "stock": {
+      "in_stock": "موجود",
+      "low_stock": "موجودی محدود",
+      "out_of_stock": "ناموجود",
+      "hidden": ""
+    },
+    "pagination": {
+      "prev": "قبلی",
+      "next": "بعدی"
+    },
+    "showcase": {
+      "unavailableTitle": "ویترین در دسترس نیست",
+      "itemsCount": "{count} محصول",
+      "searchPlaceholder": "جستجو در ویترین...",
+      "empty": "محصولی در این ویترین ثبت نشده است.",
+      "priceOnRequest": "استعلام قیمت",
+      "details": "جزئیات"
+    },
+    "booking": {
+      "unavailableTitle": "صفحه رزرو در دسترس نیست",
+      "autoConfirmHint": "رزروهای این صفحه پس از ثبت به‌صورت خودکار تأیید می‌شوند.",
+      "manualConfirmHint": "درخواست رزرو شما ثبت شده و پس از تأیید مدیر نهایی می‌شود.",
+      "stepService": "۱. انتخاب خدمت",
+      "stepStaff": "۲. انتخاب متخصص (اختیاری)",
+      "stepDate": "۳. انتخاب تاریخ",
+      "stepSlot": "۴. انتخاب زمان آزاد",
+      "anyStaff": "فرقی نمی‌کند (اولین نفر آزاد)",
+      "staffOption": "متخصص {index}",
+      "minutes": "{count} دقیقه",
+      "noSlots": "در این تاریخ زمان آزادی وجود ندارد.",
+      "slotTakenAlternatives": "این زمان پر شده است. نزدیک‌ترین زمان‌های آزاد:",
+      "customerName": "نام و نام خانوادگی",
+      "customerPhone": "شماره تماس",
+      "notes": "توضیحات (اختیاری)",
+      "submitAuto": "ثبت و تأیید فوری نوبت",
+      "submitManual": "ثبت درخواست رزرو",
+      "submitError": "ثبت رزرو انجام نشد. لطفاً دوباره تلاش کنید.",
+      "confirmedTitle": "نوبت شما تأیید شد",
+      "confirmedBody": "رزرو شما با موفقیت ثبت و به‌صورت خودکار تأیید شد.",
+      "pendingTitle": "درخواست رزرو ثبت شد",
+      "pendingBody": "درخواست شما در صف تأیید است و پس از بررسی به شما اطلاع داده می‌شود.",
+      "statusTitle": "وضعیت رزرو",
+      "statusLabel": "وضعیت فعلی",
+      "manageBooking": "مشاهده یا لغو رزرو",
+      "cancelButton": "لغو نوبت",
+      "status": {
+        "scheduled": "زمان‌بندی‌شده",
+        "pending": "در انتظار تأیید",
+        "confirmed": "تأییدشده",
+        "completed": "انجام‌شده",
+        "cancelled": "لغوشده",
+        "declined": "ردشده",
+        "expired": "منقضی‌شده",
+        "no_show": "عدم حضور"
+      }
+    },
+    "hub": {
+      "title": "تجربه عمومی و رزرو آنلاین",
+      "subtitle": "ساخت ویترین محصول، صفحه رزرو، لینک و QR با کنترل دسترسی",
+      "tabs": {
+        "showcases": "ویترین‌ها",
+        "bookingPages": "صفحات رزرو",
+        "links": "لینک و QR",
+        "approvals": "صف تأیید رزروها"
+      },
+      "showcase": {
+        "createTitle": "ساخت ویترین جدید",
+        "namePlaceholder": "نام ویترین (مثلاً ویترین بهاره)",
+        "slugPlaceholder": "اسلاگ انگلیسی (مثلاً spring-catalog)",
+        "layoutGrid": "شبکه‌ای",
+        "layoutList": "لیستی",
+        "layoutMenu": "منوی QR",
+        "stockStatus": "نمایش وضعیت موجودی",
+        "stockCount": "نمایش تعداد دقیق",
+        "stockNone": "عدم نمایش موجودی",
+        "save": "ایجاد ویترین",
+        "itemsTitle": "اقلام ویترین (زنده از انبار)",
+        "pickShowcase": "انتخاب ویترین",
+        "saveItems": "ذخیره اقلام ویترین"
+      },
+      "booking": {
+        "createTitle": "ساخت صفحه رزرو جدید",
+        "modeExplain": "تأیید دستی درخواست را در صف نگه می‌دارد؛ تأیید خودکار بلافاصله نوبت را قطعی می‌کند.",
+        "namePlaceholder": "نام صفحه رزرو",
+        "slugPlaceholder": "اسلاگ انگلیسی (مثلاً salon-booking)",
+        "modeManual": "تأیید دستی توسط مدیر/کارمند",
+        "modeAutomatic": "تأیید خودکار زمان‌های آزاد",
+        "save": "ایجاد صفحه رزرو",
+        "serviceAndHoursTitle": "خدمات و ساعات کاری",
+        "pickService": "انتخاب خدمت",
+        "saveService": "افزودن خدمت به صفحه",
+        "rulesCount": "تعداد قوانین ساعت کاری ثبت‌شده: {count}"
+      },
+      "links": {
+        "createTitle": "ساخت لینک و QR اشتراک‌گذاری",
+        "pickTarget": "انتخاب ویترین یا صفحه رزرو",
+        "generate": "تولید لینک و QR",
+        "listTitle": "لینک‌های ساخته‌شده",
+        "recipientPhone": "شماره مشتری برای ارسال",
+        "views": "{count} بازدید",
+        "revoked": "لغوشده",
+        "revoke": "لغو لینک"
+      },
+      "approvals": {
+        "title": "درخواست‌های رزرو در انتظار تأیید",
+        "declineReasonPlaceholder": "دلیل رد (اختیاری)",
+        "empty": "درخواست در انتظار تأییدی وجود ندارد.",
+        "approve": "تأیید",
+        "decline": "رد"
+      }
+    }
+  },
+  "unwired": {
+    "common": {
+      "forbidden": "دسترسی به این بخش برای نقش شما فعال نیست."
+    },
+    "tableService": {
+      "title": "مدیریت میزها و سفارش سالن",
+      "subtitle": "میزها و نشست‌های فعال رستوران و کافه",
+      "tablesTitle": "میزها",
+      "tableName": "نام یا شماره میز",
+      "openSession": "باز کردن میز",
+      "sessionsTitle": "نشست‌های فعال",
+      "closeSession": "بستن نشست"
+    },
+    "rolls": {
+      "title": "مدیریت رول و برش",
+      "subtitle": "ثبت، برش، مصرف و بازگشت رول‌های پارچه و فرش",
+      "listTitle": "فهرست رول‌ها",
+      "codePlaceholder": "کد رول",
+      "create": "ثبت رول",
+      "cut": "برش",
+      "consume": "مصرف",
+      "return": "بازگشت",
+      "reportTitle": "گزارش و جزئیات رول"
+    },
+    "engines": {
+      "title": "موتورهای پیشرفته کسب‌وکار",
+      "subtitle": "اجرای محاسبات تخصصی بر اساس رجیستری قابلیت‌ها",
+      "runnerTitle": "اجرای موتور تخصصی",
+      "runnerHelp": "ورودی JSON معتبر مطابق اسکیما را وارد کرده و موتور را اجرا کنید.",
+      "payloadLabel": "ورودی JSON"
+    },
+    "workbench": {
+      "title": "میزکار قابلیت‌های تکمیلی",
+      "subtitle": "دسترسی به نقش‌ها، حسابرسی، بودجه، انبار، مجوز آفلاین و تحلیل‌ها",
+      "targetIdPlaceholder": "شناسه رکورد / کاربر / انبار (اختیاری)",
+      "notePlaceholder": "نام، کد یا توضیح (اختیاری)",
+      "tabs": {
+        "governance": "حاکمیت و امنیت",
+        "finance": "مالی و پروژه‌ها",
+        "inventory": "انبار و خدمات",
+        "licensing": "دستگاه‌ها و آفلاین",
+        "analytics": "تحلیل و هوش مصنوعی"
+      }
+    }
   }
 }

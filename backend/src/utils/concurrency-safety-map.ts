@@ -535,6 +535,148 @@ export const CONCURRENCY_SAFETY_MAP: readonly RouteSafety[] = [
     mechanisms: ['last-write-wins'],
     evidence: [{ file: `${SVC}/admin.service.ts`, text: 'ensureWorkspaceSubscription' }],
   },
+  // ─── Public Experience ───────────────────────────────────────────────────
+  {
+    routeFile: 'public-experience.routes.ts',
+    route: 'POST /api/public/booking-page/:slug/hold',
+    mechanisms: ['db-function', 'idempotency-key'],
+    evidence: [{ file: `${SVC}/crm/appointment.service.ts`, text: "rpc('create_public_booking'" }],
+  },
+  {
+    routeFile: 'public-experience.routes.ts',
+    route: 'POST /api/public/booking-page/:slug/book',
+    mechanisms: ['db-function', 'idempotency-key'],
+    evidence: [{ file: `${SVC}/crm/appointment.service.ts`, text: "rpc('create_public_booking'" }],
+  },
+  {
+    routeFile: 'public-experience.routes.ts',
+    route: 'POST /api/public/booking/:token/cancel',
+    mechanisms: ['last-write-wins'],
+    evidence: [{ file: `${SVC}/crm/appointment.service.ts`, text: 'cancelPublicBookingByToken' }],
+  },
+  {
+    routeFile: 'public-experience.routes.ts',
+    route: 'POST /api/showcases',
+    mechanisms: ['last-write-wins'],
+    evidence: [
+      { file: `${SVC}/public-experience/public-experience.service.ts`, text: 'createShowcase' },
+    ],
+  },
+  {
+    routeFile: 'public-experience.routes.ts',
+    route: 'PATCH /api/showcases/:id',
+    mechanisms: ['last-write-wins'],
+    evidence: [
+      { file: `${SVC}/public-experience/public-experience.service.ts`, text: 'updateShowcase' },
+    ],
+  },
+  {
+    routeFile: 'public-experience.routes.ts',
+    route: 'PUT /api/showcases/:id/items',
+    mechanisms: ['last-write-wins'],
+    evidence: [
+      {
+        file: `${SVC}/public-experience/public-experience.service.ts`,
+        text: 'upsertShowcaseItems',
+      },
+    ],
+  },
+  {
+    routeFile: 'public-experience.routes.ts',
+    route: 'POST /api/booking-pages',
+    mechanisms: ['last-write-wins'],
+    evidence: [
+      { file: `${SVC}/public-experience/public-experience.service.ts`, text: 'createBookingPage' },
+    ],
+  },
+  {
+    routeFile: 'public-experience.routes.ts',
+    route: 'PATCH /api/booking-pages/:id',
+    mechanisms: ['last-write-wins'],
+    evidence: [
+      { file: `${SVC}/public-experience/public-experience.service.ts`, text: 'updateBookingPage' },
+    ],
+  },
+  {
+    routeFile: 'public-experience.routes.ts',
+    route: 'PUT /api/booking-pages/:id/services',
+    mechanisms: ['last-write-wins'],
+    evidence: [
+      {
+        file: `${SVC}/public-experience/public-experience.service.ts`,
+        text: 'upsertBookingPageServices',
+      },
+    ],
+  },
+  {
+    routeFile: 'public-experience.routes.ts',
+    route: 'PUT /api/availability/rules',
+    mechanisms: ['last-write-wins'],
+    evidence: [
+      {
+        file: `${SVC}/public-experience/public-experience.service.ts`,
+        text: 'replaceAvailabilityRules',
+      },
+    ],
+  },
+  {
+    routeFile: 'public-experience.routes.ts',
+    route: 'POST /api/availability/exceptions',
+    mechanisms: ['last-write-wins'],
+    evidence: [
+      {
+        file: `${SVC}/public-experience/public-experience.service.ts`,
+        text: 'createAvailabilityException',
+      },
+    ],
+  },
+  {
+    routeFile: 'public-experience.routes.ts',
+    route: 'DELETE /api/availability/exceptions/:id',
+    mechanisms: ['last-write-wins'],
+    evidence: [
+      {
+        file: `${SVC}/public-experience/public-experience.service.ts`,
+        text: 'deleteAvailabilityException',
+      },
+    ],
+  },
+  {
+    routeFile: 'public-experience.routes.ts',
+    route: 'POST /api/public-links',
+    mechanisms: ['last-write-wins'],
+    evidence: [
+      { file: `${SVC}/public-experience/public-experience.service.ts`, text: 'createPublicLink' },
+    ],
+  },
+  {
+    routeFile: 'public-experience.routes.ts',
+    route: 'POST /api/public-links/:id/revoke',
+    mechanisms: ['last-write-wins'],
+    evidence: [
+      { file: `${SVC}/public-experience/public-experience.service.ts`, text: 'revokePublicLink' },
+    ],
+  },
+  {
+    routeFile: 'public-experience.routes.ts',
+    route: 'POST /api/public-links/:id/send',
+    mechanisms: ['last-write-wins'],
+    evidence: [
+      { file: `${SVC}/public-experience/public-experience.service.ts`, text: 'sendPublicLink' },
+    ],
+  },
+  {
+    routeFile: 'public-experience.routes.ts',
+    route: 'POST /api/bookings/:id/approve',
+    mechanisms: ['db-function'],
+    evidence: [{ file: `${SVC}/crm/appointment.service.ts`, text: "rpc('decide_public_booking'" }],
+  },
+  {
+    routeFile: 'public-experience.routes.ts',
+    route: 'POST /api/bookings/:id/decline',
+    mechanisms: ['db-function'],
+    evidence: [{ file: `${SVC}/crm/appointment.service.ts`, text: "rpc('decide_public_booking'" }],
+  },
   {
     routeFile: 'admin-billing.routes.ts',
     route: 'POST /api/admin/billing/prices',

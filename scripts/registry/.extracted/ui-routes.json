@@ -163,6 +163,13 @@
     },
     {
       "surface": "web",
+      "route": "/public-experience",
+      "file": "apps/web/app/[lang]/(dashboard)/public-experience/page.tsx",
+      "symbol": "PublicExperiencePage",
+      "line": 8
+    },
+    {
+      "surface": "web",
       "route": "/settings/engagement",
       "file": "apps/web/app/[lang]/(dashboard)/settings/engagement/page.tsx",
       "symbol": "EngagementSettingsPage",
@@ -450,6 +457,13 @@
     },
     {
       "surface": "web",
+      "route": "/p/booking/[token]",
+      "file": "apps/web/app/[lang]/p/booking/[token]/page.tsx",
+      "symbol": "PublicBookingStatusPage",
+      "line": 3
+    },
+    {
+      "surface": "web",
       "route": "/p/[slug]/approve/[token]",
       "file": "apps/web/app/[lang]/p/[slug]/approve/[token]/page.tsx",
       "symbol": "PublicPortalApprovePage",
@@ -488,6 +502,13 @@
       "route": "/p/[slug]/passport/[token]",
       "file": "apps/web/app/[lang]/p/[slug]/passport/[token]/page.tsx",
       "symbol": "PublicPortalPassportPage",
+      "line": 3
+    },
+    {
+      "surface": "web",
+      "route": "/p/[slug]/showcase",
+      "file": "apps/web/app/[lang]/p/[slug]/showcase/page.tsx",
+      "symbol": "PublicShowcasePage",
       "line": 3
     },
     {

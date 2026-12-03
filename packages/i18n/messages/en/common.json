@@ -15799,5 +15799,174 @@
     "transferPriceTitle": "Inter-Company Transfer Pricing",
     "utilityValidateTitle": "Utility Meter & Bill Validation",
     "carbonScopeTitle": "Scope 1/2/3 Carbon Footprint"
+  },
+  "publicExperience": {
+    "errors": {
+      "notFound": "This page is unavailable or could not be found.",
+      "linkRevoked": "This share link has been revoked by the business.",
+      "linkExpired": "This share link has expired.",
+      "forbidden": "You do not have permission to access this section."
+    },
+    "cta": {
+      "call": "Call",
+      "whatsapp": "WhatsApp",
+      "inquireItem": "Inquire on WhatsApp"
+    },
+    "stock": {
+      "in_stock": "In stock",
+      "low_stock": "Low stock",
+      "out_of_stock": "Out of stock",
+      "hidden": ""
+    },
+    "pagination": {
+      "prev": "Previous",
+      "next": "Next"
+    },
+    "showcase": {
+      "unavailableTitle": "Showcase unavailable",
+      "itemsCount": "{count} items",
+      "searchPlaceholder": "Search showcase...",
+      "empty": "No items in this showcase yet.",
+      "priceOnRequest": "Price on request",
+      "details": "Details"
+    },
+    "booking": {
+      "unavailableTitle": "Booking page unavailable",
+      "autoConfirmHint": "Bookings on this page are confirmed automatically upon submission.",
+      "manualConfirmHint": "Your booking request is placed in review and confirmed by staff.",
+      "stepService": "1. Choose a service",
+      "stepStaff": "2. Choose staff (optional)",
+      "stepDate": "3. Choose date",
+      "stepSlot": "4. Available times",
+      "anyStaff": "Any available staff",
+      "staffOption": "Staff {index}",
+      "minutes": "{count} min",
+      "noSlots": "No free slots on this date.",
+      "slotTakenAlternatives": "That slot was just taken. Nearest free times:",
+      "customerName": "Full name",
+      "customerPhone": "Phone number",
+      "notes": "Notes (optional)",
+      "submitAuto": "Book & confirm now",
+      "submitManual": "Request booking",
+      "submitError": "Could not submit booking. Please try again.",
+      "confirmedTitle": "Booking confirmed",
+      "confirmedBody": "Your appointment is booked and confirmed automatically.",
+      "pendingTitle": "Booking request received",
+      "pendingBody": "Your request is pending staff approval.",
+      "statusTitle": "Booking status",
+      "statusLabel": "Current status",
+      "manageBooking": "View or cancel booking",
+      "cancelButton": "Cancel booking",
+      "status": {
+        "scheduled": "Scheduled",
+        "pending": "Pending approval",
+        "confirmed": "Confirmed",
+        "completed": "Completed",
+        "cancelled": "Cancelled",
+        "declined": "Declined",
+        "expired": "Expired",
+        "no_show": "No show"
+      }
+    },
+    "hub": {
+      "title": "Public Experience & Booking",
+      "subtitle": "Build shareable product showcases, booking pages, links & QR codes",
+      "tabs": {
+        "showcases": "Showcases",
+        "bookingPages": "Booking Pages",
+        "links": "Links & QR",
+        "approvals": "Approvals Inbox"
+      },
+      "showcase": {
+        "createTitle": "Create showcase",
+        "namePlaceholder": "Showcase name",
+        "slugPlaceholder": "URL slug (e.g. spring-catalog)",
+        "layoutGrid": "Grid",
+        "layoutList": "List",
+        "layoutMenu": "QR Menu",
+        "stockStatus": "Show stock status",
+        "stockCount": "Show exact stock count",
+        "stockNone": "Hide stock",
+        "save": "Create showcase",
+        "itemsTitle": "Showcase items (live inventory)",
+        "pickShowcase": "Select showcase",
+        "saveItems": "Save showcase items"
+      },
+      "booking": {
+        "createTitle": "Create booking page",
+        "modeExplain": "Manual approval queues requests for review; automatic confirms free slots immediately.",
+        "namePlaceholder": "Booking page name",
+        "slugPlaceholder": "URL slug (e.g. salon-booking)",
+        "modeManual": "Manual approval",
+        "modeAutomatic": "Automatic confirmation",
+        "save": "Create booking page",
+        "serviceAndHoursTitle": "Services & working hours",
+        "pickService": "Select service",
+        "saveService": "Add service to page",
+        "rulesCount": "Configured working-hour rules: {count}"
+      },
+      "links": {
+        "createTitle": "Generate shareable link & QR",
+        "pickTarget": "Select showcase or booking page",
+        "generate": "Generate link & QR",
+        "listTitle": "Generated links",
+        "recipientPhone": "Recipient phone number",
+        "views": "{count} views",
+        "revoked": "Revoked",
+        "revoke": "Revoke link"
+      },
+      "approvals": {
+        "title": "Pending booking requests",
+        "declineReasonPlaceholder": "Decline reason (optional)",
+        "empty": "No pending booking requests.",
+        "approve": "Approve",
+        "decline": "Decline"
+      }
+    }
+  },
+  "unwired": {
+    "common": {
+      "forbidden": "You do not have permission to access this section."
+    },
+    "tableService": {
+      "title": "Table Service",
+      "subtitle": "Manage dining tables and active table sessions",
+      "tablesTitle": "Tables",
+      "tableName": "Table name or number",
+      "openSession": "Open session",
+      "sessionsTitle": "Active sessions",
+      "closeSession": "Close session"
+    },
+    "rolls": {
+      "title": "Rolls & Cutting",
+      "subtitle": "Track, cut, consume, and return fabric or carpet rolls",
+      "listTitle": "Rolls",
+      "codePlaceholder": "Roll code",
+      "create": "Create roll",
+      "cut": "Cut",
+      "consume": "Consume",
+      "return": "Return",
+      "reportTitle": "Roll report & detail"
+    },
+    "engines": {
+      "title": "Advanced Business Engines",
+      "subtitle": "Run specialized capability engines over shared Zod schemas",
+      "runnerTitle": "Engine Runner",
+      "runnerHelp": "Provide a valid JSON input matching the engine schema and run.",
+      "payloadLabel": "JSON payload"
+    },
+    "workbench": {
+      "title": "Capabilities Workbench",
+      "subtitle": "Governance, audit, finance, inventory, licensing, and analytics",
+      "targetIdPlaceholder": "Target UUID (optional)",
+      "notePlaceholder": "Name, code, or note (optional)",
+      "tabs": {
+        "governance": "Governance & Audit",
+        "finance": "Finance & Projects",
+        "inventory": "Inventory & Service",
+        "licensing": "Devices & Offline",
+        "analytics": "Analytics & AI"
+      }
+    }
   }
 }

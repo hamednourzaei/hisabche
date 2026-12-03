@@ -25,6 +25,7 @@ import { EmailDeliveryPanel } from './email-delivery-panel'
 import { AdminChangeOrdersPanel } from '@/components/ops/admin-change-orders-panel'
 import { MaintenancePanel } from './maintenance-panel'
 import { MigrationsPanel } from './migrations-panel'
+import { AdminExtensionsPanel } from '@/components/admin-extensions-panel'
 import { TabSections } from '@/components/admin-shell/tab-sections'
 import {
   useAdminSystemHealth,
@@ -143,6 +144,7 @@ export function OperationsClient() {
           ]}
         />
       )}
+      <AdminExtensionsPanel />
     </div>
   )
 }
@@ -438,6 +440,7 @@ function AnnouncementsTabContent() {
           ))}
         </div>
       )}
+      <AdminExtensionsPanel />
     </div>
   )
 }

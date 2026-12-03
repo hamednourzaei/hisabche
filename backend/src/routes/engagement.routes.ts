@@ -24,6 +24,10 @@ import {
   engagementService,
   type EngagementService,
 } from '../services/engagement/engagement.service'
+import {
+  PublicExperienceError,
+  publicExperienceService,
+} from '../services/public-experience/public-experience.service'
 
 const idParams = z.object({ id: z.string().uuid() })
 const slugParams = z.object({ slug: z.string().trim().min(2).max(80) })
@@ -302,6 +306,38 @@ export function buildEngagementRoutes(service: EngagementService) {
       publicRateLimit,
       handle(async (request, reply) => {
         const { slug } = slugParams.parse(request.params)
+        const rawBody = request.body as Record<string, unknown>
+        // When structured booking payload is provided (serviceProductId + startTime + idempotencyKey),
+        // create a REAL appointment through PublicExperienceService -> AppointmentService.
+        if (
+          rawBody &&
+          typeof rawBody.serviceProductId === 'string' &&
+          typeof rawBody.startTime === 'string' &&
+          typeof rawBody.idempotencyKey === 'string'
+        ) {
+          try {
+            const created = await publicExperienceService.bookPublicSlot(slug, {
+              serviceProductId: rawBody.serviceProductId,
+              staffEmployeeId:
+                typeof rawBody.staffEmployeeId === 'string' ? rawBody.staffEmployeeId : null,
+              resourceId: typeof rawBody.resourceId === 'string' ? rawBody.resourceId : null,
+              startTime: rawBody.startTime,
+              customerName: String(rawBody.customerName ?? ''),
+              customerPhone: String(rawBody.customerPhone ?? ''),
+              notes: typeof rawBody.notes === 'string' ? rawBody.notes : undefined,
+              idempotencyKey: rawBody.idempotencyKey,
+            })
+            return reply.code(201).send(created)
+          } catch (err) {
+            if (err instanceof PublicExperienceError) {
+              return reply
+                .code(err.statusCode)
+                .send({ error: err.message, code: err.code, ...(err.extra ?? {}) })
+            }
+            throw err
+          }
+        }
+        // Fallback for legacy quick-request callers without slot/service UUIDs:
         const body = publicBookBody.parse(request.body)
         const result = await service.submitPublicInquiry(slug, {
           customerName: body.customerName,

@@ -588,3 +588,17 @@ export {
   EngagementPublicPortalContainer,
   type EngagementPublicPortalContainerProps,
 } from './components/ui/engagement/public-portal-container'
+export { PublicExperienceHubContainer } from './components/ui/public-experience/public-experience-hub'
+export {
+  PublicShowcaseView,
+  type PublicShowcaseViewProps,
+} from './components/ui/public-experience/public-showcase-view'
+export {
+  PublicBookingView,
+  type PublicBookingViewProps,
+} from './components/ui/public-experience/public-booking-view'
+export { PublicBookingStatusView } from './components/ui/public-experience/public-booking-status-view'
+export { TableServiceContainer } from './components/ui/unwired/table-service-container'
+export { RollsContainer } from './components/ui/unwired/rolls-container'
+export { AdvancedEnginesHubContainer } from './components/ui/unwired/advanced-engines-hub'
+export { CapabilitiesWorkbenchContainer } from './components/ui/unwired/capabilities-workbench-container'

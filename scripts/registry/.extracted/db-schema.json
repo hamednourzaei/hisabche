@@ -1,7 +1,7 @@
 {
-  "sqlFileCount": 361,
-  "tableCount": 414,
-  "functionCount": 301,
+  "sqlFileCount": 362,
+  "tableCount": 421,
+  "functionCount": 304,
   "triggerCount": 175,
   "rlsTableCount": 342,
   "tables": [
@@ -2077,6 +2077,41 @@
       "name": "provider_commission_rates",
       "definedIn": "docs/provider-commission-01-migration.sql:16",
       "migrations": ["docs/provider-commission-01-migration.sql:16"]
+    },
+    {
+      "name": "showcases",
+      "definedIn": "docs/public-experience-01-migration.sql:26",
+      "migrations": ["docs/public-experience-01-migration.sql:26"]
+    },
+    {
+      "name": "showcase_items",
+      "definedIn": "docs/public-experience-01-migration.sql:45",
+      "migrations": ["docs/public-experience-01-migration.sql:45"]
+    },
+    {
+      "name": "booking_pages",
+      "definedIn": "docs/public-experience-01-migration.sql:64",
+      "migrations": ["docs/public-experience-01-migration.sql:64"]
+    },
+    {
+      "name": "booking_page_services",
+      "definedIn": "docs/public-experience-01-migration.sql:88",
+      "migrations": ["docs/public-experience-01-migration.sql:88"]
+    },
+    {
+      "name": "availability_rules",
+      "definedIn": "docs/public-experience-01-migration.sql:108",
+      "migrations": ["docs/public-experience-01-migration.sql:108"]
+    },
+    {
+      "name": "availability_exceptions",
+      "definedIn": "docs/public-experience-01-migration.sql:126",
+      "migrations": ["docs/public-experience-01-migration.sql:126"]
+    },
+    {
+      "name": "public_links",
+      "definedIn": "docs/public-experience-01-migration.sql:144",
+      "migrations": ["docs/public-experience-01-migration.sql:144"]
     },
     {
       "name": "quality_events",
@@ -4165,6 +4200,21 @@
       "name": "create_project_change_order_v2",
       "definedIn": "docs/project-change-orders-04-idempotent-lock-migration.sql:13",
       "migrations": ["docs/project-change-orders-04-idempotent-lock-migration.sql:13"]
+    },
+    {
+      "name": "expire_stale_public_bookings",
+      "definedIn": "docs/public-experience-01-migration.sql:282",
+      "migrations": ["docs/public-experience-01-migration.sql:282"]
+    },
+    {
+      "name": "create_public_booking",
+      "definedIn": "docs/public-experience-01-migration.sql:303",
+      "migrations": ["docs/public-experience-01-migration.sql:303"]
+    },
+    {
+      "name": "decide_public_booking",
+      "definedIn": "docs/public-experience-01-migration.sql:393",
+      "migrations": ["docs/public-experience-01-migration.sql:393"]
     },
     {
       "name": "purchase_order_write",

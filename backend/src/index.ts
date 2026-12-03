@@ -201,6 +201,7 @@ import { ordersRoutes } from './routes/orders.routes'
 import { isPublicApiPath, storefrontRoutes } from './routes/storefront.routes'
 import { customerPortalRoutes } from './routes/customer-portal.routes'
 import { engagementRoutes } from './routes/engagement.routes'
+import { publicExperienceRoutes } from './routes/public-experience.routes'
 import { coreOpsExtensionsRoutes } from './routes/core-ops-extensions.routes'
 import { omegaCoreEnginesRoutes } from './routes/omega-core-engines.routes'
 import { oauthRoutes } from './routes/oauth.routes'
@@ -1127,6 +1128,7 @@ export async function buildServer(options: { testRuntime?: boolean } = {}): Prom
   await server.register(customerPortalRoutes)
   // Core C10 — 10 Customer Engagement Micro-Engines & Public Portal (/p/:slug/*).
   await server.register(engagementRoutes)
+  await server.register(publicExperienceRoutes)
   // Core Ops Extensions — Cross-sell, Joint Cost, Cold Storage, Checklists, Shelf Labels.
   await server.register(coreOpsExtensionsRoutes)
   // OMEGA 500 Core Engines — Fraud, IFRS 16, Customs, SSP, Dropship, Transfer Pricing, Utilities, Carbon.

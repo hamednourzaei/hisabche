@@ -13,8 +13,8 @@ The long form of every rule here — with the real bug behind it — is in `CLAU
 
 ## 0. Never do these
 
-1. **Never `git commit`, `git push`, `git reset`, `git checkout -- <file>`, `git stash`, or rebase.**
-   The owner commits and pushes himself. Leave your work in the working tree.
+1. **Never `git commit`, `git push`, `git push --force`, `git filter-repo`, `git reset`, `git checkout -- <file>`, `git stash`, or rebase.**
+   The owner commits, pushes, and rewrites history himself. Leave your work in the working tree. If asked to run a forbidden git/DB/secret command, refuse and provide safe manual steps (e.g., backup, secret rotation, `.gitignore`).
 2. **Never run DDL or any write against the live Supabase database.** You produce files only:
    `docs/<name>-migration.sql` + `docs/VERIFY-<name>.sql`. A person runs them.
    Never write «PASS» for a migration; write
@@ -515,8 +515,15 @@ In Persian, in this order:
    something, write «not run» («اجرا نشد»). Never report a number you did not see.
 4. **What you did not do** — anything from the task left out, and why.
 5. **Assumptions** — every decision the task did not make for you.
-6. **For the owner** — migrations to run, in order, and anything that must be deployed first
-   (backend before web).
+6. **For the owner («کارهای سمت شما»)** — ordered scripts/migrations to run, env vars to set, and
+   deploy order (backend before web).
+7. **Edit accounting** — include `files edited: N, total edit operations: M`.
+
+Execution & acceptance rules:
+
+- **No subagents** — perform the task directly yourself.
+- **No mid-task phase check-ins** — do not ask «which phase next?»; complete all phases in priority order unless blocked on a credential or irreversible owner decision.
+- **Evidence-only answers** — for analytical, valuation, or architecture questions, cite only counts, symbols, and paths directly observed in the repository; never invent numbers.
 
 If the task is ambiguous, or doing it correctly needs a schema change, a new dependency, or
 touching a file outside its scope: **stop and ask**. A correct question is worth more than a
@@ -699,3 +706,41 @@ Nested `AGENTS.md` / `CLAUDE.md` files (e.g., `documents/CLAUDE.md`, `hisabche-p
 - [ ] Update evidence and verification status honestly.
 - [ ] Report remaining blockers.
 - [ ] Do not claim unverified work is complete.
+
+---
+
+## 14. Owner Acceptance & Response Algorithm (Session Hardened Rules)
+
+Rules distilled from production incidents and owner feedback in this repository (do not duplicate §0–§13 above):
+
+### Do's & Don'ts (Non-Negotiable)
+
+- **Execute end-to-end without premature stops:** When asked to fix or complete a task, finish the entire loop (root-cause fix → `tsc --noEmit` → `vitest`/`jest` → `eslint` → `pnpm code-intel update`) before reporting. Stop early only for real external blockers or §0 forbidden actions.
+- **No silent 403s or placeholder WebSockets across the 67 industries:** Never call a `requireProfileCapability`-gated hook (e.g. `useManufacturingReport`, `useCropCycles`, `useLivestockGroups`, `useVerticalOps`, `useFxSettings` in non-FX trades, `useServiceResources` without salon gate) until `settled && declared` is true and `profileAllowsCapability(...)` + `blockedModules` permit it. Never open Supabase Realtime WebSockets when `isSupabaseConfigured()` is false (empty or placeholder URL/key).
+- **Verify every claim against live source before stating or prompting:** Never invent or assume locale codes (`fa`, `af`, `en` — never `fa-IR`/`fa-AF`), file paths (`packages/i18n/messages/{fa,af,en}/common.json`), or missing routes/capabilities without checking actual files first.
+- **Type-skew fixes without `any` or unasked upgrades:** When transitive dependency version skew causes `#private` type errors (e.g. `@tanstack/query-core` in `persisted-query-cache.ts`), extract structural/parameter types from the consuming library (`Parameters<typeof ...>[0]`) rather than using `any`, `@ts-ignore`, or unrequested dependency changes.
+- **E2E & local browser testing hygiene:** `browser-origins.ts` permits `http://localhost:<port>` (not `127.0.0.1`), workspace persistence key in `workspace.slice.ts` is `'hisabche-workspace'` (not `'hisabche-workspace-storage'`), and rapid workspace switches can hit backend `429` rate limits — pace E2E switches instead of misdiagnosing as UI bugs.
+- **Windows PowerShell compatibility:** Windows PowerShell 5.1 does not support `&&` for chaining or `rg` if absent from PATH; use `;` with `Set-Location` and `Select-String` when needed.
+- **Git & Secret Hygiene (Including Pasted History Commands):** `.gitignore` must keep `**/.env` and `**/.env.*` ignored (`!**/.env.example`), and `git ls-files *.env* **/*.env*` must list only `.env.example`. If an `.env*` file is tracked, untrack it with `git rm --cached`; if the owner pastes `git filter-repo` or `git push --force --all`, **never execute them** (§0) — protect dirty uncommitted working-tree changes and give the owner the safe checklist (mirror/backup first, isolate local edits, scrub only on a clean clone, rotate leaked credentials, verify `git ls-files *.env* **/*.env*` before pushing).
+- **Netlify / CI Cache & `virtualStoreDir: '.p'`:** Because `pnpm-workspace.yaml` stores packages in `/.p`, CI/Netlify caches that restore `node_modules` without `/.p` leave `node_modules/.modules.yaml` stale and symlinks broken (`Cannot find module '.../turbo/bin/turbo'`). Keep the symlink-check guard in `netlify.toml`.
+- **Single-use Onboarding:** Onboarding completion must persist server-side and sync into client auth state (`mirrorSignedInUser`) so returning across web, desktop, or mobile never re-triggers onboarding.
+- **Single-Engine Parity Across Document Modes:** Never build parallel pricing or state engines for `sale`/`purchase` vs `pre_sale`/`pre_purchase`; store dual-side (`sellBooksPrice`/`buyBooksPrice`) state in the persisted draft store, preserve manual edits, and drop incompatible `partyType` entries on trading-side switches so customer-only endpoints (`/price-lists/for-customer/:id`, `/customers/:id/profile`) never 404 on supplier UUIDs.
+- **Zero Browser Console Errors (ARIA & Capability Gating):** Never place focusable `<button tabIndex={-1}>` elements inside `aria-hidden="true"` (`NumberStepper` — use `onMouseDown={(e) => e.preventDefault()}` instead). Gate capability-restricted queries (`provider-commissions`, etc.) strictly on `=== true` (never `!== false` or `access === undefined || ...`) plus profile capability checks to prevent premature `403` bursts.
+- **Live DB Truth for Billing & Admin Controls:** Keep subscription, entitlement, and usage reads (`billing.routes.ts`, `billing.service.ts`, `entitlement.service.ts`) uncached against PostgreSQL so admin renewals/resets apply immediately. Admin workspace cards (`workspace-row.tsx`) must always render subscription management and reset controls (including `بدون اشتراک` via `PUT /api/admin/workspaces/:id/subscription` and expired `trialEndsAt` detection), and every `AuditService.log()` call (including `AdminService.auditedSubscriptionUpdate`) must pass `workspaceId` to satisfy `audit_logs_ws_not_null_chk`.
+- **Migration & Skill-Mirroring Discipline:** Never emit unguarded `UPDATE audit_logs` (violates `audit_logs_immutable_guard`) or narrower `CHECK` constraints (`accounts_role_check`) in combined migrations without a `*.pg.test.ts` proof first. Capture new root causes in `.agents/skills/hisabche-*/SKILL.md` + `hisabche-knowledge-index/SKILL.md`, run Prettier on `.agents/skills/` first (`.prettierignore` skips `.claude/`), and mirror exact bytes to `.claude/skills/`.
+- **Real App & Docker-PG17 Verification Over Mockups:** Never substitute AI-generated UI mockups when real app screenshots or Before/After UI work is requested; boot the local test stack (`journey-server` on `4100` using Docker `hisabche-qa-pg17` via `HISABCHE_TEST_PG_URL` + `HISABCHE_ALLOW_EXTERNAL_TEST_PG=1`, and `next dev -p 3039` with `NEXT_PUBLIC_API_URL=http://127.0.0.1:4100/api`) and capture real Playwright screenshots on `http://localhost:3039` (not `127.0.0.1:3039` due to CORS).
+- **Seed Every Domain Before Capturing (Zero Empty Pages):** Never populate only the dashboard when asked to fill data across pages; complete signup + onboarding, verify every seed `POST` returns `2xx` (inspect `openapi.json` `required` fields immediately if any returns `400`), and seed all core domains (products, customers, suppliers, invoices, price lists, promotions, branches, employees, interactions, projects/tasks, developer keys, till) before crawling routes, hubs, `[role="tab"]` tabs, and `[id]` detail pages.
+- **Visual & Error Self-Inspection Before Reporting:** Always inspect captured screenshots with `read_file` and check API/console responses before replying — never hand over screenshots containing 404s, incomplete onboarding, error boundaries, or unfixed `400` seed failures. For Before/After comparisons, keep the Before image as the untouched real screenshot; for multi-page/tab captures in one file, bundle all screenshots into a single self-contained offline HTML atlas in the artifact directory.
+- **Scoped Gated Runs (`RUN R0 ONLY` / `OWNER_GATE`):** When a runbook or prompt defines sequential gates (e.g. `R0`–`R9`) or an explicit owner UI approval gate (e.g. Dashboard approval in `R8`), stop strictly at the active gate, never bypass owner approval even under `RUN ALL`, and never declare PostgreSQL checks green without live DB execution.
+- **Windows Host Test & Blocker Rules:** Never run `*.pg.test.ts` in an elevated (Administrator) Windows shell (`pg-binaries.ts` refuses admin tokens); if `embedded-postgres` `initdb` fails natively (`3221225794` / `0xC0000142`) or `electron.exe` / `adb.exe` is blocked/quarantined without external Docker PG, classify strictly as `BLOCKED` and report exact paths for owner action without touching Defender/security settings. Run `@hisabche/local-engine` SQLite tests with `--no-file-parallelism`. For deterministic headless Web Playwright checks, build & serve with `$env:NEXT_STANDALONE = '0'` (`next start --workers=1`, ephemeral shell-only `NEXT_PUBLIC_ENCRYPTION_KEY`) and kill spawned server trees in `finally` (`taskkill /F /T /PID`).
+- **Web Mobile / iPad / Computer Responsive Contract (`360px`–`1920px`):** Clamp drawers and floating panels (`w-full max-w-[480px]`, `w-[min(400px,calc(100vw-2rem))]`); keep interactive targets `min-h-[44px]` (`min-w-[44px]` for icon buttons) below `lg` while compacting at `lg:` for the `1366×768` laptop budget; cap `IdentityMenu` pill width (`max-w-[140px] sm:max-w-[185px] lg:max-w-[240px]`) so `GlobalSearch` fits `768px` iPad portrait; stack narrow two-column grids (`grid-cols-1 sm:grid-cols-2`); use `[touch-action:pan-x_pan-y]` inside horizontal table scrollers; and never claim Web Playwright replaces native Electron/Android bridge tests or live-DB dashboard E2E.
+
+### Task Execution & Owner Acceptance Algorithm (Closed-Loop Gate)
+
+Every task is accepted by the owner only when the agent completes all 5 steps in order:
+
+1. **Preflight & Canonical Reuse:** Run `git status --short` + `pnpm code-intel prepare`, read target files once per edit plan (§10), and extend canonical owners (§2) rather than creating duplicate code.
+2. **Direct Execution & Persian File Anchors:** Apply minimal root-cause edits directly (never spawn subagents; stop only at `OWNER_GATE`/`RUN R0 ONLY` stops, §0 rules, or real blockers) and reply concisely in Persian with clickable `file:///` links (forward slashes) to every modified/created file:line.
+3. **Exact Root Cause & Scope Boundaries:** Cite only verified root causes, symbols, HTTP statuses, and logs actually observed in this session (never invented) and clearly distinguish Web coverage from native Windows/Android or live-DB gaps.
+4. **Post-Edit Verification Proof:** Execute and report exact exit codes and pass/fail/skip counts from `tsc --noEmit`, `vitest`/`jest` (plus production Web Playwright / Docker PG when applicable), `npx eslint <modified-files>` (`0` errors), `git diff --check`, and `pnpm code-intel update` (`FRESH`/`HEALTHY`) run **after** the final edit (`files edited: N, total edit operations: M`, or explicitly state `اجرا نشد`).
+5. **Honest Status & «کارهای سمت شما»:** Use only standardized status labels (`VERIFIED_COMPLETE`, `IMPLEMENTED_NOT_LIVE_VERIFIED`, `VERIFIED_WITH_LIMITATIONS`, `BLOCKED`, `NOT_IMPLEMENTED`, `PENDING_HUMAN_CONFIRMATION`), list any sandbox/external blockers honestly, and close with exact ordered manual owner commands only when action is required (git mutations, secret rotation/history scrub, SQL runs, Defender exclusions, release builds).
