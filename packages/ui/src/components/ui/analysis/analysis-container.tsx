@@ -1,5 +1,7 @@
 'use client'
 
+import { AnalysisInsightsPanel } from './analysis-insights-panel'
+
 // ============================================
 // «تحلیل کسب‌وکار» — one page, five questions a business asks of its own data:
 //
@@ -874,6 +876,9 @@ function WorkingCapital({ t, locale }: { t: T; locale: string }) {
           </p>
         </>
       )}
+      <div className="mt-4">
+        <AnalysisInsightsPanel />
+      </div>
     </div>
   )
 }

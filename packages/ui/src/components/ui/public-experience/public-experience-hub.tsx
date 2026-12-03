@@ -20,6 +20,7 @@ import {
   useAvailability,
   useBookingPages,
   useBookingPageServices,
+  useCreateAvailabilityException,
   useCreateBookingPage,
   useCreatePublicLink,
   useCreateShowcase,
@@ -29,6 +30,7 @@ import {
   usePendingBookings,
   useProducts,
   usePublicLinks,
+  useReplaceAvailabilityRules,
   useRevokePublicLink,
   useSendPublicLink,
   useShowcaseItems,
@@ -125,6 +127,8 @@ export function PublicExperienceHubContainer() {
   const createBookingPage = useCreateBookingPage()
   const updateBookingPage = useUpdateBookingPage()
   const upsertServices = useUpsertBookingPageServices()
+  const replaceRules = useReplaceAvailabilityRules()
+  const createException = useCreateAvailabilityException()
   const deleteException = useDeleteAvailabilityException()
   const createLink = useCreatePublicLink()
   const revokeLink = useRevokePublicLink()
@@ -657,11 +661,62 @@ export function PublicExperienceHubContainer() {
                 ) : null}
                 {canManageAvailability ? (
                   <div className="space-y-2 border-t border-[hsl(var(--border-default))] pt-2">
-                    <p className="text-xs text-[hsl(var(--fg-secondary))]">
-                      {t('hub.booking.rulesCount', {
-                        count: availabilityQuery.data?.rules.length ?? 0,
-                      })}
-                    </p>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-xs text-[hsl(var(--fg-secondary))]">
+                        {t('hub.booking.rulesCount', {
+                          count: availabilityQuery.data?.rules.length ?? 0,
+                        })}
+                      </p>
+                      <div className="flex gap-1.5">
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          disabled={replaceRules.isPending}
+                          onClick={() =>
+                            void replaceRules
+                              .mutateAsync(
+                                [0, 1, 2, 3, 4, 6].map((weekday) => ({
+                                  weekday,
+                                  startMinute: 540,
+                                  endMinute: 1020,
+                                  resourceId: effectivePageId || undefined,
+                                })),
+                              )
+                              .then(() => toast.success(t('hub.booking.saveService')))
+                              .catch((err) =>
+                                toast.error(apiErrorMessage(err, t('errors.forbidden'))),
+                              )
+                          }
+                        >
+                          9:00–17:00
+                        </Button>
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          disabled={createException.isPending}
+                          onClick={() => {
+                            const start = new Date()
+                            start.setUTCHours(0, 0, 0, 0)
+                            start.setUTCDate(start.getUTCDate() + 1)
+                            const end = new Date(start.getTime() + 86_400_000)
+                            void createException
+                              .mutateAsync({
+                                startAt: start.toISOString(),
+                                endAt: end.toISOString(),
+                                type: 'holiday',
+                              })
+                              .then(() => toast.success(t('hub.booking.saveService')))
+                              .catch((err) =>
+                                toast.error(apiErrorMessage(err, t('errors.forbidden'))),
+                              )
+                          }}
+                        >
+                          + Holiday
+                        </Button>
+                      </div>
+                    </div>
                     {(availabilityQuery.data?.exceptions ?? []).map((ex) => (
                       <div
                         key={ex.id}
@@ -866,49 +921,98 @@ export function PublicExperienceHubContainer() {
                   {t('hub.approvals.empty')}
                 </p>
               ) : (
-                (pendingQuery.data ?? []).map((bk) => (
-                  <div
-                    key={bk.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[hsl(var(--border-default))] p-3 text-sm"
-                  >
-                    <div>
-                      <div className="font-semibold">{bk.customer_snapshot?.name ?? '—'}</div>
-                      <div className="text-xs text-[hsl(var(--fg-secondary))]">
-                        {bk.customer_snapshot?.phone ?? ''} ·{' '}
-                        {new Date(bk.start_time).toLocaleString(locale)}
-                      </div>
+                Object.entries(
+                  (pendingQuery.data ?? []).reduce<Record<string, typeof pendingQuery.data>>(
+                    (acc, bk) => {
+                      const dayKey = bk.start_time.slice(0, 10)
+                      const list = acc[dayKey] ?? []
+                      list.push(bk)
+                      acc[dayKey] = list
+                      return acc
+                    },
+                    {},
+                  ),
+                ).map(([dayKey, dayBookings]) => (
+                  <div key={dayKey} className="space-y-2">
+                    <div className="text-xs font-semibold text-[hsl(var(--fg-secondary))]">
+                      {new Date(`${dayKey}T12:00:00Z`).toLocaleDateString(locale, {
+                        weekday: 'short',
+                        month: 'short',
+                        day: 'numeric',
+                      })}
                     </div>
-                    {canApproveBookings ? (
-                      <div className="flex gap-2">
-                        <Button
-                          type="button"
-                          size="sm"
-                          disabled={decideBooking.isPending}
-                          onClick={() =>
-                            void decideBooking.mutateAsync({ id: bk.id, decision: 'approve' })
-                          }
+                    {(dayBookings ?? []).map((bk) => {
+                      const hasConflict = (pendingQuery.data ?? []).some(
+                        (other) =>
+                          other.id !== bk.id &&
+                          other.staff_employee_id &&
+                          other.staff_employee_id === bk.staff_employee_id &&
+                          new Date(other.start_time).getTime() < new Date(bk.end_time).getTime() &&
+                          new Date(other.end_time).getTime() > new Date(bk.start_time).getTime(),
+                      )
+                      return (
+                        <div
+                          key={bk.id}
+                          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[hsl(var(--border-default))] p-3 text-sm"
                         >
-                          <Check className="me-1 size-3.5" aria-hidden="true" />
-                          {t('hub.approvals.approve')}
-                        </Button>
-                        <Button
-                          type="button"
-                          size="sm"
-                          variant="destructive"
-                          disabled={decideBooking.isPending}
-                          onClick={() =>
-                            void decideBooking.mutateAsync({
-                              id: bk.id,
-                              decision: 'decline',
-                              ...(declineReason.trim() ? { reason: declineReason.trim() } : {}),
-                            })
-                          }
-                        >
-                          <XCircle className="me-1 size-3.5" aria-hidden="true" />
-                          {t('hub.approvals.decline')}
-                        </Button>
-                      </div>
-                    ) : null}
+                          <div>
+                            <div className="flex items-center gap-2 font-semibold">
+                              <span>{bk.customer_snapshot?.name ?? '—'}</span>
+                              {hasConflict ? (
+                                <Badge variant="destructive">{t('errors.slotConflict')}</Badge>
+                              ) : null}
+                            </div>
+                            <div className="text-xs text-[hsl(var(--fg-secondary))]">
+                              {bk.customer_snapshot?.phone ?? ''} ·{' '}
+                              {new Date(bk.start_time).toLocaleString(locale)}
+                            </div>
+                          </div>
+                          {canApproveBookings ? (
+                            <div className="flex gap-2">
+                              <Button
+                                type="button"
+                                size="sm"
+                                disabled={decideBooking.isPending}
+                                onClick={() =>
+                                  void decideBooking
+                                    .mutateAsync({ id: bk.id, decision: 'approve' })
+                                    .then(() => toast.success(t('hub.approvals.approve')))
+                                    .catch((err) =>
+                                      toast.error(apiErrorMessage(err, t('errors.forbidden'))),
+                                    )
+                                }
+                              >
+                                <Check className="me-1 size-3.5" aria-hidden="true" />
+                                {t('hub.approvals.approve')}
+                              </Button>
+                              <Button
+                                type="button"
+                                size="sm"
+                                variant="destructive"
+                                disabled={decideBooking.isPending}
+                                onClick={() =>
+                                  void decideBooking
+                                    .mutateAsync({
+                                      id: bk.id,
+                                      decision: 'decline',
+                                      ...(declineReason.trim()
+                                        ? { reason: declineReason.trim() }
+                                        : {}),
+                                    })
+                                    .then(() => toast.success(t('hub.approvals.decline')))
+                                    .catch((err) =>
+                                      toast.error(apiErrorMessage(err, t('errors.forbidden'))),
+                                    )
+                                }
+                              >
+                                <XCircle className="me-1 size-3.5" aria-hidden="true" />
+                                {t('hub.approvals.decline')}
+                              </Button>
+                            </div>
+                          ) : null}
+                        </div>
+                      )
+                    })}
                   </div>
                 ))
               )}

@@ -170,6 +170,40 @@ export class AppointmentService {
     }
   }
 
+  private async enqueueCustomerNotification(
+    workspaceId: string,
+    row: Record<string, unknown>,
+    templateKey:
+      | 'public_booking_received'
+      | 'public_booking_confirmed'
+      | 'public_booking_declined'
+      | 'public_booking_cancelled'
+      | 'public_booking_expired',
+  ): Promise<void> {
+    const snap = (row.customer_snapshot ?? {}) as { name?: string; phone?: string }
+    if (!snap.phone) return
+    try {
+      await this.db.from('messaging_outbox').upsert(
+        {
+          workspace_id: workspaceId,
+          channel: 'sms',
+          recipient: snap.phone,
+          template_key: templateKey,
+          template_params: {
+            name: snap.name ?? '',
+            startTime: String(row.start_time ?? ''),
+            status: String(row.status ?? ''),
+          },
+          idempotency_key: `pub-notif:${String(row.id ?? '')}:${templateKey}`,
+          status: 'queued',
+        },
+        { onConflict: 'workspace_id,idempotency_key' },
+      )
+    } catch {
+      // Best-effort customer notification outbox write
+    }
+  }
+
   async convertHoldToPublicBooking(input: {
     workspaceId: string
     holdToken: string
@@ -214,6 +248,11 @@ export class AppointmentService {
     }
 
     const row = data as Record<string, unknown>
+    await this.enqueueCustomerNotification(
+      input.workspaceId,
+      row,
+      input.status === 'confirmed' ? 'public_booking_confirmed' : 'public_booking_received',
+    )
     if (input.notifyUserId) {
       await this.notificationService
         .create(input.workspaceId, {
@@ -281,6 +320,11 @@ export class AppointmentService {
     if (error) throw error
 
     const row = data as Record<string, unknown>
+    await this.enqueueCustomerNotification(
+      input.workspaceId,
+      row,
+      input.status === 'confirmed' ? 'public_booking_confirmed' : 'public_booking_received',
+    )
     if (input.notifyUserId) {
       await this.notificationService
         .create(input.workspaceId, {
@@ -346,6 +390,13 @@ export class AppointmentService {
 
     if (!data || !(data as { id?: string }).id) return null
     const row = data as Record<string, unknown>
+    if (row.workspace_id) {
+      await this.enqueueCustomerNotification(
+        String(row.workspace_id),
+        row,
+        'public_booking_cancelled',
+      )
+    }
     return { appointmentId: String(row.id), status: String(row.status) }
   }
 
@@ -420,7 +471,14 @@ export class AppointmentService {
       })
       .catch(() => null)
 
-    return data as Record<string, unknown>
+    const row = (data ?? {}) as Record<string, unknown>
+    await this.enqueueCustomerNotification(
+      workspaceId,
+      row,
+      decision === 'approve' ? 'public_booking_confirmed' : 'public_booking_declined',
+    )
+
+    return row
   }
 
   async expireStalePublicBookings(): Promise<number> {

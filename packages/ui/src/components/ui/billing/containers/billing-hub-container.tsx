@@ -1,5 +1,8 @@
 'use client'
 
+import { BillingDevicesPanel } from '../billing-devices-panel'
+import { OfflineLicensesPanel } from '../offline-licenses-panel'
+
 // ============================================
 // «اشتراک و کیف پول» — the plan, the wallet that pays for it and the referrals
 // that fill the wallet, at one address: `/billing`.
@@ -93,8 +96,12 @@ function BillingHub() {
           },
         ]}
       />
-      <div className="mx-auto mt-3 w-full max-w-6xl px-3 sm:px-4 lg:px-6">
+      <div className="mx-auto mt-3 w-full max-w-6xl space-y-4 px-3 sm:px-4 lg:px-6">
         <WorkspaceOpsPanel compactTrigger />
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <BillingDevicesPanel />
+          <OfflineLicensesPanel />
+        </div>
       </div>
     </div>
   )

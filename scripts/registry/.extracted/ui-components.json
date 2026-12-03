@@ -1,6 +1,15 @@
 {
-  "count": 482,
+  "count": 502,
   "components": [
+    {
+      "file": "packages/ui/src/components/ui/accounting/accounting-treasury-panel.tsx",
+      "exports": [
+        {
+          "symbol": "AccountingTreasuryPanel",
+          "line": 23
+        }
+      ]
+    },
     {
       "file": "packages/ui/src/components/ui/accounting/AccountingEmptyState.tsx",
       "exports": [
@@ -15,27 +24,27 @@
       "exports": [
         {
           "symbol": "ACCOUNTING_HUB_TABS",
-          "line": 49
-        },
-        {
-          "symbol": "ACCOUNTING_BOOK_SECTIONS",
           "line": 50
         },
         {
-          "symbol": "ACCOUNTING_TREASURY_SECTIONS",
-          "line": 52
+          "symbol": "ACCOUNTING_BOOK_SECTIONS",
+          "line": 51
         },
         {
-          "symbol": "ACCOUNTING_REPORT_SECTIONS",
+          "symbol": "ACCOUNTING_TREASURY_SECTIONS",
           "line": 53
         },
         {
+          "symbol": "ACCOUNTING_REPORT_SECTIONS",
+          "line": 54
+        },
+        {
           "symbol": "ACCOUNTING_SECTION_SOURCE",
-          "line": 61
+          "line": 62
         },
         {
           "symbol": "AccountingPage",
-          "line": 166
+          "line": 167
         }
       ]
     },
@@ -496,27 +505,36 @@
       "exports": [
         {
           "symbol": "ANALYSIS_GROUPS",
-          "line": 55
+          "line": 57
         },
         {
           "symbol": "ANALYSIS_TONES",
-          "line": 77
-        },
-        {
-          "symbol": "ANALYSIS_SUPPLIER_BANDS",
-          "line": 78
-        },
-        {
-          "symbol": "ANALYSIS_SUPPLIER_SIGNALS",
           "line": 79
         },
         {
+          "symbol": "ANALYSIS_SUPPLIER_BANDS",
+          "line": 80
+        },
+        {
+          "symbol": "ANALYSIS_SUPPLIER_SIGNALS",
+          "line": 81
+        },
+        {
           "symbol": "ANALYSIS_BREAK_EVEN_REASONS",
-          "line": 85
+          "line": 87
         },
         {
           "symbol": "AnalysisContainer",
-          "line": 120
+          "line": 122
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/analysis/analysis-insights-panel.tsx",
+      "exports": [
+        {
+          "symbol": "AnalysisInsightsPanel",
+          "line": 20
         }
       ]
     },
@@ -738,6 +756,15 @@
       ]
     },
     {
+      "file": "packages/ui/src/components/ui/billing/billing-devices-panel.tsx",
+      "exports": [
+        {
+          "symbol": "BillingDevicesPanel",
+          "line": 23
+        }
+      ]
+    },
+    {
       "file": "packages/ui/src/components/ui/billing/BillingStatus.tsx",
       "exports": [
         {
@@ -751,11 +778,11 @@
       "exports": [
         {
           "symbol": "BILLING_HUB_SOURCES",
-          "line": 38
+          "line": 41
         },
         {
           "symbol": "BillingHubContainer",
-          "line": 40
+          "line": 43
         }
       ]
     },
@@ -783,6 +810,15 @@
         {
           "symbol": "OfflineAccountPrompt",
           "line": 23
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/billing/offline-licenses-panel.tsx",
+      "exports": [
+        {
+          "symbol": "OfflineLicensesPanel",
+          "line": 21
         }
       ]
     },
@@ -1317,27 +1353,27 @@
       "exports": [
         {
           "symbol": "CUSTOMERS_HUB_TABS",
-          "line": 80
-        },
-        {
-          "symbol": "CUSTOMER_ROLES",
           "line": 83
         },
         {
+          "symbol": "CUSTOMER_ROLES",
+          "line": 86
+        },
+        {
           "symbol": "OUTREACH_SECTIONS",
-          "line": 87
+          "line": 90
         },
         {
           "symbol": "SESSION_SECTIONS",
-          "line": 95
+          "line": 98
         },
         {
           "symbol": "OUTREACH_SOURCE",
-          "line": 100
+          "line": 103
         },
         {
           "symbol": "CustomersHubContainer",
-          "line": 110
+          "line": 113
         }
       ]
     },
@@ -1387,6 +1423,24 @@
         {
           "symbol": "CustomerInsightsPanel",
           "line": 318
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/customers/customer-balance-ops-panel.tsx",
+      "exports": [
+        {
+          "symbol": "CustomerBalanceOpsPanel",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/customers/customer-crm-ops-panel.tsx",
+      "exports": [
+        {
+          "symbol": "CustomerCrmOpsPanel",
+          "line": 25
         }
       ]
     },
@@ -2959,15 +3013,15 @@
       "exports": [
         {
           "symbol": "SALES_HUB_TABS",
-          "line": 44
+          "line": 47
         },
         {
           "symbol": "SALES_HUB_SOURCE",
-          "line": 51
+          "line": 54
         },
         {
           "symbol": "SalesHubContainer",
-          "line": 58
+          "line": 61
         }
       ]
     },
@@ -3039,6 +3093,15 @@
       ]
     },
     {
+      "file": "packages/ui/src/components/ui/invoices/invoice-revisions-panel.tsx",
+      "exports": [
+        {
+          "symbol": "InvoiceRevisionsPanel",
+          "line": 19
+        }
+      ]
+    },
+    {
       "file": "packages/ui/src/components/ui/invoices/invoice-row-actions.tsx",
       "exports": [
         {
@@ -3101,6 +3164,15 @@
         {
           "symbol": "RecurringInvoicesButton",
           "line": 79
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/invoices/sales-drafts-panel.tsx",
+      "exports": [
+        {
+          "symbol": "SalesDraftsPanel",
+          "line": 24
         }
       ]
     },
@@ -3604,7 +3676,7 @@
       "exports": [
         {
           "symbol": "ManufacturingContainer",
-          "line": 50
+          "line": 52
         }
       ]
     },
@@ -3676,6 +3748,24 @@
         {
           "symbol": "ProductionHistory",
           "line": 28
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/manufacturing/projects-billing-panel.tsx",
+      "exports": [
+        {
+          "symbol": "ProjectsBillingPanel",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/manufacturing/projects-ops-panel.tsx",
+      "exports": [
+        {
+          "symbol": "ProjectsOpsPanel",
+          "line": 24
         }
       ]
     },
@@ -3922,7 +4012,25 @@
       "exports": [
         {
           "symbol": "PermissionsContainer",
-          "line": 87
+          "line": 90
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/permissions/governance-audit-panel.tsx",
+      "exports": [
+        {
+          "symbol": "GovernanceAuditPanel",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/permissions/governance-roles-panel.tsx",
+      "exports": [
+        {
+          "symbol": "GovernanceRolesPanel",
+          "line": 24
         }
       ]
     },
@@ -4047,7 +4155,7 @@
       "exports": [
         {
           "symbol": "PublicExperienceHubContainer",
-          "line": 42
+          "line": 54
         }
       ]
     },
@@ -4257,6 +4365,15 @@
       ]
     },
     {
+      "file": "packages/ui/src/components/ui/settings/ai-workspace-panel.tsx",
+      "exports": [
+        {
+          "symbol": "AiWorkspacePanel",
+          "line": 19
+        }
+      ]
+    },
+    {
       "file": "packages/ui/src/components/ui/settings/book-currency-section.tsx",
       "exports": [
         {
@@ -4355,6 +4472,15 @@
       ]
     },
     {
+      "file": "packages/ui/src/components/ui/settings/security-data-panel.tsx",
+      "exports": [
+        {
+          "symbol": "SecurityDataPanel",
+          "line": 22
+        }
+      ]
+    },
+    {
       "file": "packages/ui/src/components/ui/settings/settings-compact.tsx",
       "exports": [
         {
@@ -4389,15 +4515,15 @@
       "exports": [
         {
           "symbol": "BusinessStampSection",
-          "line": 755
+          "line": 757
         },
         {
           "symbol": "StorageSection",
-          "line": 1102
+          "line": 1104
         },
         {
           "symbol": "SettingsPage",
-          "line": 1372
+          "line": 1374
         }
       ]
     },
@@ -4627,23 +4753,23 @@
       "exports": [
         {
           "symbol": "TEAM_HUB_TABS",
-          "line": 99
+          "line": 101
         },
         {
           "symbol": "TEAM_SECTIONS",
-          "line": 102
+          "line": 104
         },
         {
           "symbol": "PAY_SECTIONS",
-          "line": 105
+          "line": 107
         },
         {
           "symbol": "TIMESHEETS_SOURCE",
-          "line": 119
+          "line": 121
         },
         {
           "symbol": "TeamAndPayrollContainer",
-          "line": 154
+          "line": 156
         }
       ]
     },
@@ -4670,6 +4796,15 @@
         {
           "symbol": "ExpenseClaimsSection",
           "line": 142
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/team-and-payroll/hr-attendance-panel.tsx",
+      "exports": [
+        {
+          "symbol": "HrAttendanceDepartmentsPanel",
+          "line": 19
         }
       ]
     },
@@ -4860,16 +4995,25 @@
       "exports": [
         {
           "symbol": "AdvancedEnginesHubContainer",
-          "line": 29
+          "line": 10
         }
       ]
     },
     {
-      "file": "packages/ui/src/components/ui/unwired/capabilities-workbench-container.tsx",
+      "file": "packages/ui/src/components/ui/unwired/advanced-omega-engines-panel.tsx",
       "exports": [
         {
-          "symbol": "CapabilitiesWorkbenchContainer",
-          "line": 158
+          "symbol": "AdvancedOmegaEnginesPanel",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/unwired/advanced-ops-engines-panel.tsx",
+      "exports": [
+        {
+          "symbol": "AdvancedOpsEnginesPanel",
+          "line": 44
         }
       ]
     },
@@ -4878,7 +5022,16 @@
       "exports": [
         {
           "symbol": "RollsContainer",
-          "line": 20
+          "line": 21
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/unwired/structured-kv.tsx",
+      "exports": [
+        {
+          "symbol": "StructuredDataView",
+          "line": 7
         }
       ]
     },
@@ -4887,7 +5040,7 @@
       "exports": [
         {
           "symbol": "TableServiceContainer",
-          "line": 20
+          "line": 21
         }
       ]
     },
@@ -4967,27 +5120,27 @@
       "exports": [
         {
           "symbol": "WAREHOUSE_HUB_TABS",
-          "line": 107
+          "line": 110
         },
         {
           "symbol": "WAREHOUSE_HUB_SOURCE",
-          "line": 111
+          "line": 114
         },
         {
           "symbol": "STOCK_SECTIONS",
-          "line": 116
+          "line": 119
         },
         {
           "symbol": "STOCK_SECTION_BAR_ORDER",
-          "line": 141
+          "line": 144
         },
         {
           "symbol": "STOCK_SECTION_BAR_COUNT",
-          "line": 147
+          "line": 150
         },
         {
           "symbol": "WarehouseTabsContainer",
-          "line": 194
+          "line": 197
         }
       ]
     },
@@ -5137,6 +5290,15 @@
       ]
     },
     {
+      "file": "packages/ui/src/components/ui/warehouse/warehouse-insights-panel.tsx",
+      "exports": [
+        {
+          "symbol": "WarehouseInsightsPanel",
+          "line": 23
+        }
+      ]
+    },
+    {
       "file": "packages/ui/src/components/ui/warehouse/warehouse-list-table.tsx",
       "exports": [
         {
@@ -5155,6 +5317,15 @@
         {
           "symbol": "WarehouseProductList",
           "line": 265
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse/warehouse-receiving-panel.tsx",
+      "exports": [
+        {
+          "symbol": "WarehouseReceivingPanel",
+          "line": 21
         }
       ]
     },
@@ -5369,11 +5540,11 @@
       "exports": [
         {
           "symbol": "APPROVALS_HUB_TABS",
-          "line": 36
+          "line": 38
         },
         {
           "symbol": "ApprovalsHubContainer",
-          "line": 41
+          "line": 43
         }
       ]
     },
@@ -5396,6 +5567,15 @@
         {
           "symbol": "EscalationPolicyEditor",
           "line": 33
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/workflow/workflow-escalations-panel.tsx",
+      "exports": [
+        {
+          "symbol": "WorkflowEscalationsPanel",
+          "line": 17
         }
       ]
     },
@@ -5504,7 +5684,6 @@
     "packages/app-shell/src/features/team-and-payroll/tap-page.tsx",
     "packages/app-shell/src/features/ui-lab/ui-lab-page.tsx",
     "packages/app-shell/src/features/unwired/advanced-engines-page.tsx",
-    "packages/app-shell/src/features/unwired/capabilities-workbench-page.tsx",
     "packages/app-shell/src/features/unwired/rolls-page.tsx",
     "packages/app-shell/src/features/unwired/table-service-page.tsx",
     "packages/app-shell/src/main.tsx",

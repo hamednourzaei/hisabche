@@ -46,6 +46,7 @@ vi.mock('@hisabche/api', () => ({
   useCreateBookingPage: () => ({ mutateAsync: vi.fn(), isPending: false }),
   useUpdateBookingPage: () => ({ mutateAsync: vi.fn(), isPending: false }),
   useUpsertBookingPageServices: () => ({ mutateAsync: vi.fn(), isPending: false }),
+  useCreateAvailabilityException: () => ({ mutateAsync: vi.fn(), isPending: false }),
   useDeleteAvailabilityException: () => ({ mutateAsync: vi.fn(), isPending: false }),
   useReplaceAvailabilityRules: () => ({ mutateAsync: vi.fn(), isPending: false }),
   useCreatePublicLink: () => ({ mutateAsync: vi.fn(), isPending: false }),

@@ -37,6 +37,9 @@ export type NavId =
   | 'billing'
   | 'market-seller'
   | 'public-experience'
+  | 'table-service'
+  | 'rolls'
+  | 'advanced-engines'
   | 'analysis'
   | 'governance'
   // The till. Somewhere a person STANDS, which is why it is primary and the
@@ -266,6 +269,30 @@ export const NAV_CONTRACT: readonly NavItemContract[] = [
     descriptionKey: 'nav.public_experience_description',
     path: '/public-experience',
     group: 'work',
+  },
+  {
+    id: 'table-service',
+    emoji: '🍽️',
+    labelKey: 'nav.table_service',
+    descriptionKey: 'nav.table_service_description',
+    path: '/table-service',
+    group: 'work',
+  },
+  {
+    id: 'rolls',
+    emoji: '🧵',
+    labelKey: 'nav.rolls',
+    descriptionKey: 'nav.rolls_description',
+    path: '/rolls',
+    group: 'work',
+  },
+  {
+    id: 'advanced-engines',
+    emoji: '⚙️',
+    labelKey: 'nav.advanced_engines',
+    descriptionKey: 'nav.advanced_engines_description',
+    path: '/advanced-engines',
+    group: 'system',
   },
   {
     // Four questions answered from rows the business already has: who to
@@ -603,6 +630,9 @@ export const NAV_PRIMARY_SECTION: Readonly<Record<NavId, PrimarySectionId>> = {
   billing: 'control',
   'market-seller': 'sales_orders',
   'public-experience': 'sales_orders',
+  'table-service': 'sales_orders',
+  rolls: 'inventory_supply',
+  'advanced-engines': 'control',
   analysis: 'insights',
   governance: 'control',
   'data-and-sync': 'control',

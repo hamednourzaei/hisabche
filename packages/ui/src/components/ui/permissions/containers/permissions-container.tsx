@@ -1,6 +1,9 @@
 // packages/ui/src/components/ui/permissions/containers/permissions-container.tsx
 'use client'
 
+import { GovernanceRolesPanel } from '../governance-roles-panel'
+import { GovernanceAuditPanel } from '../governance-audit-panel'
+
 // G3 — the static explainer is replaced by the real matrix.
 //
 // What was here described four roles (owner/admin/member/viewer) that the
@@ -173,22 +176,28 @@ const PermissionsContainerContent = memo(function PermissionsContainerContent({
   )
 
   return (
-    <PermissionMatrixView
-      t={t}
-      modules={matrix?.modules ?? []}
-      roles={matrix?.roles ?? []}
-      cells={matrix?.cells ?? []}
-      isLoading={isLoading}
-      isSaving={setCell.isPending || deleteRole.isPending}
-      onCreateRole={handleCreateRole}
-      onDeleteRole={handleDeleteRole}
-      isCreatingRole={createRole.isPending}
-      error={saveError ?? (loadError ? messageOf(loadError, '', t) : null)}
-      onSetCell={handleSetCell}
-      onSelectRole={toggleRole}
-      selectedRoleId={selectedRoleId}
-      roleMembers={roleMembers}
-    />
+    <div className="space-y-4">
+      <PermissionMatrixView
+        t={t}
+        modules={matrix?.modules ?? []}
+        roles={matrix?.roles ?? []}
+        cells={matrix?.cells ?? []}
+        isLoading={isLoading}
+        isSaving={setCell.isPending || deleteRole.isPending}
+        onCreateRole={handleCreateRole}
+        onDeleteRole={handleDeleteRole}
+        isCreatingRole={createRole.isPending}
+        error={saveError ?? (loadError ? messageOf(loadError, '', t) : null)}
+        onSetCell={handleSetCell}
+        onSelectRole={toggleRole}
+        selectedRoleId={selectedRoleId}
+        roleMembers={roleMembers}
+      />
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <GovernanceRolesPanel />
+        <GovernanceAuditPanel />
+      </div>
+    </div>
   )
 })
 

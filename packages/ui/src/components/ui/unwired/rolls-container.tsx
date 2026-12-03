@@ -16,6 +16,7 @@ import { PageShellHeader, PageTemplate } from '../page-template'
 import { Button } from '../button'
 import { Card, CardContent, CardHeader, CardTitle } from '../card'
 import { Input } from '../input'
+import { StructuredDataView } from './structured-kv'
 
 export function RollsContainer() {
   const t = useTranslations('unwired')
@@ -35,6 +36,8 @@ export function RollsContainer() {
 
   const [code, setCode] = useState('')
   const [lengthMeters, setLengthMeters] = useState('50')
+  const [actionMeters, setActionMeters] = useState('1')
+  const [formError, setFormError] = useState<string | null>(null)
 
   if (!canRead) {
     return (
@@ -62,35 +65,58 @@ export function RollsContainer() {
           </CardHeader>
           <CardContent className="space-y-3">
             {canWrite ? (
-              <div className="flex gap-2">
-                <Input
-                  value={code}
-                  onChange={(e) => setCode(e.target.value)}
-                  placeholder={t('rolls.codePlaceholder')}
-                />
-                <Input
-                  type="number"
-                  className="w-28"
-                  value={lengthMeters}
-                  onChange={(e) => setLengthMeters(e.target.value)}
-                />
-                <Button
-                  type="button"
-                  disabled={!code.trim() || createRoll.isPending}
-                  onClick={async () => {
-                    await createRoll.mutateAsync({
-                      code: code.trim(),
-                      lengthMeters: Number(lengthMeters) || 50,
-                    })
-                    setCode('')
-                  }}
-                >
-                  {t('rolls.create')}
-                </Button>
+              <div className="space-y-2">
+                <div className="flex gap-2">
+                  <Input
+                    value={code}
+                    onChange={(e) => setCode(e.target.value)}
+                    placeholder={t('rolls.codePlaceholder')}
+                  />
+                  <Input
+                    type="number"
+                    className="w-24"
+                    value={lengthMeters}
+                    onChange={(e) => setLengthMeters(e.target.value)}
+                  />
+                  <Input
+                    type="number"
+                    className="w-20"
+                    value={actionMeters}
+                    onChange={(e) => setActionMeters(e.target.value)}
+                  />
+                  <Button
+                    type="button"
+                    disabled={!code.trim() || createRoll.isPending}
+                    onClick={async () => {
+                      const len = Number(lengthMeters)
+                      if (!Number.isFinite(len) || len <= 0) {
+                        setFormError(t('common.invalidInput'))
+                        return
+                      }
+                      setFormError(null)
+                      await createRoll.mutateAsync({
+                        code: code.trim(),
+                        lengthMeters: len,
+                      })
+                      setCode('')
+                    }}
+                  >
+                    {t('rolls.create')}
+                  </Button>
+                </div>
+                {formError ? (
+                  <p role="alert" className="text-xs text-[hsl(var(--color-danger))]">
+                    {formError}
+                  </p>
+                ) : null}
               </div>
+            ) : null}
+            {(rolls.data ?? []).length === 0 ? (
+              <p className="text-xs text-[hsl(var(--fg-secondary))]">{t('common.empty')}</p>
             ) : null}
             {(rolls.data ?? []).map((r) => {
               const id = String(r.id ?? '')
+              const meters = Math.max(0.1, Number(actionMeters) || 1)
               return (
                 <div
                   key={id}
@@ -98,7 +124,7 @@ export function RollsContainer() {
                 >
                   <button
                     type="button"
-                    className="font-medium underline"
+                    className="min-h-[44px] font-medium underline"
                     onClick={() => setSelectedId(id)}
                   >
                     {String(r.code ?? id)}
@@ -109,7 +135,7 @@ export function RollsContainer() {
                         type="button"
                         size="sm"
                         variant="outline"
-                        onClick={() => void cutRoll.mutateAsync({ id, meters: 1 })}
+                        onClick={() => void cutRoll.mutateAsync({ id, meters })}
                       >
                         {t('rolls.cut')}
                       </Button>
@@ -117,7 +143,7 @@ export function RollsContainer() {
                         type="button"
                         size="sm"
                         variant="outline"
-                        onClick={() => void consumeRoll.mutateAsync({ id, meters: 1 })}
+                        onClick={() => void consumeRoll.mutateAsync({ id, meters })}
                       >
                         {t('rolls.consume')}
                       </Button>
@@ -125,7 +151,7 @@ export function RollsContainer() {
                         type="button"
                         size="sm"
                         variant="outline"
-                        onClick={() => void returnRoll.mutateAsync({ id, meters: 1 })}
+                        onClick={() => void returnRoll.mutateAsync({ id, meters })}
                       >
                         {t('rolls.return')}
                       </Button>
@@ -142,9 +168,7 @@ export function RollsContainer() {
             <CardTitle>{t('rolls.reportTitle')}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2 text-xs text-[hsl(var(--fg-secondary))]">
-            <pre className="overflow-x-auto rounded-xl bg-[hsl(var(--surface-muted))] p-3">
-              {JSON.stringify(detail.data ?? localDetail.data ?? report.data ?? {}, null, 2)}
-            </pre>
+            <StructuredDataView data={detail.data ?? localDetail.data ?? report.data} />
           </CardContent>
         </Card>
       </div>

@@ -1,5 +1,7 @@
 'use client'
 
+import { HrAttendanceDepartmentsPanel } from '../hr-attendance-panel'
+
 // ============================================
 // packages/ui/src/components/ui/team-and-payroll/containers/team-and-payroll-container.tsx
 //
@@ -521,7 +523,14 @@ function TeamAndPayrollScreen({ section }: { section: TeamTab | 'timesheets' }) 
       branches={branches.length > 0 ? branches : (branchTree as unknown as typeof branches)}
       permissionProfiles={permissionProfiles}
       branchesTab={branchesTab}
-      attendanceTab={tab === 'attendance' ? <AttendanceSheet /> : null}
+      attendanceTab={
+        tab === 'attendance' ? (
+          <div className="space-y-4">
+            <AttendanceSheet />
+            <HrAttendanceDepartmentsPanel />
+          </div>
+        ) : null
+      }
       expensesTab={tab === 'expenses' ? <ExpenseClaimsSection /> : null}
       employeeFormError={employeeFormError}
       employeeFieldErrors={employeeFields.fields}

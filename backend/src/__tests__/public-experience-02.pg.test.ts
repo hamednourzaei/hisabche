@@ -156,8 +156,8 @@ describe('public-experience-02 migration', () => {
     expect(remaining[0]?.product_id).toBe(PROD_OK)
 
     const [v] = await sql.unsafe(read('VERIFY-public-experience-02.sql'))
-    expect(v.has_cancel_reason).toBe(true)
-    expect(v.has_service_resource_id).toBe(true)
-    expect(Number(v.rpc_count)).toBe(6)
+    expect(v?.has_cancel_reason).toBe(true)
+    expect(v?.has_service_resource_id).toBe(true)
+    expect(Number(v?.rpc_count)).toBe(6)
   }, 60_000)
 })

@@ -41,9 +41,6 @@ const PublicExperiencePage = lazy(
 const TableServicePage = lazy(() => import('@/features/unwired/table-service-page'))
 const RollsPage = lazy(() => import('@/features/unwired/rolls-page'))
 const AdvancedEnginesPage = lazy(() => import('@/features/unwired/advanced-engines-page'))
-const CapabilitiesWorkbenchPage = lazy(
-  () => import('@/features/unwired/capabilities-workbench-page'),
-)
 const InvoicesPage = lazy(() => import('@/features/sales/invoices-page'))
 const InvoiceDetailPage = lazy(() => import('@/features/sales/invoice-detail-page'))
 const InvoiceBuilderPage = lazy(() => import('@/features/sales/invoice-builder-page'))
@@ -146,7 +143,6 @@ const router = createHashRouter([
       { path: 'table-service', element: <TableServicePage /> },
       { path: 'rolls', element: <RollsPage /> },
       { path: 'advanced-engines', element: <AdvancedEnginesPage /> },
-      { path: 'capabilities-workbench', element: <CapabilitiesWorkbenchPage /> },
       {
         path: 'approvals',
         element: (

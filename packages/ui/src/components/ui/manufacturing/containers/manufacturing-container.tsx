@@ -3,6 +3,8 @@
 
 import { memo, useCallback, useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
+import { ProjectsOpsPanel } from '../projects-ops-panel'
+import { ProjectsBillingPanel } from '../projects-billing-panel'
 import {
   apiErrorMessage,
   useBOMs,
@@ -216,6 +218,10 @@ function ManufacturingScreen() {
         products={productOptions}
         boms={bomOptions}
       />
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <ProjectsOpsPanel />
+        <ProjectsBillingPanel />
+      </div>
     </>
   )
 }

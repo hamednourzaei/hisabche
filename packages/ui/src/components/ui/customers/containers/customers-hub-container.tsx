@@ -1,5 +1,8 @@
 'use client'
 
+import { CustomerBalanceOpsPanel } from '../customer-balance-ops-panel'
+import { CustomerCrmOpsPanel } from '../customer-crm-ops-panel'
+
 // ============================================
 // «مشتریان» — everything about the people a business sells to, at one address:
 // `/customers`.
@@ -321,6 +324,10 @@ function CustomersHub() {
             ) : (
               <CustomersContainer role={role} />
             )}
+            <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+              <CustomerBalanceOpsPanel />
+              <CustomerCrmOpsPanel />
+            </div>
           </>
         )}
       </div>

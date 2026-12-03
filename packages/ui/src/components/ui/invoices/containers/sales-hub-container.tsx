@@ -1,5 +1,8 @@
 'use client'
 
+import { SalesDraftsPanel } from '../sales-drafts-panel'
+import { InvoiceRevisionsPanel } from '../invoice-revisions-panel'
+
 // ============================================
 // «فروش و خرید» — selling and buying at one address: `/invoices`.
 //
@@ -114,6 +117,10 @@ function SalesHub() {
         ) : (
           <InvoicesContainer />
         )}
+        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <SalesDraftsPanel />
+          <InvoiceRevisionsPanel />
+        </div>
       </div>
     </div>
   )

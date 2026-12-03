@@ -58,13 +58,6 @@
     },
     {
       "surface": "web",
-      "route": "/capabilities-workbench",
-      "file": "apps/web/app/[lang]/(dashboard)/capabilities-workbench/page.tsx",
-      "symbol": "CapabilitiesWorkbenchPage",
-      "line": 5
-    },
-    {
-      "surface": "web",
       "route": "/customers",
       "file": "apps/web/app/[lang]/(dashboard)/customers/page.tsx",
       "symbol": "CustomersPage",

@@ -15,6 +15,7 @@ import {
 import { PageShellHeader, PageTemplate } from '../page-template'
 import { Button } from '../button'
 import { Card, CardContent, CardHeader, CardTitle } from '../card'
+import { ConfirmDialog } from '../dialog'
 import { Input } from '../input'
 
 export function TableServiceContainer() {
@@ -32,7 +33,9 @@ export function TableServiceContainer() {
 
   const [tableName, setTableName] = useState('')
   const [capacity, setCapacity] = useState('4')
+  const [guests, setGuests] = useState('2')
   const [selectedTableId, setSelectedTableId] = useState('')
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null)
 
   if (!canRead) {
     return (
@@ -96,17 +99,28 @@ export function TableServiceContainer() {
                 >
                   <span>{String(tb.name ?? tid)}</span>
                   {canWrite ? (
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      onClick={() => {
-                        setSelectedTableId(tid)
-                        void createSession.mutateAsync({ tableId: tid, guests: 2 })
-                      }}
-                    >
-                      {t('tableService.openSession')}
-                    </Button>
+                    <div className="flex items-center gap-2">
+                      <Input
+                        type="number"
+                        className="w-16"
+                        value={guests}
+                        onChange={(e) => setGuests(e.target.value)}
+                      />
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={() => {
+                          setSelectedTableId(tid)
+                          void createSession.mutateAsync({
+                            tableId: tid,
+                            guests: Math.max(1, Number(guests) || 2),
+                          })
+                        }}
+                      >
+                        {t('tableService.openSession')}
+                      </Button>
+                    </div>
                   ) : null}
                 </div>
               )
@@ -144,8 +158,22 @@ export function TableServiceContainer() {
                       <Button
                         type="button"
                         size="sm"
+                        variant="outline"
+                        disabled={!selectedTableId}
+                        onClick={() =>
+                          void updateSession.mutateAsync({
+                            id: sid,
+                            notes: `table:${selectedTableId}`,
+                          })
+                        }
+                      >
+                        {t('tableService.transfer')}
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
                         variant="destructive"
-                        onClick={() => void deleteSession.mutateAsync(sid)}
+                        onClick={() => setConfirmDeleteId(sid)}
                       >
                         <Trash2 className="size-3.5" aria-hidden="true" />
                       </Button>
@@ -157,6 +185,20 @@ export function TableServiceContainer() {
           </CardContent>
         </Card>
       </div>
+      <ConfirmDialog
+        open={Boolean(confirmDeleteId)}
+        onOpenChange={(open: boolean) => {
+          if (!open) setConfirmDeleteId(null)
+        }}
+        title={t('tableService.sessionsTitle')}
+        description={t('common.confirmDelete')}
+        confirmLabel={t('common.confirm')}
+        cancelLabel={t('common.cancel')}
+        onConfirm={() => {
+          if (confirmDeleteId) void deleteSession.mutateAsync(confirmDeleteId)
+          setConfirmDeleteId(null)
+        }}
+      />
     </PageTemplate>
   )
 }

@@ -488,6 +488,7 @@ export class PublicExperienceService {
 
   async getPublicBookingPage(slug: string, linkToken?: string) {
     const page = await this.loadActiveBookingPage(slug)
+    await this.appointmentService.expireStalePublicBookings().catch(() => 0)
     if (linkToken) {
       await this.resolvePublicLinkToken(linkToken, {
         targetType: 'booking_page',
@@ -564,6 +565,7 @@ export class PublicExperienceService {
     },
   ) {
     const page = await this.loadActiveBookingPage(slug)
+    await this.appointmentService.expireStalePublicBookings().catch(() => 0)
     const { data: serviceRow } = await this.db
       .from('booking_page_services')
       .select('*')
@@ -677,6 +679,7 @@ export class PublicExperienceService {
     }
 
     const page = await this.loadActiveBookingPage(slug)
+    await this.appointmentService.expireStalePublicBookings().catch(() => 0)
     const dayStr = input.startTime.slice(0, 10)
     const slotCheck = await this.getPublicSlots(slug, {
       serviceProductId: input.serviceProductId,
@@ -745,6 +748,7 @@ export class PublicExperienceService {
     checkPhoneRateLimit(`book:${slug}`, input.customerPhone)
 
     const page = await this.loadActiveBookingPage(slug)
+    await this.appointmentService.expireStalePublicBookings().catch(() => 0)
     if (page.require_phone_otp === true) {
       throw new PublicExperienceError(
         503,
@@ -1030,6 +1034,7 @@ export class PublicExperienceService {
     if (!link) throw new PublicExperienceError(404, 'PUBLIC_LINK_NOT_FOUND')
     if (link.revoked_at) throw new PublicExperienceError(410, 'PUBLIC_LINK_REVOKED')
 
+    const sentAt = new Date().toISOString()
     await this.auditService
       .log({
         userId: actorId,
@@ -1039,6 +1044,9 @@ export class PublicExperienceService {
         entityId: linkId,
         newData: {
           channel: input.channel,
+          targetType: link.target_type,
+          targetId: link.target_id,
+          sentAt,
           recipientLast4: input.recipientPhone.slice(-4),
         },
       })
@@ -1055,6 +1063,7 @@ export class PublicExperienceService {
       sent: true,
       channel: input.channel,
       dispatchUrl,
+      sentAt,
     }
   }
 }

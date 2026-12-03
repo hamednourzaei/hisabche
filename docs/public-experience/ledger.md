@@ -1,6 +1,6 @@
 # Public Experience Coverage Ledger
 
-Baseline: `c95f6e2a` · Migration: [public-experience-01-migration.sql](file:///c:/Users/hamed/Desktop/hisabche/docs/public-experience-01-migration.sql)
+Baseline: `c95f6e2a` · Migration: [public-experience-01-migration.sql](../public-experience-01-migration.sql)
 
 ## 1. Database Tables & Constraints
 

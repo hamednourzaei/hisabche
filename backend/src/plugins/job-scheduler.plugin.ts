@@ -14,6 +14,7 @@ import { runQualityGate } from '../services/blog/quality-gate.service'
 import { suggestInternalLinks } from '../services/blog/internal-links.service'
 import type { TenancyContext } from '../services/tenancy.service'
 import { sweepSupportTicketSlas } from '../services/workflow/support-sla.service'
+import { AppointmentService } from '../services/crm/appointment.service'
 import { errorText } from '../utils/error-text'
 
 const jobService = new JobService()
@@ -359,6 +360,17 @@ export async function expirePendingOrders(): Promise<void> {
   }
 }
 
+const appointmentService = new AppointmentService()
+
+export async function expirePublicBookings(): Promise<void> {
+  try {
+    const expired = await appointmentService.expireStalePublicBookings()
+    if (expired > 0) console.log(`[public-bookings] expired ${expired} stale bookings/holds`)
+  } catch (err) {
+    console.error('[public-bookings] expiry sweep failed:', err)
+  }
+}
+
 export async function jobSchedulerPlugin(fastify: FastifyInstance) {
   // ✅ FIX: فاصله از ۶۰ ثانیه به ۱۰ دقیقه افزایش یافت.
   // بررسی شد که هیچ‌جای پروژه (نه route ها، نه scheduler، نه جای
@@ -379,6 +391,7 @@ export async function jobSchedulerPlugin(fastify: FastifyInstance) {
   const webhookInterval = setInterval(() => void pollWebhooks(), WEBHOOK_POLL_MS)
   const purgeInterval = setInterval(() => void purgeApiRequestLogs(), REQUEST_LOG_PURGE_MS)
   const orderExpiryInterval = setInterval(() => void expirePendingOrders(), ORDER_EXPIRY_MS)
+  const publicBookingExpiryInterval = setInterval(() => void expirePublicBookings(), 60_000)
   const slaSweepInterval = setInterval(() => void sweepSupportSlasPeriodic(), 5 * 60_000)
   fastify.addHook('onClose', () => {
     clearInterval(interval)
@@ -386,6 +399,7 @@ export async function jobSchedulerPlugin(fastify: FastifyInstance) {
     clearInterval(webhookInterval)
     clearInterval(purgeInterval)
     clearInterval(orderExpiryInterval)
+    clearInterval(publicBookingExpiryInterval)
     clearInterval(slaSweepInterval)
   })
 }

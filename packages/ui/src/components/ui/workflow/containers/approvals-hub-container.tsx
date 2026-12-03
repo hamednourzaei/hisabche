@@ -1,5 +1,7 @@
 'use client'
 
+import { WorkflowEscalationsPanel } from '../workflow-escalations-panel'
+
 // ============================================
 // «تأییدها» — what waits for a decision, and the rules that send it there, at
 // one address: `/approvals`.
@@ -88,6 +90,9 @@ function ApprovalsHub() {
           // «تعریف گردش‌کار» opens the other tab — it does not leave the page.
           <ApprovalsContainer onDefineWorkflow={() => select('workflows')} />
         )}
+        <div className="mt-4">
+          <WorkflowEscalationsPanel />
+        </div>
       </div>
     </div>
   )

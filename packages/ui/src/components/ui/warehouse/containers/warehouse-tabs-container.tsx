@@ -1,5 +1,8 @@
 'use client'
 
+import { WarehouseInsightsPanel } from '../warehouse-insights-panel'
+import { WarehouseReceivingPanel } from '../warehouse-receiving-panel'
+
 // ============================================
 // packages/ui/src/components/ui/warehouse/containers/warehouse-tabs-container.tsx
 //
@@ -337,6 +340,10 @@ function WarehouseHub() {
       {active === 'stock' && section === 'warehouses' ? (
         <AgriculturePanel industryOnly compactTrigger />
       ) : null}
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <WarehouseInsightsPanel />
+        <WarehouseReceivingPanel />
+      </div>
     </PageTemplate>
   )
 }

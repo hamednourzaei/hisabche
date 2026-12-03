@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 const ROOT = join(__dirname, '..', '..', '..', '..')
+const MAX_API_HOOKS_PER_CONTAINER = 12
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const entry of readdirSync(dir)) {
@@ -27,7 +28,7 @@ const INFRA_ONLY_HOOKS: Record<string, string> = {
   useTransactions: 'Superseded by useLedger in financial screens',
 }
 
-describe('All exported API hooks have a consumer screen or documented INFRA_ONLY exception', () => {
+describe('All exported API hooks have a real domain consumer (no catch-all dump pages)', () => {
   it('leaves zero unexplained orphan hooks across packages/api/src/hooks', () => {
     const hookFiles = walk(join(ROOT, 'packages/api/src/hooks'))
     const hooks: string[] = []
@@ -38,13 +39,15 @@ describe('All exported API hooks have a consumer screen or documented INFRA_ONLY
       }
     }
 
-    const consumerSources = [
+    const consumerFiles = [
       ...walk(join(ROOT, 'packages/ui/src')),
       ...walk(join(ROOT, 'packages/app-shell/src')),
       ...walk(join(ROOT, 'apps/web')),
       ...walk(join(ROOT, 'apps/desktop/src')),
       ...walk(join(ROOT, 'apps/admin')),
-    ].map((f) => readFileSync(f, 'utf8'))
+    ].filter((f) => !f.includes('capabilities-workbench'))
+
+    const consumerSources = consumerFiles.map((f) => readFileSync(f, 'utf8'))
 
     const unexplained: string[] = []
     for (const h of hooks) {
@@ -56,5 +59,33 @@ describe('All exported API hooks have a consumer screen or documented INFRA_ONLY
     }
 
     expect(unexplained).toEqual([])
+  })
+
+  it(`enforces <= ${MAX_API_HOOKS_PER_CONTAINER} distinct @hisabche/api hooks in new/unwired panels`, () => {
+    const unwiredDir = join(ROOT, 'packages/ui/src/components/ui/unwired')
+    const domainPanelDirs = [
+      unwiredDir,
+      join(ROOT, 'packages/ui/src/components/ui/permissions'),
+      join(ROOT, 'packages/ui/src/components/ui/analysis'),
+      join(ROOT, 'packages/ui/src/components/ui/workflow'),
+      join(ROOT, 'packages/ui/src/components/ui/accounting'),
+    ]
+    const violations: Array<{ file: string; count: number }> = []
+    for (const d of domainPanelDirs) {
+      for (const f of walk(d)) {
+        if (!f.endsWith('-panel.tsx') && !f.includes('unwired')) continue
+        const src = readFileSync(f, 'utf8')
+        const m = src.match(/import\s*\{([\s\S]*?)\}\s*from\s*['"]@hisabche\/api['"]/)
+        if (!m) continue
+        const apiHooks = m[1]!
+          .split(',')
+          .map((s) => s.trim())
+          .filter((s) => /^use[A-Z]/.test(s))
+        if (apiHooks.length > MAX_API_HOOKS_PER_CONTAINER) {
+          violations.push({ file: f, count: apiHooks.length })
+        }
+      }
+    }
+    expect(violations).toEqual([])
   })
 })

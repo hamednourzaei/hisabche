@@ -4,6 +4,8 @@
 import { useState, useCallback, useEffect, useMemo, useRef, memo, type ReactNode } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
+import { SecurityDataPanel } from './security-data-panel'
+import { AiWorkspacePanel } from './ai-workspace-panel'
 import Link from 'next/link'
 import { useBackupStore, useDeviceStore, useAuthStore } from '@hisabche/store'
 import {
@@ -1468,6 +1470,10 @@ export const SettingsPage = memo(function SettingsPage({
       <SettingsCollapsible id="hardware" icon={ScanBarcode} titleKey="hardware.scannerTitle">
         <HardwareSection />
       </SettingsCollapsible>
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <SecurityDataPanel />
+        <AiWorkspacePanel />
+      </div>
       {deviceSlot}
     </PageTemplate>
   )

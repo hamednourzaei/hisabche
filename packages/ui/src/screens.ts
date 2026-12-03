@@ -67,6 +67,10 @@ export { BillingContainer } from './components/ui/billing'
 export { BillingHubContainer } from './components/ui/billing/containers/billing-hub-container'
 export { MarketSellerContainer } from './components/ui/market/market-seller-container'
 export { AnalysisContainer } from './components/ui/analysis/analysis-container'
+export { PublicExperienceHubContainer } from './components/ui/public-experience/public-experience-hub'
+export { TableServiceContainer } from './components/ui/unwired/table-service-container'
+export { RollsContainer } from './components/ui/unwired/rolls-container'
+export { AdvancedEnginesHubContainer } from './components/ui/unwired/advanced-engines-hub'
 
 // ---------- Onboarding ----------
 export { OnboardingContainer } from './components/ui/onboarding/containers/onboarding-container'

@@ -4,6 +4,7 @@
 import { lazy, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
+import { AccountingTreasuryPanel } from './accounting-treasury-panel'
 import { usePostUnpostedInvoices, type PostUnpostedSummary } from '@hisabche/api'
 import { AccountsTab } from './tabs/AccountsTab'
 import { JournalTab } from './tabs/JournalTab'
@@ -243,6 +244,9 @@ function AccountingHub() {
           ]}
         />
         <FinanceCompliancePanel compactTrigger />
+        <div className="mt-4">
+          <AccountingTreasuryPanel />
+        </div>
       </PageTemplate>
     </BranchScopeProvider>
   )
