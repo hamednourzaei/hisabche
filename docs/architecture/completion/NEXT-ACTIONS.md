@@ -1,7 +1,14 @@
 # Next Actions (Ordered by Release Risk & Dependency)
 
-> **Last Verified Commit:** `23e78bed` | **Date:** `2026-12-02`  
+> **Last Verified Commit:** `5d5e5e06` | **Date:** `2026-12-03`
 > Only genuine unfinished items, open defects, owner decisions, and external blockers are listed here.
+
+## 0. Execution Plan v2.0 — Signature Required Before Any Wave
+
+1. **Sign §8 of `docs/prompts/HISABCHE-MASTER-EXECUTION-PROMPT.md`** (`PLANNED`): no wave (C, A, B, D, E1–E7) may start until the owner ticks the block. The plan's own rule; not an agent preference.
+2. **Place the 10 unclassified IDs** (105, 110, 114, 149, 155, 173, 190, 191, 224, 294) into a wave or reject them — recorded in `docs/product/IDEA-LEDGER.md` §2.
+3. **Commit the batch-1 catalog (ideas 1–100).** It is not in the repository, so the ledger carries no rows for it; `HISABCHE-IDEAS-1-100-BATCH1.md` cannot be produced from evidence.
+4. **Wave C decisions** (`docs/product/HISABCHE-OPS-CAL-10OF10.md` §7): approve/reject core C5; role matrix for `calendar.read`/`calendar.manage`; workspace time zone; projection vs mirror.
 
 ## 1. Critical / External Release Blockers (`BLOCKED_EXTERNAL` / `PENDING_HUMAN_CONFIRMATION`)
 

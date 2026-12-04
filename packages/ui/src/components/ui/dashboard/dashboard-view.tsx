@@ -23,9 +23,12 @@ import {
   Wallet,
   AlertTriangle,
   Clock,
+  CalendarDays,
 } from 'lucide-react'
 import type { ChartDataPoint } from './sales-chart'
 import { DateRangePicker, type DateRange, type PresetKey } from './date-range-picker'
+import { OperationalCalendarPanel } from './operational-calendar-panel'
+import type { CalendarItem, OperationalEventType } from '@hisabche/validation'
 import { SalesFunnel } from './sales-funnel'
 import type { AIInsight } from '@hisabche/api'
 import type { ActivityGroupDto, ActivityItemDto } from '@hisabche/api'
@@ -102,6 +105,27 @@ interface DashboardViewProps {
    * saved look; a saved look keeps the person's own arrangement.
    */
   order?: readonly string[] | undefined
+
+  // Operational calendar (Wave C) — the third view of the same card.
+  /** Merged time axis from the one endpoint; absent = the view is not offered. */
+  calendarItems?: readonly CalendarItem[] | undefined
+  calendarLoading?: boolean | undefined
+  calendarError?: boolean | undefined
+  calendarTruncated?: boolean | undefined
+  calendarCanManage?: boolean | undefined
+  /** The window the calendar items were read for; the panel's arrows stop at it. */
+  calendarRange?: { from: string; to: string } | undefined
+  onCalendarCreateEvent?:
+    | ((input: {
+        eventType: OperationalEventType
+        title: string
+        startsAt: string
+        endsAt: string
+        allDay: boolean
+      }) => void)
+    | undefined
+  calendarCreating?: boolean | undefined
+  onCalendarSelect?: ((item: CalendarItem) => void) | undefined
 }
 
 // ─── Lazy Load Components ─────────────────────────────────────────────────
@@ -542,7 +566,7 @@ export const DashboardView = memo(function DashboardView(props: DashboardViewPro
    * pipeline instead and cost the dashboard a separate 1525ms request (seen
    * in the production log) for data already in memory.
    */
-  const [view, setView] = useState<'chart' | 'funnel'>('chart')
+  const [view, setView] = useState<'chart' | 'funnel' | 'schedule'>('chart')
   const locale = useLocale()
 
   const {
@@ -573,6 +597,15 @@ export const DashboardView = memo(function DashboardView(props: DashboardViewPro
     show,
     hiddenFigures = [],
     order,
+    calendarItems,
+    calendarLoading = false,
+    calendarError = false,
+    calendarTruncated = false,
+    calendarCanManage = false,
+    calendarRange,
+    onCalendarCreateEvent,
+    calendarCreating = false,
+    onCalendarSelect,
   } = props
 
   const rank = useMemo(() => {
@@ -768,7 +801,9 @@ export const DashboardView = memo(function DashboardView(props: DashboardViewPro
               data-guide="dashboard-chart"
               className={cn(
                 'min-w-0 flex flex-col rounded-2xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] p-3.5 sm:p-4 overflow-hidden',
-                show?.insights === false ? 'lg:col-span-12' : 'lg:col-span-7',
+                show?.insights === false || view === 'schedule'
+                  ? 'lg:col-span-12'
+                  : 'lg:col-span-7',
               )}
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-[hsl(var(--border-default)/0.5)]">
@@ -778,14 +813,21 @@ export const DashboardView = memo(function DashboardView(props: DashboardViewPro
                       className="size-4 text-[hsl(var(--color-primary))]"
                       aria-hidden="true"
                     />
-                  ) : (
+                  ) : view === 'funnel' ? (
                     <Filter
+                      className="size-4 text-[hsl(var(--color-primary))]"
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <CalendarDays
                       className="size-4 text-[hsl(var(--color-primary))]"
                       aria-hidden="true"
                     />
                   )}
                   <h2 className="text-sm font-semibold text-[hsl(var(--fg-primary))]">
-                    {t('dashboard.salesChartTitle', 'نمودار فروش')}
+                    {view === 'schedule'
+                      ? t('dashboard.scheduleTitle', 'تقویم عملیاتی')
+                      : t('dashboard.salesChartTitle', 'نمودار فروش')}
                   </h2>
                 </div>
 
@@ -810,14 +852,24 @@ export const DashboardView = memo(function DashboardView(props: DashboardViewPro
                       active={view === 'funnel'}
                       onClick={() => setView('funnel')}
                     />
+                    {calendarItems !== undefined ? (
+                      <ViewTab
+                        icon={CalendarDays}
+                        label={t('dashboard.viewSchedule', 'تقویم')}
+                        active={view === 'schedule'}
+                        onClick={() => setView('schedule')}
+                      />
+                    ) : null}
                   </div>
 
-                  <DateRangePicker
-                    value={dateRange}
-                    onChange={onDateRangeChange}
-                    t={t}
-                    disabled={chartLoading}
-                  />
+                  {view === 'schedule' ? null : (
+                    <DateRangePicker
+                      value={dateRange}
+                      onChange={onDateRangeChange}
+                      t={t}
+                      disabled={chartLoading}
+                    />
+                  )}
                 </div>
               </div>
 
@@ -844,7 +896,7 @@ export const DashboardView = memo(function DashboardView(props: DashboardViewPro
                     currentPeriodTotal={rangeSalesTotal ?? 0}
                     onViewFullReport={() => onNavigate('/accounting')}
                   />
-                ) : (
+                ) : view === 'funnel' ? (
                   <SalesFunnel
                     data={salesChartData}
                     total={totalSales}
@@ -852,6 +904,19 @@ export const DashboardView = memo(function DashboardView(props: DashboardViewPro
                     isLoading={chartLoading}
                     height={175}
                     t={t}
+                  />
+                ) : (
+                  <OperationalCalendarPanel
+                    t={t}
+                    items={[...(calendarItems ?? [])]}
+                    isLoading={calendarLoading}
+                    isError={calendarError}
+                    truncated={calendarTruncated}
+                    canManage={calendarCanManage}
+                    range={calendarRange}
+                    onCreateEvent={onCalendarCreateEvent}
+                    isCreating={calendarCreating}
+                    onSelect={onCalendarSelect}
                   />
                 )}
               </div>

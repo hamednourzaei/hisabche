@@ -3190,6 +3190,8 @@
     "pickSupplierPlaceholder": "Choose a supplier..."
   },
   "dashboard": {
+    "scheduleTitle": "Operational calendar",
+    "viewSchedule": "Calendar",
     "welcome": "Welcome",
     "todaySales": "Today's Sales",
     "lowStockAlert": "Low Stock",
@@ -16131,6 +16133,52 @@
         "approveTime": "Approve Time",
         "runMrp": "Run MRP"
       }
+    }
+  },
+  "opsCalendar": {
+    "viewSwitch": "Calendar view",
+    "viewMonth": "Month",
+    "viewWeek": "Week",
+    "viewAgenda": "List",
+    "previous": "Previous",
+    "next": "Next",
+    "newEvent": "New event",
+    "fieldTitle": "Title",
+    "fieldDate": "Date",
+    "fieldType": "Type",
+    "allDay": "All day",
+    "startsAt": "Start",
+    "endsAt": "End",
+    "save": "Save",
+    "empty": "Nothing is scheduled in this range.",
+    "loadFailed": "The calendar could not be read. That is not the same as «nothing is scheduled».",
+    "truncated": "The range is larger than can be shown in full.",
+    "moreItems": "+{count}",
+    "kind": {
+      "event": "Event",
+      "appointment": "Appointment",
+      "deliveryNote": "Delivery note",
+      "courierDelivery": "Courier delivery",
+      "freightTrip": "Freight trip"
+    },
+    "type": {
+      "teamMeeting": "Team meeting",
+      "stockCount": "Stock count",
+      "audit": "Audit",
+      "closure": "Closure",
+      "maintenance": "Maintenance",
+      "training": "Training",
+      "handover": "Shift handover",
+      "other": "Other"
+    },
+    "weekday": {
+      "sat": "Sat",
+      "sun": "Sun",
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri"
     }
   }
 }

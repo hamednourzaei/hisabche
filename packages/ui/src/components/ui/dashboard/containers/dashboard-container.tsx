@@ -18,6 +18,8 @@ import {
   useCustomers,
   useInvoices,
   useServiceDeliverySessions,
+  useOperationalCalendar,
+  useCreateOperationalEvent,
 } from '@hisabche/api'
 import { useAuthStore } from '@hisabche/store'
 import { X } from 'lucide-react'
@@ -147,6 +149,31 @@ export function DashboardContainer() {
     insights: look.active('insights') && mayInsights,
     activities: look.active('activities'),
   })
+
+  // ─── Operational calendar (Wave C) ────────────────────────────────────────
+  // One window, fetched once: ~4.5 months around today. The panel navigates
+  // INSIDE it and its arrows stop at the edges, so the screen can never show an
+  // empty month that simply was not read. The window is made in the state
+  // initialiser — a `setState` inside an effect would render twice on mount.
+  const [calendarWindow] = useState(() => {
+    const start = new Date()
+    start.setHours(0, 0, 0, 0)
+    const from = new Date(start)
+    from.setDate(from.getDate() - 45)
+    const to = new Date(start)
+    to.setDate(to.getDate() + 90)
+    return { from: from.toISOString(), to: to.toISOString() }
+  })
+
+  const calendarEnabled =
+    may('calendar.read') &&
+    (profileAllowsCapability(profile, 'resource_capacity', { declared, businessTypes }) ||
+      profileAllowsCapability(profile, 'clinical_record', { declared, businessTypes }) ||
+      profileAllowsCapability(profile, 'delivery_pod', { declared, businessTypes }) ||
+      profileAllowsCapability(profile, 'fleet_dispatch', { declared, businessTypes }))
+
+  const calendar = useOperationalCalendar(calendarWindow, calendarEnabled)
+  const createCalendarEvent = useCreateOperationalEvent()
 
   // ⚠️ ONLY THE DEVICE KNOWS THIS (D10): the cloud route has no outbox to
   // count. `null` while unknown — the line is then not drawn, because «0 sales
@@ -446,6 +473,22 @@ export function DashboardContainer() {
         }}
         order={sectionOrder}
         hiddenFigures={kpis?.hidden ?? []}
+        calendarItems={calendarEnabled ? calendar.data?.items : undefined}
+        calendarLoading={calendarEnabled && calendar.isLoading}
+        calendarError={calendarEnabled && calendar.isError}
+        calendarTruncated={calendar.data?.truncated ?? false}
+        calendarCanManage={may('calendar.manage')}
+        calendarRange={calendarWindow}
+        calendarCreating={createCalendarEvent.isPending}
+        onCalendarCreateEvent={(input) =>
+          createCalendarEvent.mutate({
+            ...input,
+            branchId: null,
+            assigneeUserId: null,
+            location: null,
+            notes: null,
+          })
+        }
       />
 
       <FirstValueChecklist

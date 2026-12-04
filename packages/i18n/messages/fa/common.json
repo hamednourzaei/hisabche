@@ -3190,6 +3190,8 @@
     "pickSupplierPlaceholder": "انتخاب فروشنده..."
   },
   "dashboard": {
+    "scheduleTitle": "تقویم عملیاتی",
+    "viewSchedule": "تقویم",
     "welcome": "خوش آمدید",
     "todaySales": "فروش امروز",
     "lowStockAlert": "موجودی کم",
@@ -16131,6 +16133,52 @@
         "approveTime": "تایید زمان",
         "runMrp": "اجرای MRP"
       }
+    }
+  },
+  "opsCalendar": {
+    "viewSwitch": "نمای تقویم",
+    "viewMonth": "ماه",
+    "viewWeek": "هفته",
+    "viewAgenda": "فهرست",
+    "previous": "قبلی",
+    "next": "بعدی",
+    "newEvent": "رویداد جدید",
+    "fieldTitle": "عنوان",
+    "fieldDate": "تاریخ",
+    "fieldType": "نوع",
+    "allDay": "تمام روز",
+    "startsAt": "شروع",
+    "endsAt": "پایان",
+    "save": "ذخیره",
+    "empty": "در این بازه چیزی برنامه‌ریزی نشده است.",
+    "loadFailed": "تقویم خوانده نشد. این یعنی «هیچ رویدادی نیست» نیست.",
+    "truncated": "بازه بزرگ‌تر از آن است که کامل نمایش داده شود.",
+    "moreItems": "+{count}",
+    "kind": {
+      "event": "رویداد",
+      "appointment": "نوبت",
+      "deliveryNote": "یادداشت تحویل",
+      "courierDelivery": "تحویل پیک",
+      "freightTrip": "سفر باربری"
+    },
+    "type": {
+      "teamMeeting": "جلسه تیم",
+      "stockCount": "شمارش انبار",
+      "audit": "ممیزی",
+      "closure": "تعطیلی",
+      "maintenance": "تعمیر و نگهداری",
+      "training": "آموزش",
+      "handover": "تحویل شیفت",
+      "other": "سایر"
+    },
+    "weekday": {
+      "sat": "شنبه",
+      "sun": "یکشنبه",
+      "mon": "دوشنبه",
+      "tue": "سه‌شنبه",
+      "wed": "چهارشنبه",
+      "thu": "پنجشنبه",
+      "fri": "جمعه"
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "serviceCount": 388,
+  "serviceCount": 389,
   "services": [
     {
       "file": "backend/src/services/accounting/accounting.domain.ts",
@@ -1117,87 +1117,87 @@
         },
         {
           "symbol": "minRoleFor",
-          "line": 226
+          "line": 232
         },
         {
           "symbol": "can",
-          "line": 230
+          "line": 236
         },
         {
           "symbol": "capabilitiesOf",
-          "line": 234
+          "line": 240
         },
         {
           "symbol": "OWNER_LOCKED_CAPABILITIES",
-          "line": 255
+          "line": 261
         },
         {
           "symbol": "effectiveCapabilities",
-          "line": 260
+          "line": 266
         },
         {
           "symbol": "holds",
-          "line": 279
+          "line": 285
         },
         {
           "symbol": "recordScope",
-          "line": 309
+          "line": 315
         },
         {
           "symbol": "mayTouchRecord",
-          "line": 342
+          "line": 348
         },
         {
           "symbol": "deniedFields",
-          "line": 394
+          "line": 400
         },
         {
           "symbol": "maskForRead",
-          "line": 408
+          "line": 414
         },
         {
           "symbol": "maskRowsForRead",
-          "line": 423
+          "line": 429
         },
         {
           "symbol": "rejectedWriteFields",
-          "line": 437
+          "line": 443
         },
         {
           "symbol": "ACCESS_LEVELS",
-          "line": 478
+          "line": 484
         },
         {
           "symbol": "PERMISSION_MODULES",
-          "line": 489
+          "line": 495
         },
         {
           "symbol": "capabilitiesForLevel",
-          "line": 616
-        },
-        {
-          "symbol": "levelOfCapabilities",
           "line": 631
         },
         {
+          "symbol": "levelOfCapabilities",
+          "line": 646
+        },
+        {
           "symbol": "MODULE_READ_DEPENDENCIES",
-          "line": 664
+          "line": 679
         },
         {
           "symbol": "BLOCK_FLOOR",
-          "line": 676
+          "line": 691
         },
         {
           "symbol": "customRoleAccess",
-          "line": 710
+          "line": 725
         },
         {
           "symbol": "BLOCKABLE_MODULES",
-          "line": 733
+          "line": 748
         },
         {
           "symbol": "restrictByModuleBlocks",
-          "line": 740
+          "line": 755
         }
       ]
     },
@@ -5120,6 +5120,19 @@
       ]
     },
     {
+      "file": "backend/src/services/operations/operational-calendar.service.ts",
+      "exports": [
+        {
+          "symbol": "OperationalCalendarService",
+          "line": 122
+        },
+        {
+          "symbol": "operationalCalendarService",
+          "line": 433
+        }
+      ]
+    },
+    {
       "file": "backend/src/services/orders/index.ts",
       "exports": []
     },
@@ -7108,6 +7121,7 @@
     "packages/api/src/hooks/notifications.ts",
     "packages/api/src/hooks/oauth.ts",
     "packages/api/src/hooks/omega-core-engines.ts",
+    "packages/api/src/hooks/operational-calendar.ts",
     "packages/api/src/hooks/orders.ts",
     "packages/api/src/hooks/org-chart.ts",
     "packages/api/src/hooks/payments.ts",
@@ -7279,6 +7293,7 @@
     "packages/validation/src/schemas/offline-endpoint-matrix.ts",
     "packages/validation/src/schemas/offline-license.ts",
     "packages/validation/src/schemas/onboarding-gate.domain.ts",
+    "packages/validation/src/schemas/operational-calendar.ts",
     "packages/validation/src/schemas/operational-dna.ts",
     "packages/validation/src/schemas/overhead-allocation.ts",
     "packages/validation/src/schemas/party-statement.ts",

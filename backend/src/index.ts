@@ -170,6 +170,7 @@ import { serviceDeliveryRoutes } from './routes/service-delivery.routes'
 import { orderDepositRoutes } from './routes/order-deposit.routes'
 import { transportRoutes } from './routes/transport.routes'
 import { appointmentRoutes } from './routes/appointment.routes'
+import { operationalCalendarRoutes } from './routes/operational-calendar.routes'
 import { agricultureRoutes } from './routes/agriculture.routes'
 import { tableServiceRoutes } from './routes/table-service.routes'
 import { verticalOpsRoutes } from './routes/vertical-ops.routes'
@@ -1100,6 +1101,7 @@ export async function buildServer(options: { testRuntime?: boolean } = {}): Prom
   await server.register(orderDepositRoutes)
   await server.register(transportRoutes)
   await server.register(appointmentRoutes)
+  await server.register(operationalCalendarRoutes)
   await server.register(agricultureRoutes)
   await server.register(verticalOpsRoutes)
   await server.register(tableServiceRoutes)

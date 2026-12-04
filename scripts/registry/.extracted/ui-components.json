@@ -1,5 +1,5 @@
 {
-  "count": 502,
+  "count": 503,
   "components": [
     {
       "file": "packages/ui/src/components/ui/accounting/accounting-treasury-panel.tsx",
@@ -1610,15 +1610,15 @@
       "exports": [
         {
           "symbol": "DASHBOARD_PARTS",
-          "line": 57
+          "line": 59
         },
         {
           "symbol": "MENU_ALWAYS",
-          "line": 67
+          "line": 69
         },
         {
           "symbol": "DashboardContainer",
-          "line": 69
+          "line": 71
         }
       ]
     },
@@ -1654,7 +1654,7 @@
       "exports": [
         {
           "symbol": "DashboardView",
-          "line": 535
+          "line": 559
         }
       ]
     },
@@ -1730,6 +1730,15 @@
         {
           "symbol": "OpenRepairTicketsCard",
           "line": 23
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/dashboard/operational-calendar-panel.tsx",
+      "exports": [
+        {
+          "symbol": "OperationalCalendarPanel",
+          "line": 119
         }
       ]
     },

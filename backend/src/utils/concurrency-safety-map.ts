@@ -665,6 +665,21 @@ export const CONCURRENCY_SAFETY_MAP: readonly RouteSafety[] = [
       { file: `${SVC}/public-experience/public-experience.service.ts`, text: 'sendPublicLink' },
     ],
   },
+  // Pre-existing gap found by the map guard at HEAD: the hard delete was
+  // declared without an entry. A repeat cannot remove a second time — the row
+  // is already gone and the second call writes no audit row — so the state is
+  // the same; only the 404 response differs.
+  {
+    routeFile: 'public-experience.routes.ts',
+    route: 'DELETE /api/public-links/:id',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      {
+        file: `${SVC}/public-experience/public-experience.service.ts`,
+        text: ".delete()\n      .eq('id', linkId)\n      .eq('workspace_id', workspaceId)",
+      },
+    ],
+  },
   {
     routeFile: 'public-experience.routes.ts',
     route: 'POST /api/bookings/:id/approve',
@@ -2998,6 +3013,78 @@ export const CONCURRENCY_SAFETY_MAP: readonly RouteSafety[] = [
     mechanisms: ['state-idempotent'],
     evidence: [
       { file: `${RT}/omega-core-engines.routes.ts`, text: "'/api/ops/omega/hse-compliance'" },
+    ],
+  },
+  // ─── Operational calendar (Wave C) ───────────────────────────────────────
+  // A client-made id is the idempotency key: an offline retry that carries the
+  // same id hits the primary key, and the service returns the row it already
+  // has instead of creating a second event.
+  {
+    routeFile: 'operational-calendar.routes.ts',
+    route: 'POST /api/operational-events',
+    mechanisms: ['idempotency-key', 'unique-constraint'],
+    evidence: [
+      {
+        file: `${SVC}/operations/operational-calendar.service.ts`,
+        text: '...(input.id ? { id: input.id } : {}),',
+      },
+      {
+        file: 'docs/operational-calendar-01-migration.sql',
+        text: 'CREATE UNIQUE INDEX IF NOT EXISTS operational_events_source_uniq',
+      },
+    ],
+  },
+  // Title/notes/assignee: no money and no stock move; the later edit stands.
+  {
+    routeFile: 'operational-calendar.routes.ts',
+    route: 'PATCH /api/operational-events/:id',
+    mechanisms: ['last-write-wins'],
+    evidence: [
+      {
+        file: `${SVC}/operations/operational-calendar.service.ts`,
+        text: ".update(payload)\n      .eq('id', id)\n      .eq('workspace_id', ctx.workspaceId)",
+      },
+    ],
+  },
+  // The lock is taken inside the function, BEFORE the window is validated, so
+  // two managers dragging the same event cannot overwrite each other.
+  {
+    routeFile: 'operational-calendar.routes.ts',
+    route: 'POST /api/operational-events/:id/reschedule',
+    mechanisms: ['db-function'],
+    evidence: [
+      {
+        file: `${SVC}/operations/operational-calendar.service.ts`,
+        text: "rpc('reschedule_operational_event'",
+      },
+      {
+        file: 'docs/operational-calendar-01-migration.sql',
+        text: '   FOR UPDATE;',
+      },
+    ],
+  },
+  // Cancelling twice leaves the same state, not a second write.
+  {
+    routeFile: 'operational-calendar.routes.ts',
+    route: 'POST /api/operational-events/:id/cancel',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      {
+        file: `${SVC}/operations/operational-calendar.service.ts`,
+        text: ".update({ status: 'cancelled' })",
+      },
+    ],
+  },
+  // Soft delete: the row stays, archived_at is set; a repeat sets nothing new.
+  {
+    routeFile: 'operational-calendar.routes.ts',
+    route: 'DELETE /api/operational-events/:id',
+    mechanisms: ['state-idempotent'],
+    evidence: [
+      {
+        file: `${SVC}/operations/operational-calendar.service.ts`,
+        text: '.update({ archived_at: new Date().toISOString() })',
+      },
     ],
   },
 ]

@@ -336,6 +336,7 @@ export { OnboardingContainer } from './components/ui/onboarding/containers/onboa
 
 // ---------- Dashboard ----------
 export { DashboardView } from './components/ui/dashboard/dashboard-view'
+export { OperationalCalendarPanel } from './components/ui/dashboard/operational-calendar-panel'
 export { InsightCard } from './components/ui/dashboard/dashboard-stats'
 export { DashboardInvoices } from './components/ui/dashboard/dashboard-invoices'
 export { useDashboard } from './hooks/dashboard/use-dashboard'

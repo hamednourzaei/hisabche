@@ -1,6 +1,6 @@
 # Reference Industry SPEC — `mechanic` (تعمیرگاه خودرو)
 
-- **Commit SHA:** `a83d9e06669b527860b1a91904255f39f6dc5c7a`
+- **Commit SHA:** `5d5e5e06b1ca6ffd2d039f8dab6a1cd544780332`
 - **Status:** `BLOCKED`
 - **Showcase Profile:** `packages/validation/src/schemas/showcase-profiles.ts` (`sensitivityClass: 'standard'`, `allowedLayouts: ['booking', 'list', 'catalog']`)
 

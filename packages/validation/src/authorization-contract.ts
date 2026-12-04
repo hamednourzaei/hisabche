@@ -640,6 +640,27 @@ export const CAPABILITY_CONTRACTS = {
     offlinePolicy: 'online_only',
     serverEnforced: true,
   },
+  // Wave C — the operational calendar. Reading the time axis is for every
+  // member; creating or moving an event is for a manager and up, because a
+  // closure or a stock count changes what the whole team sees.
+  'calendar.read': {
+    id: 'calendar.read',
+    minRole: 'viewer',
+    mode: 'read',
+    tenantScoped: true,
+    sensitive: false,
+    offlinePolicy: 'allow_when_role_holds',
+    serverEnforced: true,
+  },
+  'calendar.manage': {
+    id: 'calendar.manage',
+    minRole: 'manager',
+    mode: 'write',
+    tenantScoped: true,
+    sensitive: false,
+    offlinePolicy: 'allow_when_role_holds',
+    serverEnforced: true,
+  },
 } as const satisfies Record<string, CapabilityContractEntry>
 
 export type CanonicalCapabilityId = keyof typeof CAPABILITY_CONTRACTS

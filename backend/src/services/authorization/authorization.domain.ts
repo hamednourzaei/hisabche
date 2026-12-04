@@ -131,6 +131,10 @@ export const CAPABILITIES = [
   'booking.view_own',
   'booking.view_all',
   'availability.manage_own',
+  // The operational calendar (Wave C). Reading the time axis is for every
+  // member; creating or moving an event is for a manager and up.
+  'calendar.read',
+  'calendar.manage',
 ] as const
 
 export type Capability = (typeof CAPABILITIES)[number]
@@ -214,6 +218,8 @@ const MIN_ROLE: Record<Capability, WorkspaceRole> = {
   'booking.view_own': CAPABILITY_CONTRACTS['booking.view_own'].minRole,
   'booking.view_all': CAPABILITY_CONTRACTS['booking.view_all'].minRole,
   'availability.manage_own': CAPABILITY_CONTRACTS['availability.manage_own'].minRole,
+  'calendar.read': CAPABILITY_CONTRACTS['calendar.read'].minRole,
+  'calendar.manage': CAPABILITY_CONTRACTS['calendar.manage'].minRole,
 }
 
 /**
@@ -609,6 +615,15 @@ export const PERMISSION_MODULES: readonly ModuleSpec[] = [
       'booking.approve',
     ],
     full: ['showcase.manage', 'bookingpage.manage'],
+  },
+  {
+    key: 'calendar',
+    label: 'تقویم عملیاتی',
+    // A member may read the time axis; moving a closure, a stock count or an
+    // audit is a manager action because the whole team plans around it.
+    read: ['calendar.read'],
+    write: ['calendar.manage'],
+    full: [],
   },
 ] as const
 

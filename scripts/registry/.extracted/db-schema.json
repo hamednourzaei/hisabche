@@ -1,9 +1,9 @@
 {
-  "sqlFileCount": 364,
-  "tableCount": 421,
-  "functionCount": 311,
-  "triggerCount": 175,
-  "rlsTableCount": 342,
+  "sqlFileCount": 365,
+  "tableCount": 422,
+  "functionCount": 313,
+  "triggerCount": 176,
+  "rlsTableCount": 343,
   "tables": [
     {
       "name": "accounting_period_locks",
@@ -1856,6 +1856,11 @@
       "name": "omega_carbon_records",
       "definedIn": "docs/omega-core-engines-01-migration.sql:143",
       "migrations": ["docs/omega-core-engines-01-migration.sql:143"]
+    },
+    {
+      "name": "operational_events",
+      "definedIn": "docs/operational-calendar-01-migration.sql:31",
+      "migrations": ["docs/operational-calendar-01-migration.sql:31"]
     },
     {
       "name": "workspace_operational_dna_history",
@@ -4025,6 +4030,16 @@
       "migrations": ["docs/opening-capital-and-fees-01-migration.sql:81"]
     },
     {
+      "name": "operational_events_touch",
+      "definedIn": "docs/operational-calendar-01-migration.sql:80",
+      "migrations": ["docs/operational-calendar-01-migration.sql:80"]
+    },
+    {
+      "name": "reschedule_operational_event",
+      "definedIn": "docs/operational-calendar-01-migration.sql:101",
+      "migrations": ["docs/operational-calendar-01-migration.sql:101"]
+    },
+    {
       "name": "workspace_operational_dna_history_frozen",
       "definedIn": "docs/operational-profile-01-migration.sql:72",
       "migrations": [
@@ -5012,6 +5027,11 @@
       "line": 56
     },
     {
+      "name": "operational_events_touch_trg",
+      "file": "docs/operational-calendar-01-migration.sql",
+      "line": 92
+    },
+    {
       "name": "workspace_operational_dna_history_frozen_trg",
       "file": "docs/operational-profile-01-migration.sql",
       "line": 86
@@ -5855,6 +5875,7 @@
     "messaging_outbox",
     "app_releases",
     "offline_license_signing_keys",
+    "operational_events",
     "workspace_operational_dna_history",
     "overhead_policies",
     "overhead_allocation_runs",

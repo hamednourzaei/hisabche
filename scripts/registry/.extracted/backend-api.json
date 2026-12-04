@@ -3,80 +3,80 @@
     {
       "symbol": "accountingRoutes",
       "prefix": "/api/accounting",
-      "line": 1042
+      "line": 1043
     },
     {
       "symbol": "inventoryCostingRoutes",
       "prefix": "/api/inventory",
-      "line": 1043
+      "line": 1044
     },
     {
       "symbol": "paymentsRoutes",
       "prefix": "/api/payments",
-      "line": 1044
+      "line": 1045
     },
     {
       "symbol": "conflictRoutes",
       "prefix": "/api/conflicts",
-      "line": 1045
+      "line": 1046
     },
     {
       "symbol": "governanceRoutes",
       "prefix": "/api/governance",
-      "line": 1046
+      "line": 1047
     },
     {
       "symbol": "branchRoutes",
       "prefix": "/api/branches",
-      "line": 1047
+      "line": 1048
     },
     {
       "symbol": "supplierRoutes",
       "prefix": "/api/suppliers",
-      "line": 1048
+      "line": 1049
     },
     {
       "symbol": "personalizationRoutes",
       "prefix": "/api/personalization",
-      "line": 1049
+      "line": 1050
     },
     {
       "symbol": "rulesRoutes",
       "prefix": "/api/rules",
-      "line": 1050
+      "line": 1051
     },
     {
       "symbol": "intelligenceRoutes",
       "prefix": "/api/intelligence",
-      "line": 1051
+      "line": 1052
     },
     {
       "symbol": "taxRoutes",
       "prefix": "/api/tax",
-      "line": 1052
+      "line": 1053
     },
     {
       "symbol": "posRoutes",
       "prefix": "/api/pos",
-      "line": 1053
+      "line": 1054
     },
     {
       "symbol": "financeOpsRoutes",
       "prefix": "/api/finance",
-      "line": 1054
+      "line": 1055
     },
     {
       "symbol": "operationsRoutes",
       "prefix": "/api/operations",
-      "line": 1055
+      "line": 1056
     },
     {
       "symbol": "migrationRoutes",
       "prefix": "/api/migrations",
-      "line": 1056
+      "line": 1057
     }
   ],
-  "routeFiles": 137,
+  "routeFiles": 138,
   "routes": [
     {
       "file": "backend/src/routes/accounting.routes.ts",
@@ -1375,6 +1375,12 @@
       "file": "backend/src/routes/omega-core-engines.routes.ts",
       "endpointCount": 0,
       "serviceImports": ["../services/operations/omega-core-engines.service"],
+      "endpoints": []
+    },
+    {
+      "file": "backend/src/routes/operational-calendar.routes.ts",
+      "endpointCount": 0,
+      "serviceImports": ["../services/operations/operational-calendar.service"],
       "endpoints": []
     },
     {

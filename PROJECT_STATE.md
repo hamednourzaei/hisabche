@@ -10,8 +10,8 @@ DEPLOYING · RELEASED · RELEASED + VERIFIED · BLOCKED`
 > §18 forbids "almost done", "basically complete", "should work",
 > "probably safe". Evidence determines status — nothing else.
 >
-> **Last updated:** after the Admin Workspace Membership capability.
-> **Branch:** `main` · **Last commit:** `24513f9 fixed admin 6`
+> **Last updated:** Wave C (operational calendar, core C5) implemented — `IMPLEMENTED_NOT_VERIFIED`; migration `PENDING HUMAN CONFIRMATION`. Waves A/B/D/E1–E7 not started.
+> **Branch:** `main` · **Last commit:** `5d5e5e06 fixed adminpanel324` (Wave C work is uncommitted in the working tree)
 
 ---
 

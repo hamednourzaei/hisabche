@@ -1594,6 +1594,7 @@ export * from './hooks/engagement'
 export * from './hooks/core-ops-extensions'
 export * from './hooks/omega-core-engines'
 export * from './hooks/public-experience'
+export * from './hooks/operational-calendar'
 export * from './hooks/unwired-capabilities'
 export { useDocumentRevisions } from './hooks/audit-trail'
 export {
