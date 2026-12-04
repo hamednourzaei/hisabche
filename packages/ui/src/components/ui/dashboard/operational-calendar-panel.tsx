@@ -24,7 +24,10 @@ import {
   OPERATIONAL_EVENT_TYPES,
   type CalendarItem,
   type OperationalEventType,
+  type RescheduleOperationalEventInput,
+  type UpdateOperationalEventInput,
 } from '@hisabche/validation'
+import { toIsoDay } from '@hisabche/formatting'
 
 import { SegmentedControl } from '../segmented-control'
 import { cn } from '../../../lib/utils'
@@ -50,6 +53,11 @@ export interface OperationalCalendarPanelProps {
   range?: { from: string; to: string } | undefined
   isCreating?: boolean | undefined
   onCreateEvent?: ((input: NewCalendarEventInput) => void) | undefined
+  onUpdateEvent?: ((input: { id: string } & UpdateOperationalEventInput) => void) | undefined
+  onRescheduleEvent?:
+    ((input: { id: string } & RescheduleOperationalEventInput) => void) | undefined
+  onCancelEvent?: ((id: string) => void) | undefined
+  onArchiveEvent?: ((id: string) => void) | undefined
   onSelect?: ((item: CalendarItem) => void) | undefined
 }
 
@@ -78,7 +86,7 @@ function addDays(date: Date, days: number): Date {
 }
 
 function isoDay(date: Date): string {
-  return date.toISOString().slice(0, 10)
+  return toIsoDay(date)
 }
 
 /** Monday-first week, because the product's week starts on Saturday in Dari. */
@@ -126,6 +134,10 @@ export function OperationalCalendarPanel({
   range,
   isCreating = false,
   onCreateEvent,
+  onUpdateEvent,
+  onRescheduleEvent,
+  onCancelEvent,
+  onArchiveEvent,
   onSelect,
 }: OperationalCalendarPanelProps) {
   const [view, setView] = useState<CalendarPanelView>('month')
@@ -137,6 +149,14 @@ export function OperationalCalendarPanel({
   const [startTime, setStartTime] = useState('09:00')
   const [endTime, setEndTime] = useState('10:00')
   const [allDay, setAllDay] = useState(false)
+  const [editing, setEditing] = useState<{
+    id: string
+    title: string
+    day: string
+    startTime: string
+    endTime: string
+    allDay: boolean
+  } | null>(null)
 
   const byDay = useMemo(() => {
     const map = new Map<string, CalendarItem[]>()
@@ -190,11 +210,31 @@ export function OperationalCalendarPanel({
     setFormOpen(false)
   }
 
+  const openActions = (item: CalendarItem) => {
+    onSelect?.(item)
+    if (!item.editable || !canManage) return
+    setEditing({
+      id: item.id,
+      title: item.title,
+      day: item.allDay ? item.startsAt.slice(0, 10) : toIsoDay(new Date(item.startsAt)),
+      startTime: item.allDay ? '09:00' : new Date(item.startsAt).toTimeString().slice(0, 5),
+      endTime:
+        item.endsAt && !item.allDay
+          ? new Date(item.endsAt).toTimeString().slice(0, 5)
+          : item.allDay
+            ? '10:00'
+            : new Date(item.startsAt).toTimeString().slice(0, 5),
+      allDay: item.allDay,
+    })
+  }
+
+  const isoFrom = (date: string, time: string) => new Date(`${date}T${time}:00`).toISOString()
+
   const renderItem = (item: CalendarItem) => (
     <button
       key={`${item.kind}:${item.id}`}
       type="button"
-      onClick={() => onSelect?.(item)}
+      onClick={() => openActions(item)}
       className={cn(
         'w-full rounded-md px-1.5 py-1 text-start text-[11px] leading-tight',
         'border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))]',
@@ -257,7 +297,7 @@ export function OperationalCalendarPanel({
               type="button"
               onClick={() => setFormOpen((open) => !open)}
               aria-expanded={formOpen}
-              className="ms-1 inline-flex min-h-[32px] items-center gap-1 rounded-md bg-[hsl(var(--color-primary))] px-2 text-xs font-medium text-[hsl(var(--color-primary-foreground))]"
+              className="ms-1 inline-flex min-h-[32px] items-center gap-1 rounded-md bg-[hsl(var(--color-primary))] px-2 text-xs font-medium text-[hsl(var(--color-primary-fg))]"
             >
               <Plus className="size-3.5" aria-hidden="true" />
               {t('opsCalendar.newEvent', 'رویداد جدید')}
@@ -347,10 +387,150 @@ export function OperationalCalendarPanel({
               type="button"
               onClick={submit}
               disabled={isCreating || title.trim().length === 0}
-              className="min-h-[36px] rounded-md bg-[hsl(var(--color-primary))] px-3 text-xs font-medium text-[hsl(var(--color-primary-foreground))] disabled:opacity-50"
+              className="min-h-[36px] rounded-md bg-[hsl(var(--color-primary))] px-3 text-xs font-medium text-[hsl(var(--color-primary-fg))] disabled:opacity-50"
             >
               {t('opsCalendar.save', 'ذخیره')}
             </button>
+          </div>
+        </div>
+      ) : null}
+
+      {editing ? (
+        <div
+          data-guide="calendar-event-actions"
+          className="rounded-lg border border-[hsl(var(--color-primary)/0.45)] bg-[hsl(var(--color-primary)/0.06)] p-2"
+        >
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <span className="text-[11px] font-semibold text-[hsl(var(--fg-primary))]">
+              {t('opsCalendar.eventActions', 'اقدام‌های رویداد')}
+            </span>
+            <button
+              type="button"
+              onClick={() => setEditing(null)}
+              aria-label={t('opsCalendar.closeActions', 'بستن')}
+              className="inline-flex size-7 items-center justify-center rounded-md border border-[hsl(var(--border-default))] text-xs text-[hsl(var(--fg-secondary))]"
+            >
+              ×
+            </button>
+          </div>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <label className="flex flex-col gap-1 text-[11px] text-[hsl(var(--fg-secondary))]">
+              {t('opsCalendar.fieldTitle', 'عنوان')}
+              <input
+                value={editing.title}
+                onChange={(event) =>
+                  setEditing((current) =>
+                    current ? { ...current, title: event.target.value } : current,
+                  )
+                }
+                maxLength={200}
+                className="min-h-[36px] rounded-md border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] px-2 text-xs text-[hsl(var(--fg-primary))]"
+              />
+            </label>
+            <label className="flex flex-col gap-1 text-[11px] text-[hsl(var(--fg-secondary))]">
+              {t('opsCalendar.fieldDate', 'تاریخ')}
+              <input
+                type="date"
+                value={editing.day}
+                onChange={(event) =>
+                  setEditing((current) =>
+                    current ? { ...current, day: event.target.value } : current,
+                  )
+                }
+                className="min-h-[36px] rounded-md border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] px-2 text-xs text-[hsl(var(--fg-primary))]"
+              />
+            </label>
+          </div>
+          <div className="mt-2 flex flex-wrap items-end gap-2">
+            {editing.allDay ? null : (
+              <>
+                <label className="flex flex-col gap-1 text-[11px] text-[hsl(var(--fg-secondary))]">
+                  {t('opsCalendar.startsAt', 'شروع')}
+                  <input
+                    type="time"
+                    value={editing.startTime}
+                    onChange={(event) =>
+                      setEditing((current) =>
+                        current ? { ...current, startTime: event.target.value } : current,
+                      )
+                    }
+                    className="min-h-[36px] rounded-md border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] px-2 text-xs"
+                  />
+                </label>
+                <label className="flex flex-col gap-1 text-[11px] text-[hsl(var(--fg-secondary))]">
+                  {t('opsCalendar.endsAt', 'پایان')}
+                  <input
+                    type="time"
+                    value={editing.endTime}
+                    onChange={(event) =>
+                      setEditing((current) =>
+                        current ? { ...current, endTime: event.target.value } : current,
+                      )
+                    }
+                    className="min-h-[36px] rounded-md border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] px-2 text-xs"
+                  />
+                </label>
+              </>
+            )}
+            {onUpdateEvent ? (
+              <button
+                type="button"
+                onClick={() => {
+                  const nextTitle = editing.title.trim()
+                  if (nextTitle.length === 0) return
+                  onUpdateEvent({ id: editing.id, title: nextTitle })
+                  setEditing(null)
+                }}
+                className="min-h-[36px] rounded-md bg-[hsl(var(--color-primary))] px-3 text-xs font-medium text-[hsl(var(--color-primary-fg))] disabled:opacity-50"
+                disabled={editing.title.trim().length === 0}
+              >
+                {t('opsCalendar.save', 'ذخیره')}
+              </button>
+            ) : null}
+            {onRescheduleEvent ? (
+              <button
+                type="button"
+                onClick={() => {
+                  onRescheduleEvent({
+                    id: editing.id,
+                    startsAt: editing.allDay
+                      ? `${editing.day}T00:00:00`
+                      : isoFrom(editing.day, editing.startTime),
+                    endsAt: editing.allDay
+                      ? `${editing.day}T23:59:00`
+                      : isoFrom(editing.day, editing.endTime),
+                  })
+                  setEditing(null)
+                }}
+                className="min-h-[36px] rounded-md border border-[hsl(var(--border-default))] px-3 text-xs font-medium text-[hsl(var(--fg-primary))]"
+              >
+                {t('opsCalendar.reschedule', 'زمان‌بندی دوباره')}
+              </button>
+            ) : null}
+            {onCancelEvent ? (
+              <button
+                type="button"
+                onClick={() => {
+                  onCancelEvent(editing.id)
+                  setEditing(null)
+                }}
+                className="min-h-[36px] rounded-md border border-[hsl(var(--color-warning)/0.6)] px-3 text-xs font-medium text-[hsl(var(--color-warning))]"
+              >
+                {t('opsCalendar.cancelEvent', 'لغو رویداد')}
+              </button>
+            ) : null}
+            {onArchiveEvent ? (
+              <button
+                type="button"
+                onClick={() => {
+                  onArchiveEvent(editing.id)
+                  setEditing(null)
+                }}
+                className="min-h-[36px] rounded-md border border-[hsl(var(--color-destructive)/0.6)] px-3 text-xs font-medium text-[hsl(var(--color-destructive))]"
+              >
+                {t('opsCalendar.archiveEvent', 'بایگانی')}
+              </button>
+            ) : null}
           </div>
         </div>
       ) : null}

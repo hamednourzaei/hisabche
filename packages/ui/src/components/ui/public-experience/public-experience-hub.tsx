@@ -187,12 +187,15 @@ export function PublicExperienceHubContainer() {
   const [declineReason, setDeclineReason] = useState('')
 
   const linkTargetsById = useMemo(() => {
-    const map = new Map<string, { name: string; slug: string }>()
+    const map = new Map<
+      string,
+      { name: string; slug: string; status: 'draft' | 'active' | 'archived' }
+    >()
     for (const sc of showcasesQuery.data ?? []) {
-      map.set(sc.id, { name: sc.name, slug: sc.slug })
+      map.set(sc.id, { name: sc.name, slug: sc.slug, status: sc.status })
     }
     for (const bp of bookingPagesQuery.data ?? []) {
-      map.set(bp.id, { name: bp.name, slug: bp.slug })
+      map.set(bp.id, { name: bp.name, slug: bp.slug, status: bp.status })
     }
     return map
   }, [showcasesQuery.data, bookingPagesQuery.data])
@@ -216,6 +219,9 @@ export function PublicExperienceHubContainer() {
               </div>
               <div className="flex flex-wrap items-center gap-1.5 text-xs text-[hsl(var(--fg-secondary))]">
                 <span>{target ? `/${target.slug}` : link.target_type}</span>
+                {target && target.status !== 'active' ? (
+                  <Badge variant="secondary">{t('hub.links.draftWarning')}</Badge>
+                ) : null}
                 <span>·</span>
                 <span>{t('hub.links.views', { count: link.view_count })}</span>
                 {link.revoked_at ? (
@@ -950,7 +956,7 @@ export function PublicExperienceHubContainer() {
                       : (bookingPagesQuery.data ?? [])
                     ).map((item) => ({
                       value: item.id,
-                      label: `${item.name} (/${item.slug})`,
+                      label: `${item.name} (/${item.slug})${item.status === 'active' ? '' : ` — ${t('hub.links.draftWarning')}`}`,
                     }))}
                     placeholder={t('hub.links.pickTarget')}
                   />
@@ -963,9 +969,18 @@ export function PublicExperienceHubContainer() {
                       { value: 'en', label: 'English (en)' },
                     ]}
                   />
+                  <p className="text-xs text-[hsl(var(--fg-secondary))]">
+                    {t('hub.links.draftHelp')}
+                  </p>
                   <Button
                     type="button"
-                    disabled={!linkTargetId || createLink.isPending}
+                    disabled={
+                      !linkTargetId ||
+                      createLink.isPending ||
+                      !(
+                        linkTargetType === 'showcase' ? showcasesQuery.data : bookingPagesQuery.data
+                      )?.some((item) => item.id === linkTargetId && item.status === 'active')
+                    }
                     onClick={async () => {
                       try {
                         const res = await createLink.mutateAsync({
@@ -984,7 +999,13 @@ export function PublicExperienceHubContainer() {
                           [res.link.id]: res.shareUrl,
                         }))
                       } catch (err) {
-                        toast.error(apiErrorMessage(err, t('errors.forbidden')))
+                        const code = (err as { response?: { data?: { code?: string } } } | null)
+                          ?.response?.data?.code
+                        toast.error(
+                          code === 'PUBLIC_TARGET_NOT_ACTIVE'
+                            ? t('errors.targetInactive')
+                            : apiErrorMessage(err, t('errors.forbidden')),
+                        )
                       }
                     }}
                   >

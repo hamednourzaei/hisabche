@@ -300,6 +300,10 @@ describe('PaymentsService.recordPayment — with a fee', () => {
       recorded,
       paymentIdByClientRequestId: async () => null,
       openInvoicesFor: async () => [],
+      // No purchase order is linked in these fixtures, so the three-way payment
+      // gate finds nothing to match and the payment proceeds as before.
+      purchaseOrderIdsOf: async () => new Map<string, string>(),
+      hasApprovedWorkflow: async () => false,
       openInvoicesByIds: async () => [
         {
           invoiceId: INVOICE,

@@ -294,23 +294,42 @@ export class PaymentsService {
 
     // V61 §2.6 — Three-way match payment gate: block supplier payment if any
     // allocated purchase invoice is flagged with a match mismatch without approval.
+    //
+    // ⚠️ THE MATCH IS COMPUTED HERE, NOT READ FROM A COLUMN. This gate used to
+    // look for `invoices.matchStatus === 'mismatch'` — a field nothing in the
+    // repository ever writes — so the gate never fired and a supplier invoice
+    // whose goods had not arrived could be paid in full. The three-way match
+    // already exists (`PurchasingService.evaluateThreeWayMatchForPo`, PO vs
+    // receipt vs invoice); the payment path is what was missing. Only invoices
+    // booked from a purchase order are gated: an invoice with no order has
+    // nothing to match, and blocking it would stop ordinary trade.
     if (input.direction === 'out' && input.partyType === 'supplier' && invoices.length > 0) {
-      const flagged = invoices.find(
-        (inv) => (inv as { matchStatus?: string }).matchStatus === 'mismatch',
+      const orderOf = await this.repo.purchaseOrderIdsOf(
+        ctx.workspaceId,
+        invoices.map((invoice) => invoice.invoiceId),
       )
-      if (flagged) {
-        const hasApproval = await this.repo.hasApprovedWorkflow?.(
+      for (const invoice of invoices) {
+        const orderId = orderOf.get(invoice.invoiceId)
+        if (!orderId) continue
+        // Loaded here rather than at module load: purchasing pulls in costing
+        // and the ledger, and a sale's payment must not pay for that import.
+        const { default: PurchasingService } = await import('../purchasing.service')
+        const match = await new PurchasingService().evaluateThreeWayMatchForPo(
+          ctx,
+          orderId,
+          invoice.invoiceId,
+        )
+        if (!match.paymentBlocked) continue
+        const hasApproval = await this.repo.hasApprovedWorkflow(
           ctx.workspaceId,
           'purchase_invoice_mismatch',
-          flagged.invoiceId,
+          invoice.invoiceId,
         )
         const gate = checkSupplierPaymentMatchGate({
           mayApprovePayment: false,
-          hasApprovedMismatchWorkflow: Boolean(hasApproval),
+          hasApprovedMismatchWorkflow: hasApproval,
         })
-        if (!gate.allowed) {
-          throw new ConflictError(gate.reason!)
-        }
+        if (!gate.allowed) throw new ConflictError(gate.reason!)
       }
     }
 

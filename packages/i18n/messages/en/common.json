@@ -3429,7 +3429,9 @@
       "projectsOverBudget": "Projects near/over budget",
       "contractsDue": "Contracts due for billing",
       "procurementMismatches": "Procurement mismatches",
-      "openQualityFailures": "Open quality failures"
+      "openQualityFailures": "Open quality failures",
+      "horizon": "Forecast horizon",
+      "daysShort": "days"
     },
     "lowStockVariants": {
       "title": "Low Stock Variants",
@@ -4201,6 +4203,7 @@
       "workspace": "Business & members",
       "clinical": "Clinical records",
       "pharmacy": "Pharmacy",
+      "calendar": "Calendar",
       "publicExperience": "Public Showcase & Booking"
     },
     "lockedCell": "This cell cannot be changed.",
@@ -4233,7 +4236,12 @@
     "deleteRoleConfirm": "Delete this role?",
     "roleInUse": "Somebody still holds this role. Move those people to another role first, then delete it.",
     "templateReadonly": "This is a shared template and cannot be changed. Make your own role from it.",
-    "ownerOnly": "Only the owner of the business can change roles and access."
+    "ownerOnly": "Only the owner of the business can change roles and access.",
+    "invoiceGranularTitle": "Granular invoice permissions (issue, edit, delete, credit limit)",
+    "invoiceGranularSubtitle": "The business owner can turn each invoice action on or off for each role separately.",
+    "invoiceActionColumn": "Invoice action",
+    "enabled": "Enabled",
+    "disabled": "Disabled"
   },
   "audit": {
     "title": "Audit",
@@ -14743,7 +14751,18 @@
       "GOLD_WEIGHT_INVALID": "Invalid weight",
       "GOLD_RECOVERED_EXCEEDS_INPUT": "Recovered weight cannot exceed input weight"
     },
-    "operationsDesk": "Gold Operations Desk"
+    "operationsDesk": "Gold Operations Desk",
+    "reportTitle": "Gold weight and value report",
+    "reportKarat": "Karat",
+    "reportCurrency": "Currency",
+    "reportGross": "Gross weight (g)",
+    "reportNet": "Net weight (g)",
+    "reportRevenue": "Revenue",
+    "reportMaking": "Making charges",
+    "reportSecondHand": "Second-hand purchases",
+    "reportProfit": "Profit",
+    "reportEmpty": "No gold operations recorded yet",
+    "reportNotReady": "Gold tables are not ready — apply the migration"
   },
   "returns": {
     "condition": {
@@ -14907,8 +14926,7 @@
       "SERVER_ONLY_QUALITY_LOG": "Quality inspections are recorded online only.",
       "CLAIMS_ONLINE_ONLY": "Warranty claims are recorded online only.",
       "OVERHEAD_ALLOCATION_NOT_CONFIGURED": "No overhead rule is set; net profit stays «unknown».",
-      "PROCUREMENT_MATCH_APPROVAL_GATE_PARTIAL": "A purchase mismatch warns but does not stop payment by itself.",
-      "FORECAST_HORIZON_FIXED": "The forecast horizon is fixed.",
+      "APPROVAL_DECISIONS_ONLINE_ONLY": "The device queues an approval request offline; the approve/reject decision is taken on the server.",
       "REQUIRES_OBSERVED_PAYMENT_HISTORY": "No forecast figure until there is enough payment history.",
       "FREIGHT_MANIFEST_SERVER_ONLY": "Courier parcels and fleet runs work offline; freight dispatch manifests require the server.",
       "DEPRECIATION_POSTING_ONLINE_ONLY": "Fixed assets can be registered offline; depreciation posting and disposal sync on the server.",
@@ -15834,11 +15852,15 @@
   },
   "publicExperience": {
     "errors": {
-      "notFound": "This page is unavailable or could not be found.",
+      "notFound": "This page was not found; it may be removed or inactive.",
       "linkRevoked": "This share link has been revoked by the business.",
       "linkExpired": "This share link has expired.",
       "slotConflict": "This slot conflicts with another booking.",
-      "forbidden": "You do not have permission to access this section."
+      "forbidden": "You do not have permission to access this section.",
+      "rateLimited": "Too many requests. Please try again in a moment.",
+      "server": "The public service is temporarily unavailable. Please try again later.",
+      "network": "Could not connect to the public service. Check your internet connection.",
+      "targetInactive": "This target is not active. Activate it before creating a link."
     },
     "cta": {
       "call": "Call",
@@ -15957,7 +15979,9 @@
           "createdAt": "Created at",
           "viewLink": "View link",
           "actions": "Actions"
-        }
+        },
+        "draftWarning": "Draft — link will not open",
+        "draftHelp": "Only active targets can receive a public link. Activate it first."
       },
       "approvals": {
         "title": "Pending booking requests",
@@ -16143,6 +16167,11 @@
     "previous": "Previous",
     "next": "Next",
     "newEvent": "New event",
+    "eventActions": "Event actions",
+    "closeActions": "Close",
+    "reschedule": "Reschedule",
+    "cancelEvent": "Cancel event",
+    "archiveEvent": "Archive",
     "fieldTitle": "Title",
     "fieldDate": "Date",
     "fieldType": "Type",

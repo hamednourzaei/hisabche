@@ -81,10 +81,52 @@ export function averagePaymentDelay(settled: readonly SettledInvoiceInput[]): Pa
 
 export const MIN_FORECAST_HISTORY_SAMPLES = 3
 
+/** The windows a request that names none gets: a week, and a month. */
+export const FORECAST_DEFAULT_WINDOWS: readonly number[] = [7, 30]
+
+/** The longest horizon the cash forecast will project. */
+export const FORECAST_MAX_HORIZON_DAYS = 365
+
+/**
+ * The projection windows a request asked for.
+ *
+ * `windows` is the explicit list (`7,30,60`); `horizon` is the single forward
+ * horizon the owner picks on the dashboard (`30`, `60`, `90`). A malformed
+ * value falls back to the default rather than failing the read — the forecast
+ * is a report, and a bad query string must not turn into a 500.
+ *
+ * ⚠️ `horizon` was previously ignored: the dashboard sent `days=30` while this
+ * route only read `horizon`, so the horizon selector moved nothing. The parser
+ * lives here (pure) so a test can prove the mapping without a database.
+ */
+export function parseForecastWindows(query: {
+  horizon?: string | undefined
+  windows?: string | undefined
+}): number[] {
+  const windows = query.windows
+  if (windows) {
+    const parsed = windows
+      .split(',')
+      .map((value) => Number(value.trim()))
+      .filter((n) => Number.isInteger(n) && n > 0 && n <= FORECAST_MAX_HORIZON_DAYS)
+    if (parsed.length > 0) return parsed
+  }
+
+  const horizon = Number(query.horizon)
+  if (Number.isInteger(horizon) && horizon > 0 && horizon <= FORECAST_MAX_HORIZON_DAYS) {
+    // `[7, 7]` would draw the same window twice; a 7-day horizon is one window.
+    return horizon === FORECAST_DEFAULT_WINDOWS[0]
+      ? [horizon]
+      : [FORECAST_DEFAULT_WINDOWS[0]!, horizon]
+  }
+
+  return [...FORECAST_DEFAULT_WINDOWS]
+}
+
 export type ForecastConfidenceStatus = 'ok' | 'insufficient_data'
 
 export interface ForecastWindow {
-  /** 7 or 30. */
+  /** One of the requested horizons (7, 30, 60 or 90 by default). */
   days: number
   /** Whether settled invoice history was sufficient to project cash reliably. */
   status: ForecastConfidenceStatus

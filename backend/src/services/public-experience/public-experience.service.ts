@@ -895,11 +895,21 @@ export class PublicExperienceService {
     const table = input.targetType === 'showcase' ? 'showcases' : 'booking_pages'
     const { data: target } = await this.db
       .from(table)
-      .select('id, slug')
+      .select('id, slug, status')
       .eq('id', input.targetId)
       .eq('workspace_id', workspaceId)
       .maybeSingle()
     if (!target) throw new PublicExperienceError(404, 'TARGET_NOT_FOUND')
+    if (target.status !== 'active') {
+      throw new PublicExperienceError(
+        409,
+        'PUBLIC_TARGET_NOT_ACTIVE',
+        'Target must be active before a public link can be created',
+        {
+          targetStatus: target.status ?? 'unknown',
+        },
+      )
+    }
 
     const { rawToken, tokenHash } = generatePublicToken()
     const expiresAt =
@@ -1114,6 +1124,25 @@ export class PublicExperienceService {
       .maybeSingle()
     if (!link) throw new PublicExperienceError(404, 'PUBLIC_LINK_NOT_FOUND')
     if (link.revoked_at) throw new PublicExperienceError(410, 'PUBLIC_LINK_REVOKED')
+
+    // The link can be old; the target may have been archived since. Sending it
+    // would hand the customer a URL that opens «not found».
+    const targetTable = link.target_type === 'showcase' ? 'showcases' : 'booking_pages'
+    const { data: target } = await this.db
+      .from(targetTable)
+      .select('id, status')
+      .eq('id', link.target_id)
+      .eq('workspace_id', workspaceId)
+      .maybeSingle()
+    if (!target) throw new PublicExperienceError(404, 'TARGET_NOT_FOUND')
+    if (target.status !== 'active') {
+      throw new PublicExperienceError(
+        409,
+        'PUBLIC_TARGET_NOT_ACTIVE',
+        'Target must be active before a public link can be sent',
+        { targetStatus: target.status ?? 'unknown' },
+      )
+    }
 
     const sentAt = new Date().toISOString()
     await this.auditService

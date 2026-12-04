@@ -321,7 +321,12 @@ export function recordGoldMeltScrapMovement(input: {
 
 export interface GoldReportRowInput {
   readonly karat: Karat
-  readonly grossWeightMg: number
+  /**
+   * Gross (stone-included) weight where the source records one. An invoice line
+   * stores only the net metal weight, so its gross is `null` — the report says
+   * «not recorded» rather than copying the net weight into a gross column.
+   */
+  readonly grossWeightMg: number | null
   readonly netWeightMg: number
   readonly operationType: 'sale' | 'supplier_purchase' | 'second_hand_purchase' | 'melt'
   readonly revenueMinor: number | null
@@ -333,11 +338,14 @@ export function summarizeGoldReportByKarat(rows: readonly GoldReportRowInput[]) 
   const byKarat = new Map<
     Karat,
     {
-      grossWeightMg: number
+      grossWeightMg: number | null
       netWeightMg: number
+      revenueMinor: number | null
+      costMinor: number | null
       makingChargeProfitMinor: number
       profitTotal: number
       allProfitKnown: boolean
+      hasSale: boolean
       secondHandTotalMinor: number
       operationCount: number
     }
@@ -345,25 +353,42 @@ export function summarizeGoldReportByKarat(rows: readonly GoldReportRowInput[]) 
 
   for (const r of rows) {
     const acc = byKarat.get(r.karat) ?? {
-      grossWeightMg: 0,
+      grossWeightMg: 0 as number | null,
       netWeightMg: 0,
+      revenueMinor: 0 as number | null,
+      costMinor: 0 as number | null,
       makingChargeProfitMinor: 0,
       profitTotal: 0,
       allProfitKnown: true,
+      hasSale: false,
       secondHandTotalMinor: 0,
       operationCount: 0,
     }
-    acc.grossWeightMg += r.grossWeightMg
+    // A total that includes a row whose number was never recorded is not a
+    // smaller total — it is unknown, and stays `null` (CLAUDE.md: unknown is
+    // not zero).
+    if (r.grossWeightMg === null) acc.grossWeightMg = null
+    else if (acc.grossWeightMg !== null) acc.grossWeightMg += r.grossWeightMg
     acc.netWeightMg += r.netWeightMg
+    if (r.revenueMinor === null) acc.revenueMinor = null
+    else if (acc.revenueMinor !== null) acc.revenueMinor += r.revenueMinor
+    if (r.costMinor === null) acc.costMinor = null
+    else if (acc.costMinor !== null) acc.costMinor += r.costMinor
     acc.makingChargeProfitMinor += r.makingChargeMinor
     acc.operationCount += 1
     if (r.operationType === 'second_hand_purchase' && r.costMinor !== null) {
       acc.secondHandTotalMinor += r.costMinor
     }
-    if (r.revenueMinor === null || r.costMinor === null) {
-      acc.allProfitKnown = false
-    } else {
-      acc.profitTotal += r.revenueMinor - r.costMinor
+    // Profit is a SALE's margin. Buying scrap or melting a piece is not a loss
+    // of that amount, so only a sale row can move — or block — the profit. A
+    // karat with no sale has no profit to state, and stays `null`.
+    if (r.operationType === 'sale') {
+      acc.hasSale = true
+      if (r.revenueMinor === null || r.costMinor === null) {
+        acc.allProfitKnown = false
+      } else {
+        acc.profitTotal += r.revenueMinor - r.costMinor
+      }
     }
     byKarat.set(r.karat, acc)
   }
@@ -372,8 +397,10 @@ export function summarizeGoldReportByKarat(rows: readonly GoldReportRowInput[]) 
     karat,
     grossWeightMg: acc.grossWeightMg,
     netWeightMg: acc.netWeightMg,
+    revenueMinor: acc.revenueMinor,
+    costMinor: acc.costMinor,
     makingChargeProfitMinor: acc.makingChargeProfitMinor,
-    profitMinor: acc.allProfitKnown ? acc.profitTotal : null,
+    profitMinor: acc.hasSale && acc.allProfitKnown ? acc.profitTotal : null,
     secondHandTotalMinor: acc.secondHandTotalMinor,
     operationCount: acc.operationCount,
   }))

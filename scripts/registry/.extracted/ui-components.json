@@ -1,5 +1,5 @@
 {
-  "count": 503,
+  "count": 504,
   "components": [
     {
       "file": "packages/ui/src/components/ui/accounting/accounting-treasury-panel.tsx",
@@ -4111,7 +4111,7 @@
       "exports": [
         {
           "symbol": "GoldRateBoardPanel",
-          "line": 48
+          "line": 55
         }
       ]
     },
@@ -4146,7 +4146,7 @@
       "exports": [
         {
           "symbol": "PublicBookingStatusView",
-          "line": 9
+          "line": 10
         }
       ]
     },
@@ -4155,7 +4155,7 @@
       "exports": [
         {
           "symbol": "PublicBookingView",
-          "line": 23
+          "line": 24
         }
       ]
     },
@@ -4169,11 +4169,20 @@
       ]
     },
     {
+      "file": "packages/ui/src/components/ui/public-experience/public-link-error.ts",
+      "exports": [
+        {
+          "symbol": "PUBLIC_LINK_ERROR_COPY",
+          "line": 66
+        }
+      ]
+    },
+    {
       "file": "packages/ui/src/components/ui/public-experience/public-showcase-view.tsx",
       "exports": [
         {
           "symbol": "PublicShowcaseView",
-          "line": 19
+          "line": 20
         }
       ]
     },

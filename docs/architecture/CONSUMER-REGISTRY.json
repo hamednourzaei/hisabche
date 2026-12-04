@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "totalEndpoints": 1242,
+  "totalEndpoints": 1248,
   "counts": {
-    "NO_DIRECT_UI_CALLER": 549,
+    "NO_DIRECT_UI_CALLER": 555,
     "CONNECTED_TO_UI": 436,
     "ADMIN_OR_INTERNAL": 173,
     "PUBLIC_OR_WEBHOOK": 72,
@@ -5587,6 +5587,48 @@
       "method": "POST",
       "path": "/api/ops/omega/hse-compliance",
       "classification": "CONNECTED_TO_UI",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/operational-calendar.routes.ts",
+      "method": "GET",
+      "path": "/api/operational-events",
+      "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/operational-calendar.routes.ts",
+      "method": "POST",
+      "path": "/api/operational-events",
+      "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/operational-calendar.routes.ts",
+      "method": "PATCH",
+      "path": "/api/operational-events/:id",
+      "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/operational-calendar.routes.ts",
+      "method": "POST",
+      "path": "/api/operational-events/:id/reschedule",
+      "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/operational-calendar.routes.ts",
+      "method": "POST",
+      "path": "/api/operational-events/:id/cancel",
+      "classification": "NO_DIRECT_UI_CALLER",
+      "tenantScoped": true
+    },
+    {
+      "routeFile": "backend/src/routes/operational-calendar.routes.ts",
+      "method": "DELETE",
+      "path": "/api/operational-events/:id",
+      "classification": "NO_DIRECT_UI_CALLER",
       "tenantScoped": true
     },
     {

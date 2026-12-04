@@ -614,11 +614,15 @@
       "exports": [
         {
           "symbol": "ALL_CAPABILITIES",
-          "line": 16
+          "line": 26
+        },
+        {
+          "symbol": "capabilitiesForRole",
+          "line": 38
         },
         {
           "symbol": "registerMeRoutes",
-          "line": 67
+          "line": 58
         }
       ]
     },

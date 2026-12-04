@@ -72,7 +72,7 @@ export function useOperationalCalendar(window: CalendarWindow, requested = true)
       const params = new URLSearchParams({ from: window.from, to: window.to })
       if (window.types && window.types.length > 0) params.set('types', window.types.join(','))
       if (window.branchId) params.set('branchId', window.branchId)
-      return (await apiClient.get<CalendarResult>(`/operational-events?${params.toString()}`)).data
+      return (await apiClient.get<CalendarResult>('/operational-events', { params })).data
     },
     enabled: ready && requested && !!window.from && !!window.to,
     staleTime: 30_000,

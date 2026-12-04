@@ -13,6 +13,7 @@ import { authenticate } from '../middleware/auth.middleware'
 import { requireCapability } from '../middleware/authorize.middleware'
 import { requireWorkspaceContext } from '../middleware/workspace.middleware'
 import { ForecastService } from '../services/intelligence/forecast.service'
+import { parseForecastWindows } from '../services/intelligence/forecast.domain'
 
 export async function intelligenceForecastRoutes(fastify: FastifyInstance) {
   const service = new ForecastService()
@@ -34,19 +35,7 @@ export async function intelligenceForecastRoutes(fastify: FastifyInstance) {
           horizon?: string
           windows?: string
         }
-        let windowDays: number[] = [7, 30]
-        if (windows) {
-          const parsed = windows
-            .split(',')
-            .map((v) => Number(v.trim()))
-            .filter((n) => Number.isInteger(n) && n > 0 && n <= 365)
-          if (parsed.length > 0) windowDays = parsed
-        } else if (horizon) {
-          const h = Number(horizon)
-          if (Number.isInteger(h) && (h === 30 || h === 60 || h === 90 || (h > 0 && h <= 365))) {
-            windowDays = [7, h]
-          }
-        }
+        const windowDays = parseForecastWindows({ horizon, windows })
         return reply.send(await service.cashForecast(request.tenancy, windowDays))
       } catch (err) {
         fastify.log.error(err)

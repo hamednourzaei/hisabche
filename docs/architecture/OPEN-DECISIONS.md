@@ -21,7 +21,7 @@ Companion documents, so this is not a third list of the same thing:
 | ID   | Decision                                                                                                                                                     | Status                 | Measured today | Blocks | Reversible default in force                                                                | Revisit when                                                                          |
 | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------- | -------------- | ------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
 | D-01 | Business size: the code stores four bands (`solo` / `small` / `medium` / `large`); V64 §5.1 asks for four headcount bands (`solo` / `2-5` / `6-20` / `more`) | `NEEDS_OWNER_DECISION` | 4 bands        | none   | `solo` accepted (owner, 15 Nov 2026); the other three unchanged; no migration, no backfill | the owner maps today's rows onto V64's four headcount bands                           |
-| D-02 | The 16 hooks `packages/api` exports that no application calls: wire, keep as library surface, or delete                                                      | `NEEDS_OWNER_DECISION` | 16 hooks       | none   | kept, unwired, undeleted                                                                   | the owner has reviewed `docs/architecture/universal-core/UNUSED-HOOKS.csv` row by row |
+| D-02 | The 20 hooks `packages/api` exports that no application calls: wire, keep as library surface, or delete                                                      | `NEEDS_OWNER_DECISION` | 20 hooks       | none   | kept, unwired, undeleted                                                                   | the owner has reviewed `docs/architecture/universal-core/UNUSED-HOOKS.csv` row by row |
 
 No agent adds a row here for a decision nobody asked for: an invented decision is worse than a
 visible open one.
@@ -85,15 +85,17 @@ before any code changes; it is not needed for a test run.
 
 ---
 
-## 3. D-02 — the 70 hooks with no consumer
+## 3. D-02 — the hooks with no consumer
 
 ### Measured
 
-- **717** exported hooks in `packages/api/src/hooks` (`scripts/api/unused-hooks.mjs`).
-- **52** of them are called by no application, package or sibling hook (53 until 13 Nov 2026, when the return dialog's exchange began calling `useExchangeInvoice`). They are the 52 data rows
+- **951** exported hooks in `packages/api/src/hooks` (`scripts/api/unused-hooks.mjs`).
+- **20** of them are called by no application, package or sibling hook (53 until 13 Nov 2026, when
+  the return dialog's exchange began calling `useExchangeInvoice`; 16 until 4 Dec 2026, when the
+  operational-calendar and omega-core-engines hooks landed). They are the 20 data rows
   of `docs/architecture/universal-core/UNUSED-HOOKS.csv`.
-- **36** of the 52 name a request path that matches a registered route, quoted as `file:line`; the
-  other 17 name no route that either the Fastify backend or the local engine has.
+- **18** of the 20 name a request path that matches a registered route, quoted as `file:line`; the
+  other 2 name no route that either the Fastify backend or the local engine has.
 - Every row's `decision` cell reads `NEEDS_OWNER_DECISION`, and
   `packages/validation/src/__tests__/unused-hooks-ledger.test.ts` fails if the CSV goes stale.
 
@@ -107,8 +109,8 @@ the owner can tell which:
 3. a library surface kept for a client that is not in this repository — wiring or deleting it both
    break somebody's build.
 
-The mistake is cheap in the wrong direction: 52 screens is weeks of work and a larger surface to
-support, and 53 deletions is irreversible in practice once a customer has used them.
+The mistake is cheap in the wrong direction: 20 screens is weeks of work and a larger surface to
+support, and 20 deletions is irreversible in practice once a customer has used them.
 
 ### Options
 

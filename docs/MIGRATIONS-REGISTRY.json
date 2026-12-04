@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "totalMigrations": 334,
-  "withVerifyScript": 204,
+  "totalMigrations": 336,
+  "withVerifyScript": 206,
   "withoutVerifyScript": 130,
-  "withPgTest": 220,
+  "withPgTest": 222,
   "withoutPgTest": 114,
   "migrations": [
     {
@@ -4121,11 +4121,10 @@
         "omega_ifrs16_leases",
         "omega_ssp_allocations",
         "omega_transfer_pricing_records",
-        "omega_utility_bills",
-        "public"
+        "omega_utility_bills"
       ],
       "columnsAdded": [],
-      "functionsChanged": [],
+      "functionsChanged": ["auth_workspace_ids"],
       "triggersChanged": [],
       "rlsChanges": [],
       "constraintsAndIndexes": [
@@ -4185,6 +4184,24 @@
       "minBackendVersion": "0.0.1",
       "minClientVersion": "0.0.1",
       "destructiveClassification": "ADDITIVE_OR_IDEMPOTENT"
+    },
+    {
+      "id": "operational-calendar-01",
+      "filename": "docs/operational-calendar-01-migration.sql",
+      "dependencies": ["base-schema-migration.sql"],
+      "tablesChanged": ["operational_events"],
+      "columnsAdded": [],
+      "functionsChanged": ["operational_events_touch", "reschedule_operational_event"],
+      "triggersChanged": ["operational_events_touch_trg"],
+      "rlsChanges": [],
+      "constraintsAndIndexes": ["operational_events_source_uniq", "operational_events_window_idx"],
+      "backfillBehavior": "CONTAINS_DML_BACKFILL",
+      "verificationScript": "docs/VERIFY-operational-calendar-01.sql",
+      "pgTest": "backend/src/__tests__/operational-calendar.pg.test.ts",
+      "rollbackPolicy": "EXPLICIT_ROLLBACK_BLOCK",
+      "minBackendVersion": "0.0.1",
+      "minClientVersion": "0.0.1",
+      "destructiveClassification": "DESTRUCTIVE_DROP_TABLE"
     },
     {
       "id": "operational-profile-01",
@@ -5359,6 +5376,24 @@
       "minBackendVersion": "0.0.1",
       "minClientVersion": "0.0.1",
       "destructiveClassification": "DESTRUCTIVE_DROP_COLUMN"
+    },
+    {
+      "id": "plan-limits-atomicity-01",
+      "filename": "docs/plan-limits-atomicity-01-migration.sql",
+      "dependencies": ["base-schema-migration.sql"],
+      "tablesChanged": [],
+      "columnsAdded": [],
+      "functionsChanged": ["create_public_link_within_limit"],
+      "triggersChanged": [],
+      "rlsChanges": [],
+      "constraintsAndIndexes": [],
+      "backfillBehavior": "CONTAINS_DML_BACKFILL",
+      "verificationScript": "docs/VERIFY-plan-limits-atomicity-01.sql",
+      "pgTest": "backend/src/__tests__/plan-limits-atomicity.pg.test.ts",
+      "rollbackPolicy": "EXPLICIT_ROLLBACK_BLOCK",
+      "minBackendVersion": "0.0.1",
+      "minClientVersion": "0.0.1",
+      "destructiveClassification": "ADDITIVE_OR_IDEMPOTENT"
     },
     {
       "id": "plan-limits",

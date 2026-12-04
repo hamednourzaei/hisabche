@@ -96,6 +96,10 @@ function fakeRepo(invoice: InvoiceFixture | null) {
     recorded,
     paymentIdByClientRequestId: async (): Promise<string | null> => null,
     openInvoicesFor: async () => [],
+    // A payment settles only what it names; no purchase order is linked in
+    // these fixtures, so the three-way gate finds nothing to match.
+    purchaseOrderIdsOf: async () => new Map<string, string>(),
+    hasApprovedWorkflow: async () => false,
     openInvoicesByIds: async () =>
       invoice
         ? [

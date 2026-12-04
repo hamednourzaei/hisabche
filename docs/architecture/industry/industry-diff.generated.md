@@ -14,8 +14,8 @@ Sources read by the generator: `packages/validation/src/schemas/industry-profile
 | Specialised profile | 60 |
 | General-purpose baseline | 7 |
 | Exact match with `JOURNEY_INDUSTRIES` | 14 |
-| Available capabilities | 17 |
-| Partial capabilities | 37 |
+| Available capabilities | 20 |
+| Partial capabilities | 34 |
 
 ## Industry registry
 
@@ -110,8 +110,8 @@ Sources read by the generator: `packages/validation/src/schemas/industry-profile
 | `table_service` | partial | فعال (جزئی) |
 | `serialized_items` | partial | فعال (جزئی) |
 | `auto_fitments` | partial | فعال (جزئی) |
-| `gold_purity` | partial | فعال (جزئی) |
-| `making_charges` | partial | فعال (جزئی) |
+| `gold_purity` | available | فعال |
+| `making_charges` | available | فعال |
 | `resource_capacity` | partial | فعال (جزئی) |
 | `work_queue_sla` | partial | فعال (جزئی) |
 | `sales_orders` | partial | فعال (جزئی) |
@@ -135,7 +135,7 @@ Sources read by the generator: `packages/validation/src/schemas/industry-profile
 | `crop_cycle` | partial | فعال (جزئی) |
 | `room_nights` | available | فعال |
 | `currency_exchange` | partial | فعال (جزئی) |
-| `gold_trade` | partial | فعال (جزئی) |
+| `gold_trade` | available | فعال |
 | `pharmacy_prescription` | available | فعال |
 | `pharmacy_dispensing` | available | فعال |
 | `insurance_claims` | available | فعال |

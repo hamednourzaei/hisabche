@@ -50,6 +50,7 @@ const LOCKED_DOWN = [
   'gold-01',
   'repair-parts-01',
   'salon-02',
+  'omega-core-engines-01',
 ] as const
 
 /** Written before the rule; already live. Closed — do not add to it. */
@@ -99,7 +100,10 @@ describe('backend-only tables are locked against clients', () => {
     )
     expect(created.length).toBeGreaterThan(0)
 
-    expect(sql).not.toMatch(/^GRANT[^;]*\bauthenticated\b/m)
+    // Table privileges only. `GRANT EXECUTE ON FUNCTION ... TO authenticated`
+    // is a different object class — the membership oracle `auth_workspace_ids()`
+    // is granted exactly that way everywhere in this repo and is not table access.
+    expect(sql).not.toMatch(/^GRANT[^;]*\bON\s+(?:TABLE\s+)?public\.[^;]*\bauthenticated\b/m)
     expect(sql).not.toMatch(/CREATE POLICY/)
 
     const lockdown = sql.slice(sql.indexOf('DO $lockdown$'))

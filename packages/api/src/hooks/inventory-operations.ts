@@ -53,7 +53,8 @@ export const inventoryOpsKeys = {
   reorder: () => [...inventoryOpsKeys.all, 'reorder'] as const,
   deadStock: (days?: number) => [...inventoryOpsKeys.all, 'dead-stock', days ?? 90] as const,
   shiftHistory: () => [...inventoryOpsKeys.all, 'shift-history'] as const,
-  cashForecast: (days?: number) => [...inventoryOpsKeys.all, 'cash-forecast', days ?? 30] as const,
+  cashForecast: (horizon?: number) =>
+    [...inventoryOpsKeys.all, 'cash-forecast', horizon ?? 30] as const,
   staleOpportunities: () => [...inventoryOpsKeys.all, 'stale-opportunities'] as const,
 }
 
@@ -385,13 +386,17 @@ export interface CashForecast {
   }>
 }
 
-export function useCashForecast(days = 30, options?: { enabled?: boolean }) {
+export function useCashForecast(horizon = 30, options?: { enabled?: boolean }) {
   const ready = useAuthReady()
 
   return useQuery({
-    queryKey: inventoryOpsKeys.cashForecast(days),
+    queryKey: inventoryOpsKeys.cashForecast(horizon),
     queryFn: async (): Promise<CashForecast | null> => {
-      const { data } = await apiClient.get('/intelligence/cash-forecast', { params: { days } })
+      // The route reads `horizon` (7 / 30 / 60 / 90), not `days` — sending the
+      // wrong name left the dashboard's horizon selector moving nothing.
+      const { data } = await apiClient.get('/intelligence/cash-forecast', {
+        params: { horizon },
+      })
       return (data as CashForecast) ?? null
     },
     enabled: ready && (options?.enabled ?? true),

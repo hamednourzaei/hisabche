@@ -1,0 +1,887 @@
+{
+  "generatedAt": "2026-12-04T13:25:46.447Z",
+  "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+  "thresholds": {
+    "industry": 95,
+    "average": 99
+  },
+  "registry": {
+    "available": 20,
+    "partial": 34,
+    "planned": 0
+  },
+  "average": 37,
+  "industries": [
+    {
+      "industryKey": "retail",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "wholesale",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "grocery",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "bakery",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "butcher",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "restaurant",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "cafe",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "fruitVegetable",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "dairy",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "nuts",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "spices",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "jewellery",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "watches",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "currencyExchange",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "clothing",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "fabric",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "fabricRoll",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "shoes",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "carpet",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "tailoring",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "mobilePhones",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "computers",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "computerComponents",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "electronics",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "itServices",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "hardware",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "buildingMaterials",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "paint",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "timber",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "glass",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "construction",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "manufacturing",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "autoParts",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "carDealer",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "mechanic",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "fuel",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "furniture",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "kitchenware",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "homeAppliances",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "stationery",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "toys",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "giftShop",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "pharmacy",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "cosmetics",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "clinic",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "barber",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "beautySalon",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "optician",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "agriculture",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "livestock",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "seedsFertilizer",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "flowers",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "transport",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "freightTransport",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "passengerTransport",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "courier",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "travelAgency",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "realEstate",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "printing",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "photography",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "education",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "laundry",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "repairs",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "wedding",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "security",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "consulting",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    },
+    {
+      "industryKey": "other",
+      "score": 37,
+      "status": "NOT_IMPLEMENTED",
+      "waiver": null,
+      "evidence": {
+        "sha": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+        "registry": "packages/validation/src/schemas/business-capabilities.ts",
+        "available": 20,
+        "partial": 34,
+        "planned": 0
+      }
+    }
+  ]
+}

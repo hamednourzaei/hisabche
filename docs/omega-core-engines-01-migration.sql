@@ -177,39 +177,66 @@ $$;
 REVOKE ALL ON FUNCTION public.auth_workspace_ids() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.auth_workspace_ids() TO authenticated;
 
--- Least-privilege grants + RLS
-DO $$
+-- Backend-owned tables: RLS on, no client policy, service_role only.
+--
+-- ⚠️ These are OMEGA engine records written by backend/src/services/operations.
+-- A client must never reach Supabase and write one directly: that would skip the
+-- capability check, the 67-industry gate and the workspace guard the route
+-- makes. The backend talks to them with the service key; every read a person
+-- sees goes through GET /api/ops/omega/records.
+DO $lockdown$
 DECLARE
-  t TEXT;
+  r record;
 BEGIN
-  FOREACH t IN ARRAY ARRAY[
-    'omega_fraud_scans',
-    'omega_ifrs16_leases',
-    'omega_customs_declarations',
-    'omega_ssp_allocations',
-    'omega_dropship_orders',
-    'omega_transfer_pricing_records',
-    'omega_utility_bills',
-    'omega_carbon_records'
-  ]
+  FOR r IN
+    SELECT policyname, tablename FROM pg_policies
+     WHERE schemaname = 'public'
+       AND tablename = ANY (ARRAY[
+         'omega_fraud_scans',
+         'omega_ifrs16_leases',
+         'omega_customs_declarations',
+         'omega_ssp_allocations',
+         'omega_dropship_orders',
+         'omega_transfer_pricing_records',
+         'omega_utility_bills',
+         'omega_carbon_records'
+       ])
   LOOP
-    EXECUTE format('REVOKE ALL ON TABLE public.%I FROM PUBLIC, anon, authenticated;', t);
-    -- Authenticated users keep CRUD, constrained by the workspace policy below.
-    -- Without this grant the tables are row-secured but unusable for a logged-in
-    -- user, which is not what a `TO authenticated` policy promises.
-    EXECUTE format(
-      'GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.%I TO authenticated;', t);
-    EXECUTE format('GRANT ALL ON TABLE public.%I TO service_role;', t);
-    EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY;', t);
-    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I;', t || '_ws_isolation', t);
-    EXECUTE format(
-      $f$CREATE POLICY %I ON public.%I
-           FOR ALL TO authenticated
-           USING (workspace_id IN (SELECT public.auth_workspace_ids()))
-           WITH CHECK (workspace_id IN (SELECT public.auth_workspace_ids()))$f$,
-      t || '_ws_isolation', t);
+    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', r.policyname, r.tablename);
   END LOOP;
-END $$;
+END $lockdown$;
+
+ALTER TABLE public.omega_fraud_scans ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.omega_fraud_scans FROM PUBLIC, anon, authenticated;
+GRANT ALL ON public.omega_fraud_scans TO service_role;
+
+ALTER TABLE public.omega_ifrs16_leases ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.omega_ifrs16_leases FROM PUBLIC, anon, authenticated;
+GRANT ALL ON public.omega_ifrs16_leases TO service_role;
+
+ALTER TABLE public.omega_customs_declarations ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.omega_customs_declarations FROM PUBLIC, anon, authenticated;
+GRANT ALL ON public.omega_customs_declarations TO service_role;
+
+ALTER TABLE public.omega_ssp_allocations ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.omega_ssp_allocations FROM PUBLIC, anon, authenticated;
+GRANT ALL ON public.omega_ssp_allocations TO service_role;
+
+ALTER TABLE public.omega_dropship_orders ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.omega_dropship_orders FROM PUBLIC, anon, authenticated;
+GRANT ALL ON public.omega_dropship_orders TO service_role;
+
+ALTER TABLE public.omega_transfer_pricing_records ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.omega_transfer_pricing_records FROM PUBLIC, anon, authenticated;
+GRANT ALL ON public.omega_transfer_pricing_records TO service_role;
+
+ALTER TABLE public.omega_utility_bills ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.omega_utility_bills FROM PUBLIC, anon, authenticated;
+GRANT ALL ON public.omega_utility_bills TO service_role;
+
+ALTER TABLE public.omega_carbon_records ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.omega_carbon_records FROM PUBLIC, anon, authenticated;
+GRANT ALL ON public.omega_carbon_records TO service_role;
 
 COMMIT;
 

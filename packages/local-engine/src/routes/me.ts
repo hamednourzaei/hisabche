@@ -5,7 +5,13 @@
 // In offline mode, the user always has role 'owner' with all capabilities.
 // ============================================
 
-import { invoiceDraftSaveSchema, updateProfileSchema } from '@hisabche/validation'
+import {
+  CAPABILITY_CONTRACTS,
+  invoiceDraftSaveSchema,
+  resolveCanonicalRole,
+  roleHoldsCanonicalCapability,
+  updateProfileSchema,
+} from '@hisabche/validation'
 import type { Router } from '../router'
 import type { RouteHandlerContext } from '../types'
 import { requireCapability } from '../auth'
@@ -13,50 +19,35 @@ import { ValidationError } from '../errors'
 import { newId, nowIso } from './people-common'
 import { splitBusinessTypes } from './workspace'
 
-export const ALL_CAPABILITIES = [
-  'ledger.read',
-  'ledger.post',
-  'ledger.reverse',
-  'ledger.lock_period',
-  'account.manage',
-  'payment.read',
-  'payment.record',
-  'payment.cancel',
-  'inventory.read',
-  'inventory.cost.read',
-  'inventory.configure',
-  'stock.adjust',
-  'invoice.read',
-  'invoice.create',
-  'invoice.update',
-  'invoice.delete',
-  'customer.read',
-  'customer.write',
-  'product.read',
-  'product.write',
-  'report.operational.read',
-  'report.financial.read',
-  'budget.read',
-  'budget.manage',
-  'budget.approve',
-  'data.import',
-  'people.presence.read',
-  'member.manage',
-  'workspace.manage',
-  // Protected vertical records (V8 Wave 1): offline mode is always the owner,
-  // so these are advertised too; enforcement still comes from the contract.
-  'clinical.read',
-  'clinical.write',
-  'health_data.audit',
-  'pharmacy.prescription.read',
-  'pharmacy.prescription.write',
-  'pharmacy.dispense',
-] as const
+// The canonical capability list lives in @hisabche/validation. Deriving it here
+// keeps offline parity with the server: the previous hardcoded copy silently
+// drifted and hid 27 capabilities (calendar.*, publiclink.*, purchase.*,
+// payroll.*, warehouse.manage, …) from the offline owner.
+export const ALL_CAPABILITIES: readonly string[] = Object.keys(CAPABILITY_CONTRACTS)
+
+/**
+ * What the signed-in local user actually holds.
+ *
+ * `/governance/my-capabilities` used to answer «owner, every capability» to
+ * everyone. The device enforces the local_user row's role on every write
+ * (`resolveContext` + `requireCapability`), so a viewer was shown actions the
+ * engine then refused with 403 — a dishonest screen on top of a real
+ * permission. The answer now comes from the same contract the enforcement
+ * reads, so screen and engine cannot disagree.
+ */
+export function capabilitiesForRole(role: string | null | undefined): readonly string[] {
+  const resolved = resolveCanonicalRole(role ?? '')
+  if (!resolved) return []
+  return ALL_CAPABILITIES.filter((capability) => roleHoldsCanonicalCapability(resolved, capability))
+}
 
 const CLIENT_ROLE: Record<string, string> = {
   owner: 'owner',
+  admin: 'admin',
   manager: 'admin',
+  cashier: 'member',
   seller: 'member',
+  member: 'member',
   viewer: 'viewer',
 }
 
@@ -66,12 +57,12 @@ function clientRoleOf(role: string | undefined): string {
 
 export function registerMeRoutes(router: Router): void {
   // ─── GET /governance/my-capabilities & /me/capabilities ───────
-  const myCapabilitiesHandler = (_c: RouteHandlerContext) => {
+  const myCapabilitiesHandler = (c: RouteHandlerContext) => {
     return {
-      role: 'owner',
+      role: clientRoleOf(c.ctx.role),
       blockedModules: [],
       hiddenModules: [],
-      capabilities: [...ALL_CAPABILITIES],
+      capabilities: [...capabilitiesForRole(c.ctx.role)],
     }
   }
 

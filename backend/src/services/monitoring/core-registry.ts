@@ -493,6 +493,7 @@ export const CORES: readonly CoreDefinition[] = [
       '/api/v1/workflows',
       '/api/v1/escalations',
       '/api/events',
+      '/api/operational-events',
     ],
     slo: { p95TargetMs: 2000, errorBudgetPercent: 2, queueCapacity: 100 },
   },

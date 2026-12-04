@@ -46,14 +46,15 @@ describe('industrySupportNoteKey', () => {
     expect(industrySupportNoteKey('clothing,jewellery')).toBe(INDUSTRY_NOTE_PARTIAL_KEY)
   })
 
-  it('says "partial" for the gold and courier chains (V8: enabled, registry marks them partial)', () => {
-    // Wave 1 promoted `gold_purity`/`making_charges`/`gold_trade` and
-    // `fleet_dispatch`/`delivery_pod` from "requested" to enabled because the
-    // server routes and PG tests exist. The registry still marks those
+  it('says "partial" for a chain the registry still marks partial, and nothing for a whole one', () => {
+    // Wave 1 promoted `fleet_dispatch`/`delivery_pod` from "requested" to enabled
+    // because the server routes and PG tests exist. The registry still marks those
     // capabilities `partial`, so the note must disclose that — never read as a
     // finished chain.
-    expect(industrySupportNoteKey(['jewellery'])).toBe(INDUSTRY_NOTE_PARTIAL_KEY)
     expect(industrySupportNoteKey(['courier'])).toBe(INDUSTRY_NOTE_PARTIAL_KEY)
+    // The jewellery gold chain became whole when GET /api/gold/report closed the
+    // weight/value report gap; a whole chain must not carry a partial confession.
+    expect(industrySupportNoteKey(['jewellery'])).toBeNull()
   })
 })
 

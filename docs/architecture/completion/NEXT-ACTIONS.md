@@ -1,7 +1,14 @@
 # Next Actions (Ordered by Release Risk & Dependency)
 
-> **Last Verified Commit:** `5d5e5e06` | **Date:** `2026-12-03`
+> **Last Verified Commit:** `c9b88c9b` | **Date:** `2026-12-04`
 > Only genuine unfinished items, open defects, owner decisions, and external blockers are listed here.
+
+## Current execution gate (2026-12-04)
+
+1. **Frozen industry spec:** `docs/master-spec/HISABCHE-67-INDUSTRY-COMPLETENESS-MASTER-SPEC.md` created once and SHA-pinned; only status/evidence-cell updates are allowed.
+2. **Scorer baseline:** `scripts/score-industries.mjs` and `docs/master-spec/SCORES.{json,md}` record `67` industries, `17` available, `37` partial, average `37.00`; scorer exits `1` until unwaived partial capabilities are closed.
+3. **Public link hotfix:** `createPublicLink` now rejects non-active targets with `409 PUBLIC_TARGET_NOT_ACTIVE`; UI labels non-active targets and prevents the create action. `public-experience.routes.test.ts` passed `10/10`; i18n passed `29/29`.
+4. **Owner action still required:** inspect/activate `baharslug` in the owner workspace and confirm pending migrations; no live SQL was executed by the agent.
 
 ## 0. Execution Plan v2.0 — Signature Required Before Any Wave
 

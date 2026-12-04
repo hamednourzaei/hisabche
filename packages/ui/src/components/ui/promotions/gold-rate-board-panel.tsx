@@ -18,6 +18,8 @@ import {
   useFxSettings,
   useGoldOperations,
   useGoldReconciliations,
+  useGoldReport,
+  type GoldReportKaratRow,
   useLatestMetalRate,
   useMetalRateHistory,
   useMyCapabilities,
@@ -37,9 +39,14 @@ import { Input } from '../input'
 import { SegmentedControl } from '../segmented-control'
 import { SelectField } from '../select-field'
 import { useToast } from '../toast-provider'
-import { typedMinor, typedNumber } from '../business-packs/pack-shared'
+import { typedMinor, typedNumber, useMoneyText } from '../business-packs/pack-shared'
 
-type GoldDeskMode = 'secondHand' | 'melt' | 'reconcile' | 'history'
+type GoldDeskMode = 'secondHand' | 'melt' | 'reconcile' | 'report' | 'history'
+
+interface GoldReportTableRow extends GoldReportKaratRow {
+  currency: string
+  key: string
+}
 
 const KARATS: readonly Karat[] = [24, 22, 21, 18, 14, 9]
 const card =
@@ -70,6 +77,8 @@ export function GoldRateBoardPanel() {
   const rateHistory = useMetalRateHistory()
   const recordRate = useRecordMetalRate()
   const operations = useGoldOperations()
+  const goldReport = useGoldReport()
+  const moneyText = useMoneyText()
   const recordSecondHand = useRecordSecondHandGoldPurchase()
   const recordMelt = useRecordGoldMeltScrap()
   const reconciliations = useGoldReconciliations()
@@ -141,6 +150,79 @@ export function GoldRateBoardPanel() {
       labelFallback: tr('gold.rate24k'),
       align: 'end',
       render: (r) => `${formatNumber(r.rate24kMinorPerGram, locale, 0)} ${currency}`,
+    },
+  ]
+
+  // One flat row per (currency, karat): the table never sums two currencies.
+  const reportRows = useMemo<GoldReportTableRow[]>(
+    () =>
+      (goldReport.data?.groups ?? []).flatMap((group) =>
+        group.rows.map((row) => ({
+          ...row,
+          currency: group.currency,
+          key: `${group.currency}-${row.karat}`,
+        })),
+      ),
+    [goldReport.data],
+  )
+
+  const grams = (mg: number | null): string =>
+    mg === null ? '—' : `${formatNumber(milligramsToGrams(mg), locale, 2)} g`
+
+  const reportColumns: TableColumn<GoldReportTableRow>[] = [
+    {
+      id: 'karat',
+      labelKey: 'gold.reportKarat',
+      labelFallback: tr('gold.reportKarat'),
+      render: (r) => `${r.karat}K`,
+    },
+    {
+      id: 'currency',
+      labelKey: 'gold.reportCurrency',
+      labelFallback: tr('gold.reportCurrency'),
+      render: (r) => r.currency,
+    },
+    {
+      id: 'gross',
+      labelKey: 'gold.reportGross',
+      labelFallback: tr('gold.reportGross'),
+      align: 'end',
+      render: (r) => grams(r.grossWeightMg),
+    },
+    {
+      id: 'net',
+      labelKey: 'gold.reportNet',
+      labelFallback: tr('gold.reportNet'),
+      align: 'end',
+      render: (r) => grams(r.netWeightMg),
+    },
+    {
+      id: 'revenue',
+      labelKey: 'gold.reportRevenue',
+      labelFallback: tr('gold.reportRevenue'),
+      align: 'end',
+      render: (r) => (r.revenueMinor === null ? '—' : moneyText(r.revenueMinor, r.currency)),
+    },
+    {
+      id: 'making',
+      labelKey: 'gold.reportMaking',
+      labelFallback: tr('gold.reportMaking'),
+      align: 'end',
+      render: (r) => moneyText(r.makingChargeProfitMinor, r.currency),
+    },
+    {
+      id: 'secondHand',
+      labelKey: 'gold.reportSecondHand',
+      labelFallback: tr('gold.reportSecondHand'),
+      align: 'end',
+      render: (r) => moneyText(r.secondHandTotalMinor, r.currency),
+    },
+    {
+      id: 'profit',
+      labelKey: 'gold.reportProfit',
+      labelFallback: tr('gold.reportProfit'),
+      align: 'end',
+      render: (r) => (r.profitMinor === null ? '—' : moneyText(r.profitMinor, r.currency)),
     },
   ]
 
@@ -290,6 +372,7 @@ export function GoldRateBoardPanel() {
               { value: 'secondHand', label: tr('gold.secondHandTitle') },
               { value: 'melt', label: tr('gold.meltTitle') },
               { value: 'reconcile', label: tr('gold.reconcileTitle') },
+              { value: 'report', label: tr('gold.reportTitle') },
               { value: 'history', label: tr('gold.rateHistory') },
             ]}
           />
@@ -554,6 +637,25 @@ export function GoldRateBoardPanel() {
               </p>
             ) : null}
           </div>
+        ) : deskMode === 'report' ? (
+          goldReport.data?.ready === false ? (
+            <p className="py-4 text-center text-sm text-[hsl(var(--fg-secondary))]">
+              {tr('gold.reportNotReady')}
+            </p>
+          ) : reportRows.length > 0 ? (
+            <DataTable
+              tableId="gold-value-report"
+              t={tr}
+              rows={reportRows}
+              columns={reportColumns}
+              rowKey={(r) => r.key}
+              paginate={false}
+            />
+          ) : (
+            <p className="py-4 text-center text-sm text-[hsl(var(--fg-secondary))]">
+              {tr('gold.reportEmpty')}
+            </p>
+          )
         ) : (rateHistory.data?.length ?? 0) > 0 ? (
           <DataTable
             tableId="gold-rate-history"

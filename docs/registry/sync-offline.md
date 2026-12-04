@@ -1,8 +1,8 @@
 # Sync & Offline Engine Registry
 
 - **scope_paths**: `packages/local-engine/src/**, packages/sync/src/**`
-- **last_verified_commit**: `a83d9e06`
-- **last_verified_date**: `2026-12-03`
+- **last_verified_commit**: `c9b88c9b`
+- **last_verified_date**: `2026-12-04`
 - **entry_count**: `87`
 
 | ID      | name                        | kind         | platforms              | path:symbol                                                                                | canonical owner       | depends-on / used-by                                                   | tests                                                                                                           | status   | last_verified |

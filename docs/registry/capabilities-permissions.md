@@ -1,8 +1,8 @@
 # Capabilities, RBAC & UI Contract Registry
 
 - **scope_paths**: `backend/src/utils/rbac*, backend/src/middleware/**, packages/ui-contract/src/**, docs/workspace-role-capabilities-migration.sql`
-- **last_verified_commit**: `a83d9e06`
-- **last_verified_date**: `2026-12-03`
+- **last_verified_commit**: `c9b88c9b`
+- **last_verified_date**: `2026-12-04`
 - **entry_count**: `41`
 
 > Note: `backend/src/utils/rbac*` matched 0 files on disk; authorization domain/services reside in `backend/src/services/authorization/**` (registered in `domain-core.md`).

@@ -1,5 +1,20 @@
 # Hisabche V13 — Implementation Progress
 
+## Wave 0 — Offline capability parity (2026-12-04)
+
+- **Status:** `IMPLEMENTED_NOT_LIVE_VERIFIED`
+- **Defect 1:** `packages/local-engine/src/routes/me.ts` hardcoded 35 of the 62 canonical capabilities, so the offline owner was silently denied 27 (`calendar.*`, `publiclink.*`, `purchase.*`, `payroll.*`, `stocktake.complete`, `warehouse.manage`, …). The list is now derived from `CAPABILITY_CONTRACTS`; `me-capabilities-parity.test.ts` guards the drift.
+- **Defect 2:** `/governance/my-capabilities` answered `role: 'owner'` with every capability to everyone, while `resolveContext` + `requireCapability` enforce the `local_user` row's role — a viewer was shown writes the engine then refused with 403. It now answers with the row's role and `capabilitiesForRole(role)`.
+- **Verified:** `packages/local-engine` `tsc --noEmit` 0, full suite 118 files / 849 tests pass, eslint 0 errors.
+
+## Wave 1 — Gold weight/value report (2026-12-04)
+
+- **Status:** `IMPLEMENTED_NOT_LIVE_VERIFIED`
+- **Defect:** `gold_purity`, `making_charges` and `gold_trade` all carried one limitation — `GOLD_WEIGHT_VALUE_REPORT_NOT_WIRED`. There was no way to read, per karat, how many grams moved and what they earned or cost.
+- **Implementation:** `summarizeGoldReportByKarat` (`packages/validation/src/schemas/universal-core/gold-jewellery.domain.ts`) now also totals `revenueMinor`/`costMinor` and treats a missing weight as `null`; `MetalRatesService.getGoldReport` reads `gold_operations` + the locked metal snapshot on `invoice_items` through `selectAllPages`, groups by currency (`baseCurrencyOf`) and never adds two currencies; `GET /api/gold/report` (same `read` gate as the rest of the gold desk); `useGoldReport`; a `report` tab in `GoldRateBoardPanel`; 11 keys in `fa`/`af`/`en`.
+- **Unknown stays unknown:** a sale line's cost is the costing engine's, so `costMinor`/`profitMinor` stay `null` and the screen shows «—»; a karat with no sale states no profit; a cancelled invoice contributes nothing; gross weight is `null` for invoice lines (only net is stored).
+- **Verified:** domain `gold-workflow.test.ts` 4/4 · backend `gold-report-http.test.ts` 2/2 (by-karat numbers, cross-tenant isolation, cancelled invoice excluded) · gold route suite 3/3 · UI `gold-report-tab.test.tsx` 4/4 (two currencies on two rows, «—» for unknown, not-ready vs empty) · registry `20 available / 34 partial / 0 planned` (was `17 / 37 / 0`) · `tsc --noEmit` 0 and eslint 0 in every changed package.
+
 ## Execution Plan v2.0 — Idea Catalog 101–300 (2026-12-03)
 
 - **Status:** `IMPLEMENTED_NOT_VERIFIED` — **Wave C (operational calendar, core C5) is built.** Waves A, B, D and E1–E7 have not started.

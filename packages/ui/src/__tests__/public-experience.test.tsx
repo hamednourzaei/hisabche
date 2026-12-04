@@ -17,6 +17,15 @@ vi.mock('next-intl', () => ({
 }))
 
 vi.mock('@hisabche/api', () => ({
+  // `@hisabche/store` wires its auth/session helpers through these exports at
+  // import time; the real module is replaced by this mock.
+  apiClient: {},
+  registerTokenGetter: () => undefined,
+  markTokenReady: () => undefined,
+  setOnUnauthorized: () => undefined,
+  setRefreshSession: () => undefined,
+  setOnSubscriptionExpired: () => undefined,
+  setActiveWorkspaceId: () => undefined,
   apiErrorMessage: (_e: unknown, fallback: string) => fallback,
   useMyCapabilities: () => ({
     isLoading: false,
@@ -50,6 +59,7 @@ vi.mock('@hisabche/api', () => ({
   useDeleteAvailabilityException: () => ({ mutateAsync: vi.fn(), isPending: false }),
   useReplaceAvailabilityRules: () => ({ mutateAsync: vi.fn(), isPending: false }),
   useCreatePublicLink: () => ({ mutateAsync: vi.fn(), isPending: false }),
+  useDeletePublicLink: () => ({ mutateAsync: vi.fn(), isPending: false }),
   useRevokePublicLink: () => ({ mutateAsync: vi.fn(), isPending: false }),
   useSendPublicLink: () => ({ mutateAsync: vi.fn(), isPending: false }),
   useDecidePublicBooking: () => ({ mutateAsync: vi.fn(), isPending: false }),

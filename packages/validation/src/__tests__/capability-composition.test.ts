@@ -50,14 +50,10 @@ describe('the real capability registry', () => {
     }
   })
 
-  it('does not call the five audited overclaims complete', () => {
-    for (const key of [
-      'variants',
-      'serialized_items',
-      'auto_fitments',
-      'gold_purity',
-      'making_charges',
-    ] as const) {
+  it('does not call the audited overclaims complete', () => {
+    // gold_purity / making_charges left this list when GET /api/gold/report
+    // closed their last named gap; the three below still lack a whole chain.
+    for (const key of ['variants', 'serialized_items', 'auto_fitments'] as const) {
       expect(CAPABILITIES[key].status, key).toBe('partial')
     }
   })
@@ -71,7 +67,10 @@ describe('the real capability registry', () => {
       'weight_pricing',
       'length_pricing',
       'multi_unit',
+      'gold_purity',
+      'making_charges',
       'room_nights',
+      'gold_trade',
       'pharmacy_prescription',
       'pharmacy_dispensing',
       'insurance_claims',
@@ -171,7 +170,8 @@ describe('resolveCapabilities', () => {
       'gold_purity',
       'making_charges',
     ])
-    expect(result.partial).toEqual(['gold_purity', 'making_charges'])
+    // Every link of this chain is complete now, so nothing is confessed.
+    expect(result.partial).toEqual([])
     expect(
       result.diagnostics
         .filter((entry) => entry.code === 'DEPENDENCY_ADDED')
@@ -272,7 +272,7 @@ describe('the effective business profile is built from the resolver', () => {
     expect(profile.notes).not.toContain('industry.supportNote.partial')
   })
 
-  it('the jewellery gold chain is claimed AND confessed as partial, not hidden', () => {
+  it('the jewellery gold chain is claimed whole, with a report behind every link', () => {
     const profile = resolveBusinessProfile(['jewellery'])
     expect(profile.capabilities).toEqual([
       'measurement',
@@ -282,8 +282,10 @@ describe('the effective business profile is built from the resolver', () => {
       'making_charges',
       'gold_trade',
     ])
-    expect(profile.partialCapabilities).toEqual(['gold_purity', 'making_charges', 'gold_trade'])
-    expect(profile.notes).toContain('industry.supportNote.partial')
+    // GET /api/gold/report closed the last named gap (the by-karat weight/value
+    // report), so the chain no longer carries a partial confession.
+    expect(profile.partialCapabilities).toEqual([])
+    expect(profile.notes).not.toContain('industry.supportNote.partial')
   })
 
   it('a trade on a partial capability keeps it on and says it is not complete', () => {

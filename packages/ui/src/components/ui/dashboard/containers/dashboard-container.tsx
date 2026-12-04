@@ -20,6 +20,10 @@ import {
   useServiceDeliverySessions,
   useOperationalCalendar,
   useCreateOperationalEvent,
+  useUpdateOperationalEvent,
+  useRescheduleOperationalEvent,
+  useCancelOperationalEvent,
+  useArchiveOperationalEvent,
 } from '@hisabche/api'
 import { useAuthStore } from '@hisabche/store'
 import { X } from 'lucide-react'
@@ -174,6 +178,10 @@ export function DashboardContainer() {
 
   const calendar = useOperationalCalendar(calendarWindow, calendarEnabled)
   const createCalendarEvent = useCreateOperationalEvent()
+  const updateCalendarEvent = useUpdateOperationalEvent()
+  const rescheduleCalendarEvent = useRescheduleOperationalEvent()
+  const cancelCalendarEvent = useCancelOperationalEvent()
+  const archiveCalendarEvent = useArchiveOperationalEvent()
 
   // ⚠️ ONLY THE DEVICE KNOWS THIS (D10): the cloud route has no outbox to
   // count. `null` while unknown — the line is then not drawn, because «0 sales
@@ -489,6 +497,10 @@ export function DashboardContainer() {
             notes: null,
           })
         }
+        onCalendarUpdateEvent={(input) => updateCalendarEvent.mutate(input)}
+        onCalendarRescheduleEvent={(input) => rescheduleCalendarEvent.mutate(input)}
+        onCalendarCancelEvent={(id) => cancelCalendarEvent.mutate(id)}
+        onCalendarArchiveEvent={(id) => archiveCalendarEvent.mutate(id)}
       />
 
       <FirstValueChecklist

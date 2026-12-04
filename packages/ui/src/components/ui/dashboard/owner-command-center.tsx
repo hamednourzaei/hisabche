@@ -10,14 +10,24 @@
 // Never renders `null` / `'insufficient_data'` as `0`.
 // ============================================
 
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import type { CapabilityKey, CapabilityStatus } from '@hisabche/validation'
 import { useCashForecast, useReorderSuggestions } from '@hisabche/api'
+import { Button } from '../button'
 import {
   resolveCommandCenterAlerts,
   type CommandAlertId,
   type CommandCenterMetricValue,
 } from './DashboardRegistry'
+
+/**
+ * The horizons the owner can pick. `7` and `30` are the default pair; `90` is
+ * the quarter. The server projects `[7, horizon]` and the alert reads the
+ * window that matches the choice — it used to read `windows[0]` (always the
+ * 7-day figure) while sending a parameter the route did not read at all.
+ */
+const FORECAST_HORIZONS = [7, 30, 90] as const
+type ForecastHorizon = (typeof FORECAST_HORIZONS)[number]
 
 export interface OwnerCommandCenterProps {
   t: (key: string, fallback?: string) => string
@@ -41,13 +51,19 @@ export function OwnerCommandCenterSection({
   const canForecast = can('report.financial.read') && !hiddenFigureGroups.includes('sales')
   const canInventory = can('inventory.read') && !hiddenFigureGroups.includes('stock')
 
-  const cashForecast = useCashForecast(30, { enabled: canForecast })
+  const [horizon, setHorizon] = useState<ForecastHorizon>(30)
+  const cashForecast = useCashForecast(horizon, { enabled: canForecast })
   const reorder = useReorderSuggestions()
 
   const metrics = useMemo<Partial<Record<CommandAlertId, CommandCenterMetricValue>>>(() => {
     const map: Partial<Record<CommandAlertId, CommandCenterMetricValue>> = {}
     if (canForecast && cashForecast.data) {
-      const nextWindow = cashForecast.data.windows?.[0]
+      const windows = cashForecast.data.windows ?? []
+      // The chosen horizon's own window; fall back to the widest one the
+      // server answered with rather than silently showing another horizon's
+      // figure under this label.
+      const nextWindow =
+        windows.find((window) => window.days === horizon) ?? windows[windows.length - 1]
       if (
         !nextWindow ||
         nextWindow.projectedCashMinor === null ||
@@ -68,7 +84,7 @@ export function OwnerCommandCenterSection({
       }
     }
     return map
-  }, [canForecast, canInventory, cashForecast.data, reorder.data])
+  }, [canForecast, canInventory, cashForecast.data, reorder.data, horizon])
 
   const alerts = useMemo(
     () =>
@@ -89,9 +105,32 @@ export function OwnerCommandCenterSection({
       aria-label={t('dashboard.commandCenter.title', 'مرکز فرمان مدیر')}
       className="mt-4 rounded-2xl border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] p-4"
     >
-      <h3 className="mb-3 text-sm font-semibold text-[hsl(var(--fg-primary))]">
-        {t('dashboard.commandCenter.title', 'هشدارهای تصمیم‌گیری')}
-      </h3>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-sm font-semibold text-[hsl(var(--fg-primary))]">
+          {t('dashboard.commandCenter.title', 'هشدارهای تصمیم‌گیری')}
+        </h3>
+        {canForecast ? (
+          <div
+            role="group"
+            aria-label={t('dashboard.commandCenter.horizon', 'افق پیش‌بینی')}
+            className="flex items-center gap-1"
+          >
+            {FORECAST_HORIZONS.map((days) => (
+              <Button
+                key={days}
+                type="button"
+                size="sm"
+                variant={horizon === days ? 'default' : 'outline'}
+                aria-pressed={horizon === days}
+                onClick={() => setHorizon(days)}
+                className="tabular-nums"
+              >
+                {fmtNumber(days)} {t('dashboard.commandCenter.daysShort', 'روز')}
+              </Button>
+            ))}
+          </div>
+        ) : null}
+      </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {alerts.map((alert) => {
           const metricText =

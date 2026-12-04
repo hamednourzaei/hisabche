@@ -145,7 +145,44 @@ describe('8.5 Gold Trade: Integer Weight, Purity Pricing, Snapshot Immutability,
     ])
 
     expect(report.find((r) => r.karat === 21)?.profitMinor).toBe(12_893)
+    expect(report.find((r) => r.karat === 21)?.revenueMinor).toBe(84_893)
+    expect(report.find((r) => r.karat === 21)?.costMinor).toBe(72_000)
+    expect(report.find((r) => r.karat === 21)?.grossWeightMg).toBe(12_000)
     expect(report.find((r) => r.karat === 18)?.profitMinor).toBeNull()
+    expect(report.find((r) => r.karat === 18)?.revenueMinor).toBeNull()
     expect(report.find((r) => r.karat === 18)?.secondHandTotalMinor).toBe(29_400)
+  })
+
+  it('keeps a weight and revenue total unknown when one line never recorded it', () => {
+    const report = summarizeGoldReportByKarat([
+      {
+        karat: 22,
+        grossWeightMg: 4_000,
+        netWeightMg: 4_000,
+        operationType: 'sale',
+        revenueMinor: 30_000,
+        costMinor: null,
+        makingChargeMinor: 500,
+      },
+      {
+        // An invoice line: only the net weight is recorded, and the cost is not
+        // known until the costing engine prices the layer.
+        karat: 22,
+        grossWeightMg: null,
+        netWeightMg: 1_000,
+        operationType: 'sale',
+        revenueMinor: 8_000,
+        costMinor: null,
+        makingChargeMinor: 200,
+      },
+    ])
+
+    const row = report.find((r) => r.karat === 22)!
+    expect(row.netWeightMg).toBe(5_000)
+    expect(row.grossWeightMg).toBeNull()
+    expect(row.revenueMinor).toBe(38_000)
+    expect(row.costMinor).toBeNull()
+    expect(row.profitMinor).toBeNull()
+    expect(row.makingChargeProfitMinor).toBe(700)
   })
 })

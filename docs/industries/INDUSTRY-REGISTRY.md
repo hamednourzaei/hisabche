@@ -31,7 +31,7 @@
 | 9 | `dairy` | لبنیات / لبنیات / Dairy | صنف | `GENERIC_BUSINESS` | `RETAIL_STORE` | available: multi_unit · partial: batch_expiry | — | `core` | `food_recipe` |
 | 10 | `nuts` | خشکبار و آجیل / خشکبار و آجیل / Dried fruit and nuts | صنف | `GENERIC_BUSINESS` | `RETAIL_STORE` | available: measurement, multi_unit | — | `core` | `everyday_sales` |
 | 11 | `spices` | عطاری و ادویه / عطاری و ادویه / Herbs and spices | صنف | `GENERIC_BUSINESS` | `RETAIL_STORE` | available: measurement, multi_unit · partial: batch_expiry | — | `core` | `everyday_sales` |
-| 12 | `jewellery` | طلا و جواهر / طلا و جواهر / Gold and jewellery | صنف | `RETAIL_STORE` | `RETAIL_STORE` | available: measurement, weight_pricing, multi_unit · partial: gold_purity, making_charges, gold_trade | — | `core` | `value_trade` |
+| 12 | `jewellery` | طلا و جواهر / طلا و جواهر / Gold and jewellery | صنف | `RETAIL_STORE` | `RETAIL_STORE` | available: measurement, weight_pricing, multi_unit, gold_purity, making_charges, gold_trade | — | `core` | `value_trade` |
 | 13 | `watches` | ساعت / ساعت / Watches | صنف | `GENERIC_BUSINESS` | `RETAIL_STORE` | available: measurement, multi_unit · partial: serialized_items, warranty_claims | — | `core, operations` | `sku_serial` |
 | 14 | `currencyExchange` | صرافی / صرافی / Currency exchange | صنف | `GENERIC_BUSINESS` | `RETAIL_STORE` | partial: currency_exchange | — | `core` | `value_trade` |
 | 15 | `clothing` | پوشاک / پوشاک / Clothing | صنف | `RETAIL_STORE` | `RETAIL_STORE` | partial: variants | — | `core` | `sku_serial` |
@@ -117,7 +117,7 @@
 | `everyday_sales` | فروش روزمره و پیشخوان | 10 | `retail`، `grocery`، `fruitVegetable`، `nuts`، `spices`، `kitchenware`، `stationery`، `giftShop`، `cosmetics`، `flowers` | `inventory_catalog`, `sales_invoice` | 5 از 10 |
 | `wholesale_measurement` | عمده‌فروشی و فروش اندازه‌ای | 12 | `wholesale`، `fabric`، `fabricRoll`، `carpet`، `tailoring`، `hardware`، `buildingMaterials`، `paint`، `timber`، `glass`، `fuel`، `seedsFertilizer` | `inventory_catalog`, `pricing_rates`, `sales_invoice`, `vertical_ops` | 10 از 12 |
 | `sku_serial` | SKU، سایز و سریال | 12 | `watches`، `clothing`، `shoes`، `mobilePhones`، `computers`، `computerComponents`، `electronics`، `autoParts`، `carDealer`، `furniture`، `homeAppliances`، `toys` | `inventory_catalog`, `quality_claims`, `sales_invoice`, `work_orders_repair` | 12 از 12 |
-| `value_trade` | معاملات ارزش‌محور | 2 | `jewellery`، `currencyExchange` | `exchange`, `pricing_rates`, `sales_invoice` | 2 از 2 |
+| `value_trade` | معاملات ارزش‌محور | 2 | `jewellery`، `currencyExchange` | `exchange`, `pricing_rates`, `sales_invoice` | 1 از 2 |
 | `food_recipe` | غذا و دستور تهیه | 5 | `bakery`، `butcher`، `restaurant`، `cafe`، `dairy` | `inventory_catalog`, `production_bom`, `sales_invoice`, `sales_orders` | 5 از 5 |
 | `health` | سلامت | 3 | `pharmacy`، `clinic`، `optician` | `appointments_resources`, `inventory_catalog`, `sales_invoice`, `vertical_ops` | 3 از 3 |
 | `booking_services` | نوبت و خدمات | 6 | `barber`، `beautySalon`، `photography`، `education`، `laundry`، `wedding` | `appointments_resources`, `contracts_recurring`, `deposits_installments`, `package_credits`, `sales_invoice`, `vertical_ops`, `work_orders_repair` | 6 از 6 |

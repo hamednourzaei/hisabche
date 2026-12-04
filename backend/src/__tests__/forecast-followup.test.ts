@@ -11,6 +11,7 @@ import {
   averagePaymentDelay,
   findStaleOpportunities,
   forecastCash,
+  parseForecastWindows,
 } from '../services/intelligence/forecast.domain'
 
 const asOf = new Date('2026-09-06T00:00:00Z')
@@ -113,6 +114,31 @@ describe('N3 — the forecast', () => {
       receivables: [{ invoiceId: 'a', outstandingMinor: 0, dueDate: inDays(2) }],
     })
     expect(forecast.windows[0]!.expectedInflowMinor).toBe(0)
+  })
+})
+
+describe('N3 — the horizon the owner picked is the window that is projected', () => {
+  it('defaults to a week and a month when the request names none', () => {
+    expect(parseForecastWindows({})).toEqual([7, 30])
+  })
+
+  it('projects the chosen horizon beside the week', () => {
+    expect(parseForecastWindows({ horizon: '90' })).toEqual([7, 90])
+    expect(parseForecastWindows({ horizon: '60' })).toEqual([7, 60])
+  })
+
+  it('does not draw the same 7-day window twice', () => {
+    expect(parseForecastWindows({ horizon: '7' })).toEqual([7])
+  })
+
+  it('honours an explicit window list over the single horizon', () => {
+    expect(parseForecastWindows({ windows: '7,30,60', horizon: '90' })).toEqual([7, 30, 60])
+  })
+
+  it('falls back to the default instead of failing the report on a bad value', () => {
+    expect(parseForecastWindows({ horizon: 'abc' })).toEqual([7, 30])
+    expect(parseForecastWindows({ horizon: '400' })).toEqual([7, 30])
+    expect(parseForecastWindows({ windows: '0,-1,abc' })).toEqual([7, 30])
   })
 })
 

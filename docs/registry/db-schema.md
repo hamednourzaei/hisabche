@@ -1,8 +1,8 @@
 # Database Schema Registry
 
 - **scope_paths:** `docs/*-migration.sql, docs/base-schema-migration.sql, docs/MIGRATIONS-REGISTRY.json`
-- **last_verified_commit:** `a83d9e06`
-- **last_verified_date:** `2026-12-03`
+- **last_verified_commit:** `c9b88c9b`
+- **last_verified_date:** `2026-12-04`
 - **entry_count:** `817`
 
 Summary: 395 tables (339 with RLS, 56 without RLS), 301 functions/RPCs, 117 unique triggers (from 175 trigger definitions across 358 SQL files).

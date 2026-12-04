@@ -82,6 +82,15 @@ vi.mock('../middleware/authorize.middleware', () => ({
   },
 }))
 
+// The 67-industry gate is a second, separate authorization. The fake database
+// here has no workspace profile, so it is stubbed to «allowed» — exactly what an
+// undeclared workspace gets in production. The profile gate itself is proved in
+// omega-core-engines-security.test.ts and the profile-capability tests.
+vi.mock('../middleware/profile-capability.middleware', () => ({
+  requireAnyProfileCapability: () => async () => undefined,
+  requireProfileCapability: () => async () => undefined,
+}))
+
 // Hoisted with the mock factory: the route's guard records what it was asked for.
 const capabilities = vi.hoisted(() => [] as string[])
 

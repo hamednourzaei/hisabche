@@ -124,8 +124,16 @@ describe('the dashboard: hidden means not fetched', () => {
     )
     // A figure the server did not tell is left out, never drawn as zero.
     expect(container).toContain('hiddenFigures={kpis?.hidden ?? []}')
-    expect(view).toContain("{hiddenFigures.includes('sales') ? null : (")
-    expect(view).toContain("{hiddenFigures.includes('stockValue') ? null : (")
+    // The card is gated by a derived boolean that folds the hidden list in, so a
+    // hidden figure is never fetched-then-CSS-hidden and never rendered as zero.
+    expect(view).toContain(
+      "const showHeroSales = show?.kpis !== false && !hiddenFigures.includes('sales')",
+    )
+    expect(view).toContain(
+      "const showStock = show?.kpis !== false && !hiddenFigures.includes('stockValue')",
+    )
+    expect(view).toContain('{showHeroSales ? (')
+    expect(view).toContain('{showStock ? (')
   })
 })
 

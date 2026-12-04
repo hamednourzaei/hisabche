@@ -18,8 +18,8 @@
 | `table_service` | partial | `EXISTING_BUT_INCOMPLETE` | `sales_orders` | partial | ۰ |
 | `serialized_items` | partial | `EXISTING_BUT_INCOMPLETE` | `inventory_catalog` | partial | 9 |
 | `auto_fitments` | partial | `EXISTING_BUT_INCOMPLETE` | `inventory_catalog` | partial | 2 |
-| `gold_purity` | partial | `EXISTING_BUT_INCOMPLETE` | `pricing_rates` | available | 1 |
-| `making_charges` | partial | `EXISTING_BUT_INCOMPLETE` | `pricing_rates` | available | 1 |
+| `gold_purity` | available | `EXISTING_AND_VERIFIED` | `pricing_rates` | available | 1 |
+| `making_charges` | available | `EXISTING_AND_VERIFIED` | `pricing_rates` | available | 1 |
 | `resource_capacity` | partial | `EXISTING_BUT_INCOMPLETE` | `appointments_resources` | partial | 5 |
 | `work_queue_sla` | partial | `EXISTING_BUT_INCOMPLETE` | `work_orders_repair` | partial | 5 |
 | `sales_orders` | partial | `EXISTING_BUT_INCOMPLETE` | `sales_orders` | partial | ۰ |
@@ -43,7 +43,7 @@
 | `crop_cycle` | partial | `EXISTING_BUT_INCOMPLETE` | `agriculture_livestock` | partial | 1 |
 | `room_nights` | available | `EXISTING_AND_VERIFIED` | `vertical_ops` | available | ۰ |
 | `currency_exchange` | partial | `EXISTING_BUT_INCOMPLETE` | `exchange` | partial | 1 |
-| `gold_trade` | partial | `EXISTING_BUT_INCOMPLETE` | `pricing_rates` | available | 1 |
+| `gold_trade` | available | `EXISTING_AND_VERIFIED` | `pricing_rates` | available | 1 |
 | `pharmacy_prescription` | available | `EXISTING_AND_VERIFIED` | `vertical_ops` | available | 1 |
 | `pharmacy_dispensing` | available | `EXISTING_AND_VERIFIED` | `vertical_ops` | available | 1 |
 | `insurance_claims` | available | `EXISTING_AND_VERIFIED` | `vertical_ops` | available | 1 |

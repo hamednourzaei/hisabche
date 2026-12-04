@@ -11,13 +11,19 @@ import {
   planSecondHandGoldPurchase,
   reconcileGoldLocationWeights,
   recordGoldMeltScrapMovement,
+  summarizeGoldReportByKarat,
   type GoldMeltScrapRequest,
   type GoldReconcileLocationRequest,
+  type GoldReportRowInput,
+  type Karat,
   type SecondHandGoldPurchaseRequest,
 } from '@hisabche/validation'
 import { supabase } from '../../db'
 import { DatabaseError } from '../../errors/database.error'
 import { ValidationError } from '../../errors/validation.error'
+import { selectAllPages } from '../../utils/fetch-all-pages'
+import { majorToMinor } from '../../utils/money-units'
+import { baseCurrencyOf } from '../base-currency'
 import type { TenancyContext } from '../tenancy.service'
 
 const isNotReady = (error: { code?: string } | null) =>
@@ -25,6 +31,96 @@ const isNotReady = (error: { code?: string } | null) =>
   error?.code === 'PGRST205' ||
   error?.code === 'PGRST202' ||
   error?.code === '42883'
+
+/** A karat the domain knows; anything else cannot be grouped into the report. */
+const asKarat = (value: unknown): Karat | null => {
+  const karat = Number(value)
+  return karat === 9 || karat === 14 || karat === 18 || karat === 21 || karat === 22 || karat === 24
+    ? karat
+    : null
+}
+
+type SupabaseError = { message: string; code?: string }
+
+export interface GoldReportInvoiceMeta {
+  type: string
+  currency: string
+  status: string
+}
+
+/**
+ * The pure half of `getGoldReport`: turn the rows the two sources return into
+ * per-currency, per-karat aggregates. Kept separate so a real-Postgres test can
+ * feed it the exact shapes Postgres returns (bigint and numeric arrive as
+ * strings) without standing up a Supabase client.
+ */
+export function buildGoldReportGroups(input: {
+  baseCurrency: string
+  operations: readonly Record<string, unknown>[]
+  lines: readonly Record<string, unknown>[]
+  invoices: ReadonlyMap<string, GoldReportInvoiceMeta>
+}) {
+  const { baseCurrency, operations, lines, invoices } = input
+  const rowsByCurrency = new Map<string, GoldReportRowInput[]>()
+  const add = (currency: string, row: GoldReportRowInput) => {
+    const bucket = rowsByCurrency.get(currency) ?? []
+    bucket.push(row)
+    rowsByCurrency.set(currency, bucket)
+  }
+
+  for (const op of operations) {
+    const karat = asKarat(op.karat)
+    if (karat === null) continue
+    const inputWeight = Number(op.input_weight_mg)
+    if (!Number.isFinite(inputWeight) || inputWeight <= 0) continue
+    const recovered = op.recovered_pure_mg == null ? inputWeight : Number(op.recovered_pure_mg)
+    const secondHand = String(op.operation_type) === 'second_hand_purchase'
+    add(baseCurrency, {
+      karat,
+      grossWeightMg: inputWeight,
+      netWeightMg: Number.isFinite(recovered) ? recovered : inputWeight,
+      operationType: secondHand ? 'second_hand_purchase' : 'melt',
+      // Buying scrap earns no sale revenue: zero, not «unknown».
+      revenueMinor: 0,
+      // The money the shop paid for scrap is a real cost; a melt's waste is a
+      // loss, not a cost of goods, so it stays out of the cost column.
+      costMinor: secondHand && op.net_credit_minor != null ? Number(op.net_credit_minor) : null,
+      makingChargeMinor: 0,
+    })
+  }
+
+  for (const line of lines) {
+    const invoice = invoices.get(String(line.invoice_id ?? ''))
+    if (!invoice || invoice.status === 'cancelled') continue
+    const karat = asKarat(line.metal_purity_karat)
+    if (karat === null) continue
+    const netWeight = Number(line.metal_net_weight_mg)
+    if (!Number.isFinite(netWeight) || netWeight <= 0) continue
+    const isSale = invoice.type === 'sale'
+    const totalMinor =
+      line.total_price == null
+        ? null
+        : majorToMinor(line.total_price as number | string, invoice.currency)
+    add(invoice.currency, {
+      karat,
+      // The line stores the net metal weight only — a gross column would be
+      // an invented number.
+      grossWeightMg: null,
+      netWeightMg: netWeight,
+      operationType: isSale ? 'sale' : 'supplier_purchase',
+      // A supplier purchase earns no sale revenue: zero, not «unknown».
+      revenueMinor: isSale ? totalMinor : 0,
+      // A sale's cost comes from the costing engine, not from this row.
+      costMinor: isSale ? null : totalMinor,
+      makingChargeMinor:
+        isSale && line.making_charge_minor != null ? Number(line.making_charge_minor) : 0,
+    })
+  }
+
+  return [...rowsByCurrency.entries()]
+    .map(([currency, rows]) => ({ currency, rows: summarizeGoldReportByKarat(rows) }))
+    .sort((a, b) => a.currency.localeCompare(b.currency))
+}
 
 export class MetalRatesService {
   constructor(private readonly db: SupabaseClient = supabase) {}
@@ -103,6 +199,85 @@ export class MetalRatesService {
     if (isNotReady(error)) return { ready: false, operations: [] }
     if (error) throw new DatabaseError('Failed to list gold operations', error)
     return { ready: true, operations: data ?? [] }
+  }
+
+  /**
+   * The weight/value report by karat: what moved through the desk, in grams and
+   * in money. Purchases and melt/scrap come from `gold_operations`; sales and
+   * supplier purchases from the locked snapshot on `invoice_items`.
+   *
+   * Money is grouped by currency and never summed across two. A line whose cost
+   * the costing engine has not priced keeps `costMinor: null`, so the karat's
+   * profit is `null` — not a smaller profit.
+   */
+  async getGoldReport(ctx: TenancyContext) {
+    const baseCurrency = await baseCurrencyOf(ctx.workspaceId)
+    // A database that has not run docs/gold-01-migration.sql has neither the
+    // table nor the invoice columns. That is «not ready», not «no operations».
+    const notReady = (error: { code?: string } | null) =>
+      isNotReady(error) || error?.code === '42703'
+
+    const operations = await selectAllPages<Record<string, unknown>, SupabaseError>((from, to) =>
+      this.db
+        .from('gold_operations')
+        .select('operation_type, karat, input_weight_mg, recovered_pure_mg, net_credit_minor')
+        .eq('workspace_id', ctx.workspaceId)
+        .order('created_at', { ascending: true })
+        .range(from, to),
+    )
+    if (operations.error) {
+      if (notReady(operations.error)) return { ready: false, baseCurrency, groups: [] }
+      throw new DatabaseError('Failed to read gold operations', operations.error)
+    }
+
+    const lines = await selectAllPages<Record<string, unknown>, SupabaseError>((from, to) =>
+      this.db
+        .from('invoice_items')
+        .select(
+          'invoice_id, total_price, metal_purity_karat, metal_net_weight_mg, making_charge_minor',
+        )
+        .eq('workspace_id', ctx.workspaceId)
+        .not('metal_purity_karat', 'is', null)
+        .order('id', { ascending: true })
+        .range(from, to),
+    )
+    if (lines.error) {
+      if (notReady(lines.error)) return { ready: false, baseCurrency, groups: [] }
+      throw new DatabaseError('Failed to read gold invoice lines', lines.error)
+    }
+
+    const invoiceIds = [
+      ...new Set(
+        (lines.data ?? [])
+          .map((line) => String(line.invoice_id ?? ''))
+          .filter((id) => id.length > 0),
+      ),
+    ]
+    const invoices = new Map<string, { type: string; currency: string; status: string }>()
+    for (let i = 0; i < invoiceIds.length; i += 200) {
+      const { data, error } = await this.db
+        .from('invoices')
+        .select('id, type, currency, status')
+        .eq('workspace_id', ctx.workspaceId)
+        .in('id', invoiceIds.slice(i, i + 200))
+      if (error) throw new DatabaseError('Failed to read gold invoices', error)
+      for (const row of (data ?? []) as Record<string, unknown>[]) {
+        invoices.set(String(row.id), {
+          type: String(row.type ?? ''),
+          currency: row.currency == null ? baseCurrency : String(row.currency),
+          status: String(row.status ?? ''),
+        })
+      }
+    }
+
+    const groups = buildGoldReportGroups({
+      baseCurrency,
+      operations: operations.data ?? [],
+      lines: lines.data ?? [],
+      invoices,
+    })
+
+    return { ready: true, baseCurrency, groups }
   }
 
   async recordSecondHandPurchase(

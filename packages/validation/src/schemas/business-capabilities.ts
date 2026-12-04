@@ -822,7 +822,7 @@ export const CAPABILITIES: Record<CapabilityKey, CapabilityDefinition> = {
   },
   gold_purity: {
     key: 'gold_purity',
-    status: 'partial',
+    status: 'available',
     engine: 'pricing_rates',
     labelKey: 'capability.goldPurity',
     evidence: {
@@ -832,22 +832,24 @@ export const CAPABILITIES: Record<CapabilityKey, CapabilityDefinition> = {
         'backend/src/routes/metal-rates.routes.ts',
         'packages/local-engine/src/routes/metal-rates.ts',
         'packages/api/src/hooks/universal-core.ts',
+        'packages/ui/src/components/ui/promotions/gold-rate-board-panel.tsx',
       ],
       tests: [
+        'packages/validation/src/__tests__/gold-workflow.test.ts',
         'packages/validation/src/__tests__/universal-core.test.ts',
+        'backend/src/__tests__/gold-report-http.test.ts',
+        'packages/ui/src/__tests__/gold-report-tab.test.tsx',
         'packages/local-engine/src/__tests__/universal-core-parity.test.ts',
       ],
     },
     ...STANDALONE,
     requires: [needs('weight_pricing')],
-    // Invoice lines ARE priced from a locked 24K snapshot x karat through
-    // quoteGoldItemPrice (see withDerivedLineTotals); the remaining gap is the
-    // weight/value report, not line pricing.
-    limitations: ['GOLD_WEIGHT_VALUE_REPORT_NOT_WIRED'],
+    // Lines are priced from the locked 24K snapshot x karat, and the by-karat
+    // weight/value report is GET /api/gold/report (the «report» desk tab).
   },
   making_charges: {
     key: 'making_charges',
-    status: 'partial',
+    status: 'available',
     engine: 'pricing_rates',
     labelKey: 'capability.makingCharges',
     evidence: {
@@ -857,15 +859,18 @@ export const CAPABILITIES: Record<CapabilityKey, CapabilityDefinition> = {
         'backend/src/routes/metal-rates.routes.ts',
         'packages/local-engine/src/routes/metal-rates.ts',
         'packages/api/src/hooks/universal-core.ts',
+        'packages/ui/src/components/ui/promotions/gold-rate-board-panel.tsx',
       ],
       tests: [
+        'packages/validation/src/__tests__/gold-workflow.test.ts',
         'packages/validation/src/__tests__/universal-core.test.ts',
+        'backend/src/__tests__/gold-report-http.test.ts',
+        'packages/ui/src/__tests__/gold-report-tab.test.tsx',
         'packages/local-engine/src/__tests__/universal-core-parity.test.ts',
       ],
     },
     ...STANDALONE,
     requires: [needs('gold_purity')],
-    limitations: ['GOLD_WEIGHT_VALUE_REPORT_NOT_WIRED'],
   },
   resource_capacity: {
     key: 'resource_capacity',
@@ -1177,13 +1182,23 @@ export const CAPABILITIES: Record<CapabilityKey, CapabilityDefinition> = {
       sources: [
         'backend/src/services/workflow/approval-gate.domain.ts',
         'backend/src/services/workflow.service.ts',
+        'backend/src/services/payments/payments.service.ts',
+        'backend/src/services/payments/payments.repository.ts',
         'packages/api/src/hooks/use-workflow.ts',
         'packages/ui/src/components/ui/workflow/containers/approvals-container.tsx',
       ],
-      tests: ['backend/src/__tests__/approval-gate.test.ts'],
+      tests: [
+        'backend/src/__tests__/approval-gate.test.ts',
+        'backend/src/__tests__/payment-three-way-gate.test.ts',
+      ],
     },
     ...STANDALONE,
-    limitations: ['PROCUREMENT_MATCH_APPROVAL_GATE_PARTIAL'],
+    // The payment gate is real now: a supplier payment of a purchase invoice
+    // booked from an order is refused until the three-way match is approved
+    // (`recordPayment` → `evaluateThreeWayMatchForPo`). What remains is the
+    // device: it can queue an approval request offline, but the decision itself
+    // is taken on the server.
+    limitations: ['APPROVAL_DECISIONS_ONLINE_ONLY'],
   },
   owner_forecast: {
     key: 'owner_forecast',
@@ -1194,18 +1209,25 @@ export const CAPABILITIES: Record<CapabilityKey, CapabilityDefinition> = {
       sources: [
         'backend/src/services/intelligence/forecast.domain.ts',
         'backend/src/services/intelligence/forecast.service.ts',
+        'backend/src/routes/intelligence-forecast.routes.ts',
         'backend/src/services/analytics/dashboard-visibility.domain.ts',
+        'packages/api/src/hooks/inventory-operations.ts',
         'packages/ui/src/components/ui/dashboard/DashboardRegistry.ts',
         'packages/ui/src/components/ui/dashboard/owner-command-center.tsx',
       ],
       tests: [
         'backend/src/__tests__/forecast-followup.test.ts',
         'backend/src/__tests__/owner-command-center.test.ts',
+        'packages/api/src/__tests__/cash-forecast-horizon.test.ts',
         'packages/ui/src/__tests__/owner-command-center-ui.test.ts',
+        'packages/ui/src/__tests__/owner-command-center-horizon.test.tsx',
       ],
     },
     ...STANDALONE,
-    limitations: ['FORECAST_HORIZON_FIXED', 'REQUIRES_OBSERVED_PAYMENT_HISTORY'],
+    // The horizon is the owner's now (7 / 30 / 90). What remains is honest: with
+    // fewer than MIN_FORECAST_HISTORY_SAMPLES settled invoices the projection is
+    // `null` («insufficient_data»), never an invented number.
+    limitations: ['REQUIRES_OBSERVED_PAYMENT_HISTORY'],
   },
   livestock_register: {
     key: 'livestock_register',
@@ -1291,25 +1313,30 @@ export const CAPABILITIES: Record<CapabilityKey, CapabilityDefinition> = {
   },
   gold_trade: {
     key: 'gold_trade',
-    status: 'partial',
+    status: 'available',
     engine: 'pricing_rates',
     labelKey: 'capabilities.gold_trade.label',
     evidence: {
       sources: [
         'packages/validation/src/schemas/universal-core/gold-jewellery.domain.ts',
         'backend/src/services/pricing/metal-rates.service.ts',
+        'backend/src/routes/metal-rates.routes.ts',
+        'packages/api/src/hooks/universal-core.ts',
+        'packages/ui/src/components/ui/promotions/gold-rate-board-panel.tsx',
       ],
       tests: [
+        'packages/validation/src/__tests__/gold-workflow.test.ts',
         'packages/validation/src/__tests__/universal-core.test.ts',
+        'backend/src/__tests__/gold-report-http.test.ts',
+        'packages/ui/src/__tests__/gold-report-tab.test.tsx',
         'packages/local-engine/src/__tests__/universal-core-parity.test.ts',
       ],
     },
     ...STANDALONE,
     requires: [needs('gold_purity')],
     // Second-hand purchase is wired end to end: route -> service ->
-    // gold_record_second_hand_purchase RPC (weight + money book, KYC, idempotency).
-    // The remaining gap is the weight/value report by karat.
-    limitations: ['GOLD_WEIGHT_VALUE_REPORT_NOT_WIRED'],
+    // gold_record_second_hand_purchase RPC (weight + money book, KYC,
+    // idempotency), and the by-karat weight/value report is GET /api/gold/report.
   },
   pharmacy_prescription: {
     key: 'pharmacy_prescription',

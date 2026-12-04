@@ -6214,14 +6214,14 @@
           "snippet": "onClick={() => setFormOpen((open) => !open)}"
         },
         {
-          "line": 298,
+          "line": 302,
           "kind": "action",
           "i18n": null,
           "handler": "setEventType",
           "snippet": "onClick={() => setEventType(type)}"
         },
         {
-          "line": 344,
+          "line": 348,
           "kind": "action",
           "i18n": null,
           "handler": "submit",
@@ -14189,7 +14189,7 @@
     },
     {
       "file": "packages/ui/src/components/ui/promotions/gold-rate-board-panel.tsx",
-      "actionCount": 12,
+      "actionCount": 13,
       "apiHooks": [
         "useMemo",
         "useState",
@@ -14197,6 +14197,7 @@
         "useFxSettings",
         "useGoldOperations",
         "useGoldReconciliations",
+        "useGoldReport",
         "useLatestMetalRate",
         "useMetalRateHistory",
         "useMyCapabilities",
@@ -14204,89 +14205,95 @@
         "useRecordGoldMeltScrap",
         "useRecordMetalRate",
         "useRecordSecondHandGoldPurchase",
-        "useBookCurrency",
-        "useBusinessProfile"
+        "useBookCurrency"
       ],
       "sampleActions": [
         {
-          "line": 35,
+          "line": 37,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "import { DataTable, type TableColumn } from '../data-table'"
         },
         {
-          "line": 37,
+          "line": 39,
           "kind": "tab",
           "i18n": null,
           "handler": null,
           "snippet": "import { SegmentedControl } from '../segmented-control'"
         },
         {
-          "line": 237,
+          "line": 320,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 243,
+          "line": 326,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 285,
+          "line": 368,
           "kind": "tab",
           "i18n": null,
           "handler": null,
           "snippet": "<SegmentedControl"
         },
         {
-          "line": 369,
-          "kind": "action",
-          "i18n": null,
-          "handler": null,
-          "snippet": "<Button"
-        },
-        {
-          "line": 378,
-          "kind": "action",
-          "i18n": null,
-          "handler": null,
-          "snippet": "onClick={() => {"
-        },
-        {
-          "line": 442,
-          "kind": "action",
-          "i18n": null,
-          "handler": null,
-          "snippet": "<Button"
-        },
-        {
           "line": 453,
           "kind": "action",
           "i18n": null,
           "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 462,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 515,
+          "line": 526,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 525,
+          "line": 537,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 558,
+          "line": 599,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 609,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "onClick={() => {"
+        },
+        {
+          "line": 647,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<DataTable"
+        },
+        {
+          "line": 661,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -14551,14 +14558,14 @@
       ],
       "sampleActions": [
         {
-          "line": 61,
+          "line": 74,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 66,
+          "line": 79,
           "kind": "mutation",
           "i18n": null,
           "handler": "void",
@@ -14580,77 +14587,77 @@
       ],
       "sampleActions": [
         {
-          "line": 70,
+          "line": 71,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "const res = await bookMutation.mutateAsync({"
         },
         {
-          "line": 210,
+          "line": 202,
           "kind": "submit",
           "i18n": null,
           "handler": "handleSubmit",
           "snippet": "<form onSubmit={handleSubmit} className=\"space-y-5\">"
         },
         {
-          "line": 222,
+          "line": 214,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 258,
+          "line": 250,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
+        },
+        {
+          "line": 254,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "onClick={() => {"
         },
         {
           "line": 262,
           "kind": "action",
           "i18n": null,
           "handler": null,
-          "snippet": "onClick={() => {"
-        },
-        {
-          "line": 270,
-          "kind": "action",
-          "i18n": null,
-          "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 275,
+          "line": 267,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 325,
+          "line": 317,
           "kind": "action",
           "i18n": null,
           "handler": "setSelectedSlot",
           "snippet": "onClick={() => setSelectedSlot(slot)}"
         },
         {
-          "line": 343,
+          "line": 335,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 348,
+          "line": 340,
           "kind": "action",
           "i18n": null,
           "handler": "setSelectedSlot",
           "snippet": "onClick={() => setSelectedSlot(alt)}"
         },
         {
-          "line": 400,
+          "line": 392,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -14694,91 +14701,91 @@
           "snippet": "import { SegmentedControl } from '../segmented-control'"
         },
         {
-          "line": 267,
+          "line": 273,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 272,
+          "line": 278,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 292,
+          "line": 298,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 297,
+          "line": 303,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() =>"
         },
         {
-          "line": 298,
+          "line": 304,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "void sendLink.mutateAsync({"
         },
         {
-          "line": 310,
+          "line": 316,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 315,
+          "line": 321,
           "kind": "mutation",
           "i18n": null,
           "handler": "void",
           "snippet": "onClick={() => void revokeLink.mutateAsync(link.id)}"
         },
         {
-          "line": 322,
+          "line": 328,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 327,
+          "line": 333,
           "kind": "action",
           "i18n": null,
           "handler": "async",
           "snippet": "onClick={async () => {"
         },
         {
-          "line": 329,
+          "line": 335,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "await deleteLink.mutateAsync(link.id)"
         },
         {
-          "line": 384,
+          "line": 390,
           "kind": "tab",
           "i18n": null,
           "handler": null,
           "snippet": "<SegmentedControl"
         },
         {
-          "line": 446,
+          "line": 452,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 449,
+          "line": 455,
           "kind": "action",
           "i18n": null,
           "handler": "async",
@@ -14792,42 +14799,42 @@
       "apiHooks": ["useMemo", "useState", "useLocale", "useTranslations", "usePublicShowcase"],
       "sampleActions": [
         {
-          "line": 211,
+          "line": 200,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 215,
+          "line": 204,
           "kind": "action",
           "i18n": null,
           "handler": "setSelectedId",
           "snippet": "onClick={() => setSelectedId(item.itemId)}"
         },
         {
-          "line": 229,
+          "line": 218,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 234,
+          "line": 223,
           "kind": "action",
           "i18n": null,
           "handler": "setPage",
           "snippet": "onClick={() => setPage((p) => Math.max(1, p - 1))}"
         },
         {
-          "line": 241,
+          "line": 230,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 246,
+          "line": 235,
           "kind": "action",
           "i18n": null,
           "handler": "setPage",

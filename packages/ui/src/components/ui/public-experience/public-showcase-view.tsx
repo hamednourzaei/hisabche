@@ -10,6 +10,7 @@ import { Button } from '../button'
 import { Card, CardContent, CardHeader, CardTitle } from '../card'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../dialog'
 import { Input } from '../input'
+import { PUBLIC_LINK_ERROR_COPY, publicLinkErrorKind } from './public-link-error'
 
 export interface PublicShowcaseViewProps {
   slug: string
@@ -24,10 +25,6 @@ export function PublicShowcaseView({ slug, linkToken }: PublicShowcaseViewProps)
   const [search, setSearch] = useState('')
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const { data, isLoading, isError, error } = usePublicShowcase(slug, page, linkToken)
-
-  const errCode =
-    (error as { code?: string; response?: { data?: { code?: string } } } | null)?.code ??
-    (error as { response?: { data?: { code?: string } } } | null)?.response?.data?.code
 
   const filtered = useMemo(() => {
     const items = data?.items ?? []
@@ -59,16 +56,8 @@ export function PublicShowcaseView({ slug, linkToken }: PublicShowcaseViewProps)
   }
 
   if (isError || !data) {
-    const msg =
-      errCode === 'PUBLIC_LINK_REVOKED'
-        ? tShowcase('errors.linkRevoked')
-        : errCode === 'PUBLIC_LINK_EXPIRED'
-          ? tShowcase('errors.linkExpired')
-          : errCode === 'PUBLIC_LINK_NOT_FOUND'
-            ? tShowcase('errors.linkNotFound')
-            : errCode === 'PUBLIC_LINK_REQUIRED'
-              ? tShowcase('errors.linkRequired')
-              : t('errors.notFound')
+    const copy = PUBLIC_LINK_ERROR_COPY[isError ? publicLinkErrorKind(error) : 'not_found']
+    const msg = copy.namespace === 'publicShowcase' ? tShowcase(copy.key) : t(copy.key)
     return (
       <main className="mx-auto max-w-xl p-4">
         <Card>

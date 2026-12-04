@@ -5,6 +5,7 @@ import { useCancelPublicBooking, usePublicBookingStatus } from '@hisabche/api'
 import { Badge } from '../badge'
 import { Button } from '../button'
 import { Card, CardContent, CardHeader, CardTitle } from '../card'
+import { publicLinkErrorKind } from './public-link-error'
 
 export function PublicBookingStatusView({ token }: { token: string }) {
   const t = useTranslations('publicExperience')
@@ -21,15 +22,27 @@ export function PublicBookingStatusView({ token }: { token: string }) {
   }
 
   if (statusQuery.isError || !statusQuery.data) {
+    const kind = statusQuery.isError ? publicLinkErrorKind(statusQuery.error) : 'not_found'
+    const msg = t(
+      kind === 'revoked'
+        ? 'errors.linkRevoked'
+        : kind === 'expired'
+          ? 'errors.linkExpired'
+          : kind === 'rate_limited'
+            ? 'errors.rateLimited'
+            : kind === 'server'
+              ? 'errors.server'
+              : kind === 'network'
+                ? 'errors.network'
+                : 'errors.notFound',
+    )
     return (
       <main className="mx-auto max-w-xl p-4">
         <Card>
           <CardHeader>
             <CardTitle>{t('booking.statusTitle')}</CardTitle>
           </CardHeader>
-          <CardContent className="text-sm text-[hsl(var(--fg-secondary))]">
-            {t('errors.notFound')}
-          </CardContent>
+          <CardContent className="text-sm text-[hsl(var(--fg-secondary))]">{msg}</CardContent>
         </Card>
       </main>
     )

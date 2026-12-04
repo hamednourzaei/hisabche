@@ -14,6 +14,7 @@ import { Badge } from '../badge'
 import { Button } from '../button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../card'
 import { Input } from '../input'
+import { PUBLIC_LINK_ERROR_COPY, publicLinkErrorKind } from './public-link-error'
 
 export interface PublicBookingViewProps {
   slug: string
@@ -98,18 +99,9 @@ export function PublicBookingView({ slug, linkToken }: PublicBookingViewProps) {
   }
 
   if (pageQuery.isError || !pageQuery.data) {
-    const errCode = (pageQuery.error as { response?: { data?: { code?: string } } } | null)
-      ?.response?.data?.code
-    const msg =
-      errCode === 'PUBLIC_LINK_REVOKED'
-        ? tShowcase('errors.linkRevoked')
-        : errCode === 'PUBLIC_LINK_EXPIRED'
-          ? tShowcase('errors.linkExpired')
-          : errCode === 'PUBLIC_LINK_NOT_FOUND'
-            ? tShowcase('errors.linkNotFound')
-            : errCode === 'PUBLIC_LINK_REQUIRED'
-              ? tShowcase('errors.linkRequired')
-              : t('errors.notFound')
+    const copy =
+      PUBLIC_LINK_ERROR_COPY[pageQuery.isError ? publicLinkErrorKind(pageQuery.error) : 'not_found']
+    const msg = copy.namespace === 'publicShowcase' ? tShowcase(copy.key) : t(copy.key)
     return (
       <main className="mx-auto max-w-xl p-4">
         <Card>

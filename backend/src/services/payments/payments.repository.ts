@@ -441,6 +441,52 @@ export class PaymentsRepository {
     )
   }
 
+  /**
+   * The purchase order each settled purchase invoice was booked from.
+   *
+   * A supplier payment must not settle an invoice whose goods never arrived —
+   * or arrived at another price — until the three-way match is approved. That
+   * match is computed by `PurchasingService.evaluateThreeWayMatchForPo`, and
+   * this read is what tells the payment path which order to re-check. An
+   * invoice with no order is not gated: there is nothing to match it against.
+   *
+   * A database that predates `invoices.purchase_order_id` keeps no order to
+   * match (42703 / PGRST204) and the invoice is not gated, exactly as before
+   * this read existed. Any other failure throws: a gate that cannot read its
+   * own evidence must not report «matched».
+   */
+  async purchaseOrderIdsOf(
+    workspaceId: string,
+    invoiceIds: readonly string[],
+  ): Promise<Map<string, string>> {
+    const unique = [...new Set(invoiceIds.filter(Boolean))]
+    if (unique.length === 0) return new Map()
+
+    const { data, error } = await supabase
+      .from('invoices')
+      .select('id, type, purchase_order_id')
+      .eq('workspace_id', workspaceId)
+      .in('id', unique)
+
+    if (error) {
+      if (['42703', 'PGRST204'].includes(error.code ?? '')) return new Map()
+      throw new DatabaseError('Failed to read the purchase order of the settled invoices', error)
+    }
+
+    const orders = new Map<string, string>()
+    const rows = (data ?? []) as Array<{
+      id: string
+      type?: string | null
+      purchase_order_id?: string | null
+    }>
+    for (const row of rows) {
+      if (row.type === 'purchase' && row.purchase_order_id) {
+        orders.set(row.id, row.purchase_order_id)
+      }
+    }
+    return orders
+  }
+
   /** Every open invoice in the workspace, for the aging report. */
   async allOpenInvoices(workspaceId: string, invoiceType: 'sale' | 'purchase') {
     const { data, error } = await supabase

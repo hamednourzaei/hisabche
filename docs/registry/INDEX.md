@@ -1,6 +1,6 @@
 # Hisabche Live Product Surface Registry — INDEX
 
-> **Canonical Product Surface Registry** (`last_verified_commit`: `5d5e5e06`, `last_verified_date`: `2026-12-03`).
+> **Canonical Product Surface Registry** (`last_verified_commit`: `c9b88c9b`, `last_verified_date`: `2026-12-04`).
 > Read **only this INDEX** + the **relevant shard(s)** before adding or auditing any feature. Never scan the whole repo.
 > Freshness check: `pnpm registry:check` (`scripts/registry/check.mjs`).
 
@@ -25,7 +25,7 @@
 | [ui-routes.md](./ui-routes.md)                               | Web, Admin, App-Shell, Desktop, Mobile routes       |     169 |      169 |                                       0 | FRESH (`23e78bed`) |
 | [ui-actions.md](./ui-actions.md)                             | Interactive handlers, tabs, forms, mutations        |    1394 |     1394 |                                       0 | FRESH (`23e78bed`) |
 | [ui-components.md](./ui-components.md)                       | `@hisabche/ui` & `@hisabche/app-shell` components   |     554 |      548 | 3 `DUPLICATE_CANDIDATE`, 3 `DEPRECATED` | FRESH (`23e78bed`) |
-| [backend-api.md](./backend-api.md)                           | Fastify routes (`backend/src/index.ts` + 133 files) |    1171 |     1171 |                                       0 | FRESH (`23e78bed`) |
+| [backend-api.md](./backend-api.md)                           | Fastify routes (`backend/src/index.ts` + 133 files) |    1174 |     1174 |                                       0 | FRESH (`c9b88c9b`) |
 | [domain-core.md](./domain-core.md)                           | Services, API hooks, validation, formatting, store  |     741 |      741 |                                       0 | FRESH (`23e78bed`) |
 | [db-schema.md](./db-schema.md)                               | SQL tables (395), RPCs/fns (300), triggers (117)    |     816 |      816 |                                       0 | FRESH (`23e78bed`) |
 | [sync-offline.md](./sync-offline.md)                         | `@hisabche/local-engine` & `@hisabche/sync`         |      87 |       87 |                                       0 | FRESH (`23e78bed`) |

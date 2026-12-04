@@ -38,6 +38,7 @@ export const universalCoreKeys = {
   metalRate: () => [...universalCoreKeys.all, 'metal-rate', 'latest'] as const,
   metalRateHistory: () => [...universalCoreKeys.all, 'metal-rate', 'history'] as const,
   goldOperations: () => [...universalCoreKeys.all, 'gold', 'operations'] as const,
+  goldReport: () => [...universalCoreKeys.all, 'gold', 'report'] as const,
   goldReconciliations: () => [...universalCoreKeys.all, 'gold', 'reconciliations'] as const,
   fitments: (productId: string) => [...universalCoreKeys.all, 'fitments', productId] as const,
   vehicles: () => [...universalCoreKeys.all, 'vehicles'] as const,
@@ -484,6 +485,42 @@ export function useGoldOperations() {
       return {
         ready: data?.data?.ready !== false,
         operations: asList<GoldOperationRecord>(data?.data?.operations, '/gold/operations'),
+      }
+    },
+    enabled: authReady,
+  })
+}
+
+/** One karat's line of the gold weight/value report (see summarizeGoldReportByKarat). */
+export interface GoldReportKaratRow {
+  karat: number
+  grossWeightMg: number | null
+  netWeightMg: number
+  revenueMinor: number | null
+  costMinor: number | null
+  makingChargeProfitMinor: number
+  profitMinor: number | null
+  secondHandTotalMinor: number
+  operationCount: number
+}
+
+export interface GoldReportGroup {
+  currency: string
+  rows: GoldReportKaratRow[]
+}
+
+export function useGoldReport() {
+  const authReady = useAuthReady()
+  return useQuery({
+    queryKey: universalCoreKeys.goldReport(),
+    queryFn: async () => {
+      const { data } = await apiClient.get<{
+        data?: { ready?: boolean; baseCurrency?: string; groups?: GoldReportGroup[] }
+      }>('/gold/report')
+      return {
+        ready: data?.data?.ready !== false,
+        baseCurrency: data?.data?.baseCurrency ?? '',
+        groups: asList<GoldReportGroup>(data?.data?.groups, '/gold/report'),
       }
     },
     enabled: authReady,

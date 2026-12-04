@@ -100,6 +100,12 @@ export async function metalRatesRoutes(fastify: FastifyInstance) {
     handle('Failed to list gold operations', (r) => service.listGoldOperations(r.tenancy)),
   )
 
+  fastify.get(
+    '/api/gold/report',
+    { preHandler: read },
+    handle('Failed to build the gold weight/value report', (r) => service.getGoldReport(r.tenancy)),
+  )
+
   fastify.post(
     '/api/gold/second-hand-purchase',
     { preHandler: write },

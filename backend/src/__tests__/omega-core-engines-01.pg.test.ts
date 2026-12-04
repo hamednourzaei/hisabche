@@ -97,19 +97,33 @@ describe('omega-core-engines-01 migration & RLS (real Postgres)', () => {
     if (pg) await stopPg(pg)
   })
 
-  it('passes VERIFY-omega-core-engines-01.sql with RLS enabled on all 8 tables', async () => {
+  it('passes VERIFY-omega-core-engines-01.sql with RLS enabled and clients locked out', async () => {
     const verifySql = readDoc('VERIFY-omega-core-engines-01.sql')
-    const rows = await pg.sql.unsafe<{ tablename: string; rowsecurity: boolean }[]>(verifySql)
+    // The file holds two statements (RLS flags, then the real grants). `postgres`
+    // returns one result per statement, so normalise both shapes.
+    const output = (await pg.sql.unsafe(verifySql)) as unknown
+    const sets =
+      Array.isArray(output) && Array.isArray(output[0]) ? (output as unknown[][]) : [output]
+    const rows = sets[0] as Array<{ tablename: string; rowsecurity: boolean }>
     expect(rows).toHaveLength(8)
     for (const table of OMEGA_TABLES) {
       const found = rows.find((r) => r.tablename === table)
       expect(found, `${table} missing from VERIFY output`).toBeDefined()
       expect(found?.rowsecurity, `${table} must have RLS enabled`).toBe(true)
     }
+
+    // The grant statement names every role that holds a privilege. Only
+    // service_role may appear: a client must not even SELECT these tables.
+    const grants = (sets[1] ?? []) as Array<{ table_name: string; grantee: string }>
+    expect(grants.length).toBeGreaterThan(0)
+    const clientGrantees = grants
+      .map((g) => g.grantee)
+      .filter((grantee) => grantee === 'anon' || grantee === 'authenticated')
+    expect(clientGrantees).toEqual([])
   })
 
-  it('enforces RLS cross-workspace isolation on all 8 OMEGA tables and denies anon', async () => {
-    // Seed one row in WS_A and WS_B as superuser/service_role
+  it('keeps all 8 OMEGA tables backend-only: clients and anon are denied, service_role owns them', async () => {
+    // Seed one row in WS_A and WS_B as superuser/service_role.
     await pg.sql`
       INSERT INTO public.omega_fraud_scans (workspace_id, scanned_count, alerts_count, idempotency_key)
       VALUES (${WS_A}, 10, 1, 'scan-a'), (${WS_B}, 20, 2, 'scan-b')
@@ -144,50 +158,33 @@ describe('omega-core-engines-01 migration & RLS (real Postgres)', () => {
       VALUES (${WS_A}, 100, 90, 5000, 'carb-a'), (${WS_B}, 200, 180, 10000, 'carb-b')
     `
 
-    // 1. User A as authenticated can ONLY see WS_A rows across all 8 tables
-    await pg.sql.begin(async (tx) => {
-      await tx.unsafe(`SET LOCAL ROLE authenticated`)
-      await tx.unsafe(`SELECT set_config('request.jwt.claim.sub', '${USER_A}', true)`)
+    // ⚠️ These tables are written by the backend service with the service key.
+    // A client reaching Supabase directly must be refused even a SELECT: the
+    // HTTP route (GET /api/ops/omega/records) is the only way in, and it carries
+    // the capability check and the 67-industry gate. Each probe runs in its own
+    // transaction because a rejected statement aborts the one it is in.
+    for (const table of OMEGA_TABLES) {
+      await expect(
+        pg.sql.begin(async (tx) => {
+          await tx.unsafe(`SET LOCAL ROLE authenticated`)
+          await tx.unsafe(`SELECT set_config('request.jwt.claim.sub', '${USER_A}', true)`)
+          await tx.unsafe(`SELECT count(*) FROM public.${table}`)
+        }),
+        `${table} must refuse an authenticated client`,
+      ).rejects.toThrow(/permission denied/i)
+    }
 
-      for (const table of OMEGA_TABLES) {
-        const rows = await tx.unsafe<{ workspace_id: string }[]>(
-          `SELECT workspace_id FROM public.${table}`,
-        )
-        expect(rows.length, `${table} should return only WS_A row`).toBe(1)
-        expect(rows[0]!.workspace_id).toBe(WS_A)
-      }
-    })
-
-    // 2. Cross-workspace INSERT into WS_B must fail RLS WITH CHECK.
-    //    Its own transaction: a rejected statement aborts the transaction it runs in,
-    //    so the UPDATE/DELETE checks below need a clean one.
     await expect(
       pg.sql.begin(async (tx) => {
         await tx.unsafe(`SET LOCAL ROLE authenticated`)
         await tx.unsafe(`SELECT set_config('request.jwt.claim.sub', '${USER_A}', true)`)
         await tx.unsafe(
-          `INSERT INTO public.omega_fraud_scans (workspace_id, scanned_count, alerts_count) VALUES ('${WS_B}', 1, 0)`,
+          `INSERT INTO public.omega_fraud_scans (workspace_id, scanned_count, alerts_count) VALUES ('${WS_A}', 1, 0)`,
         )
       }),
-    ).rejects.toThrow(/row-level security/i)
+    ).rejects.toThrow(/permission denied/i)
 
-    // 3. Cross-workspace UPDATE/DELETE on WS_B affects 0 rows
-    await pg.sql.begin(async (tx) => {
-      await tx.unsafe(`SET LOCAL ROLE authenticated`)
-      await tx.unsafe(`SELECT set_config('request.jwt.claim.sub', '${USER_A}', true)`)
-
-      const updated = await tx.unsafe(
-        `UPDATE public.omega_ifrs16_leases SET lease_label = 'Hacked' WHERE workspace_id = '${WS_B}' RETURNING id`,
-      )
-      expect(updated).toHaveLength(0)
-
-      const deleted = await tx.unsafe(
-        `DELETE FROM public.omega_carbon_records WHERE workspace_id = '${WS_B}' RETURNING id`,
-      )
-      expect(deleted).toHaveLength(0)
-    })
-
-    // 4. anon role has zero privileges on OMEGA tables (separate transactions, same reason)
+    // anon has nothing either.
     await expect(
       pg.sql.begin(async (tx) => {
         await tx.unsafe(`SET LOCAL ROLE anon`)
@@ -203,6 +200,16 @@ describe('omega-core-engines-01 migration & RLS (real Postgres)', () => {
         )
       }),
     ).rejects.toThrow(/permission denied/i)
+
+    // service_role owns the tables: both workspaces' rows are visible, so the
+    // backend can still serve each workspace its own records.
+    await pg.sql.begin(async (tx) => {
+      await tx.unsafe(`SET LOCAL ROLE service_role`)
+      const rows = await tx.unsafe<{ workspace_id: string }[]>(
+        `SELECT workspace_id FROM public.omega_fraud_scans ORDER BY workspace_id`,
+      )
+      expect(rows.map((row) => row.workspace_id)).toEqual([WS_A, WS_B])
+    })
   })
 
   it('enforces idempotency_key uniqueness per workspace, CHECK constraints, and CASCADE delete', async () => {
