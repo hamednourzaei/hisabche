@@ -541,3 +541,38 @@ widths) is run through Playwright — see the Wave 7 evidence block for the meas
   - Batch 1: `CORE-01-005` (approval delay penalty), `CORE-01-007` (workflow rollback), `CORE-01-009` (workflow archival), `CORE-07-003` (reverse-charge VAT), `CORE-07-006` (tax jurisdiction), `CORE-02-002/008/009/010` (asset revaluation, maintenance & ROA).
   - Batch 2: `CORE-09-002/006/008/009` (project PoC, EVM, retainage, inter-project billing), `CORE-05-004/005/007` (regional pricing, inter-company loan, branch stock rebalance), `CORE-10-002/003` (wave picking, cross-docking).
   - Batch 3: `CORE-04-008/009/010` (what-if simulation, workforce demand, balanced scorecard), `CORE-45-001..005` (ESG scorecard), `CORE-47-001/002/005` (HSE TRIR/LTIFR & PPE compliance).
+
+## 34 Partial Capabilities — Honest Closure Analysis (2026-12-04)
+
+- **Status:** `ANALYZED_NOT_CLOSED` — no capability was flipped this pass; nothing was fabricated.
+- **Semantics that govern closure:** in `business-capabilities.ts` + `capability-claims.domain.ts` (V65),
+  `available` means a **complete offline chain**: the capability must carry **zero** limitations AND its engine's
+  `offlineStatus` must be `available`. The claim suite (`capability-claims-match-code.test.ts`) and the generated
+  `ENGINE-WIRING.csv` enforce this; two tests additionally pin `serialized_items` to `partial` and `area_pricing`
+  to "no backend route". Behaviour-level limitations are NOT machine-disprovable — closing one requires genuinely
+  implementing the behaviour, per `hisabche-financial-posting-integrity` (server derives/posts money; five-layer proof).
+- **Measured mapping (script over the registry):** of the 34 partials, **9 ride an already-`available` engine** and
+  **24 ride a `partial` engine** (closing those also requires an engine flip), **1 has `engine: null`** (`roll_cutting`).
+- **Genuinely closable (device/UI/measurement gaps, no financial-posting boundary) — 4:**
+  `tiered_pricing` (`QUANTITY_BREAK_UI_BASIC`, engine `pricing_rates`), `volume_pricing`
+  (`TANK_DIP_CALIBRATION_NOT_TRACKED`, `sales_invoice`), `area_pricing` (`NO_SERVER_ROUTE_OR_INVOICE_LINE_PICKER`,
+  `sales_invoice`), `roll_cutting` (`ROLL_INVOICE_LINE_PICKER_MISSING`, needs an engine). Each is a real multi-file
+  feature (editor/picker + offline parity + invoice-line wiring + i18n + tests); none has a shortcut.
+- **Architecturally bound — cannot honestly become `available` (must stay `partial`):**
+  - _Server-side financial posting (deliberate):_ `sales_orders` (order→invoice), `three_way_match` (binding match +
+    payment gate), `contracts_recurring` (binding bill invoice), `currency_exchange` (confirmation/KYC/GL),
+    `asset_rental` (depreciation/disposal), `auto_fitments` (liability refund), `livestock_register`/`crop_cycle`
+    (harvest settlement), `table_service` (final invoice), `procurement_planning` (server draft order),
+    `work_queue_sla` (penalty posting), `batch_expiry` (expiry report + lot trail), `recipe_bom`/`production_batch`
+    (MRP/run execution), `project_costing`/`timesheet_billing` (overhead/milestone invoice), `cost_allocation`
+    (overhead journal posting), `variants` (cost layers), `serialized_items` (holds/returns).
+  - _Cross-device concurrency:_ `resource_capacity` (slot lock).
+  - _Scheduled server jobs:_ `installments` (auto-dunning).
+  - _Owner decision:_ `deposits_liability` (auto-forfeit is explicitly the owner's choice).
+  - _External hardware adapter:_ `payroll_runs` (biometric terminal).
+  - _Observed-data requirement:_ `owner_forecast` (needs payment history).
+  - _Server-only records:_ `quality_inspection`, `warranty_claims`, `approval_workflow` (decisions),
+    `delivery_pod`/`fleet_dispatch` (freight manifest), `package_credits` (activation policy + partial engine).
+- **Next concrete step:** implement the 4 genuinely-closable capabilities end-to-end (real code + tests), then
+  regenerate `ENGINE-WIRING.csv` and re-run the claim suite. The ~30 above remain `partial` by design; labeling them
+  `available` would violate the financial-posting-integrity boundary and the V65 honesty guards.

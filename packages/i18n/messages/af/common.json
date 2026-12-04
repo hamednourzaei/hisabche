@@ -3430,8 +3430,8 @@
       "contractsDue": "قراردادهای سررسید شده",
       "procurementMismatches": "تفاوت مطابقت خرید",
       "openQualityFailures": "موارد باز کیفیت و قرنطین",
-      "horizon": "د پیش‌بینۍ افق",
-      "daysShort": "ورځې"
+      "horizon": "افق پیش‌بینی",
+      "daysShort": "روز"
     },
     "lowStockVariants": {
       "title": "واریانت‌های با موجودی کم",

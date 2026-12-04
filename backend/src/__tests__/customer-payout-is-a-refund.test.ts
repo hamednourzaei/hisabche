@@ -84,6 +84,9 @@ function service(direction: 'in' | 'out', partyType: 'customer' | 'supplier') {
     }),
     feeOf: vi.fn().mockResolvedValue(0),
     attachJournalEntry: vi.fn().mockResolvedValue(undefined),
+    // The supplier invoice here was not booked from a purchase order, so the
+    // three-way-match gate has nothing to match and must not block the payout.
+    purchaseOrderIdsOf: vi.fn().mockResolvedValue(new Map()),
   }
   return { svc: new PaymentsService(repo as never), repo, recorded, openInvoicesFor }
 }

@@ -41,6 +41,14 @@ import { buildRendererCsp, registerAppProtocolHandler, registerAppProtocolScheme
 // ═══════════════════════════════════════════════════════════════════════════
 app.setPath('userData', join(app.getPath('appData'), '@hisabche', 'desktop'))
 
+// Opt-in override for E2E on hosts where electron.exe cannot write to
+// %APPDATA% (locked-down machines). Unset in production and normal dev, so
+// the pinned path above stays the single source of truth for real installs.
+// Must run before anything reads userData — same rule as the pinned setPath.
+if (process.env.HISABCHE_DESKTOP_USER_DATA_DIR) {
+  app.setPath('userData', process.env.HISABCHE_DESKTOP_USER_DATA_DIR)
+}
+
 if (isPackDeliveryEnabled()) {
   registerAppProtocolScheme()
 }

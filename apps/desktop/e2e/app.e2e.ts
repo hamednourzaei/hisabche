@@ -16,8 +16,13 @@ let app: ElectronApplication
 let page: Page
 
 test.beforeAll(async () => {
+  // Some locked-down Windows machines block the Chromium sandbox and AppData
+  // writes for electron.exe. HISABCHE_E2E_NO_SANDBOX=1 opts into --no-sandbox;
+  // pair it with APPDATA/LOCALAPPDATA pointed at a writable dir. Default
+  // launches are unchanged.
+  const extraArgs = process.env.HISABCHE_E2E_NO_SANDBOX === '1' ? ['--no-sandbox'] : []
   app = await electron.launch({
-    args: [join(__dirname, '..', 'out', 'main', 'index.js')],
+    args: [join(__dirname, '..', 'out', 'main', 'index.js'), ...extraArgs],
     env: { ...process.env, NODE_ENV: 'test' },
   })
   page = await app.firstWindow()
@@ -29,7 +34,9 @@ test.afterAll(async () => {
 
 test('opens a window with the login screen', async () => {
   await expect(page.locator('#root')).toBeVisible()
-  await expect(page.getByRole('button', { name: /ورود|Sign in/ })).toBeVisible()
+  // The login screen renders the submit button and a mode-toggle link with
+  // the same label; assert the first (the form submit) is visible.
+  await expect(page.getByRole('button', { name: /ورود|sign in/i }).first()).toBeVisible()
 })
 
 test('renderer has no Node access', async () => {

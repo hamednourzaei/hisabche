@@ -217,9 +217,9 @@ BEGIN
 
   UPDATE public.engagement_group_sessions
   SET
-    current_count = current_count + 1,
+    current_count = engagement_group_sessions.current_count + 1,
     participant_tokens = participant_tokens || to_jsonb(p_participant_token),
-    is_closed = (current_count + 1 >= capacity)
+    is_closed = (engagement_group_sessions.current_count + 1 >= engagement_group_sessions.capacity)
   WHERE id = v_row.id
   RETURNING id, engagement_group_sessions.current_count, engagement_group_sessions.capacity, engagement_group_sessions.is_closed
   INTO session_id, current_count, capacity, is_closed;
