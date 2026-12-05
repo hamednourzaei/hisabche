@@ -121,7 +121,6 @@ function PlanPricesCatalog() {
     {
       id: 'plan',
       labelKey: 'admin.revenue.plan',
-      labelFallback: 'پلن',
       locked: true,
       render: (p) => <span className="font-mono font-bold text-foreground">{p.plan}</span>,
       sortValue: (p) => p.plan,
@@ -129,7 +128,6 @@ function PlanPricesCatalog() {
     {
       id: 'toman',
       labelKey: 'admin.revenue.priceToman',
-      labelFallback: 'قیمت (تومان)',
       render: (p) => (
         <span className="font-semibold tabular-nums text-foreground">
           {adminMoney(p.amount_irr / 10, 'IRT', locale)}
@@ -140,7 +138,6 @@ function PlanPricesCatalog() {
     {
       id: 'irr',
       labelKey: 'admin.revenue.priceIrr',
-      labelFallback: 'قیمت (ریال)',
       showFrom: 'md',
       render: (p) => (
         <span className="font-mono tabular-nums text-muted-foreground">
@@ -152,7 +149,6 @@ function PlanPricesCatalog() {
     {
       id: 'from',
       labelKey: 'admin.revenue.effectiveFrom',
-      labelFallback: 'از تاریخ',
       showFrom: 'md',
       render: (p) => (
         <span className="tabular-nums text-muted-foreground">
@@ -164,7 +160,6 @@ function PlanPricesCatalog() {
     {
       id: 'until',
       labelKey: 'admin.revenue.effectiveUntil',
-      labelFallback: 'تا تاریخ',
       showFrom: 'lg',
       render: (p) => (
         <span className="tabular-nums text-muted-foreground">
@@ -178,7 +173,6 @@ function PlanPricesCatalog() {
     {
       id: 'createdBy',
       labelKey: 'admin.revenue.createdBy',
-      labelFallback: 'ایجادکننده',
       showFrom: 'lg',
       render: (p) => <span className="text-muted-foreground">{p.created_by ?? UNKNOWN_VALUE}</span>,
       sortValue: (p) => p.created_by,
@@ -236,7 +230,6 @@ function BillingLedgerTabContent() {
     {
       id: 'when',
       labelKey: 'admin.revenue.when',
-      labelFallback: 'زمان',
       render: (e) => (
         <span className="tabular-nums text-muted-foreground">
           {adminDateTime(e.created_at, locale)}
@@ -247,14 +240,12 @@ function BillingLedgerTabContent() {
     {
       id: 'type',
       labelKey: 'admin.revenue.type',
-      labelFallback: 'نوع',
       render: (e) => <LedgerBadge type={e.entry_type} />,
       sortValue: (e) => e.entry_type,
     },
     {
       id: 'workspace',
       labelKey: 'admin.revenue.workspace',
-      labelFallback: 'کسب‌وکار',
       showFrom: 'md',
       render: (e) =>
         e.workspace_id ? (
@@ -268,7 +259,6 @@ function BillingLedgerTabContent() {
     {
       id: 'amount',
       labelKey: 'admin.revenue.amount',
-      labelFallback: 'مبلغ',
       align: 'end',
       render: (e) => (
         <span
@@ -287,7 +277,6 @@ function BillingLedgerTabContent() {
     {
       id: 'description',
       labelKey: 'admin.revenue.description',
-      labelFallback: 'توضیح',
       showFrom: 'lg',
       render: (e) => (
         <span className="block max-w-[200px] truncate text-muted-foreground">
@@ -298,7 +287,6 @@ function BillingLedgerTabContent() {
     {
       id: 'actor',
       labelKey: 'admin.revenue.actor',
-      labelFallback: 'انجام‌دهنده',
       showFrom: 'lg',
       render: (e) => <span className="text-muted-foreground">{e.actor_email}</span>,
       sortValue: (e) => e.actor_email,
@@ -306,7 +294,6 @@ function BillingLedgerTabContent() {
     {
       id: 'idempotency',
       labelKey: 'admin.revenue.idempotencyKey',
-      labelFallback: 'کلید یکتایی',
       showFrom: 'lg',
       render: (e) => (
         <span className="block max-w-[100px] truncate font-mono text-xs text-muted-foreground">
@@ -379,7 +366,6 @@ function MakerCheckerTabContent() {
     {
       id: 'when',
       labelKey: 'admin.revenue.when',
-      labelFallback: 'زمان',
       render: (r) => (
         <span className="tabular-nums text-muted-foreground">
           {adminDateTime(r.created_at, locale)}
@@ -390,14 +376,12 @@ function MakerCheckerTabContent() {
     {
       id: 'actionType',
       labelKey: 'admin.revenue.actionType',
-      labelFallback: 'نوع عملیات',
       render: (r) => <span className="font-semibold text-foreground">{r.action_type}</span>,
       sortValue: (r) => r.action_type,
     },
     {
       id: 'proposedBy',
       labelKey: 'admin.revenue.proposedBy',
-      labelFallback: 'پیشنهاددهنده',
       showFrom: 'md',
       render: (r) => <span className="text-muted-foreground">{r.proposed_by}</span>,
       sortValue: (r) => r.proposed_by,
@@ -405,7 +389,6 @@ function MakerCheckerTabContent() {
     {
       id: 'status',
       labelKey: 'admin.revenue.status',
-      labelFallback: 'وضعیت',
       render: (r) => (
         <Badge
           variant={
@@ -425,7 +408,6 @@ function MakerCheckerTabContent() {
     {
       id: 'approver',
       labelKey: 'admin.revenue.approver',
-      labelFallback: 'تأییدکننده',
       showFrom: 'md',
       render: (r) => (
         <span className="text-muted-foreground">{r.approved_by ?? UNKNOWN_VALUE}</span>
@@ -435,7 +417,6 @@ function MakerCheckerTabContent() {
     {
       id: 'actions',
       labelKey: 'admin.revenue.actions',
-      labelFallback: 'عملیات',
       align: 'end',
       locked: true,
       render: (r) =>

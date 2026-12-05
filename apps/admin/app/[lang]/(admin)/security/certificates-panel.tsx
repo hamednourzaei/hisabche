@@ -46,7 +46,6 @@ export function CertificatesPanel() {
     {
       id: 'host',
       labelKey: 'admin.insights.certificates.host',
-      labelFallback: 'Host',
       locked: true,
       render: (row) => (
         <span dir="ltr" className="font-mono text-xs text-foreground">
@@ -58,7 +57,6 @@ export function CertificatesPanel() {
     {
       id: 'state',
       labelKey: 'admin.insights.certificates.state',
-      labelFallback: 'State',
       render: (row) => (
         <Badge
           variant={
@@ -74,7 +72,6 @@ export function CertificatesPanel() {
     {
       id: 'daysLeft',
       labelKey: 'admin.insights.certificates.daysLeft',
-      labelFallback: 'Days left',
       render: (row) => (
         <span className="tabular-nums">
           {row.daysLeft === null ? UNKNOWN_VALUE : adminNumber(row.daysLeft, locale)}
@@ -85,7 +82,6 @@ export function CertificatesPanel() {
     {
       id: 'validTo',
       labelKey: 'admin.insights.certificates.validTo',
-      labelFallback: 'Valid to',
       showFrom: 'md',
       render: (row) => (
         <span className="text-xs tabular-nums text-muted-foreground">
@@ -97,7 +93,6 @@ export function CertificatesPanel() {
     {
       id: 'issuer',
       labelKey: 'admin.insights.certificates.issuer',
-      labelFallback: 'Issuer',
       showFrom: 'lg',
       render: (row) => (
         <span dir="ltr" className="text-xs text-muted-foreground">

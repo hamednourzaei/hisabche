@@ -237,7 +237,6 @@ function BackgroundJobsTabContent() {
     {
       id: 'jobType',
       labelKey: 'admin.operations.jobType',
-      labelFallback: 'نوع کار',
       locked: true,
       render: (j) => (
         <span className="font-mono text-xs font-semibold text-foreground">{j.job_type}</span>
@@ -247,7 +246,6 @@ function BackgroundJobsTabContent() {
     {
       id: 'jobId',
       labelKey: 'admin.operations.jobId',
-      labelFallback: 'شناسه کار',
       showFrom: 'md',
       render: (j) => (
         <span dir="ltr" className="font-mono text-xs text-muted-foreground">
@@ -259,14 +257,12 @@ function BackgroundJobsTabContent() {
     {
       id: 'status',
       labelKey: 'admin.operations.status',
-      labelFallback: 'وضعیت',
       render: (j) => <JobStatusBadge status={j.status} />,
       sortValue: (j) => j.status,
     },
     {
       id: 'createdAt',
       labelKey: 'admin.operations.createdAt',
-      labelFallback: 'زمان ایجاد',
       showFrom: 'md',
       render: (j) => (
         <span className="whitespace-nowrap tabular-nums text-muted-foreground">
@@ -278,7 +274,6 @@ function BackgroundJobsTabContent() {
     {
       id: 'errorMessage',
       labelKey: 'admin.operations.errorMessage',
-      labelFallback: 'پیام خطا',
       showFrom: 'lg',
       render: (j) => (
         <span className="block max-w-[220px] truncate font-mono text-xs text-destructive">
@@ -289,7 +284,6 @@ function BackgroundJobsTabContent() {
     {
       id: 'actions',
       labelKey: 'admin.operations.actions',
-      labelFallback: 'عملیات',
       align: 'end',
       locked: true,
       render: (j) =>

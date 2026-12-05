@@ -14,6 +14,14 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const redis = new Map<string, string>()
 
+// The invalidation bus shared across `vi.resetModules()` calls: each loaded
+// instance subscribes here, mimicking Redis pub/sub in the real service.
+type InvalidateListener = (pattern: string) => void
+const globalBus = globalThis as unknown as {
+  __cacheInvalidationBus?: Set<InvalidateListener>
+}
+const invalidationBus = (globalBus.__cacheInvalidationBus ??= new Set<InvalidateListener>())
+
 vi.mock('../services/cache.service', () => ({
   cacheService: {
     isShared: true,
@@ -29,6 +37,13 @@ vi.mock('../services/cache.service', () => ({
       const prefix = pattern.replace(/\*$/, '')
       for (const k of [...redis.keys()]) if (k.startsWith(prefix)) redis.delete(k)
       return 1
+    },
+    onInvalidate(listener: InvalidateListener) {
+      invalidationBus.add(listener)
+      return () => invalidationBus.delete(listener)
+    },
+    async publishInvalidation(pattern: string) {
+      for (const listener of invalidationBus) listener(pattern)
     },
   },
 }))
@@ -56,15 +71,16 @@ describe('⚠️ a payment on instance A is visible on instance B at once', () =
     expect(await b.get('invoices:ws1:list')).toEqual({ remaining: 0 })
   })
 
-  it("(the defect this closes) a non-money key on B still answers from B's L1", async () => {
+  it('a non-money key on B drops its L1 when A invalidates (cross-instance)', async () => {
     const a = await bootInstance()
     const b = await bootInstance()
     await a.set('invites:ws1', ['old'])
     expect(await b.get('invites:ws1')).toEqual(['old'])
     await a.invalidate('invites:ws1')
     await a.set('invites:ws1', ['new'])
-    // Up to 5 s stale: acceptable for an invite list, not for a balance.
-    expect(await b.get('invites:ws1')).toEqual(['old'])
+    // The invalidation reached B: it reads the new list from the shared store
+    // immediately instead of serving its own copy for the rest of the TTL.
+    expect(await b.get('invites:ws1')).toEqual(['new'])
   })
 })
 

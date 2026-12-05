@@ -83,12 +83,30 @@ export function useAdminSubscriptions(params: SubscriptionListParams) {
   })
 }
 
+/** The server's before/after envelope for every governed subscription write. */
+export interface SubscriptionMutationResult {
+  subscription: AdminSubscription
+  previous: Record<string, unknown>
+}
+
+/**
+ * Raised when the server answered 2xx but the row it returned does not show
+ * the change the operator asked for. An HTTP 200 is not the outcome; the stored
+ * row is. The dialog maps this code to a translated message.
+ */
+export const SUBSCRIPTION_EFFECT_NOT_VERIFIED = 'SUBSCRIPTION_EFFECT_NOT_VERIFIED'
+
+function stepUpHeaders(stepUpTimestamp: string) {
+  return { headers: { 'X-Admin-Step-Up-Timestamp': stepUpTimestamp } }
+}
+
 /**
  * Change a subscription's plan.
  *
- * `reason` is carried into the audit record's new_data. It is optional in the
- * schema but the UI asks for it, because "who changed this and why" is the
- * question an audit log exists to answer.
+ * `reason` is written into the audit record by the operator, and the step-up
+ * timestamp proves the TOTP check the backend requires for this write. Both are
+ * mandatory here because the route refuses the request without them in
+ * production.
  */
 export function useUpdateSubscriptionPlan() {
   const queryClient = useQueryClient()
@@ -98,23 +116,25 @@ export function useUpdateSubscriptionPlan() {
       subscriptionId,
       plan,
       reason,
+      stepUpTimestamp,
     }: {
       subscriptionId: string
       plan: Plan
-      reason?: string
+      reason: string
+      stepUpTimestamp: string
     }) => {
-      const response = await apiClient.patch(`/admin/subscriptions/${subscriptionId}/plan`, {
-        plan,
-        ...(reason ? { reason } : {}),
-      })
-      return response.data
+      const response = await apiClient.patch(
+        `/admin/subscriptions/${subscriptionId}/plan`,
+        { plan, reason },
+        stepUpHeaders(stepUpTimestamp),
+      )
+      const result = response.data as SubscriptionMutationResult
+      if (result.subscription?.plan !== plan) {
+        throw new Error(SUBSCRIPTION_EFFECT_NOT_VERIFIED)
+      }
+      return result
     },
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: adminSubscriptionKeys.all })
-      // The workspace list shows each workspace's plan.
-      void queryClient.invalidateQueries({ queryKey: ['admin', 'workspaces'] })
-      void queryClient.invalidateQueries({ queryKey: ['admin', 'metrics'] })
-    },
+    onSuccess: () => invalidateSubscriptionSurfaces(queryClient),
   })
 }
 
@@ -126,23 +146,77 @@ export function useUpdateSubscriptionStatus() {
       subscriptionId,
       status,
       reason,
+      stepUpTimestamp,
     }: {
       subscriptionId: string
       status: SubscriptionStatus
-      reason?: string
+      reason: string
+      stepUpTimestamp: string
     }) => {
-      const response = await apiClient.patch(`/admin/subscriptions/${subscriptionId}/status`, {
-        status,
-        ...(reason ? { reason } : {}),
-      })
-      return response.data
+      const response = await apiClient.patch(
+        `/admin/subscriptions/${subscriptionId}/status`,
+        { status, reason },
+        stepUpHeaders(stepUpTimestamp),
+      )
+      const result = response.data as SubscriptionMutationResult
+      if (result.subscription?.status !== status) {
+        throw new Error(SUBSCRIPTION_EFFECT_NOT_VERIFIED)
+      }
+      return result
     },
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: adminSubscriptionKeys.all })
-      void queryClient.invalidateQueries({ queryKey: ['admin', 'workspaces'] })
-      void queryClient.invalidateQueries({ queryKey: ['admin', 'metrics'] })
-    },
+    onSuccess: () => invalidateSubscriptionSurfaces(queryClient),
   })
+}
+
+/**
+ * Renew the CURRENT plan for another period.
+ *
+ * This is the action the plan dropdown used to swallow: choosing the plan the
+ * workspace already has returned early and did nothing, so «تمدید با همین پلن»
+ * had no path at all.
+ */
+export function useRenewSubscription() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: async ({
+      subscriptionId,
+      reason,
+      stepUpTimestamp,
+    }: {
+      subscriptionId: string
+      reason: string
+      stepUpTimestamp: string
+    }) => {
+      const response = await apiClient.post(
+        `/admin/subscriptions/${subscriptionId}/renew`,
+        { reason },
+        stepUpHeaders(stepUpTimestamp),
+      )
+      const result = response.data as SubscriptionMutationResult
+      const previousEnd = String(result.previous?.period_end ?? '')
+      const nextEnd = result.subscription?.period_end ?? ''
+      if (
+        !nextEnd ||
+        Date.parse(nextEnd) <= Date.parse(previousEnd || '1970-01-01') ||
+        result.subscription?.status !== 'active'
+      ) {
+        throw new Error(SUBSCRIPTION_EFFECT_NOT_VERIFIED)
+      }
+      return result
+    },
+    onSuccess: () => invalidateSubscriptionSurfaces(queryClient),
+  })
+}
+
+/** Every surface that renders subscription state, in one place. */
+function invalidateSubscriptionSurfaces(queryClient: ReturnType<typeof useQueryClient>) {
+  void queryClient.invalidateQueries({ queryKey: adminSubscriptionKeys.all })
+  // The workspace list shows each workspace's plan.
+  void queryClient.invalidateQueries({ queryKey: ['admin', 'workspaces'] })
+  void queryClient.invalidateQueries({ queryKey: ['admin', 'metrics'] })
+  // Mission-control panels read expiry buckets from the same rows.
+  void queryClient.invalidateQueries({ queryKey: ['admin', 'past-due'] })
 }
 
 // ─── Upgrade requests: the approval queue ─────────────────────────────────
@@ -197,6 +271,9 @@ export function useDecideUpgradeRequest() {
       decision: 'approve' | 'reject'
       amountMinor?: number | null
       note?: string
+      stepUpTimestamp: string
+      /** What the approval is supposed to produce; the row is read back to prove it. */
+      expectedPlan?: 'pro' | 'enterprise'
     }) => {
       const body: Record<string, unknown> = {}
       if (input.decision === 'approve' && input.amountMinor !== undefined)
@@ -205,14 +282,28 @@ export function useDecideUpgradeRequest() {
       const { data } = await apiClient.post(
         `/admin/upgrade-requests/${input.id}/${input.decision}`,
         body,
+        stepUpHeaders(input.stepUpTimestamp),
       )
+
+      // A 2xx only says the request was accepted. The customer's actual plan is
+      // the outcome, so it is read back before the UI may say «done».
+      if (input.decision === 'approve') {
+        const subscriptionId = String((data as { subscriptionId?: string }).subscriptionId ?? '')
+        if (!subscriptionId) throw new Error(SUBSCRIPTION_EFFECT_NOT_VERIFIED)
+        const detail = await apiClient.get(`/admin/subscriptions/${subscriptionId}`)
+        const subscription = (detail.data as { subscription?: AdminSubscription }).subscription
+        if (
+          !subscription ||
+          (input.expectedPlan !== undefined && subscription.plan !== input.expectedPlan)
+        ) {
+          throw new Error(SUBSCRIPTION_EFFECT_NOT_VERIFIED)
+        }
+        return { ...(data as Record<string, unknown>), subscription }
+      }
+
       return data
     },
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: adminSubscriptionKeys.all })
-      void queryClient.invalidateQueries({ queryKey: ['admin', 'workspaces'] })
-      void queryClient.invalidateQueries({ queryKey: ['admin', 'metrics'] })
-    },
+    onSuccess: () => invalidateSubscriptionSurfaces(queryClient),
   })
 }
 
@@ -225,23 +316,32 @@ export function useEnsureWorkspaceSubscription() {
       plan,
       status,
       reason,
+      stepUpTimestamp,
     }: {
       workspaceId: string
       plan?: Plan
       status?: SubscriptionStatus
-      reason?: string
+      reason: string
+      stepUpTimestamp: string
     }) => {
-      const response = await apiClient.put(`/admin/workspaces/${workspaceId}/subscription`, {
-        ...(plan ? { plan } : {}),
-        ...(status ? { status } : {}),
-        ...(reason ? { reason } : {}),
-      })
-      return response.data
+      const response = await apiClient.put(
+        `/admin/workspaces/${workspaceId}/subscription`,
+        {
+          ...(plan ? { plan } : {}),
+          ...(status ? { status } : {}),
+          reason,
+        },
+        stepUpHeaders(stepUpTimestamp),
+      )
+      const result = response.data as SubscriptionMutationResult
+      if (plan && result.subscription?.plan !== plan) {
+        throw new Error(SUBSCRIPTION_EFFECT_NOT_VERIFIED)
+      }
+      if (status && result.subscription?.status !== status) {
+        throw new Error(SUBSCRIPTION_EFFECT_NOT_VERIFIED)
+      }
+      return result
     },
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: adminSubscriptionKeys.all })
-      void queryClient.invalidateQueries({ queryKey: ['admin', 'workspaces'] })
-      void queryClient.invalidateQueries({ queryKey: ['admin', 'metrics'] })
-    },
+    onSuccess: () => invalidateSubscriptionSurfaces(queryClient),
   })
 }

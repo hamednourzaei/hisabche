@@ -61,7 +61,6 @@ export function AdminFinancialIntegrityPanel() {
     {
       id: 'code',
       labelKey: 'admin.controlPlane.reconcile.code',
-      labelFallback: 'کد مغایرت',
       locked: true,
       render: (e) => (
         <span dir="ltr" className="font-mono text-xs font-semibold text-foreground">
@@ -73,7 +72,6 @@ export function AdminFinancialIntegrityPanel() {
     {
       id: 'severity',
       labelKey: 'admin.controlPlane.reconcile.severity',
-      labelFallback: 'شدت',
       render: (e) => (
         <Badge variant={e.severity === 'error' ? 'destructive' : 'outline'} className="text-xs">
           {e.severity}
@@ -84,7 +82,6 @@ export function AdminFinancialIntegrityPanel() {
     {
       id: 'entity',
       labelKey: 'admin.controlPlane.reconcile.entity',
-      labelFallback: 'موجودیت',
       showFrom: 'md',
       render: (e) => (
         <span dir="ltr" className="font-mono text-xs text-muted-foreground">
@@ -96,7 +93,6 @@ export function AdminFinancialIntegrityPanel() {
     {
       id: 'message',
       labelKey: 'admin.controlPlane.reconcile.message',
-      labelFallback: 'توضیحات',
       render: (e) => <span className="text-xs text-foreground">{e.message}</span>,
       sortValue: (e) => e.message,
     },

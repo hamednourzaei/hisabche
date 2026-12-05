@@ -53,7 +53,6 @@ export function CmsPagesClient() {
     {
       id: 'title',
       labelKey: 'common.title',
-      labelFallback: 'عنوان',
       locked: true,
       render: (page) => (
         <div className="min-w-0">
@@ -68,7 +67,6 @@ export function CmsPagesClient() {
     {
       id: 'url',
       labelKey: 'cms.pages.url',
-      labelFallback: 'نشانی',
       render: (page) => (
         <span
           dir="ltr"
@@ -82,7 +80,6 @@ export function CmsPagesClient() {
     {
       id: 'status',
       labelKey: 'common.status',
-      labelFallback: 'وضعیت',
       render: (page) => (
         <Badge variant={page.status === 'published' ? 'default' : 'secondary'}>
           {page.status === 'published' ? t('common.published') : t('common.draft')}
@@ -93,7 +90,6 @@ export function CmsPagesClient() {
     {
       id: 'locale',
       labelKey: 'cms.pages.locale',
-      labelFallback: 'زبان',
       showFrom: 'md',
       render: (page) => <span className="uppercase text-muted-foreground">{page.locale}</span>,
       sortValue: (page) => page.locale,
@@ -101,7 +97,6 @@ export function CmsPagesClient() {
     {
       id: 'actions',
       labelKey: 'common.actions',
-      labelFallback: 'عملیات',
       align: 'end',
       locked: true,
       render: (page) => (

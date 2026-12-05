@@ -37,7 +37,6 @@ export function MigrationsPanel() {
     {
       id: 'file',
       labelKey: 'admin.insights.migrations.file',
-      labelFallback: 'Migration',
       locked: true,
       render: (row) => (
         <span dir="ltr" className="font-mono text-xs text-foreground">
@@ -49,7 +48,6 @@ export function MigrationsPanel() {
     {
       id: 'state',
       labelKey: 'admin.insights.migrations.state',
-      labelFallback: 'State',
       render: (row) => (
         <Badge
           variant={
@@ -69,7 +67,6 @@ export function MigrationsPanel() {
     {
       id: 'probe',
       labelKey: 'admin.insights.migrations.probe',
-      labelFallback: 'Checked object',
       showFrom: 'md',
       render: (row) => (
         <span dir="ltr" className="font-mono text-xs text-muted-foreground">
@@ -80,7 +77,6 @@ export function MigrationsPanel() {
     {
       id: 'verify',
       labelKey: 'admin.insights.migrations.verify',
-      labelFallback: 'Verify with',
       showFrom: 'lg',
       render: (row) => (
         <span dir="ltr" className="font-mono text-xs text-muted-foreground">

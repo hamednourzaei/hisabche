@@ -16,14 +16,12 @@ import { cn } from '@/lib/utils'
 
 import { MemberList } from '@/components/members/member-list'
 import { StepUpDialog } from '@/components/admin-shell/step-up-dialog'
+import { SubscriptionChangeDialog, type SubscriptionIntent } from './subscription-change-dialog'
 import { usePurgeWorkspace } from '@/hooks/use-admin-customers'
 import type { AdminWorkspace } from '@/hooks/use-admin-workspaces'
 import {
   PLANS,
   STATUSES,
-  useEnsureWorkspaceSubscription,
-  useUpdateSubscriptionPlan,
-  useUpdateSubscriptionStatus,
   type Plan,
   type SubscriptionStatus,
 } from '@/hooks/use-admin-subscriptions'
@@ -51,12 +49,12 @@ export function WorkspaceRow({
   const dateLocale = useAdminLocale()
   const [expanded, setExpanded] = useState(false)
   const [purgeOpen, setPurgeOpen] = useState(false)
+  const [intent, setIntent] = useState<SubscriptionIntent | null>(null)
+  /** The period the server stored after the last governed change — read back, not assumed. */
+  const [verifiedPeriodEnd, setVerifiedPeriodEnd] = useState<string | null>(null)
   const [nowMs] = useState(() => Date.now())
   const regionId = useId()
 
-  const updatePlan = useUpdateSubscriptionPlan()
-  const updateStatus = useUpdateSubscriptionStatus()
-  const ensureSubscription = useEnsureWorkspaceSubscription()
   const purge = usePurgeWorkspace()
 
   const periodEndMs = workspace.subscriptionPeriodEnd
@@ -75,45 +73,20 @@ export function WorkspaceRow({
     : isStatus(workspace.subscriptionStatus)
       ? workspace.subscriptionStatus
       : 'active'
-  const busy =
-    (updateStatus.isPending &&
-      updateStatus.variables?.subscriptionId === workspace.subscriptionId) ||
-    (updatePlan.isPending && updatePlan.variables?.subscriptionId === workspace.subscriptionId) ||
-    (ensureSubscription.isPending && ensureSubscription.variables?.workspaceId === workspace.id)
 
   const reset = () => {
-    const reason = t('admin.subscriptions.resetReason')
-    if (workspace.subscriptionId) {
-      updateStatus.mutate({
-        subscriptionId: workspace.subscriptionId,
-        status: 'active',
-        reason,
-      })
-      return
-    }
-    ensureSubscription.mutate({
-      workspaceId: workspace.id,
-      status: 'active',
-      reason,
-    })
+    setIntent({ kind: 'reset' })
   }
   const changePlan = (next: string) => {
     if (!isPlan(next)) return
-    const reason = t('admin.subscriptions.upgradeReason')
-    if (workspace.subscriptionId) {
-      if (next === workspace.plan) return
-      updatePlan.mutate({
-        subscriptionId: workspace.subscriptionId,
-        plan: next,
-        reason,
-      })
-      return
-    }
-    ensureSubscription.mutate({
-      workspaceId: workspace.id,
-      plan: next,
-      reason,
-    })
+    // Same plan is deliberately allowed: it means «renew this plan for another
+    // period». The dialog states that in the preview instead of returning early.
+    setIntent({ kind: 'plan', plan: next })
+  }
+  const changeStatus = (next: string) => {
+    if (!isStatus(next)) return
+    if (workspace.subscriptionId && next === status) return
+    setIntent({ kind: 'status', status: next })
   }
 
   return (
@@ -228,37 +201,10 @@ export function WorkspaceRow({
               )}
             </div>
 
-            {(updatePlan.isError || updateStatus.isError || ensureSubscription.isError) && (
-              <p role="alert" className="text-xs text-destructive">
-                {t('admin.subscriptions.updateError')}
-              </p>
-            )}
-
             <div className="flex flex-wrap items-end gap-2">
               <label className="flex flex-col gap-1 text-xs">
                 <span className="text-muted-foreground">{t('admin.subscriptions.status')}</span>
-                <Select
-                  value={status}
-                  disabled={busy}
-                  onValueChange={(next) => {
-                    if (!isStatus(next)) return
-                    const reason = t('admin.subscriptions.changeReason')
-                    if (workspace.subscriptionId) {
-                      if (next === status) return
-                      updateStatus.mutate({
-                        subscriptionId: workspace.subscriptionId,
-                        status: next,
-                        reason,
-                      })
-                      return
-                    }
-                    ensureSubscription.mutate({
-                      workspaceId: workspace.id,
-                      status: next,
-                      reason,
-                    })
-                  }}
-                >
+                <Select value={status} onValueChange={changeStatus}>
                   <SelectTrigger
                     className="h-10 w-40 rounded-xl"
                     aria-label={t('admin.subscriptions.changeStatus')}
@@ -279,7 +225,6 @@ export function WorkspaceRow({
                 <span className="text-muted-foreground">{t('admin.subscriptions.plan')}</span>
                 <Select
                   value={isPlan(workspace.plan) ? workspace.plan : 'free'}
-                  disabled={busy}
                   onValueChange={changePlan}
                 >
                   <SelectTrigger
@@ -298,10 +243,18 @@ export function WorkspaceRow({
                 </Select>
               </label>
 
-              <Button size="sm" variant="outline" disabled={busy} onClick={reset}>
+              <Button size="sm" variant="outline" onClick={reset}>
                 {t('admin.subscriptions.resetSubscription')}
               </Button>
             </div>
+
+            {verifiedPeriodEnd ? (
+              <p role="status" data-subscription-verified="" className="text-xs text-success">
+                {t('admin.subscriptions.verifiedDesc', {
+                  periodEnd: adminDate(verifiedPeriodEnd, dateLocale),
+                })}
+              </p>
+            ) : null}
           </div>
 
           <div
@@ -319,6 +272,13 @@ export function WorkspaceRow({
           </div>
         </div>
       )}
+
+      <SubscriptionChangeDialog
+        intent={intent}
+        workspace={workspace}
+        onClose={() => setIntent(null)}
+        onVerified={(periodEnd) => setVerifiedPeriodEnd(periodEnd)}
+      />
 
       <StepUpDialog
         open={purgeOpen}

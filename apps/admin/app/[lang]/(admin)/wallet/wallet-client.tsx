@@ -8,6 +8,7 @@ import { walletAmountToMinor, walletErrorText, walletMoney } from '@hisabche/ui'
 
 import { Button, Card, EmptyState, Input, SelectField, Skeleton } from '@/components/ui'
 import { ErrorState } from '@/components/admin-shell/admin-ui'
+import { StepUpDialog } from '@/components/admin-shell/step-up-dialog'
 import {
   fetchTopupReceiptUrl,
   useAdjustWallet,
@@ -103,6 +104,7 @@ function TopupRow({ row, method }: { row: WalletTopup; method: WalletPaymentMeth
   const decide = useDecideTopup()
   const [credited, setCredited] = useState('')
   const [note, setNote] = useState('')
+  const [pendingDecision, setPendingDecision] = useState<'approve' | 'reject' | null>(null)
   const [receiptError, setReceiptError] = useState<string | null>(null)
   const creditedMinor = credited.trim() ? walletAmountToMinor(credited, row.currency) : null
   const creditedInvalid = credited.trim() !== '' && (creditedMinor === null || creditedMinor <= 0)
@@ -199,14 +201,14 @@ function TopupRow({ row, method }: { row: WalletTopup; method: WalletPaymentMeth
           </label>
           <Button
             disabled={decide.isPending || creditedInvalid}
-            onClick={() => decide.mutate({ id: row.id, decision: 'approve', creditedMinor, note })}
+            onClick={() => setPendingDecision('approve')}
           >
             {t('admin.wallet.approve')}
           </Button>
           <Button
             variant="outline"
             disabled={decide.isPending || note.trim() === ''}
-            onClick={() => decide.mutate({ id: row.id, decision: 'reject', note })}
+            onClick={() => setPendingDecision('reject')}
           >
             {t('admin.wallet.reject')}
           </Button>
@@ -227,7 +229,58 @@ function TopupRow({ row, method }: { row: WalletTopup; method: WalletPaymentMeth
         <p role="alert" className="text-xs text-destructive">
           {walletErrorText(decide.error, t)}
         </p>
+      ) : decide.isSuccess ? (
+        <p role="status" className="text-xs text-success">
+          {t('admin.wallet.decisionDone')}
+        </p>
       ) : null}
+
+      <StepUpDialog
+        open={pendingDecision !== null}
+        onOpenChange={(open) => !open && setPendingDecision(null)}
+        title={pendingDecision === 'reject' ? t('admin.wallet.reject') : t('admin.wallet.approve')}
+        description={t('admin.wallet.decisionHint')}
+        confirmLabel={
+          pendingDecision === 'reject' ? t('admin.wallet.reject') : t('admin.wallet.approve')
+        }
+        preview={
+          <div data-wallet-preview="">
+            <p className="font-medium" dir="ltr">
+              {walletMoney(
+                pendingDecision === 'approve' && creditedMinor !== null
+                  ? creditedMinor
+                  : row.amountMinor,
+                row.currency,
+                lang,
+              )}
+            </p>
+            <p className="mt-1 text-muted-foreground">
+              {t('wallet.topup.reference')}: <span dir="ltr">{row.payerReference}</span>
+            </p>
+            {note.trim() ? <p className="mt-1">{note.trim()}</p> : null}
+          </div>
+        }
+        onConfirm={async ({ stepUpTimestamp }) => {
+          if (!pendingDecision) return
+          if (pendingDecision === 'approve') {
+            await decide.mutateAsync({
+              id: row.id,
+              decision: 'approve',
+              creditedMinor,
+              note,
+              stepUpTimestamp,
+            })
+          } else {
+            await decide.mutateAsync({
+              id: row.id,
+              decision: 'reject',
+              note,
+              stepUpTimestamp,
+            })
+          }
+          setPendingDecision(null)
+        }}
+      />
     </li>
   )
 }
@@ -326,6 +379,7 @@ function MethodForm({
   const t = useTranslations()
   const save = useSaveWalletMethod()
   const [input, setInput] = useState(initial)
+  const [confirmOpen, setConfirmOpen] = useState(false)
   const set = <K extends keyof AdminWalletMethodInput>(key: K, value: AdminWalletMethodInput[K]) =>
     setInput((current) => ({ ...current, [key]: value }))
 
@@ -392,7 +446,7 @@ function MethodForm({
       <div className="flex flex-wrap gap-2">
         <Button
           disabled={save.isPending || !input.title.trim() || !input.destination.trim()}
-          onClick={() => save.mutate({ id, input }, { onSuccess: onDone })}
+          onClick={() => setConfirmOpen(true)}
         >
           {t('admin.wallet.save')}
         </Button>
@@ -405,6 +459,27 @@ function MethodForm({
           {walletErrorText(save.error, t)}
         </p>
       ) : null}
+
+      <StepUpDialog
+        open={confirmOpen}
+        onOpenChange={setConfirmOpen}
+        title={t('admin.wallet.save')}
+        description={t('admin.wallet.methodConfirmHint')}
+        confirmLabel={t('admin.wallet.save')}
+        preview={
+          <div data-wallet-method-preview="">
+            <p className="font-medium">{input.title}</p>
+            <p className="mt-1 text-muted-foreground" dir="ltr">
+              {input.kind} · {input.currency} · {input.destination}
+            </p>
+          </div>
+        }
+        onConfirm={async ({ stepUpTimestamp }) => {
+          await save.mutateAsync({ id, input, stepUpTimestamp })
+          setConfirmOpen(false)
+          onDone()
+        }}
+      />
     </Card>
   )
 }
@@ -493,6 +568,7 @@ function BusinessWallet({ workspace }: { workspace: AdminWalletWorkspace }) {
   const [currency, setCurrency] = useState(workspace.balances[0]?.currency ?? 'IRT')
   const [amount, setAmount] = useState('')
   const [note, setNote] = useState('')
+  const [confirmOpen, setConfirmOpen] = useState(false)
   const amountMinor = walletAmountToMinor(amount, currency)
   const amountInvalid = amount.trim() !== '' && (amountMinor === null || amountMinor === 0)
 
@@ -535,18 +611,7 @@ function BusinessWallet({ workspace }: { workspace: AdminWalletWorkspace }) {
           </label>
           <Button
             disabled={adjust.isPending || amountMinor === null || amountMinor === 0 || !note.trim()}
-            onClick={() =>
-              amountMinor !== null &&
-              adjust.mutate(
-                { workspaceId: workspace.id, currency, amountMinor, note },
-                {
-                  onSuccess: () => {
-                    setAmount('')
-                    setNote('')
-                  },
-                },
-              )
-            }
+            onClick={() => setConfirmOpen(true)}
           >
             {t('admin.wallet.adjust')}
           </Button>
@@ -563,6 +628,35 @@ function BusinessWallet({ workspace }: { workspace: AdminWalletWorkspace }) {
             {t('admin.wallet.adjusted')}
           </p>
         ) : null}
+
+        <StepUpDialog
+          open={confirmOpen}
+          onOpenChange={setConfirmOpen}
+          title={t('admin.wallet.adjust')}
+          description={t('admin.wallet.adjustHint')}
+          confirmLabel={t('admin.wallet.adjust')}
+          preview={
+            <div data-wallet-adjust-preview="">
+              <p className="font-medium" dir="ltr">
+                {amountMinor !== null ? walletMoney(amountMinor, currency, lang) : '—'}
+              </p>
+              <p className="mt-1 text-muted-foreground">{note.trim()}</p>
+            </div>
+          }
+          onConfirm={async ({ stepUpTimestamp }) => {
+            if (amountMinor === null || amountMinor === 0) return
+            await adjust.mutateAsync({
+              workspaceId: workspace.id,
+              currency,
+              amountMinor,
+              note,
+              stepUpTimestamp,
+            })
+            setConfirmOpen(false)
+            setAmount('')
+            setNote('')
+          }}
+        />
       </div>
 
       {ledger.isError ? (

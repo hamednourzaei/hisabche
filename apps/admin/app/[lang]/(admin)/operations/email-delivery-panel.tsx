@@ -41,7 +41,6 @@ export function EmailDeliveryPanel() {
     {
       id: 'to',
       labelKey: 'admin.insights.email.to',
-      labelFallback: 'To',
       locked: true,
       render: (row) => (
         <span dir="ltr" className="font-mono text-xs text-foreground">
@@ -52,13 +51,11 @@ export function EmailDeliveryPanel() {
     {
       id: 'subject',
       labelKey: 'admin.insights.email.subject',
-      labelFallback: 'Subject',
       render: (row) => <span className="block max-w-[240px] truncate text-sm">{row.subject}</span>,
     },
     {
       id: 'attempts',
       labelKey: 'admin.insights.email.attempts',
-      labelFallback: 'Attempts',
       showFrom: 'md',
       render: (row) => <span className="tabular-nums">{adminNumber(row.attempts, locale)}</span>,
       sortValue: (row) => row.attempts,
@@ -66,7 +63,6 @@ export function EmailDeliveryPanel() {
     {
       id: 'error',
       labelKey: 'admin.insights.email.lastError',
-      labelFallback: 'Last error',
       showFrom: 'lg',
       render: (row) => (
         <span dir="ltr" className="block max-w-[260px] truncate font-mono text-xs text-destructive">
@@ -77,7 +73,6 @@ export function EmailDeliveryPanel() {
     {
       id: 'created',
       labelKey: 'admin.insights.email.createdAt',
-      labelFallback: 'Queued',
       showFrom: 'md',
       render: (row) => (
         <span className="text-xs tabular-nums text-muted-foreground">

@@ -42,7 +42,6 @@ export function AdminChangeOrdersPanel() {
     {
       id: 'title',
       labelKey: 'admin.controlPlane.changeOrders.orderTitle',
-      labelFallback: 'عنوان تغییر',
       locked: true,
       render: (o) => (
         <div className="min-w-0">
@@ -58,7 +57,6 @@ export function AdminChangeOrdersPanel() {
     {
       id: 'delta',
       labelKey: 'admin.controlPlane.changeOrders.deltaBudget',
-      labelFallback: 'تغییر بودجه',
       render: (o) => (
         <span dir="ltr" className="font-mono text-xs tabular-nums">
           {o.delta_budget > 0
@@ -72,7 +70,6 @@ export function AdminChangeOrdersPanel() {
     {
       id: 'status',
       labelKey: 'admin.controlPlane.common.status',
-      labelFallback: 'وضعیت',
       render: (o) => (
         <Badge
           variant={
@@ -92,7 +89,6 @@ export function AdminChangeOrdersPanel() {
     {
       id: 'createdAt',
       labelKey: 'admin.controlPlane.changeOrders.createdAt',
-      labelFallback: 'زمان ثبت',
       showFrom: 'md',
       render: (o) => (
         <span className="text-xs text-muted-foreground tabular-nums">
@@ -104,7 +100,6 @@ export function AdminChangeOrdersPanel() {
     {
       id: 'actions',
       labelKey: 'admin.controlPlane.common.actions',
-      labelFallback: 'اقدامات',
       align: 'end',
       locked: true,
       render: (o) =>

@@ -53,7 +53,6 @@ export function ApiUsagePanel() {
     {
       id: 'label',
       labelKey: view === 'route' ? 'admin.insights.api.route' : 'admin.insights.api.key',
-      labelFallback: view === 'route' ? 'Route' : 'Key',
       locked: true,
       render: (row) => (
         <span dir="ltr" className="font-mono text-xs text-foreground">
@@ -65,14 +64,12 @@ export function ApiUsagePanel() {
     {
       id: 'requests',
       labelKey: 'admin.insights.api.requests',
-      labelFallback: 'Requests',
       render: (row) => <span className="tabular-nums">{adminNumber(row.requests, locale)}</span>,
       sortValue: (row) => row.requests,
     },
     {
       id: 'clientErrors',
       labelKey: 'admin.insights.api.clientErrors',
-      labelFallback: '4xx',
       showFrom: 'md',
       render: (row) => (
         <span className="tabular-nums">{adminNumber(row.clientErrors, locale)}</span>
@@ -82,7 +79,6 @@ export function ApiUsagePanel() {
     {
       id: 'serverErrors',
       labelKey: 'admin.insights.api.serverErrors',
-      labelFallback: '5xx',
       showFrom: 'md',
       render: (row) => (
         <span className="tabular-nums">{adminNumber(row.serverErrors, locale)}</span>
@@ -92,7 +88,6 @@ export function ApiUsagePanel() {
     {
       id: 'p95',
       labelKey: 'admin.insights.api.p95',
-      labelFallback: 'p95',
       showFrom: 'lg',
       render: (row) => (
         <span className="tabular-nums">
@@ -104,7 +99,6 @@ export function ApiUsagePanel() {
     {
       id: 'workspace',
       labelKey: 'admin.insights.api.workspace',
-      labelFallback: 'Business',
       showFrom: 'lg',
       render: (row) => (
         <span dir="ltr" className="font-mono text-xs text-muted-foreground">

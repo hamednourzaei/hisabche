@@ -25,7 +25,7 @@
 
 import { supabase } from '../db'
 import { AuditService } from './audit.service'
-import { BillingService, PLANS } from './billing.service'
+import { BillingService, PLANS, isSubscriptionExpired } from './billing.service'
 import { Plan, SubscriptionStatus, planEnum, subscriptionStatusEnum } from '@hisabche/validation'
 import { DatabaseError, NotFoundError, ConflictError, isFailedRead } from '../errors/database.error'
 import { ForbiddenError } from '../errors/auth.error'
@@ -124,10 +124,29 @@ interface SubscriptionRow {
   plan: string
   status: string
   is_trial: boolean | null
+  trial_used: boolean | null
+  period_start: string | null
   period_end: string | null
   stripe_customer_id: string | null
   stripe_subscription_id: string | null
   [key: string]: unknown
+}
+
+/**
+ * The one expiry rule, read from the row. Admin UI and the write guard must
+ * agree on it, otherwise «reset» reports success while the customer is still
+ * locked out — the exact defect this function exists to prevent.
+ */
+function subscriptionIsExpired(row: SubscriptionRow, now = new Date()): boolean {
+  return isSubscriptionExpired(
+    {
+      status: row.status,
+      periodEnd: row.period_end,
+      isTrial: row.is_trial === true,
+      trialUsed: row.trial_used === true,
+    },
+    now,
+  )
 }
 
 const AUDITED_FIELDS = [
@@ -464,6 +483,7 @@ export class AdminService {
       plan: string | null
       status: string | null
       period_end: string | null
+      period_start?: string | null
       is_trial: boolean | null
       trial_ends_at: string | null
       cancel_at_period_end: boolean | null
@@ -475,7 +495,7 @@ export class AdminService {
         supabase
           .from('subscriptions')
           .select(
-            'id, workspace_id, plan, status, period_end, is_trial, trial_ends_at, cancel_at_period_end',
+            'id, workspace_id, plan, status, period_end, is_trial, trial_ends_at, cancel_at_period_end, period_start',
           )
           .in('workspace_id', workspaceIds)
           .order('created_at', { ascending: true }),
@@ -483,7 +503,7 @@ export class AdminService {
           ? supabase
               .from('subscriptions')
               .select(
-                'id, user_id, plan, status, period_end, is_trial, trial_ends_at, cancel_at_period_end',
+                'id, user_id, plan, status, period_end, is_trial, trial_ends_at, cancel_at_period_end, period_start',
               )
               .is('workspace_id', null)
               .in('user_id', ownerIds)
@@ -545,6 +565,7 @@ export class AdminService {
         subscriptionId: subscription?.id ?? null,
         subscriptionStatus: subscription?.status ?? null,
         subscriptionPeriodEnd: subscription?.period_end ?? null,
+        subscriptionPeriodStart: subscription?.period_start ?? null,
         isTrial: subscription?.is_trial ?? null,
         trialEndsAt: subscription?.trial_ends_at ?? null,
         cancelAtPeriodEnd: subscription?.cancel_at_period_end ?? null,
@@ -951,7 +972,16 @@ export class AdminService {
     )
   }
 
-  /** MANUAL STATUS CHANGE — governed the same way as the plan change. */
+  /**
+   * MANUAL STATUS CHANGE — governed the same way as the plan change.
+   *
+   * ⚠️ `active` IS NOT JUST A STATUS WRITE. Expiry is derived from
+   * `period_end` (BillingService.isSubscriptionExpired), so setting the status
+   * back to `active` on a row whose period already ended returned HTTP 200
+   * while the account stayed locked out. Reactivating an expired subscription
+   * therefore renews the period in the same audited step; an unexpired row is
+   * a plain status change.
+   */
   async updateSubscriptionStatus(
     actor: AdminActorContext,
     subscriptionId: string,
@@ -965,7 +995,30 @@ export class AdminService {
     return this.auditedSubscriptionUpdate(
       actor,
       subscriptionId,
-      (row) => this.billingService.setSubscriptionRowStatus(row.id, parsed.data),
+      (row) =>
+        parsed.data === 'active' && subscriptionIsExpired(row)
+          ? this.billingService.extendSubscriptionRow(row.id)
+          : this.billingService.setSubscriptionRowStatus(row.id, parsed.data),
+      workspaceId,
+    )
+  }
+
+  /**
+   * MANUAL RENEWAL — the same plan for another period.
+   *
+   * Selecting the current plan in the UI used to be a silent no-op, so an
+   * operator could not extend a subscription without switching plans and back.
+   * The renewal is explicitly audited and returns the row AFTER the write.
+   */
+  async renewSubscription(
+    actor: AdminActorContext,
+    subscriptionId: string,
+    workspaceId?: string,
+  ): Promise<Record<string, unknown>> {
+    return this.auditedSubscriptionUpdate(
+      actor,
+      subscriptionId,
+      (row) => this.billingService.extendSubscriptionRow(row.id),
       workspaceId,
     )
   }

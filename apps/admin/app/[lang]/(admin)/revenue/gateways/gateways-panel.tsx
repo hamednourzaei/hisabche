@@ -73,7 +73,6 @@ export function GatewaysPanel() {
     {
       id: 'provider',
       labelKey: 'admin.gateways.provider',
-      labelFallback: 'درگاه',
       locked: true,
       render: (gateway) => (
         <span className="font-medium text-foreground">{gateway.displayName}</span>
@@ -83,7 +82,6 @@ export function GatewaysPanel() {
     {
       id: 'mode',
       labelKey: 'admin.gateways.mode',
-      labelFallback: 'حالت',
       render: (gateway) => (
         <Badge variant={gateway.environment === 'LIVE' ? 'default' : 'outline'}>
           {gateway.environment === 'LIVE' ? t('admin.gateways.live') : t('admin.gateways.test')}
@@ -94,7 +92,6 @@ export function GatewaysPanel() {
     {
       id: 'state',
       labelKey: 'admin.gateways.stateLabel',
-      labelFallback: 'وضعیت',
       render: (gateway) => (
         <div className="space-y-1">
           <Badge
@@ -122,7 +119,6 @@ export function GatewaysPanel() {
     {
       id: 'updated',
       labelKey: 'admin.gateways.updatedAt',
-      labelFallback: 'آخرین تغییر',
       showFrom: 'md',
       render: (gateway) => (
         <span className="text-xs tabular-nums text-muted-foreground">
@@ -134,7 +130,6 @@ export function GatewaysPanel() {
     {
       id: 'actions',
       labelKey: 'admin.gateways.actions',
-      labelFallback: 'عملیات',
       align: 'end',
       locked: true,
       render: (gateway) => (

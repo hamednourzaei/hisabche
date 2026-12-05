@@ -124,6 +124,22 @@ function l1Set(key: string, value: unknown): void {
   l1.set(key, { value, expiresAt: Date.now() + L1_TTL_MS })
 }
 
+// ⚠️ The L1 lives in EACH process, so clearing it inside invalidate() only
+// cleared the instance that did the write. Another instance kept answering from
+// its own copy until L1_TTL_MS ran out — after a plan change, a stock movement
+// or a role edit the operator saw the old value and called it a failed save.
+// Every instance subscribes to the invalidation channel and drops its L1 too.
+// The typeof guard keeps partial test doubles of cacheService working.
+if (typeof cacheService.onInvalidate === 'function') {
+  cacheService.onInvalidate(() => l1.clear())
+}
+
+/** Publish only when the shared service exposes it (partial test doubles do not). */
+async function publishL1Invalidation(pattern: string): Promise<void> {
+  if (typeof cacheService.publishInvalidation !== 'function') return
+  await cacheService.publishInvalidation(pattern)
+}
+
 class MemoryCache {
   // ⚠️ A money figure skips the L1: invalidate() clears only the L1 of the
   // instance that called it, so after a payment on A, B would serve the unpaid
@@ -184,11 +200,17 @@ class MemoryCache {
     l1.clear()
     const globPattern = pattern.includes('*') ? pattern : `${pattern}*`
     await cacheService.delPattern(globPattern)
+    // Every OTHER instance drops the same family; Redis is already clean, so
+    // their next read refills from the database, not from a stale local copy.
+    // Money keys never enter the L1, so there is nothing remote to clear.
+    if (!isMoneyCacheKey(globPattern)) await publishL1Invalidation(globPattern)
   }
 
   async clear(): Promise<void> {
     l1.clear()
     await cacheService.flush()
+    // `*` reaches no Redis key; it is the signal for other instances to clear.
+    await publishL1Invalidation('*')
   }
 }
 

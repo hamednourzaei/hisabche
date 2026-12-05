@@ -5953,6 +5953,8 @@
     "upgrades": {
       "title": "Upgrade requests",
       "hint": "Approve once the money has arrived. Approval activates that business's plan from now and records it in its subscription history.",
+      "decisionHint": "The {plan} plan becomes active for this business. The decision reason is written to the audit log.",
+      "intervalLabel": "Interval",
       "empty": "No requests in this state.",
       "status": {
         "pending": "Pending",
@@ -6113,7 +6115,22 @@
       "changeReason": "Subscription status change by admin",
       "managementTitle": "Subscription management",
       "expiredAlert": "This subscription has expired. Reset it or choose another plan to continue.",
-      "resetSubscription": "Reset subscription"
+      "resetSubscription": "Reset subscription",
+      "renewSamePlan": "Renew this plan",
+      "renewSamePlanHint": "The same plan is extended for another period and the period end is updated.",
+      "confirmResetTitle": "Reset and renew subscription",
+      "confirmPlanTitle": "Change subscription plan",
+      "confirmStatusTitle": "Change subscription status",
+      "confirmHint": "Review the effect below, write the reason, and enter your two-factor code. Success is only reported after the record is read back from the server.",
+      "previewPlan": "Plan: {from} → {to}",
+      "previewStatus": "Status: {from} → {to}",
+      "previewPeriod": "Period ends: {from} → {to}",
+      "previewNoPeriod": "No period",
+      "resetEffect": "The subscription becomes active and one full period is added.",
+      "none": "—",
+      "effectNotVerified": "The server answered, but the record did not change; the operation is not verified.",
+      "verifiedTitle": "Change verified",
+      "verifiedDesc": "Period end stored on the server: {periodEnd}"
     },
     "plan": {
       "free": "Free",
@@ -6601,6 +6618,9 @@
       "approve": "Approve and credit",
       "reject": "Reject",
       "credited": "Credited",
+      "decisionHint": "Approving credits the business wallet and records the entry in the ledger.",
+      "decisionDone": "Decision recorded.",
+      "methodConfirmHint": "This payment method applies to every business immediately.",
       "methodsHint": "Businesses can only pay into active methods.",
       "addMethod": "Add method",
       "noMethodsHint": "Until you add a method, businesses cannot top up their wallets.",
@@ -6740,7 +6760,10 @@
       },
       "content": {
         "title": "Content",
-        "blog": "Blog"
+        "blog": "Blog",
+        "pages": "Site pages",
+        "media": "Media",
+        "globals": "Global settings"
       },
       "security": {
         "title": "Security",
@@ -7028,6 +7051,7 @@
         },
         "lastEvent": "Last event",
         "fallbackHint": "The stream is down; data refreshes by polling every 10 seconds.",
+        "reconnect": "Reconnect",
         "staleHint": "More time has passed since the last event than expected.",
         "coresTitle": "Core pressure",
         "coresDesc": "Every real Hisabche core with pressure computed from real metrics. A core with no traffic in the last five minutes is read over the last 24 hours, and that window is shown beside its status; a core with no data in 24 hours stays UNKNOWN, never healthy-at-zero.",
@@ -7245,6 +7269,7 @@
       "reasonPlaceholder": "Write the reason…",
       "reasonPrompt": "Reason (required)",
       "reasonRequired": "A reason is required.",
+      "reasonTooShort": "The reason must be at least 3 characters.",
       "confirmNamePrompt": "To confirm, type this text exactly: {name}",
       "confirmNameMismatch": "The confirmation text does not match the business name.",
       "revokeConfirmDesc": "Revoke the session of {email}? All of this user's active tokens become invalid.",
@@ -13399,7 +13424,8 @@
       "empty": "No files uploaded yet.",
       "subtitle": "Your site’s images and files",
       "title": "Media",
-      "upload": "Upload file"
+      "upload": "Upload file",
+      "unavailable": "The media library has no backend endpoint yet; images are managed from the page they belong to. No action is shown until that endpoint exists."
     },
     "pages": {
       "contentTab": "Content",

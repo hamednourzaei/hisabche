@@ -635,7 +635,6 @@ function UsageSection() {
     {
       id: 'day',
       labelKey: 'admin.ai.usage.day',
-      labelFallback: 'روز',
       locked: true,
       render: (row) => <span className="tabular-nums">{adminDateTime(row.day, locale)}</span>,
       sortValue: (row) => row.day,
@@ -643,14 +642,12 @@ function UsageSection() {
     {
       id: 'provider',
       labelKey: 'admin.ai.usage.provider',
-      labelFallback: 'ارائه‌دهنده',
       render: (row) => <span dir="ltr">{row.provider || UNKNOWN_VALUE}</span>,
       sortValue: (row) => row.provider,
     },
     {
       id: 'model',
       labelKey: 'admin.ai.usage.model',
-      labelFallback: 'مدل',
       render: (row) => (
         <span dir="ltr" className="font-mono text-xs">
           {row.model || UNKNOWN_VALUE}
@@ -661,7 +658,6 @@ function UsageSection() {
     {
       id: 'queries',
       labelKey: 'admin.ai.usage.queries',
-      labelFallback: 'پرسش',
       align: 'end',
       render: (row) => <span className="tabular-nums">{adminNumber(row.queries, locale)}</span>,
       sortValue: (row) => row.queries,
@@ -669,7 +665,6 @@ function UsageSection() {
     {
       id: 'promptTokens',
       labelKey: 'admin.ai.usage.promptTokens',
-      labelFallback: 'توکن پرسش',
       align: 'end',
       render: (row) => (
         <span className="tabular-nums">
@@ -681,7 +676,6 @@ function UsageSection() {
     {
       id: 'completionTokens',
       labelKey: 'admin.ai.usage.completionTokens',
-      labelFallback: 'توکن پاسخ',
       align: 'end',
       render: (row) => (
         <span className="tabular-nums">
@@ -695,7 +689,6 @@ function UsageSection() {
     {
       id: 'cost',
       labelKey: 'admin.ai.usage.cost',
-      labelFallback: 'هزینه',
       align: 'end',
       render: (row) => (
         <span className="tabular-nums">
@@ -707,7 +700,6 @@ function UsageSection() {
     {
       id: 'unpriced',
       labelKey: 'admin.ai.usage.unpriced',
-      labelFallback: 'بدون قیمت',
       align: 'end',
       render: (row) => (
         <span className="tabular-nums">
@@ -722,7 +714,6 @@ function UsageSection() {
     {
       id: 'provider',
       labelKey: 'admin.ai.usage.provider',
-      labelFallback: 'ارائه‌دهنده',
       locked: true,
       render: (row) => <span dir="ltr">{row.provider}</span>,
       sortValue: (row) => row.provider,
@@ -730,7 +721,6 @@ function UsageSection() {
     {
       id: 'model',
       labelKey: 'admin.ai.usage.model',
-      labelFallback: 'مدل',
       render: (row) => (
         <span dir="ltr" className="font-mono text-xs">
           {row.model}
@@ -741,14 +731,12 @@ function UsageSection() {
     {
       id: 'currency',
       labelKey: 'admin.ai.price.currency',
-      labelFallback: 'ارز',
       render: (row) => <span dir="ltr">{row.currency}</span>,
       sortValue: (row) => row.currency,
     },
     {
       id: 'input',
       labelKey: 'admin.ai.price.input',
-      labelFallback: 'ورودی / میلیون',
       align: 'end',
       render: (row) => (
         <span className="tabular-nums">
@@ -760,7 +748,6 @@ function UsageSection() {
     {
       id: 'output',
       labelKey: 'admin.ai.price.output',
-      labelFallback: 'خروجی / میلیون',
       align: 'end',
       render: (row) => (
         <span className="tabular-nums">
@@ -772,7 +759,6 @@ function UsageSection() {
     {
       id: 'actions',
       labelKey: 'admin.ai.price.actions',
-      labelFallback: 'عملیات',
       align: 'end',
       render: (row) => (
         <Button
@@ -1026,7 +1012,6 @@ function BudgetsSection() {
     {
       id: 'scope',
       labelKey: 'admin.ai.budgets.scope',
-      labelFallback: 'دامنه',
       locked: true,
       render: (row) => (
         <Badge variant={row.scope === 'platform' ? 'default' : 'secondary'} className="text-xs">
@@ -1038,14 +1023,12 @@ function BudgetsSection() {
     {
       id: 'currency',
       labelKey: 'admin.ai.budgets.currency',
-      labelFallback: 'ارز',
       render: (row) => <span dir="ltr">{row.currency}</span>,
       sortValue: (row) => row.currency,
     },
     {
       id: 'limit',
       labelKey: 'admin.ai.budgets.limit',
-      labelFallback: 'سقف ماهانه',
       align: 'end',
       render: (row) => (
         <span className="tabular-nums">
@@ -1057,7 +1040,6 @@ function BudgetsSection() {
     {
       id: 'spent',
       labelKey: 'admin.ai.budgets.spent',
-      labelFallback: 'هزینه این ماه',
       align: 'end',
       render: (row) => (
         <span className="tabular-nums">
@@ -1069,7 +1051,6 @@ function BudgetsSection() {
     {
       id: 'percent',
       labelKey: 'admin.ai.budgets.percent',
-      labelFallback: 'درصد مصرف',
       align: 'end',
       render: (row) => (
         <span className="tabular-nums">
@@ -1081,7 +1062,6 @@ function BudgetsSection() {
     {
       id: 'alert',
       labelKey: 'admin.ai.budgets.alertPercent',
-      labelFallback: 'هشدار در',
       align: 'end',
       render: (row) => (
         <span className="tabular-nums">{adminNumber(row.alertPercent, locale)}%</span>
@@ -1091,7 +1071,6 @@ function BudgetsSection() {
     {
       id: 'actions',
       labelKey: 'admin.ai.budgets.actions',
-      labelFallback: 'عملیات',
       align: 'end',
       render: (row) => (
         <Button
@@ -1283,7 +1262,6 @@ function PromptsSection({ onUse }: { onUse: (content: string) => void }) {
     {
       id: 'version',
       labelKey: 'admin.ai.prompts.version',
-      labelFallback: 'نسخه',
       locked: true,
       align: 'end',
       render: (row) => <span className="tabular-nums">{adminNumber(row.version, locale)}</span>,
@@ -1292,21 +1270,18 @@ function PromptsSection({ onUse }: { onUse: (content: string) => void }) {
     {
       id: 'createdAt',
       labelKey: 'admin.ai.prompts.createdAt',
-      labelFallback: 'تاریخ',
       render: (row) => <span className="tabular-nums">{adminDateTime(row.createdAt, locale)}</span>,
       sortValue: (row) => row.createdAt,
     },
     {
       id: 'createdBy',
       labelKey: 'admin.ai.prompts.createdBy',
-      labelFallback: 'توسط',
       render: (row) => <span dir="ltr">{row.createdBy ?? UNKNOWN_VALUE}</span>,
       sortValue: (row) => row.createdBy ?? '',
     },
     {
       id: 'content',
       labelKey: 'admin.ai.prompts.content',
-      labelFallback: 'متن',
       render: (row) => (
         <span className="block max-w-[360px] whitespace-pre-wrap break-words text-xs">
           {row.content}
@@ -1316,7 +1291,6 @@ function PromptsSection({ onUse }: { onUse: (content: string) => void }) {
     {
       id: 'actions',
       labelKey: 'admin.ai.prompts.actions',
-      labelFallback: 'عملیات',
       align: 'end',
       render: (row) => (
         <Button variant="ghost" size="sm" onClick={() => onUse(row.content)}>
@@ -1370,7 +1344,6 @@ function AuditSection() {
     {
       id: 'event',
       labelKey: 'admin.ai.audit.event',
-      labelFallback: 'رویداد',
       locked: true,
       render: (row) => (
         <span dir="ltr" className="font-mono text-xs">
@@ -1382,21 +1355,18 @@ function AuditSection() {
     {
       id: 'actor',
       labelKey: 'admin.ai.audit.actor',
-      labelFallback: 'توسط',
       render: (row) => <span dir="ltr">{row.adminEmail ?? UNKNOWN_VALUE}</span>,
       sortValue: (row) => row.adminEmail ?? '',
     },
     {
       id: 'at',
       labelKey: 'admin.ai.audit.at',
-      labelFallback: 'تاریخ',
       render: (row) => <span className="tabular-nums">{adminDateTime(row.createdAt, locale)}</span>,
       sortValue: (row) => row.createdAt,
     },
     {
       id: 'details',
       labelKey: 'admin.ai.audit.details',
-      labelFallback: 'جزئیات',
       render: (row) => (
         <span
           dir="ltr"

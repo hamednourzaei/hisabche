@@ -5,7 +5,16 @@ import { useTranslations } from 'next-intl'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { apiClient, apiErrorMessage } from '@hisabche/api'
 
-import { Button, Card, Input } from '@/components/ui'
+import {
+  Button,
+  Card,
+  Input,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui'
 
 /**
  * Plan limits — per plan, and per workspace (which wins).
@@ -112,25 +121,31 @@ function LimitFields({
           ) : null}
         </label>
       ))}
-      <label className="space-y-1 text-sm">
+      <div className="space-y-1 text-sm">
         <span className="block text-xs text-muted-foreground">
           {t('admin.limits.publicLinksEnabled')}
         </span>
-        <select
-          className="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs text-foreground"
-          value={fields.publicLinksEnabled}
-          onChange={(event) => onChange({ ...fields, publicLinksEnabled: event.target.value })}
+        <Select
+          value={fields.publicLinksEnabled === '' ? 'inherit' : fields.publicLinksEnabled}
+          onValueChange={(value) =>
+            onChange({ ...fields, publicLinksEnabled: value === 'inherit' ? '' : value })
+          }
         >
-          <option value="">
-            {defaults
-              ? t('admin.limits.default', { value: accessLabel(defaults.publicLinksEnabled) })
-              : t('admin.limits.inherit')}
-          </option>
-          <option value="1">{t('admin.limits.publicLinksModeEnabled')}</option>
-          <option value="0">{t('admin.limits.publicLinksModeDisabled')}</option>
-          <option value="2">{t('admin.limits.publicLinksModeEnterprise')}</option>
-        </select>
-      </label>
+          <SelectTrigger className="h-9 w-full rounded-md text-xs">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="inherit">
+              {defaults
+                ? t('admin.limits.default', { value: accessLabel(defaults.publicLinksEnabled) })
+                : t('admin.limits.inherit')}
+            </SelectItem>
+            <SelectItem value="1">{t('admin.limits.publicLinksModeEnabled')}</SelectItem>
+            <SelectItem value="0">{t('admin.limits.publicLinksModeDisabled')}</SelectItem>
+            <SelectItem value="2">{t('admin.limits.publicLinksModeEnterprise')}</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
     </div>
   )
 }

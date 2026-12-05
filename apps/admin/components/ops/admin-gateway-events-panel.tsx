@@ -55,7 +55,6 @@ export function AdminGatewayEventsPanel() {
     {
       id: 'provider',
       labelKey: 'admin.controlPlane.gatewayEvents.provider',
-      labelFallback: 'درگاه / شناسه رخداد',
       locked: true,
       render: (ev) => (
         <div className="min-w-0">
@@ -70,7 +69,6 @@ export function AdminGatewayEventsPanel() {
     {
       id: 'signature',
       labelKey: 'admin.controlPlane.gatewayEvents.signature',
-      labelFallback: 'اعتبار امضا',
       render: (ev) => (
         <Badge variant={ev.signature_valid ? 'default' : 'destructive'} className="text-xs">
           {ev.signature_valid
@@ -83,7 +81,6 @@ export function AdminGatewayEventsPanel() {
     {
       id: 'status',
       labelKey: 'admin.controlPlane.common.status',
-      labelFallback: 'وضعیت',
       render: (ev) => {
         const langKey = locale.startsWith('en') ? 'en' : locale.startsWith('af') ? 'af' : 'fa'
         const label = GATEWAY_STATUS_LABELS[ev.processing_status]?.[langKey] ?? ev.processing_status
@@ -98,7 +95,6 @@ export function AdminGatewayEventsPanel() {
     {
       id: 'amount',
       labelKey: 'admin.controlPlane.gatewayEvents.amountCurrency',
-      labelFallback: 'مبلغ / واحد',
       showFrom: 'md',
       render: (ev) => (
         <span dir="ltr" className="font-mono text-xs tabular-nums">
@@ -112,7 +108,6 @@ export function AdminGatewayEventsPanel() {
     {
       id: 'attempts',
       labelKey: 'admin.controlPlane.gatewayEvents.attempts',
-      labelFallback: 'تلاش‌ها',
       showFrom: 'lg',
       render: (ev) => (
         <span className="text-xs tabular-nums">{adminNumber(ev.delivery_attempts, locale)}</span>
@@ -122,7 +117,6 @@ export function AdminGatewayEventsPanel() {
     {
       id: 'when',
       labelKey: 'admin.controlPlane.gatewayEvents.receivedAt',
-      labelFallback: 'زمان دریافت',
       showFrom: 'lg',
       render: (ev) => (
         <span className="text-xs text-muted-foreground tabular-nums">

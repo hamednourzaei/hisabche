@@ -531,6 +531,12 @@ export const CONCURRENCY_SAFETY_MAP: readonly RouteSafety[] = [
   },
   {
     routeFile: 'admin.routes.ts',
+    route: 'POST /api/admin/subscriptions/:id/renew',
+    mechanisms: ['last-write-wins'],
+    evidence: [{ file: `${SVC}/admin.service.ts`, text: 'renewSubscription' }],
+  },
+  {
+    routeFile: 'admin.routes.ts',
     route: 'PUT /api/admin/workspaces/:id/subscription',
     mechanisms: ['last-write-wins'],
     evidence: [{ file: `${SVC}/admin.service.ts`, text: 'ensureWorkspaceSubscription' }],

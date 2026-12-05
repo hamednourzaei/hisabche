@@ -14,7 +14,7 @@
 // rendered as zero.
 // ============================================
 
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { apiClient, getToken, tokenReady } from '@hisabche/api'
 
@@ -332,7 +332,11 @@ export function useAdminAlertEvents() {
  * affected queries. Returns the connection status for the UI badge and the
  * `paused` flag that silences polling while connected.
  */
-export function useAdminMonitorStream(): MonitorStreamStatus & { paused: boolean } {
+export function useAdminMonitorStream(): MonitorStreamStatus & {
+  paused: boolean
+  /** Drop the current attempt and connect now, resetting the backoff counter. */
+  reconnect: () => void
+} {
   const queryClient = useQueryClient()
   const [status, setStatus] = useState<MonitorStreamStatus>({
     state: 'connecting',
@@ -425,7 +429,14 @@ export function useAdminMonitorStream(): MonitorStreamStatus & { paused: boolean
     }
   }, [queryClient])
 
-  return { ...status, paused: status.state === 'connected' }
+  const reconnect = useCallback(() => {
+    const client = clientRef.current
+    if (!client) return
+    client.stop()
+    void tokenReady.then(() => client.start())
+  }, [])
+
+  return { ...status, paused: status.state === 'connected', reconnect }
 }
 
 export function useUpdateMonitorAlert() {

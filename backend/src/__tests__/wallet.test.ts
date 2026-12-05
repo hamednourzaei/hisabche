@@ -129,7 +129,7 @@ describe('routes: who may touch the money', () => {
       "const adminRead = [authenticate, platformAdminGuard, requireAdminPermission('billing.wallet.read')]",
     )
     expect(flat).toContain(
-      "const adminWrite = [authenticate, platformAdminGuard, requireAdminPermission('billing.wallet.adjust')]",
+      "const adminWrite = [authenticate, platformAdminGuard, requireAdminPermission('billing.wallet.adjust'), requireAdminStepUp]",
     )
   })
 

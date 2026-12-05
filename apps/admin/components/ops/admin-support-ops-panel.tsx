@@ -53,7 +53,6 @@ export function AdminSupportOpsPanel() {
     {
       id: 'code',
       labelKey: 'admin.controlPlane.support.code',
-      labelFallback: 'تیکت',
       locked: true,
       render: (row) => (
         <div className="min-w-0">
@@ -68,7 +67,6 @@ export function AdminSupportOpsPanel() {
     {
       id: 'workspace',
       labelKey: 'admin.controlPlane.common.workspace',
-      labelFallback: 'کسب‌وکار',
       showFrom: 'md',
       render: (row) => (
         <span className="text-xs text-foreground">
@@ -80,7 +78,6 @@ export function AdminSupportOpsPanel() {
     {
       id: 'priority',
       labelKey: 'admin.controlPlane.support.priority',
-      labelFallback: 'اولویت',
       render: (row) => (
         <Badge
           variant={
@@ -96,7 +93,6 @@ export function AdminSupportOpsPanel() {
     {
       id: 'status',
       labelKey: 'admin.controlPlane.common.status',
-      labelFallback: 'وضعیت',
       render: (row) => (
         <div className="flex flex-wrap items-center gap-1.5">
           <Badge variant="secondary" className="text-xs">
@@ -114,7 +110,6 @@ export function AdminSupportOpsPanel() {
     {
       id: 'escalation',
       labelKey: 'admin.controlPlane.support.escalation',
-      labelFallback: 'سطح ارجاع',
       showFrom: 'lg',
       render: (row) => (
         <span className="text-xs tabular-nums">{adminNumber(row.escalation_level, locale)}</span>
@@ -124,7 +119,6 @@ export function AdminSupportOpsPanel() {
     {
       id: 'dueAt',
       labelKey: 'admin.controlPlane.support.dueAt',
-      labelFallback: 'مهلت SLA',
       showFrom: 'lg',
       render: (row) => (
         <span className="text-xs text-muted-foreground tabular-nums">
@@ -136,7 +130,6 @@ export function AdminSupportOpsPanel() {
     {
       id: 'actions',
       labelKey: 'admin.controlPlane.common.actions',
-      labelFallback: 'اقدامات',
       align: 'end',
       locked: true,
       render: (row) =>

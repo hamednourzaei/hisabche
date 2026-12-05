@@ -136,7 +136,8 @@ export function DataTableCards<T>({
 }: DataTableCardsProps<T>) {
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set())
   const layout = cardLayout(columns, cardOrder)
-  const label = (column: TableColumn<T>) => t(column.labelKey, column.labelFallback)
+  const label = (column: TableColumn<T>) =>
+    t(column.labelKey, column.labelFallback ?? column.labelKey)
 
   const toggle = (key: string) =>
     setOpen((prev) => {

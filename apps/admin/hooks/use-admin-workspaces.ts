@@ -42,6 +42,8 @@ export interface AdminWorkspace {
   subscriptionId: string | null
   subscriptionStatus: string | null
   subscriptionPeriodEnd: string | null
+  /** Start of the paid period — lets the UI tell monthly from annual renewal. */
+  subscriptionPeriodStart: string | null
   isTrial: boolean | null
   trialEndsAt: string | null
   cancelAtPeriodEnd: boolean | null

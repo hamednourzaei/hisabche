@@ -99,7 +99,6 @@ function TrialAbuseTabContent() {
     {
       id: 'signalType',
       labelKey: 'admin.customers.signalType',
-      labelFallback: 'نوع سیگنال',
       locked: true,
       render: (s) => (
         <Badge variant="destructive" className="font-mono text-xs">
@@ -111,7 +110,6 @@ function TrialAbuseTabContent() {
     {
       id: 'fingerprint',
       labelKey: 'admin.customers.fingerprint',
-      labelFallback: 'اثر انگشت',
       render: (s) => (
         <span dir="ltr" className="block max-w-[180px] truncate font-mono text-xs text-foreground">
           {s.fingerprint}
@@ -122,7 +120,6 @@ function TrialAbuseTabContent() {
     {
       id: 'workspaceCount',
       labelKey: 'admin.customers.workspaceCount',
-      labelFallback: 'تعداد کسب‌وکار',
       render: (s) => (
         <span className="tabular-nums text-xs font-semibold text-foreground">
           {s.workspace_count}
@@ -133,7 +130,6 @@ function TrialAbuseTabContent() {
     {
       id: 'lastSeen',
       labelKey: 'admin.customers.lastSeen',
-      labelFallback: 'آخرین مشاهده',
       render: (s) => (
         <span className="whitespace-nowrap tabular-nums text-xs text-muted-foreground">
           {adminDateTime(s.last_seen_at, locale)}

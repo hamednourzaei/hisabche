@@ -252,7 +252,6 @@ function LicencesTabContent() {
     {
       id: 'licenseId',
       labelKey: 'admin.offline.licenseId',
-      labelFallback: 'شناسه لایسنس',
       locked: true,
       render: (lic) => (
         <span dir="ltr" className="font-mono text-xs font-semibold text-foreground">
@@ -264,7 +263,6 @@ function LicencesTabContent() {
     {
       id: 'workspace',
       labelKey: 'admin.offline.workspace',
-      labelFallback: 'کسب‌وکار',
       showFrom: 'md',
       render: (lic) => (
         <span
@@ -279,7 +277,6 @@ function LicencesTabContent() {
     {
       id: 'plan',
       labelKey: 'admin.offline.plan',
-      labelFallback: 'پلن',
       render: (lic) => (
         <Badge variant="outline" className="font-mono text-xs">
           {lic.plan}
@@ -290,14 +287,12 @@ function LicencesTabContent() {
     {
       id: 'status',
       labelKey: 'admin.offline.status',
-      labelFallback: 'وضعیت',
       render: (lic) => <LicenseStatusBadge status={lic.status} />,
       sortValue: (lic) => lic.status,
     },
     {
       id: 'issuedAt',
       labelKey: 'admin.offline.issuedAt',
-      labelFallback: 'تاریخ صدور',
       showFrom: 'md',
       render: (lic) => (
         <span className="tabular-nums text-muted-foreground">
@@ -309,7 +304,6 @@ function LicencesTabContent() {
     {
       id: 'expiresAt',
       labelKey: 'admin.offline.expiresAt',
-      labelFallback: 'تاریخ انقضا',
       showFrom: 'lg',
       render: (lic) => (
         <span className="tabular-nums text-muted-foreground">
@@ -321,7 +315,6 @@ function LicencesTabContent() {
     {
       id: 'actions',
       labelKey: 'admin.offline.actions',
-      labelFallback: 'عملیات',
       align: 'end',
       locked: true,
       render: (lic) =>
@@ -426,7 +419,6 @@ function DevicesTabContent() {
     {
       id: 'seat',
       labelKey: 'admin.offline.seatType',
-      labelFallback: 'نوع صندلی',
       render: (d) => (
         <Badge variant="outline" className="text-xs">
           {d.device_seat === 'computer'
@@ -439,7 +431,6 @@ function DevicesTabContent() {
     {
       id: 'deviceId',
       labelKey: 'admin.offline.deviceId',
-      labelFallback: 'شناسه دستگاه',
       locked: true,
       render: (d) => (
         <span dir="ltr" className="font-mono text-xs text-foreground">
@@ -451,7 +442,6 @@ function DevicesTabContent() {
     {
       id: 'workspace',
       labelKey: 'admin.offline.workspace',
-      labelFallback: 'کسب‌وکار',
       showFrom: 'md',
       render: (d) => (
         <span
@@ -466,14 +456,12 @@ function DevicesTabContent() {
     {
       id: 'label',
       labelKey: 'admin.offline.label',
-      labelFallback: 'برچسب',
       showFrom: 'lg',
       render: (d) => <span className="text-foreground">{d.label ?? UNKNOWN_VALUE}</span>,
     },
     {
       id: 'status',
       labelKey: 'admin.offline.status',
-      labelFallback: 'وضعیت',
       render: (d) => (
         <Badge variant={d.is_active ? 'default' : 'secondary'} className="text-xs">
           {d.is_active ? t('admin.offline.deviceActive') : t('admin.offline.deviceReleased')}
@@ -484,7 +472,6 @@ function DevicesTabContent() {
     {
       id: 'lastSeen',
       labelKey: 'admin.offline.lastSeen',
-      labelFallback: 'آخرین بازدید',
       showFrom: 'md',
       render: (d) => (
         <span className="tabular-nums text-muted-foreground">
@@ -496,7 +483,6 @@ function DevicesTabContent() {
     {
       id: 'actions',
       labelKey: 'admin.offline.actions',
-      labelFallback: 'عملیات',
       align: 'end',
       locked: true,
       render: (d) =>
@@ -583,7 +569,6 @@ function LicenseLogTabContent() {
     {
       id: 'when',
       labelKey: 'admin.offline.when',
-      labelFallback: 'زمان',
       render: (l) => (
         <span className="whitespace-nowrap tabular-nums text-muted-foreground">
           {adminDateTime(l.created_at, locale)}
@@ -594,14 +579,12 @@ function LicenseLogTabContent() {
     {
       id: 'event',
       labelKey: 'admin.offline.event',
-      labelFallback: 'رویداد',
       render: (l) => <LogEventBadge event={l.event} />,
       sortValue: (l) => l.event,
     },
     {
       id: 'licenseId',
       labelKey: 'admin.offline.licenseId',
-      labelFallback: 'شناسه لایسنس',
       showFrom: 'md',
       render: (l) => (
         <span
@@ -615,7 +598,6 @@ function LicenseLogTabContent() {
     {
       id: 'reason',
       labelKey: 'admin.offline.reason',
-      labelFallback: 'دلیل',
       showFrom: 'md',
       render: (l) => (
         <span className="block max-w-[180px] truncate text-muted-foreground">
@@ -626,7 +608,6 @@ function LicenseLogTabContent() {
     {
       id: 'ip',
       labelKey: 'admin.offline.ip',
-      labelFallback: 'IP',
       showFrom: 'lg',
       render: (l) => (
         <span className="tabular-nums font-mono text-muted-foreground">
@@ -637,7 +618,6 @@ function LicenseLogTabContent() {
     {
       id: 'evidence',
       labelKey: 'admin.offline.evidence',
-      labelFallback: 'شواهد',
       align: 'end',
       locked: true,
       render: (l) =>
@@ -747,7 +727,6 @@ function AutomaticBansTabContent() {
     {
       id: 'licenseId',
       labelKey: 'admin.offline.licenseId',
-      labelFallback: 'شناسه لایسنس',
       locked: true,
       render: (b) => (
         <span dir="ltr" className="font-mono text-xs font-semibold text-foreground">
@@ -759,7 +738,6 @@ function AutomaticBansTabContent() {
     {
       id: 'workspace',
       labelKey: 'admin.offline.workspace',
-      labelFallback: 'کسب‌وکار',
       showFrom: 'md',
       render: (b) => (
         <span
@@ -774,7 +752,6 @@ function AutomaticBansTabContent() {
     {
       id: 'banReason',
       labelKey: 'admin.offline.banReason',
-      labelFallback: 'دلیل مسدودی',
       render: (b) => (
         <span className="block max-w-[200px] truncate font-mono text-xs font-medium text-destructive">
           {b.ban_reason ?? UNKNOWN_VALUE}
@@ -785,7 +762,6 @@ function AutomaticBansTabContent() {
     {
       id: 'bannedAt',
       labelKey: 'admin.offline.bannedAt',
-      labelFallback: 'زمان مسدودی',
       showFrom: 'md',
       render: (b) => (
         <span className="tabular-nums text-muted-foreground">
@@ -797,7 +773,6 @@ function AutomaticBansTabContent() {
     {
       id: 'actions',
       labelKey: 'admin.offline.actions',
-      labelFallback: 'عملیات',
       align: 'end',
       locked: true,
       render: (b) => (
@@ -893,7 +868,6 @@ function ReviewQueueTabContent() {
     {
       id: 'when',
       labelKey: 'admin.offline.when',
-      labelFallback: 'زمان',
       render: (r) => (
         <span className="whitespace-nowrap tabular-nums text-muted-foreground">
           {adminDateTime(r.created_at, locale)}
@@ -904,14 +878,12 @@ function ReviewQueueTabContent() {
     {
       id: 'signal',
       labelKey: 'admin.offline.signalType',
-      labelFallback: 'نوع سیگنال',
       render: (r) => <span className="font-mono font-semibold text-warning">{r.signal_type}</span>,
       sortValue: (r) => r.signal_type,
     },
     {
       id: 'licenseId',
       labelKey: 'admin.offline.licenseId',
-      labelFallback: 'شناسه لایسنس',
       showFrom: 'md',
       render: (r) => (
         <span dir="ltr" className="font-mono text-xs text-muted-foreground">
@@ -922,7 +894,6 @@ function ReviewQueueTabContent() {
     {
       id: 'details',
       labelKey: 'admin.offline.details',
-      labelFallback: 'جزئیات',
       showFrom: 'lg',
       render: (r) => (
         <span
@@ -936,7 +907,6 @@ function ReviewQueueTabContent() {
     {
       id: 'actions',
       labelKey: 'admin.offline.actions',
-      labelFallback: 'عملیات',
       align: 'end',
       locked: true,
       render: (r) => (

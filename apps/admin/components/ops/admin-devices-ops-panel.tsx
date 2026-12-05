@@ -44,7 +44,6 @@ export function AdminDevicesOpsPanel() {
     {
       id: 'deviceId',
       labelKey: 'admin.controlPlane.devices.deviceId',
-      labelFallback: 'شناسه دستگاه',
       locked: true,
       render: (d) => (
         <span dir="ltr" className="font-mono text-xs font-medium text-foreground">
@@ -56,7 +55,6 @@ export function AdminDevicesOpsPanel() {
     {
       id: 'workspaceId',
       labelKey: 'admin.controlPlane.common.workspace',
-      labelFallback: 'کسب‌وکار',
       showFrom: 'md',
       render: (d) => (
         <span dir="ltr" className="font-mono text-xs text-muted-foreground">
@@ -68,7 +66,6 @@ export function AdminDevicesOpsPanel() {
     {
       id: 'seat',
       labelKey: 'admin.controlPlane.devices.seat',
-      labelFallback: 'نوع دستگاه',
       render: (d) => (
         <Badge variant="outline" className="text-xs">
           {d.device_seat}
@@ -79,7 +76,6 @@ export function AdminDevicesOpsPanel() {
     {
       id: 'label',
       labelKey: 'admin.controlPlane.devices.label',
-      labelFallback: 'برچسب',
       showFrom: 'md',
       render: (d) => <span className="text-xs text-foreground">{d.label ?? UNKNOWN_VALUE}</span>,
       sortValue: (d) => d.label ?? '',
@@ -87,7 +83,6 @@ export function AdminDevicesOpsPanel() {
     {
       id: 'status',
       labelKey: 'admin.controlPlane.common.status',
-      labelFallback: 'وضعیت',
       render: (d) => (
         <Badge variant={d.is_active ? 'default' : 'secondary'} className="text-xs">
           {d.is_active
@@ -100,7 +95,6 @@ export function AdminDevicesOpsPanel() {
     {
       id: 'lastSeen',
       labelKey: 'admin.controlPlane.devices.lastSeen',
-      labelFallback: 'آخرین فعالیت',
       showFrom: 'lg',
       render: (d) => (
         <span className="text-xs text-muted-foreground tabular-nums">

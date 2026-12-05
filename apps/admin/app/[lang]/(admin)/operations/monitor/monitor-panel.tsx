@@ -266,7 +266,6 @@ export function MonitorPanel() {
     {
       id: 'core',
       labelKey: 'admin.operations.monitor.core',
-      labelFallback: 'هسته',
       locked: true,
       render: (row) => (
         <div className="space-y-0.5">
@@ -283,7 +282,6 @@ export function MonitorPanel() {
     {
       id: 'status',
       labelKey: 'admin.operations.monitor.coreStatus',
-      labelFallback: 'وضعیت',
       render: (row) => (
         <div className="space-y-0.5">
           <CoreStatusBadge status={row.status} />
@@ -301,7 +299,6 @@ export function MonitorPanel() {
     {
       id: 'pressure',
       labelKey: 'admin.operations.monitor.pressure',
-      labelFallback: 'فشار',
       render: (row) => (
         <span className="inline-flex items-center gap-1 tabular-nums">
           {row.pressure === null ? UNKNOWN_VALUE : adminNumber(row.pressure, locale)}
@@ -313,7 +310,6 @@ export function MonitorPanel() {
     {
       id: 'calls',
       labelKey: 'admin.operations.monitor.callsPerMin',
-      labelFallback: 'عملیات/دقیقه',
       showFrom: 'md',
       render: (row) => (
         <span className="tabular-nums">
@@ -325,7 +321,6 @@ export function MonitorPanel() {
     {
       id: 'success',
       labelKey: 'admin.operations.monitor.successRate',
-      labelFallback: 'موفق',
       showFrom: 'lg',
       render: (row) => (
         <span className="tabular-nums">
@@ -337,7 +332,6 @@ export function MonitorPanel() {
     {
       id: 'errorRate',
       labelKey: 'admin.operations.monitor.coreErrorRate',
-      labelFallback: 'خطا',
       render: (row) => (
         <span className="tabular-nums">
           {row.errorRate === null ? UNKNOWN_VALUE : `${adminNumber(row.errorRate, locale, 2)}%`}
@@ -348,7 +342,6 @@ export function MonitorPanel() {
     {
       id: 'p50',
       labelKey: 'admin.operations.monitor.p50',
-      labelFallback: 'P50',
       showFrom: 'lg',
       render: (row) => <span className="tabular-nums">{percentileText(row.p50, locale)}</span>,
       sortValue: (row) => row.p50?.value ?? -1,
@@ -356,7 +349,6 @@ export function MonitorPanel() {
     {
       id: 'p95',
       labelKey: 'admin.operations.monitor.p95',
-      labelFallback: 'P95',
       showFrom: 'md',
       render: (row) => <span className="tabular-nums">{percentileText(row.p95, locale)}</span>,
       sortValue: (row) => row.p95?.value ?? -1,
@@ -364,7 +356,6 @@ export function MonitorPanel() {
     {
       id: 'p99',
       labelKey: 'admin.operations.monitor.p99',
-      labelFallback: 'P99',
       showFrom: 'lg',
       render: (row) => <span className="tabular-nums">{percentileText(row.p99, locale)}</span>,
       sortValue: (row) => row.p99?.value ?? -1,
@@ -372,7 +363,6 @@ export function MonitorPanel() {
     {
       id: 'inflight',
       labelKey: 'admin.operations.monitor.inFlight',
-      labelFallback: 'در حال اجرا',
       showFrom: 'lg',
       render: (row) => <span className="tabular-nums">{adminNumber(row.inflightMax, locale)}</span>,
       sortValue: (row) => row.inflightMax,
@@ -380,7 +370,6 @@ export function MonitorPanel() {
     {
       id: 'queue',
       labelKey: 'admin.operations.monitor.queue',
-      labelFallback: 'صف',
       render: (row) => (
         <span className="tabular-nums">
           {row.queueDepth === null ? UNKNOWN_VALUE : adminNumber(row.queueDepth, locale)}
@@ -391,7 +380,6 @@ export function MonitorPanel() {
     {
       id: 'retry',
       labelKey: 'admin.operations.monitor.retry',
-      labelFallback: 'تلاش مجدد',
       showFrom: 'lg',
       render: (row) => (
         <span className="tabular-nums">
@@ -403,7 +391,6 @@ export function MonitorPanel() {
     {
       id: 'depWait',
       labelKey: 'admin.operations.monitor.depWait',
-      labelFallback: 'انتظار وابستگی',
       showFrom: 'lg',
       render: (row) => (
         <span className="tabular-nums">
@@ -417,7 +404,6 @@ export function MonitorPanel() {
     {
       id: 'lastSample',
       labelKey: 'admin.operations.monitor.lastSample',
-      labelFallback: 'آخرین نمونه',
       showFrom: 'md',
       render: (row) => (
         <span className="whitespace-nowrap tabular-nums text-muted-foreground">
@@ -432,7 +418,6 @@ export function MonitorPanel() {
     {
       id: 'instance',
       labelKey: 'admin.operations.monitor.instance',
-      labelFallback: 'سرور',
       locked: true,
       render: (row) => (
         <div className="flex items-center gap-2">
@@ -454,7 +439,6 @@ export function MonitorPanel() {
     {
       id: 'state',
       labelKey: 'admin.operations.monitor.coreStatus',
-      labelFallback: 'وضعیت',
       render: (row) => (
         <Badge variant={row.online ? 'default' : 'destructive'} className="text-xs">
           {row.online
@@ -467,7 +451,6 @@ export function MonitorPanel() {
     {
       id: 'role',
       labelKey: 'admin.operations.monitor.processRole',
-      labelFallback: 'نقش',
       render: (row) => (
         <span dir="ltr" className="font-mono text-xs">
           {row.processRole}
@@ -478,7 +461,6 @@ export function MonitorPanel() {
     {
       id: 'cpu',
       labelKey: 'admin.operations.monitor.cpu',
-      labelFallback: 'CPU',
       render: (row) => (
         <span className="tabular-nums">{adminNumber(row.cpuPercent, locale, 1)}%</span>
       ),
@@ -487,7 +469,6 @@ export function MonitorPanel() {
     {
       id: 'memory',
       labelKey: 'admin.operations.monitor.memory',
-      labelFallback: 'RAM',
       render: (row) => (
         <span className="tabular-nums">{adminNumber(row.memoryPercent, locale, 1)}%</span>
       ),
@@ -496,7 +477,6 @@ export function MonitorPanel() {
     {
       id: 'rss',
       labelKey: 'admin.operations.monitor.rss',
-      labelFallback: 'RSS',
       showFrom: 'lg',
       render: (row) => <span className="tabular-nums">{bytes(row.rssBytes, locale)}</span>,
       sortValue: (row) => row.rssBytes ?? -1,
@@ -504,7 +484,6 @@ export function MonitorPanel() {
     {
       id: 'eventLoop',
       labelKey: 'admin.operations.monitor.eventLoop',
-      labelFallback: 'تأخیر حلقه',
       showFrom: 'md',
       render: (row) => (
         <span className="tabular-nums">{adminNumber(row.eventLoopP99Ms, locale, 1)} ms</span>
@@ -514,7 +493,6 @@ export function MonitorPanel() {
     {
       id: 'inflight',
       labelKey: 'admin.operations.monitor.inflight',
-      labelFallback: 'درخواست باز',
       showFrom: 'md',
       render: (row) => (
         <span className="tabular-nums">{adminNumber(row.inflightRequests, locale)}</span>
@@ -524,7 +502,6 @@ export function MonitorPanel() {
     {
       id: 'sockets',
       labelKey: 'admin.operations.monitor.syncSockets',
-      labelFallback: 'دستگاه متصل',
       showFrom: 'lg',
       render: (row) => <span className="tabular-nums">{adminNumber(row.syncSockets, locale)}</span>,
       sortValue: (row) => row.syncSockets,
@@ -532,7 +509,6 @@ export function MonitorPanel() {
     {
       id: 'seen',
       labelKey: 'admin.operations.monitor.lastSeen',
-      labelFallback: 'آخرین دیده‌شدن',
       showFrom: 'md',
       render: (row) => (
         <span className="whitespace-nowrap tabular-nums text-muted-foreground">
@@ -547,7 +523,6 @@ export function MonitorPanel() {
     {
       id: 'route',
       labelKey: 'admin.operations.monitor.route',
-      labelFallback: 'مسیر',
       locked: true,
       render: (row) => (
         <span dir="ltr" className="block max-w-[260px] truncate font-mono text-xs text-foreground">
@@ -559,14 +534,12 @@ export function MonitorPanel() {
     {
       id: 'method',
       labelKey: 'admin.operations.monitor.method',
-      labelFallback: 'متد',
       render: (row) => <span className="font-mono text-xs">{row.method}</span>,
       sortValue: (row) => row.method,
     },
     {
       id: 'count',
       labelKey: 'admin.operations.monitor.count',
-      labelFallback: 'تعداد',
       render: (row) => <span className="tabular-nums">{adminNumber(row.count, locale)}</span>,
       sortValue: (row) => row.count,
     },
@@ -574,7 +547,6 @@ export function MonitorPanel() {
       id: 'measure',
       labelKey:
         kind === 'time' ? 'admin.operations.monitor.totalMs' : 'admin.operations.monitor.bytes',
-      labelFallback: kind === 'time' ? 'زمان کل' : 'حجم',
       align: 'end',
       render: (row) =>
         kind === 'time' ? (
@@ -594,7 +566,6 @@ export function MonitorPanel() {
     {
       id: 'label',
       labelKey: 'admin.operations.monitor.tokenLabel',
-      labelFallback: 'برچسب',
       locked: true,
       render: (row) => <span className="font-medium text-foreground">{row.label}</span>,
       sortValue: (row) => row.label,
@@ -602,7 +573,6 @@ export function MonitorPanel() {
     {
       id: 'state',
       labelKey: 'admin.operations.monitor.tokenState',
-      labelFallback: 'وضعیت',
       render: (row) => (
         <Badge
           variant={
@@ -617,7 +587,6 @@ export function MonitorPanel() {
     {
       id: 'expires',
       labelKey: 'admin.operations.monitor.tokenExpires',
-      labelFallback: 'انقضا',
       showFrom: 'md',
       render: (row) => (
         <span className="whitespace-nowrap tabular-nums text-muted-foreground">
@@ -629,7 +598,6 @@ export function MonitorPanel() {
     {
       id: 'lastUsed',
       labelKey: 'admin.operations.monitor.tokenLastUsed',
-      labelFallback: 'آخرین استفاده',
       showFrom: 'lg',
       render: (row) => (
         <span className="whitespace-nowrap tabular-nums text-muted-foreground">
@@ -641,7 +609,6 @@ export function MonitorPanel() {
     {
       id: 'actions',
       labelKey: 'admin.operations.monitor.actions',
-      labelFallback: 'عملیات',
       align: 'end',
       locked: true,
       render: (row) =>
@@ -663,7 +630,6 @@ export function MonitorPanel() {
     {
       id: 'query',
       labelKey: 'admin.operations.monitor.query',
-      labelFallback: 'پرس‌وجو',
       locked: true,
       render: (row) => (
         <span dir="ltr" className="block max-w-[420px] truncate font-mono text-xs text-foreground">
@@ -675,7 +641,6 @@ export function MonitorPanel() {
     {
       id: 'calls',
       labelKey: 'admin.operations.monitor.calls',
-      labelFallback: 'فراخوانی',
       align: 'end',
       render: (row) => <span className="tabular-nums">{adminNumber(row.calls, locale)}</span>,
       sortValue: (row) => row.calls,
@@ -683,7 +648,6 @@ export function MonitorPanel() {
     {
       id: 'totalMs',
       labelKey: 'admin.operations.monitor.totalMs',
-      labelFallback: 'زمان کل',
       align: 'end',
       render: (row) => <span className="tabular-nums">{adminNumber(row.total_ms, locale, 1)}</span>,
       sortValue: (row) => row.total_ms,
@@ -691,7 +655,6 @@ export function MonitorPanel() {
     {
       id: 'meanMs',
       labelKey: 'admin.operations.monitor.meanMs',
-      labelFallback: 'میانگین',
       align: 'end',
       render: (row) => <span className="tabular-nums">{adminNumber(row.mean_ms, locale, 2)}</span>,
       sortValue: (row) => row.mean_ms,
@@ -702,7 +665,6 @@ export function MonitorPanel() {
     {
       id: 'core',
       labelKey: 'admin.operations.monitor.alertEventCore',
-      labelFallback: 'هسته',
       locked: true,
       render: (row) => (
         <span dir="ltr" className="font-mono text-xs">
@@ -714,7 +676,6 @@ export function MonitorPanel() {
     {
       id: 'metric',
       labelKey: 'admin.operations.monitor.alertEventMetric',
-      labelFallback: 'متریک',
       render: (row) => (
         <span dir="ltr" className="font-mono text-xs">
           {row.metric}
@@ -725,7 +686,6 @@ export function MonitorPanel() {
     {
       id: 'value',
       labelKey: 'admin.operations.monitor.alertEventValue',
-      labelFallback: 'مقدار',
       render: (row) => (
         <span className="tabular-nums">
           {row.value === null ? UNKNOWN_VALUE : adminNumber(row.value, locale, 2)}
@@ -736,7 +696,6 @@ export function MonitorPanel() {
     {
       id: 'state',
       labelKey: 'admin.operations.monitor.coreStatus',
-      labelFallback: 'وضعیت',
       render: (row) => (
         <Badge variant={row.resolvedAt ? 'secondary' : 'destructive'} className="text-xs">
           {row.resolvedAt
@@ -749,7 +708,6 @@ export function MonitorPanel() {
     {
       id: 'raised',
       labelKey: 'admin.operations.monitor.raisedAt',
-      labelFallback: 'ثبت',
       showFrom: 'md',
       render: (row) => (
         <span className="whitespace-nowrap tabular-nums text-muted-foreground">
@@ -761,7 +719,6 @@ export function MonitorPanel() {
     {
       id: 'resolved',
       labelKey: 'admin.operations.monitor.resolvedAt',
-      labelFallback: 'رفع',
       showFrom: 'lg',
       render: (row) => (
         <span className="whitespace-nowrap tabular-nums text-muted-foreground">
@@ -835,15 +792,22 @@ export function MonitorPanel() {
               <CardDescription>{t('admin.operations.monitor.description')}</CardDescription>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <Badge variant={connectionVariant} className="text-xs">
-                {t(`admin.operations.monitor.connection.${stream.state}`)}
-              </Badge>
-              <span className="text-xs tabular-nums text-muted-foreground">
-                {t('admin.operations.monitor.lastEvent')}:{' '}
-                {stream.lastEventAt
-                  ? adminDateTime(new Date(stream.lastEventAt).toISOString(), locale)
-                  : UNKNOWN_VALUE}
+              <span role="status" aria-live="polite" className="flex items-center gap-2">
+                <Badge variant={connectionVariant} className="text-xs">
+                  {t(`admin.operations.monitor.connection.${stream.state}`)}
+                </Badge>
+                <span className="text-xs tabular-nums text-muted-foreground">
+                  {t('admin.operations.monitor.lastEvent')}:{' '}
+                  {stream.lastEventAt
+                    ? adminDateTime(new Date(stream.lastEventAt).toISOString(), locale)
+                    : UNKNOWN_VALUE}
+                </span>
               </span>
+              {stream.state !== 'connected' && (
+                <Button variant="outline" size="sm" onClick={stream.reconnect}>
+                  {t('admin.operations.monitor.reconnect')}
+                </Button>
+              )}
               <Button variant="outline" size="sm" onClick={() => void refetch()}>
                 {t('admin.operations.monitor.refresh')}
               </Button>

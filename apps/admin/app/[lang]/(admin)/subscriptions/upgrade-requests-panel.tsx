@@ -5,7 +5,9 @@ import { useTranslations } from 'next-intl'
 import { apiErrorMessage } from '@hisabche/api'
 
 import { Button, Card, Input } from '@/components/ui'
+import { StepUpDialog } from '@/components/admin-shell/step-up-dialog'
 import {
+  SUBSCRIPTION_EFFECT_NOT_VERIFIED,
   useAdminUpgradeRequests,
   useDecideUpgradeRequest,
   type AdminUpgradeRequest,
@@ -73,10 +75,36 @@ function UpgradeRequestRow({ request }: { request: AdminUpgradeRequest }) {
   const dateLocale = useAdminLocale()
   const t = useTranslations()
   const decide = useDecideUpgradeRequest()
-  const [note, setNote] = useState('')
+  const [decision, setDecision] = useState<'approve' | 'reject' | null>(null)
   // Only a plan the product does not price needs an amount from the admin.
   const [amount, setAmount] = useState('')
   const needsAmount = request.amount_minor === null
+
+  const errorText =
+    decide.error instanceof Error && decide.error.message === SUBSCRIPTION_EFFECT_NOT_VERIFIED
+      ? t('admin.subscriptions.effectNotVerified')
+      : decide.isError
+        ? apiErrorMessage(decide.error, t('admin.error.generic'))
+        : null
+
+  const handleConfirm = async ({
+    stepUpTimestamp,
+    reason,
+  }: {
+    stepUpTimestamp: string
+    reason?: string
+  }) => {
+    if (!decision) return
+    await decide.mutateAsync({
+      id: request.id,
+      decision,
+      ...(decision === 'approve' && needsAmount ? { amountMinor: Number(amount) } : {}),
+      note: reason ?? '',
+      stepUpTimestamp,
+      ...(decision === 'approve' ? { expectedPlan: request.requested_plan } : {}),
+    })
+    setDecision(null)
+  }
 
   return (
     <li className="space-y-2 rounded-xl border border-border p-3 text-sm">
@@ -144,27 +172,16 @@ function UpgradeRequestRow({ request }: { request: AdminUpgradeRequest }) {
               />
             </label>
           ) : null}
-          <label className="min-w-[200px] flex-1 space-y-1">
-            <span className="block text-xs text-muted-foreground">{t('admin.upgrades.note')}</span>
-            <Input value={note} maxLength={500} onChange={(event) => setNote(event.target.value)} />
-          </label>
           <Button
             disabled={decide.isPending || (needsAmount && amount.trim() === '')}
-            onClick={() =>
-              decide.mutate({
-                id: request.id,
-                decision: 'approve',
-                ...(needsAmount ? { amountMinor: Number(amount) } : {}),
-                note,
-              })
-            }
+            onClick={() => setDecision('approve')}
           >
             {t('admin.upgrades.approve')}
           </Button>
           <Button
             variant="outline"
             disabled={decide.isPending}
-            onClick={() => decide.mutate({ id: request.id, decision: 'reject', note })}
+            onClick={() => setDecision('reject')}
           >
             {t('admin.upgrades.reject')}
           </Button>
@@ -173,15 +190,47 @@ function UpgradeRequestRow({ request }: { request: AdminUpgradeRequest }) {
         <p className="text-xs text-muted-foreground">{request.admin_note}</p>
       ) : null}
 
-      {decide.isError ? (
+      {errorText ? (
         <p role="alert" className="text-xs text-destructive">
-          {apiErrorMessage(decide.error, t('admin.error.generic'))}
+          {errorText}
         </p>
       ) : decide.isSuccess ? (
         <p role="status" className="text-xs text-emerald-500">
           {t('admin.upgrades.done')}
         </p>
       ) : null}
+
+      <StepUpDialog
+        open={decision !== null}
+        onOpenChange={(open) => !open && setDecision(null)}
+        title={decision === 'reject' ? t('admin.upgrades.reject') : t('admin.upgrades.approve')}
+        description={t('admin.upgrades.decisionHint', {
+          plan: t(`admin.plan.${request.requested_plan}`),
+        })}
+        requireReason
+        confirmLabel={
+          decision === 'reject' ? t('admin.upgrades.reject') : t('admin.upgrades.approve')
+        }
+        preview={
+          <div data-upgrade-preview="">
+            <p className="font-medium">
+              {t(`admin.plan.${request.current_plan}`)} →{' '}
+              {t(`admin.plan.${request.requested_plan}`)}
+            </p>
+            <p className="mt-1 text-muted-foreground">
+              {t('admin.upgrades.intervalLabel')}:{' '}
+              {t(`admin.upgrades.interval.${request.billing_interval}`)}
+            </p>
+            <p className="mt-1 text-muted-foreground">
+              {t('admin.upgrades.amount')}:{' '}
+              {request.amount_minor === null
+                ? t('admin.upgrades.negotiated')
+                : `${(request.amount_minor / 100).toFixed(2)} ${request.currency ?? ''}`}
+            </p>
+          </div>
+        }
+        onConfirm={handleConfirm}
+      />
     </li>
   )
 }

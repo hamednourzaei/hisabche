@@ -230,7 +230,7 @@ function DataTableInner<T>({
                       <SortableHeader
                         key={column.id}
                         column={column}
-                        label={t(column.labelKey, column.labelFallback)}
+                        label={t(column.labelKey, column.labelFallback ?? column.labelKey)}
                         sortId={state.sortId}
                         sortDirection={state.sortDirection}
                         onToggleSort={state.toggleSort}

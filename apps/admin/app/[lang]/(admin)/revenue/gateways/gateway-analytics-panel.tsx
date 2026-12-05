@@ -49,7 +49,6 @@ export function GatewayAnalyticsPanel() {
     {
       id: 'type',
       labelKey: 'admin.insights.gateways.eventType',
-      labelFallback: 'Event',
       locked: true,
       render: (row) => (
         <span dir="ltr" className="font-mono text-xs text-foreground">
@@ -61,7 +60,6 @@ export function GatewayAnalyticsPanel() {
     {
       id: 'id',
       labelKey: 'admin.insights.gateways.eventId',
-      labelFallback: 'Event id',
       showFrom: 'md',
       render: (row) => (
         <span dir="ltr" className="font-mono text-xs text-muted-foreground">
@@ -72,7 +70,6 @@ export function GatewayAnalyticsPanel() {
     {
       id: 'processed',
       labelKey: 'admin.insights.gateways.processedAt',
-      labelFallback: 'Processed',
       render: (row) => (
         <span className="text-xs tabular-nums text-muted-foreground">
           {row.processedAt ? adminDateTime(row.processedAt, locale) : UNKNOWN_VALUE}

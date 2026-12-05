@@ -81,6 +81,14 @@ return {current, ttl}
 /** How long a money cache miss keeps the generation it saw (cacheService.getMoney). */
 const PENDING_MONEY_GEN_MS = 60_000
 
+/**
+ * Channel every instance subscribes to so an invalidation is not confined to
+ * the process that performed it. Redis already holds the shared copy of each
+ * value; this message only tells the OTHER processes to drop the in-process L1
+ * they keep in front of Redis (utils/pagination.ts).
+ */
+const INVALIDATION_CHANNEL = 'hisabche:cache:invalidate'
+
 // ✅ Stats for monitoring
 interface CacheStats {
   hits: number
@@ -112,6 +120,10 @@ class CacheService {
    * the connection actually comes back.
    */
   private outageReported: boolean = false
+  /** A second connection: a subscriber that issues commands cannot also serve gets. */
+  private subscriber: Redis | null = null
+  private subscriberOutageReported = false
+  private invalidateListeners = new Set<(pattern: string) => void>()
 
   constructor() {
     // ✅ FIX: سازنده صحیح Redis
@@ -161,6 +173,87 @@ class CacheService {
     this.client.on('close', () => {
       this.isConnected = false
     })
+
+    this.startInvalidationSubscriber()
+  }
+
+  /**
+   * Listen for invalidations from every instance (including this one's own
+   * publish, which is why a delivered message is idempotent).
+   *
+   * While Redis is unreachable there is nobody to hear and nothing shared to
+   * protect: the L1 TTL (5 s) bounds the staleness that already existed, and
+   * money keys never enter the L1 at all.
+   */
+  private startInvalidationSubscriber(): void {
+    // Partial test doubles of the Redis client have no duplicate(); the L1 TTL
+    // covers the gap, exactly as it does during a real outage.
+    if (typeof this.client.duplicate !== 'function') return
+    try {
+      const subscriber = this.client.duplicate()
+      subscriber.on('error', (err) => {
+        // A subscriber failure must not take the process down; the L1 TTL is
+        // the bounded fallback. ioredis reconnects on its own — report the
+        // outage once so an unreachable REDIS_URL does not flood the console
+        // with one line per retry, exactly like the main client.
+        if (this.subscriberOutageReported) return
+        this.subscriberOutageReported = true
+        console.error(`❌ Cache invalidation subscriber: ${err.message}`)
+      })
+      subscriber.on('ready', () => {
+        this.subscriberOutageReported = false
+      })
+      subscriber.on('message', (_channel: string, pattern: string) => {
+        this.notifyInvalidate(pattern)
+      })
+      void subscriber.subscribe(INVALIDATION_CHANNEL).catch((err: unknown) => {
+        console.error(
+          `❌ Cache invalidation subscribe failed: ${err instanceof Error ? err.message : String(err)}`,
+        )
+      })
+      this.subscriber = subscriber
+    } catch (err) {
+      console.error(
+        `❌ Cache invalidation subscriber could not start: ${err instanceof Error ? err.message : String(err)}`,
+      )
+    }
+  }
+
+  /** Register a listener that runs when any instance invalidates a key family. */
+  onInvalidate(listener: (pattern: string) => void): () => void {
+    this.invalidateListeners.add(listener)
+    return () => this.invalidateListeners.delete(listener)
+  }
+
+  private notifyInvalidate(pattern: string): void {
+    for (const listener of this.invalidateListeners) {
+      try {
+        listener(pattern)
+      } catch (err) {
+        console.error(
+          `❌ Cache invalidation listener failed: ${err instanceof Error ? err.message : String(err)}`,
+        )
+      }
+    }
+  }
+
+  /**
+   * Tell every instance to drop its in-process L1 for `pattern`, then do the
+   * same here immediately — publishing does not guarantee the subscriber
+   * connection is already established, and the caller is about to read.
+   */
+  async publishInvalidation(pattern: string): Promise<void> {
+    this.notifyInvalidate(pattern)
+    if (!this.isConnected) return
+    try {
+      await this.client.publish(INVALIDATION_CHANNEL, pattern)
+    } catch (err) {
+      this.stats.errors++
+      console.error(
+        `❌ Cache invalidation publish failed [${pattern}]:`,
+        err instanceof Error ? err.message : err,
+      )
+    }
   }
 
   // ─── Get cache ──────────────────────────────────────────────
@@ -520,6 +613,10 @@ class CacheService {
   // ─── Close connection ──────────────────────────────────────
   async close(): Promise<void> {
     try {
+      if (this.subscriber) {
+        await this.subscriber.quit()
+        this.subscriber = null
+      }
       await this.client.quit()
       this.isConnected = false
     } catch (err) {

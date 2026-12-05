@@ -63,7 +63,6 @@ export function CmsGlobalsClient() {
     {
       id: 'key',
       labelKey: 'admin.cms.keyLabel',
-      labelFallback: 'کلید',
       locked: true,
       render: (row) => (
         <span dir="ltr" className="font-mono text-xs text-foreground">
@@ -75,7 +74,6 @@ export function CmsGlobalsClient() {
     {
       id: 'content',
       labelKey: 'admin.cms.contentLabel',
-      labelFallback: 'محتوا',
       render: (row) => (
         <span
           dir="ltr"

@@ -38,7 +38,6 @@ export function AdminCapabilitiesPanel() {
     {
       id: 'key',
       labelKey: 'admin.controlPlane.capabilities.capabilityKey',
-      labelFallback: 'کلید قابلیت',
       locked: true,
       render: (c) => (
         <span dir="ltr" className="font-mono text-xs font-semibold text-foreground">
@@ -50,7 +49,6 @@ export function AdminCapabilitiesPanel() {
     {
       id: 'status',
       labelKey: 'admin.controlPlane.common.status',
-      labelFallback: 'وضعیت',
       render: (c) => (
         <Badge
           variant={
@@ -66,7 +64,6 @@ export function AdminCapabilitiesPanel() {
     {
       id: 'requires',
       labelKey: 'admin.controlPlane.capabilities.requires',
-      labelFallback: 'وابستگی‌ها',
       showFrom: 'md',
       render: (c) => (
         <span dir="ltr" className="font-mono text-xs text-muted-foreground">
@@ -78,7 +75,6 @@ export function AdminCapabilitiesPanel() {
     {
       id: 'limitations',
       labelKey: 'admin.controlPlane.capabilities.limitations',
-      labelFallback: 'محدودیت‌های ثبت‌شده',
       showFrom: 'lg',
       render: (c) => (
         <span className="text-xs text-muted-foreground">

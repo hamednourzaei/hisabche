@@ -52,6 +52,7 @@ describe('Customers hub unification', () => {
 
   it('the workspace card carries subscription info and always shows reset controls', () => {
     const row = flat(read('components/workspaces/workspace-row.tsx'))
+    const dialog = flat(read('components/workspaces/subscription-change-dialog.tsx'))
     expect(row).toContain('data-expired=')
     expect(row).toContain('subscriptionPeriodEnd')
     expect(row).toContain('trialEndsAt')
@@ -62,9 +63,13 @@ describe('Customers hub unification', () => {
     expect(row).not.toContain(
       'expired && ( <Button size="sm" variant="outline" disabled={busy} onClick={reset}',
     )
-    expect(row).toContain('useUpdateSubscriptionPlan')
-    expect(row).toContain('useUpdateSubscriptionStatus')
-    expect(row).toContain('useEnsureWorkspaceSubscription')
+    // Every governed write lives in one dialog: preview, reason, step-up.
+    expect(row).toContain('<SubscriptionChangeDialog')
+    expect(dialog).toContain('useUpdateSubscriptionPlan')
+    expect(dialog).toContain('useUpdateSubscriptionStatus')
+    expect(dialog).toContain('useEnsureWorkspaceSubscription')
+    expect(dialog).toContain('useRenewSubscription')
+    expect(dialog).toContain('requireReason')
     expect(row).toContain('STATUSES.map')
     expect(row).toContain('PLANS.map')
   })
@@ -113,9 +118,8 @@ describe('Customers hub unification', () => {
           'utf8',
         ),
       )
-      let node: unknown = bundle
       for (const key of keys) {
-        node = bundle
+        let node: unknown = bundle
         for (const part of key.split('.')) {
           if (typeof node !== 'object' || node === null) {
             node = undefined

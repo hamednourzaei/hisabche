@@ -141,7 +141,9 @@ function TableToolbarInner<T>({
                   onChange={() => onToggleColumn(column.id)}
                   className="size-4 accent-[hsl(var(--color-primary))]"
                 />
-                <span className="truncate">{t(column.labelKey, column.labelFallback)}</span>
+                <span className="truncate">
+                  {t(column.labelKey, column.labelFallback ?? column.labelKey)}
+                </span>
               </label>
             ))}
           </div>

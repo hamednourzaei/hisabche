@@ -112,7 +112,6 @@ function PostsTab({ lang }: { lang: string }) {
     {
       id: 'title',
       labelKey: 'admin.blog.columns.title',
-      labelFallback: 'عنوان',
       locked: true,
       render: (p) => (
         <div className="min-w-0">
@@ -132,7 +131,6 @@ function PostsTab({ lang }: { lang: string }) {
     {
       id: 'locale',
       labelKey: 'admin.blog.columns.locale',
-      labelFallback: 'زبان',
       showFrom: 'md',
       render: (p) => t(`admin.blog.locales.${p.locale}`),
       sortValue: (p) => p.locale,
@@ -140,7 +138,6 @@ function PostsTab({ lang }: { lang: string }) {
     {
       id: 'status',
       labelKey: 'admin.blog.columns.status',
-      labelFallback: 'وضعیت',
       render: (p) => (
         <span className="inline-flex items-center gap-2">
           <span
@@ -156,7 +153,6 @@ function PostsTab({ lang }: { lang: string }) {
     {
       id: 'views',
       labelKey: 'admin.blog.stats.views',
-      labelFallback: 'بازدید',
       align: 'end',
       showFrom: 'md',
       render: (p) => (
@@ -167,7 +163,6 @@ function PostsTab({ lang }: { lang: string }) {
     {
       id: 'likes',
       labelKey: 'admin.blog.stats.likes',
-      labelFallback: 'پسند',
       align: 'end',
       showFrom: 'lg',
       render: (p) => (
@@ -181,7 +176,6 @@ function PostsTab({ lang }: { lang: string }) {
     {
       id: 'rating',
       labelKey: 'admin.blog.stats.rating',
-      labelFallback: 'امتیاز',
       align: 'end',
       showFrom: 'lg',
       render: (p) => (
@@ -196,7 +190,6 @@ function PostsTab({ lang }: { lang: string }) {
     {
       id: 'comments',
       labelKey: 'admin.blog.stats.comments',
-      labelFallback: 'نظرها',
       align: 'end',
       render: (p) => (
         <span className="tabular-nums">

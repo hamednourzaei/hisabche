@@ -49,7 +49,6 @@ export function FailedLoginsPanel() {
       id: 'source',
       labelKey:
         view === 'ip' ? 'admin.insights.failedLogins.ip' : 'admin.insights.failedLogins.account',
-      labelFallback: view === 'ip' ? 'IP' : 'Account',
       locked: true,
       render: (row) => (
         <span dir="ltr" className="font-mono text-xs text-foreground">
@@ -61,7 +60,6 @@ export function FailedLoginsPanel() {
     {
       id: 'attempts',
       labelKey: 'admin.insights.failedLogins.attempts',
-      labelFallback: 'Attempts',
       render: (row) => <span className="tabular-nums">{adminNumber(row.attempts, locale)}</span>,
       sortValue: (row) => row.attempts,
     },
@@ -71,7 +69,6 @@ export function FailedLoginsPanel() {
         view === 'ip'
           ? 'admin.insights.failedLogins.accountsTried'
           : 'admin.insights.failedLogins.addressesUsed',
-      labelFallback: 'Spread',
       showFrom: 'md',
       render: (row) => <span className="tabular-nums">{adminNumber(row.spread, locale)}</span>,
       sortValue: (row) => row.spread,
@@ -79,7 +76,6 @@ export function FailedLoginsPanel() {
     {
       id: 'last',
       labelKey: 'admin.insights.failedLogins.lastAttempt',
-      labelFallback: 'Last attempt',
       showFrom: 'md',
       render: (row) => (
         <span className="text-xs tabular-nums text-muted-foreground">
@@ -91,7 +87,6 @@ export function FailedLoginsPanel() {
     {
       id: 'flag',
       labelKey: 'admin.insights.failedLogins.flag',
-      labelFallback: 'Flag',
       align: 'end',
       render: (row) =>
         row.flagged ? (

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 import {
   AlertDialog,
@@ -45,6 +45,11 @@ export interface StepUpDialogProps {
    */
   confirmName?: string | undefined
   confirmNameLabel?: string | undefined
+  /**
+   * Read-only summary of what is about to change (before → after). Rendered
+   * above the code field so the operator confirms the EFFECT, not the button.
+   */
+  preview?: ReactNode
   onConfirm: (data: {
     stepUpTimestamp: string
     reason?: string
@@ -64,6 +69,7 @@ export function StepUpDialog({
   destructive = false,
   confirmName,
   confirmNameLabel,
+  preview,
   onConfirm,
 }: StepUpDialogProps) {
   const t = useTranslations()
@@ -86,8 +92,10 @@ export function StepUpDialog({
   }
 
   const handleConfirm = async () => {
-    if (requireReason && !reason.trim()) {
-      setError(t('admin.security.reasonRequired'))
+    // The server stores this in the audit log and refuses under 3 characters;
+    // stop it here so a two-letter «ok» is not sent only to come back as a 400.
+    if (requireReason && reason.trim().length < 3) {
+      setError(t('admin.security.reasonTooShort'))
       return
     }
     if (confirmName !== undefined && typedName.trim() !== confirmName) {
@@ -129,6 +137,15 @@ export function StepUpDialog({
         </AlertDialogHeader>
 
         <div className="space-y-4 py-2">
+          {preview ? (
+            <div
+              data-step-up-preview=""
+              className="rounded-lg border border-border bg-muted/40 p-3 text-xs leading-5 text-foreground"
+            >
+              {preview}
+            </div>
+          ) : null}
+
           {confirmName !== undefined && (
             <div className="space-y-1.5">
               <Label htmlFor="step-up-name">
@@ -195,7 +212,7 @@ export function StepUpDialog({
           <Button
             type="button"
             variant={destructive ? 'destructive' : 'default'}
-            disabled={busy || (requireReason && !reason.trim())}
+            disabled={busy || (requireReason && reason.trim().length < 3)}
             onClick={() => void handleConfirm()}
           >
             {busy ? t('app.loading') : (confirmLabel ?? t('admin.security.confirmAction'))}

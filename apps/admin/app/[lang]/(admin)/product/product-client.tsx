@@ -105,7 +105,6 @@ function FeatureFlagsTabContent() {
     {
       id: 'flagKey',
       labelKey: 'admin.product.flagKey',
-      labelFallback: 'کلید پرچم',
       locked: true,
       render: (f) => (
         <span dir="ltr" className="font-mono text-xs font-semibold text-foreground">
@@ -117,7 +116,6 @@ function FeatureFlagsTabContent() {
     {
       id: 'flagName',
       labelKey: 'admin.product.flagName',
-      labelFallback: 'نام',
       render: (f) => (
         <div className="min-w-0">
           <div className="font-medium text-foreground">{f.name}</div>
@@ -131,7 +129,6 @@ function FeatureFlagsTabContent() {
     {
       id: 'rollout',
       labelKey: 'admin.product.rollout',
-      labelFallback: 'درصد انتشار',
       showFrom: 'md',
       render: (f) => (
         <span className="tabular-nums font-mono">{adminNumber(f.rollout_percentage, locale)}%</span>
@@ -141,7 +138,6 @@ function FeatureFlagsTabContent() {
     {
       id: 'beta',
       labelKey: 'admin.product.beta',
-      labelFallback: 'بتا',
       showFrom: 'lg',
       render: (f) =>
         f.is_beta ? (
@@ -154,7 +150,6 @@ function FeatureFlagsTabContent() {
     {
       id: 'status',
       labelKey: 'admin.product.status',
-      labelFallback: 'وضعیت',
       align: 'end',
       locked: true,
       render: (f) => (

@@ -71,10 +71,19 @@ export function useAdminWalletMethods() {
 export function useSaveWalletMethod() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: async ({ id, input }: { id: string | null; input: AdminWalletMethodInput }) => {
+    mutationFn: async ({
+      id,
+      input,
+      stepUpTimestamp,
+    }: {
+      id: string | null
+      input: AdminWalletMethodInput
+      stepUpTimestamp: string
+    }) => {
+      const config = { headers: { 'X-Admin-Step-Up-Timestamp': stepUpTimestamp } }
       const response = id
-        ? await apiClient.patch(`/admin/wallet/methods/${id}`, input)
-        : await apiClient.post('/admin/wallet/methods', input)
+        ? await apiClient.patch(`/admin/wallet/methods/${id}`, input, config)
+        : await apiClient.post('/admin/wallet/methods', input, config)
       return response.data as WalletPaymentMethod
     },
     onSuccess: () => {
@@ -106,19 +115,35 @@ export function useDecideTopup() {
   return useMutation({
     mutationFn: async (
       input:
-        | { id: string; decision: 'approve'; creditedMinor: number | null; note: string }
-        | { id: string; decision: 'reject'; note: string },
+        | {
+            id: string
+            decision: 'approve'
+            creditedMinor: number | null
+            note: string
+            stepUpTimestamp: string
+          }
+        | { id: string; decision: 'reject'; note: string; stepUpTimestamp: string },
     ) => {
+      const config = { headers: { 'X-Admin-Step-Up-Timestamp': input.stepUpTimestamp } }
       if (input.decision === 'approve') {
-        await apiClient.post(`/admin/wallet/topups/${input.id}/approve`, {
-          ...(input.creditedMinor !== null ? { creditedMinor: input.creditedMinor } : {}),
-          ...(input.note.trim() ? { note: input.note.trim() } : {}),
-        })
+        await apiClient.post(
+          `/admin/wallet/topups/${input.id}/approve`,
+          {
+            ...(input.creditedMinor !== null ? { creditedMinor: input.creditedMinor } : {}),
+            ...(input.note.trim() ? { note: input.note.trim() } : {}),
+          },
+          config,
+        )
       } else {
-        await apiClient.post(`/admin/wallet/topups/${input.id}/reject`, { note: input.note.trim() })
+        await apiClient.post(
+          `/admin/wallet/topups/${input.id}/reject`,
+          { note: input.note.trim() },
+          config,
+        )
       }
     },
     onSuccess: () => {
+      // The queue is the proof: the decided row leaves the pending list.
       void queryClient.invalidateQueries({ queryKey: adminWalletKeys.all })
     },
   })
@@ -157,12 +182,17 @@ export function useAdjustWallet() {
       currency: string
       amountMinor: number
       note: string
+      stepUpTimestamp: string
     }) => {
-      await apiClient.post(`/admin/wallet/workspaces/${input.workspaceId}/adjust`, {
-        currency: input.currency,
-        amountMinor: input.amountMinor,
-        note: input.note.trim(),
-      })
+      await apiClient.post(
+        `/admin/wallet/workspaces/${input.workspaceId}/adjust`,
+        {
+          currency: input.currency,
+          amountMinor: input.amountMinor,
+          note: input.note.trim(),
+        },
+        { headers: { 'X-Admin-Step-Up-Timestamp': input.stepUpTimestamp } },
+      )
     },
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: adminWalletKeys.all })

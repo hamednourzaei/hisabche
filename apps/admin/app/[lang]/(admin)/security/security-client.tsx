@@ -133,7 +133,6 @@ function AuditTabContent() {
     {
       id: 'when',
       labelKey: 'admin.auditLogs.when',
-      labelFallback: 'زمان',
       render: (log) => (
         <span className="text-xs tabular-nums text-muted-foreground">
           {adminDateTime(log.created_at, locale)}
@@ -144,14 +143,12 @@ function AuditTabContent() {
     {
       id: 'action',
       labelKey: 'admin.auditLogs.action',
-      labelFallback: 'عملیات',
       render: (log) => <ActionBadge action={log.action} />,
       sortValue: (log) => log.action,
     },
     {
       id: 'entity',
       labelKey: 'admin.auditLogs.entity',
-      labelFallback: 'موضوع',
       render: (log) => (
         <div className="text-xs">
           <div className="font-medium text-foreground">{log.entity_type}</div>
@@ -167,7 +164,6 @@ function AuditTabContent() {
     {
       id: 'reason',
       labelKey: 'admin.auditLogs.reason',
-      labelFallback: 'دلیل',
       render: (log) => (
         <span className="block max-w-[200px] truncate text-xs text-muted-foreground">
           {log.reason ?? UNKNOWN_VALUE}
@@ -177,7 +173,6 @@ function AuditTabContent() {
     {
       id: 'ip',
       labelKey: 'admin.auditLogs.ip',
-      labelFallback: 'IP',
       showFrom: 'md',
       render: (log) => (
         <span className="text-xs tabular-nums text-muted-foreground">
@@ -188,7 +183,6 @@ function AuditTabContent() {
     {
       id: 'details',
       labelKey: 'admin.auditLogs.details',
-      labelFallback: 'جزئیات',
       align: 'end',
       locked: true,
       render: (log) => (
@@ -347,7 +341,6 @@ function RolesTabContent() {
     {
       id: 'email',
       labelKey: 'admin.security.email',
-      labelFallback: 'ایمیل',
       locked: true,
       render: (acc) => <span className="font-medium text-foreground">{acc.email}</span>,
       sortValue: (acc) => acc.email,
@@ -355,7 +348,6 @@ function RolesTabContent() {
     {
       id: 'role',
       labelKey: 'admin.security.role',
-      labelFallback: 'نقش',
       render: (acc) => (
         <Badge variant="outline" className="font-mono text-xs">
           {acc.role}
@@ -366,7 +358,6 @@ function RolesTabContent() {
     {
       id: 'status',
       labelKey: 'admin.security.status',
-      labelFallback: 'وضعیت',
       render: (acc) => (
         <Badge variant={acc.isActive ? 'default' : 'secondary'} className="text-xs">
           {acc.isActive ? t('admin.security.active') : t('admin.security.inactive')}
@@ -377,7 +368,6 @@ function RolesTabContent() {
     {
       id: 'created',
       labelKey: 'admin.security.created',
-      labelFallback: 'تاریخ ایجاد',
       render: (acc) => (
         <span className="text-xs tabular-nums text-muted-foreground">
           {adminDate(acc.createdAt, locale)}
@@ -448,7 +438,6 @@ function SessionsTabContent() {
     {
       id: 'admin',
       labelKey: 'admin.security.adminUser',
-      labelFallback: 'مدیر',
       locked: true,
       render: (sess) => <span className="font-medium text-foreground">{sess.adminEmail}</span>,
       sortValue: (sess) => sess.adminEmail,
@@ -456,13 +445,11 @@ function SessionsTabContent() {
     {
       id: 'session',
       labelKey: 'admin.security.sessionId',
-      labelFallback: 'شناسه نشست',
       render: (sess) => <span className="font-mono text-xs text-muted-foreground">{sess.id}</span>,
     },
     {
       id: 'signIn',
       labelKey: 'admin.security.lastSignIn',
-      labelFallback: 'آخرین ورود',
       showFrom: 'md',
       render: (sess) => (
         <span className="text-xs tabular-nums text-muted-foreground">
@@ -474,7 +461,6 @@ function SessionsTabContent() {
     {
       id: 'created',
       labelKey: 'admin.security.createdAt',
-      labelFallback: 'تاریخ ایجاد',
       showFrom: 'md',
       render: (sess) => (
         <span className="text-xs tabular-nums text-muted-foreground">
@@ -486,7 +472,6 @@ function SessionsTabContent() {
     {
       id: 'actions',
       labelKey: 'admin.security.actions',
-      labelFallback: 'عملیات',
       align: 'end',
       locked: true,
       render: (sess) => (
@@ -578,7 +563,6 @@ function EventsTabContent() {
     {
       id: 'when',
       labelKey: 'admin.security.when',
-      labelFallback: 'زمان',
       render: (ev) => (
         <span className="text-xs tabular-nums text-muted-foreground">
           {adminDateTime(ev.createdAt, locale)}
@@ -589,14 +573,12 @@ function EventsTabContent() {
     {
       id: 'type',
       labelKey: 'admin.security.eventType',
-      labelFallback: 'نوع رویداد',
       render: (ev) => <EventBadge eventType={ev.eventType} />,
       sortValue: (ev) => ev.eventType,
     },
     {
       id: 'actor',
       labelKey: 'admin.security.actor',
-      labelFallback: 'کاربر',
       render: (ev) => (
         <span className="text-xs font-medium text-foreground">
           {ev.adminEmail ?? UNKNOWN_VALUE}
@@ -607,7 +589,6 @@ function EventsTabContent() {
     {
       id: 'ip',
       labelKey: 'admin.security.ip',
-      labelFallback: 'IP',
       showFrom: 'md',
       render: (ev) => (
         <span className="text-xs tabular-nums text-muted-foreground">
@@ -618,7 +599,6 @@ function EventsTabContent() {
     {
       id: 'details',
       labelKey: 'admin.security.details',
-      labelFallback: 'جزئیات',
       showFrom: 'lg',
       render: (ev) => (
         <pre dir="ltr" className="max-w-[240px] truncate rounded bg-muted/40 p-1 text-xs">
@@ -703,7 +683,6 @@ function NetworkTabContent() {
     {
       id: 'cidr',
       labelKey: 'admin.security.allowlist.cidr',
-      labelFallback: 'محدوده',
       locked: true,
       render: (entry) => <span className="font-mono text-xs text-foreground">{entry.cidr}</span>,
       sortValue: (entry) => entry.cidr,
@@ -711,7 +690,6 @@ function NetworkTabContent() {
     {
       id: 'label',
       labelKey: 'admin.security.allowlist.label',
-      labelFallback: 'برچسب',
       render: (entry) => (
         <span className="text-sm text-muted-foreground">{entry.label || UNKNOWN_VALUE}</span>
       ),
@@ -719,7 +697,6 @@ function NetworkTabContent() {
     {
       id: 'created',
       labelKey: 'admin.security.createdAt',
-      labelFallback: 'تاریخ ایجاد',
       showFrom: 'md',
       render: (entry) => (
         <span className="text-xs tabular-nums text-muted-foreground">
@@ -731,7 +708,6 @@ function NetworkTabContent() {
     {
       id: 'actions',
       labelKey: 'admin.security.actions',
-      labelFallback: 'عملیات',
       align: 'end',
       locked: true,
       render: (entry) => (

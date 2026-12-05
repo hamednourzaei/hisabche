@@ -97,12 +97,16 @@ describe('the plan-limits panel cannot drift from the limits the server enforces
     const selectAt = fields.indexOf('fields.publicLinksEnabled')
     expect(selectAt).toBeGreaterThan(-1)
 
-    // The `<select>` element opens before the mode value is read.
-    expect(fields.slice(0, selectAt)).toContain('<select')
+    // The shared Select (never a native <select>) carries the mode.
+    expect(fields).toContain('<Select')
+    expect(fields).not.toMatch(/<select[\s>]/)
 
     for (const mode of ['value="1"', 'value="0"', 'value="2"']) {
       expect(fields).toContain(mode)
     }
+    // Empty is «inherit»; Radix forbids "" as an item value, so a sentinel maps.
+    expect(fields).toContain('value="inherit"')
+    expect(fields).toContain("value === 'inherit' ? '' : value")
   })
 
   it('warns that nothing is configured instead of showing defaults as saved intent', () => {

@@ -9,11 +9,11 @@ import { BillingService, PLANS, PLAN_PRICING } from '../services/billing.service
 import { authenticate } from '../middleware/auth.middleware'
 import { requireWorkspaceContext } from '../middleware/workspace.middleware'
 import { requireCapability } from '../middleware/authorize.middleware'
-import { cacheMiddleware, clearCache } from '../middleware/cache.middleware'
+import { clearCache } from '../middleware/cache.middleware'
 import { Plan, type Tier1EvidenceType, type Tier2SignalType } from '@hisabche/validation'
 import { BaseError } from '../errors/base.error'
 import { platformAdminGuard } from '../middleware/platform-admin.middleware'
-import { requireAdminPermission } from '../middleware/admin-rbac.middleware'
+import { requireAdminPermission, requireAdminStepUp } from '../middleware/admin-rbac.middleware'
 import { subscriptionUpgradeService } from '../services/subscription-upgrade.service'
 import {
   cleanPatch,
@@ -289,6 +289,8 @@ export async function billingRoutes(fastify: FastifyInstance) {
         authenticate,
         platformAdminGuard,
         requireAdminPermission('billing.upgrade_requests.decide'),
+        // Approving grants a paid plan — a state change, not a read.
+        requireAdminStepUp,
       ],
       schema: { body: toJsonSchema(decisionSchema) },
     },
@@ -316,6 +318,7 @@ export async function billingRoutes(fastify: FastifyInstance) {
         authenticate,
         platformAdminGuard,
         requireAdminPermission('billing.upgrade_requests.decide'),
+        requireAdminStepUp,
       ],
       schema: { body: toJsonSchema(decisionSchema) },
     },

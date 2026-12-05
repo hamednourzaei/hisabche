@@ -56,7 +56,6 @@ function ActivityBody({ user }: { user: { id: string; label: string } }) {
     {
       id: 'when',
       labelKey: 'admin.insights.activity.when',
-      labelFallback: 'When',
       locked: true,
       render: (row) => (
         <span className="text-xs tabular-nums text-muted-foreground">
@@ -68,7 +67,6 @@ function ActivityBody({ user }: { user: { id: string; label: string } }) {
     {
       id: 'action',
       labelKey: 'admin.insights.activity.action',
-      labelFallback: 'Action',
       render: (row) => (
         <span dir="ltr" className="font-mono text-xs text-foreground">
           {row.action} · {row.entityType}
@@ -79,7 +77,6 @@ function ActivityBody({ user }: { user: { id: string; label: string } }) {
     {
       id: 'workspace',
       labelKey: 'admin.insights.activity.workspace',
-      labelFallback: 'Business',
       showFrom: 'md',
       render: (row) => (
         <span dir="ltr" className="font-mono text-xs text-muted-foreground">
@@ -90,7 +87,6 @@ function ActivityBody({ user }: { user: { id: string; label: string } }) {
     {
       id: 'ip',
       labelKey: 'admin.insights.activity.ip',
-      labelFallback: 'IP',
       showFrom: 'lg',
       render: (row) => (
         <span dir="ltr" className="font-mono text-xs text-muted-foreground">

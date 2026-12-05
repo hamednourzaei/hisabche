@@ -70,7 +70,6 @@ export function PermissionMatrix() {
     {
       id: 'permission',
       labelKey: 'admin.insights.matrix.permission',
-      labelFallback: 'Permission',
       locked: true,
       render: (row) => (
         <span dir="ltr" className="font-mono text-xs text-foreground">
@@ -82,7 +81,6 @@ export function PermissionMatrix() {
     ...roles.map((role): TableColumn<MatrixRow> => ({
       id: `role-${role.role}`,
       labelKey: `admin.insights.matrix.roles.${role.role}`,
-      labelFallback: role.role,
       align: 'end',
       render: (row) =>
         holders.get(role.role)?.has(row.permission) ? (

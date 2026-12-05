@@ -20,7 +20,7 @@ import { authenticate } from '../middleware/auth.middleware'
 import { requireWorkspaceContext } from '../middleware/workspace.middleware'
 import { requireCapability } from '../middleware/authorize.middleware'
 import { platformAdminGuard } from '../middleware/platform-admin.middleware'
-import { requireAdminPermission } from '../middleware/admin-rbac.middleware'
+import { requireAdminPermission, requireAdminStepUp } from '../middleware/admin-rbac.middleware'
 import { sendFailure } from '../errors/http-failure'
 import { readClientRequestId } from '../utils/client-request'
 import { BillingService } from '../services/billing.service'
@@ -28,10 +28,13 @@ import { walletService } from '../services/wallet/wallet.service'
 
 const manage = [authenticate, requireWorkspaceContext, requireCapability('workspace.manage')]
 const adminRead = [authenticate, platformAdminGuard, requireAdminPermission('billing.wallet.read')]
+// Every write here moves a customer's money or changes how money is paid in,
+// so the TOTP step-up is part of the guard, not an optional extra.
 const adminWrite = [
   authenticate,
   platformAdminGuard,
   requireAdminPermission('billing.wallet.adjust'),
+  requireAdminStepUp,
 ]
 
 // The one currency list (CLAUDE.md §8): a method or an adjustment in a code

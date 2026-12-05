@@ -89,6 +89,15 @@ const ensureWorkspaceSubscriptionBody = z.object({
   reason: z.string().max(1000).optional(),
 })
 
+/**
+ * A renewal is a money-moving extension of service, so «why» is not optional —
+ * an audit entry reading `renew` with no reason does not answer the question
+ * the audit log exists for.
+ */
+const renewSubscriptionBody = z.object({
+  reason: z.string().trim().min(3).max(1000),
+})
+
 export default async function adminRoutes(fastify: FastifyInstance) {
   const adminService = new AdminService()
 
@@ -486,6 +495,32 @@ export default async function adminRoutes(fastify: FastifyInstance) {
           parsed.data,
           body.status,
         ),
+      )
+    },
+  )
+
+  // ─── POST /api/admin/subscriptions/:id/renew — audited ─────
+  // Extending the SAME plan used to be impossible: the plan dropdown returned
+  // early when the value had not changed. A renewal is its own governed action,
+  // so it has its own route, a mandatory justification and a step-up.
+  fastify.post(
+    '/api/admin/subscriptions/:id/renew',
+    {
+      preHandler: [
+        authenticate,
+        platformAdminGuard,
+        requireAdminPermission('billing.subscriptions.status'),
+        requireAdminStepUp,
+      ],
+    },
+    async (request: FastifyRequest, reply: FastifyReply) => {
+      const parsed = uuidParam.safeParse((request.params as { id: string }).id)
+      if (!parsed.success) {
+        return reply.code(400).send({ error: 'Invalid subscription id', code: 'INVALID_PARAM' })
+      }
+      const body = renewSubscriptionBody.parse(request.body ?? {})
+      return send(request, reply, () =>
+        adminService.renewSubscription({ ...actorOf(request), reason: body.reason }, parsed.data),
       )
     },
   )
