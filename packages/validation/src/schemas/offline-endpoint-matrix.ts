@@ -320,9 +320,11 @@ export const OFFLINE_ENDPOINT_MATRIX: Readonly<Record<string, EndpointRow>> = {
   'POST /projects/:x/deliveries/:x/link': ['project.manage', 'online_required'],
   // A teacher's class (5 Dec 2026): series, students and attendance invoice online.
   'POST /appointments/classes': ['trade.appointments', 'online_required'],
-  'GET /appointments/:x/participants': ['trade.appointments', 'online_required'],
+  'POST /appointments/series/:x/cancel': ['trade.appointments', 'online_required'],
+  'POST /appointments/series/:x/shift': ['trade.appointments', 'online_required'],
+  'GET /appointments/:x/participants': ['trade.appointments_device', 'available'],
   'POST /appointments/:x/participants': ['trade.appointments', 'online_required'],
-  'PUT /appointments/:x/participants/:x/attendance': ['trade.appointments', 'online_required'],
+  'PUT /appointments/:x/participants/:x/attendance': ['trade.appointments_device', 'available'],
   'GET /projects/:x/tasks': ['project.manage', 'online_required'],
   'GET /promotions': ['pricing.promotions', 'available'],
   'GET /public/feedback/:x': ['blog.public', 'not_supported'],

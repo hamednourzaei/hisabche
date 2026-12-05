@@ -228,3 +228,47 @@ describe('teacher classes over HTTP', () => {
     expect([403, 404]).toContain(foreign.statusCode)
   })
 })
+
+describe('a whole weekly series', () => {
+  it('cancels the sessions from a date on and keeps the earlier ones', async () => {
+    const created = await createClass()
+    const ids = created.json().data.appointmentIds as string[]
+    const group = created.json().data.recurrenceGroupId as string
+    const res = await app.inject({
+      method: 'POST',
+      url: `/api/appointments/series/${group}/cancel`,
+      headers: as(TEACHER),
+      payload: { from: '2027-01-10T00:00:00.000Z' },
+    })
+    expect(res.statusCode, res.body).toBe(200)
+    expect(res.json().data.cancelled).toBe(3)
+    const statuses = ids.map((id) => db.rows('appointments').find((row) => row.id === id)?.status)
+    expect(statuses).toEqual(['scheduled', 'cancelled', 'cancelled', 'cancelled'])
+  })
+
+  it('a move of the series is refused with 400 when it shifts by nothing', async () => {
+    const group = (await createClass()).json().data.recurrenceGroupId as string
+    const res = await app.inject({
+      method: 'POST',
+      url: `/api/appointments/series/${group}/shift`,
+      headers: as(TEACHER),
+      payload: { from: '2027-01-10T00:00:00.000Z', minutes: 0 },
+    })
+    expect(res.statusCode).toBe(400)
+  })
+
+  it('a student marked present carries the invoice total and what is paid', async () => {
+    const ids = (await createClass({ ...classPayload, repeatWeeks: 1 })).json().data
+      .appointmentIds as string[]
+    await attend(ids[0]!, STUDENT, 'present')
+    const list = await app.inject({
+      method: 'GET',
+      url: `/api/appointments/${ids[0]}/participants`,
+      headers: as(TEACHER),
+    })
+    const student = (list.json().data as Array<{ customerId: string; invoice: unknown }>).find(
+      (p) => p.customerId === STUDENT,
+    )
+    expect(student?.invoice).toMatchObject({ total: 500, paid: 0 })
+  })
+})

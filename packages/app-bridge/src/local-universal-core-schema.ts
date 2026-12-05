@@ -1108,12 +1108,44 @@ export const APPOINTMENTS_STATEMENTS: readonly string[] = [
     end_time TEXT NOT NULL,
     status TEXT NOT NULL DEFAULT 'scheduled',
     notes TEXT,
+    class_kind TEXT,
+    meeting_url TEXT,
+    recurrence_group_id TEXT,
     created_at TEXT NOT NULL DEFAULT '',
     updated_at TEXT NOT NULL DEFAULT '',
     origin TEXT NOT NULL DEFAULT 'local',
     sync_state TEXT NOT NULL DEFAULT 'local_only'
   )`,
   `CREATE INDEX IF NOT EXISTS idx_appointments_ws_start ON appointments(workspace_id, start_time)`,
+]
+
+/**
+ * v45 (owner, 5 Dec 2026): a group class's students and attendance on the
+ * device, and the class fields of a booking. The attendance mark is queued to
+ * PUT …/attendance; the invoice is the server's.
+ */
+export const APPOINTMENT_PARTICIPANTS_STATEMENTS: readonly string[] = [
+  `CREATE TABLE IF NOT EXISTS appointment_participants (
+    id TEXT PRIMARY KEY,
+    workspace_id TEXT NOT NULL DEFAULT '',
+    version INTEGER NOT NULL DEFAULT 1,
+    appointment_id TEXT NOT NULL,
+    customer_id TEXT NOT NULL,
+    attendance TEXT NOT NULL DEFAULT 'expected',
+    invoice_id TEXT,
+    marked_at TEXT,
+    created_at TEXT NOT NULL DEFAULT '',
+    origin TEXT NOT NULL DEFAULT 'local',
+    sync_state TEXT NOT NULL DEFAULT 'local_only'
+  )`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS uq_appointment_participants_once ON appointment_participants(appointment_id, customer_id)`,
+]
+
+/** The class fields of a booking (v45); the base table is APPOINTMENTS_STATEMENTS. */
+export const APPOINTMENT_CLASS_ALTERS: readonly string[] = [
+  'ALTER TABLE appointments ADD COLUMN class_kind TEXT',
+  'ALTER TABLE appointments ADD COLUMN meeting_url TEXT',
+  'ALTER TABLE appointments ADD COLUMN recurrence_group_id TEXT',
 ]
 
 export const VERTICAL_OPS_STATEMENTS: readonly string[] = [

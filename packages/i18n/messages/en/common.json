@@ -4670,7 +4670,8 @@
       "degraded": "Your business was activated, but the working profile was not saved on the server (the database is not ready yet). Save it again from Settings once it is.",
       "prerequisites": "Activation did not complete; these prerequisites are missing:",
       "activeDraft": "This business was already activated but your account is not confirmed yet; press \"Enter Hisabche\" again.",
-      "draftNotSaved": "The business was activated but progress was not recorded on the server; another device may start setup from the beginning."
+      "draftNotSaved": "The business was activated but progress was not recorded on the server; another device may start setup from the beginning.",
+      "resumed": "You are continuing where you left off; your earlier answers are kept."
     },
     "prerequisite": {
       "identity": "Your name or business name",
@@ -13780,6 +13781,14 @@
       "warnings": {
         "title": "Warnings",
         "desc": "Under «Stock value», products sold past their stock are counted; fix them with a stock count. The change against last month shows only when last month had a figure."
+      },
+      "home": {
+        "title": "Your daily work",
+        "desc": "Your trade's main action and the places you open every day are here."
+      },
+      "classes": {
+        "title": "Classes and bookings",
+        "desc": "Tap a day to book a class or session: private or group, online, weekly. Open a booking to mark each student and receive payment."
       }
     },
     "invoices": {
@@ -16390,7 +16399,21 @@
     "invoiceRefused": "Attendance saved, but no invoice was issued: ",
     "markFailed": "Attendance was not saved.",
     "addStudent": "Add a student",
-    "addFailed": "The student was not added."
+    "addFailed": "The student was not added.",
+    "receive": "Receive payment",
+    "received": "Payment received.",
+    "receiveFailed": "The payment was not recorded.",
+    "paid": "Paid",
+    "seriesTitle": "This session and the rest of the series",
+    "shiftHours": "Move by (hours)",
+    "shiftSeries": "Move all",
+    "cancelSeries": "Cancel all",
+    "seriesMoved": "{n} sessions moved.",
+    "seriesMoveFailed": "The series was not moved.",
+    "seriesCancelled": "{n} sessions cancelled.",
+    "seriesCancelFailed": "The series was not cancelled.",
+    "seriesOverlap": "Another booking is at the new time. Keep both?",
+    "pendingSync": "Attendance saved on this device; the invoice is issued once it syncs."
   },
   "translationJobs": {
     "title": "Translation jobs",
@@ -16417,7 +16440,8 @@
     "copied": "Copied",
     "downloads": "Downloads",
     "newLink": "New link",
-    "titleGeneric": "Jobs and file delivery"
+    "titleGeneric": "Jobs and file delivery",
+    "hint": "Each job: the customer, the due date and the final file. Send the customer the download link."
   },
   "industryHome": {
     "title": "Your daily work",

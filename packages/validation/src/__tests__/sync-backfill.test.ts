@@ -38,6 +38,7 @@ describe('planPackBackfill (V62 Slice 5)', () => {
         'repair_tickets',
         // 5 Dec 2026: a teacher's bookings arrive with the pack too.
         'appointments',
+        'appointment_participants',
       ],
       fromCursor: 0,
       upToCursor: 420,

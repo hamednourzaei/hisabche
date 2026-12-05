@@ -1,6 +1,6 @@
 # Reference Industry EVIDENCE — `jewellery`
 
-- **Commit SHA:** `38f1cb1dd70dd751d9666ae116c847d4ce6eb9cb`
+- **Commit SHA:** `793feed2e61883da8e004ab4d5d7061fd1e1726b`
 - **Overall Status:** `BLOCKED`
 
 ## Verified Code & Test Files Present on Disk

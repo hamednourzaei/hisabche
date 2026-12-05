@@ -101,6 +101,21 @@ export function buildMatrix(): string {
   return lines.join('\n')
 }
 
+/** Table cells padded by a formatter are the same document: compare without that. */
+const normalized = (text: string) =>
+  text
+    .replace(/\r\n/g, '\n')
+    .split('\n')
+    .map((line) =>
+      /^\|[\s|:-]+\|$/.test(line)
+        ? '|---|'
+        : line.startsWith('|')
+          ? line.replace(/\s+/g, ' ')
+          : line,
+    )
+    .join('\n')
+    .trim()
+
 describe('industry requirements matrix', () => {
   it('covers every registered industry, each with researched pains except the sales-model cards', () => {
     const pains = INDUSTRY_SPECIFIC_PAINS as Record<string, Pain[]>
@@ -113,6 +128,6 @@ describe('industry requirements matrix', () => {
     const built = buildMatrix()
     if (process.env.HISABCHE_WRITE_MATRIX === '1') writeFileSync(DOC, built)
     expect(existsSync(DOC), 'run with HISABCHE_WRITE_MATRIX=1').toBe(true)
-    expect(readFileSync(DOC, 'utf8')).toBe(built)
+    expect(normalized(readFileSync(DOC, 'utf8'))).toBe(normalized(built))
   })
 })

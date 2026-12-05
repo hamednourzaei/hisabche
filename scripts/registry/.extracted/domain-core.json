@@ -5714,23 +5714,23 @@
         },
         {
           "symbol": "PlanLimitError",
-          "line": 211
+          "line": 209
         },
         {
           "symbol": "resolvePublicLinkCeiling",
-          "line": 280
+          "line": 275
         },
         {
           "symbol": "planLimitErrorFromRpc",
-          "line": 310
+          "line": 305
         },
         {
           "symbol": "assertWithinLimit",
-          "line": 327
+          "line": 322
         },
         {
           "symbol": "assertPublicExperienceAllowed",
-          "line": 409
+          "line": 404
         }
       ]
     },

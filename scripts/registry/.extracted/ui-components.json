@@ -1,5 +1,5 @@
 {
-  "count": 512,
+  "count": 513,
   "components": [
     {
       "file": "packages/ui/src/components/ui/accounting/accounting-treasury-panel.tsx",
@@ -1828,11 +1828,11 @@
       "exports": [
         {
           "symbol": "TRANSLATION_LANGUAGES",
-          "line": 34
+          "line": 35
         },
         {
           "symbol": "TranslationJobsPanel",
-          "line": 85
+          "line": 86
         }
       ]
     },
@@ -3994,7 +3994,7 @@
       "exports": [
         {
           "symbol": "OnboardingPage",
-          "line": 822
+          "line": 827
         }
       ]
     },
@@ -4013,6 +4013,19 @@
         {
           "symbol": "SearchableOptionList",
           "line": 68
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/onboarding/workspace-preview.tsx",
+      "exports": [
+        {
+          "symbol": "OPERATOR_ICON",
+          "line": 30
+        },
+        {
+          "symbol": "WorkspacePreview",
+          "line": 49
         }
       ]
     },

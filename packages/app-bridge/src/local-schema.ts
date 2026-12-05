@@ -12,7 +12,7 @@
 // 4. No hardcoded currency (AFN default removed).
 // ============================================
 
-export const SCHEMA_VERSION = 44
+export const SCHEMA_VERSION = 45
 
 import { BOOKS_STOCK_STATEMENTS } from './local-books-schema'
 import { SALES_SIDE_STATEMENTS } from './local-sales-schema'
@@ -26,6 +26,7 @@ import {
   INVOICE_DRAFTS_STATEMENTS,
   VERTICAL_OPS_STATEMENTS,
   APPOINTMENTS_STATEMENTS,
+  APPOINTMENT_PARTICIPANTS_STATEMENTS,
 } from './local-universal-core-schema'
 
 export const CREATE_STATEMENTS: readonly string[] = [
@@ -746,6 +747,7 @@ export const CREATE_STATEMENTS: readonly string[] = [
   ...INVOICE_DRAFTS_STATEMENTS,
   ...VERTICAL_OPS_STATEMENTS,
   ...APPOINTMENTS_STATEMENTS,
+  ...APPOINTMENT_PARTICIPANTS_STATEMENTS,
 ]
 
 /** Columns that may be written per table — anything else in a payload is dropped. */
@@ -1407,8 +1409,24 @@ export const WRITABLE_COLUMNS: Record<string, readonly string[]> = {
     'end_time',
     'status',
     'notes',
+    'class_kind',
+    'meeting_url',
+    'recurrence_group_id',
     'created_at',
     'updated_at',
+    'origin',
+    'sync_state',
+  ],
+  appointment_participants: [
+    'id',
+    'workspace_id',
+    'version',
+    'appointment_id',
+    'customer_id',
+    'attendance',
+    'invoice_id',
+    'marked_at',
+    'created_at',
     'origin',
     'sync_state',
   ],

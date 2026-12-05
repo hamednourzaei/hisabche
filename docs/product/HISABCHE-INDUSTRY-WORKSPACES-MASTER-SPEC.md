@@ -549,3 +549,21 @@ Appointments had no status/reschedule endpoints; `staffEmployeeId` was mandatory
   One parser `lib/session-minutes.ts` (2/2). Keys × 3 locales.
 - Limitation: offline (local SQLite has no column) the booking form does not pre-fill the end — the length still
   syncs to the server through the outbox.
+
+### 5 Dec 2026 — phases 1–11 (owner: «all of them, no stopping»)
+
+1. POST/PATCH /api/products parse the shared schema (400 VALIDATION_ERROR with fields). HTTP 7/7, product routes 108/108.
+2. Browser check: done through the local journey (no live account): `grocery`, `education`, `translation` passed.
+3. Teacher class: `docs/class-sessions-01-migration.sql` (class kind, link, weekly series, capacity, `appointment_participants`,
+   `create_class_sessions`); attendance per student, «present» invoices once (key `class-attendance-<participant>`).
+4. Translator: `docs/translation-projects-01-migration.sql` (languages, deliveries, private bucket, download claim);
+   jobs panel; project due days on the calendar (`project_deadline`).
+5. Offline bookings: app-bridge v44 (`appointments` table, `product.session_duration_min`), local routes, sync push/pull,
+   `docs/appointments-sync-01-migration.sql`; found and fixed: local product create never stored `offering_type`.
+6. Part C: after-sale job, tax retry (found: `tax_status` had no column — `docs/invoice-tax-status-01-migration.sql`),
+   per-workspace heavy budget, public audit (sitemap capped). Read models not built (no measurement).
+7. `docs/product/INDUSTRY-REQUIREMENTS-MATRIX.md` (generated, 68 rows).
+8. Industry home for all 68 (`industry-home.ts`), jobs panel for translation/consulting/photography/printing.
+9. `docs/registry/EVIDENCE-LEDGER.md` (generated, 1282 endpoints, 0 unexplained guards).
+10. Onboarding workspace preview + `docs/product/ONBOARDING-COVERAGE-MATRIX.md` (68/68 findable in three languages).
+11. Journey extended (home strip, 360 px, job created); `docs/product/EVIDENCE-SCORE-2026-12-05.md` = 68/100.

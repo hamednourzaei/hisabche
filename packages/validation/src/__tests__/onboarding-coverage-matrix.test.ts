@@ -66,6 +66,21 @@ export function buildOnboardingMatrix(): string {
   ].join('\n')
 }
 
+/** Table cells padded by a formatter are the same document: compare without that. */
+const normalized = (text: string) =>
+  text
+    .replace(/\r\n/g, '\n')
+    .split('\n')
+    .map((line) =>
+      /^\|[\s|:-]+\|$/.test(line)
+        ? '|---|'
+        : line.startsWith('|')
+          ? line.replace(/\s+/g, ' ')
+          : line,
+    )
+    .join('\n')
+    .trim()
+
 describe('onboarding coverage matrix', () => {
   it('every trade is findable by its first synonym in all three languages', () => {
     for (const key of INDUSTRY_KEYS) {
@@ -78,6 +93,6 @@ describe('onboarding coverage matrix', () => {
     const built = buildOnboardingMatrix()
     if (process.env.HISABCHE_WRITE_MATRIX === '1') writeFileSync(DOC, built)
     expect(existsSync(DOC), 'run with HISABCHE_WRITE_MATRIX=1').toBe(true)
-    expect(readFileSync(DOC, 'utf8')).toBe(built)
+    expect(normalized(readFileSync(DOC, 'utf8'))).toBe(normalized(built))
   })
 })

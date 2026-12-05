@@ -59,6 +59,8 @@ export interface ClassParticipant {
   attendance: AttendanceState
   invoiceId: string | null
   markedAt: string | null
+  /** The student's invoice for this session: what it asks and what is paid (null = none). */
+  invoice: { total: number; paid: number; currency: string | null; status: string | null } | null
 }
 
 interface AppointmentRow {
@@ -173,6 +175,7 @@ export class ClassSessionService {
         meetingUrl: row.meeting_url ?? null,
         capacity: row.capacity ?? null,
         recurrenceGroupId: row.recurrence_group_id ?? null,
+        startTime: row.start_time,
       },
       participants,
     }
@@ -199,6 +202,10 @@ export class ClassSessionService {
       workspaceId,
       list.map((row) => row.customer_id),
     )
+    const invoices = await this.invoiceStates(
+      workspaceId,
+      list.map((row) => row.invoice_id).filter((id): id is string => typeof id === 'string'),
+    )
     return list.map((row) => ({
       id: row.id,
       customerId: row.customer_id,
@@ -206,7 +213,29 @@ export class ClassSessionService {
       attendance: row.attendance,
       invoiceId: row.invoice_id,
       markedAt: row.marked_at,
+      invoice: row.invoice_id ? (invoices.get(row.invoice_id) ?? null) : null,
     }))
+  }
+
+  /** What each invoice asks and what is paid — so the screen can offer «receive». */
+  private async invoiceStates(workspaceId: string, ids: string[]) {
+    const states = new Map<string, NonNullable<ClassParticipant['invoice']>>()
+    if (ids.length === 0) return states
+    const { data, error } = await this.db
+      .from('invoices')
+      .select('id, total, paid_amount, currency, status')
+      .eq('workspace_id', workspaceId)
+      .in('id', ids)
+    if (error) throw new DatabaseError('Failed to read the class invoices', error)
+    for (const row of (data ?? []) as Array<Record<string, unknown>>) {
+      states.set(String(row.id), {
+        total: Number(row.total ?? 0),
+        paid: Number(row.paid_amount ?? 0),
+        currency: (row.currency as string | null) ?? null,
+        status: (row.status as string | null) ?? null,
+      })
+    }
+    return states
   }
 
   private async customerNames(workspaceId: string, ids: string[]): Promise<Map<string, string>> {
@@ -223,6 +252,62 @@ export class ClassSessionService {
         row.full_name ?? '',
       ]),
     )
+  }
+
+  /** Cancel every live session of a series from `from` on; the past stays. */
+  async cancelSeries(workspaceId: string, groupId: string, from: string): Promise<number> {
+    const { data, error } = await this.db
+      .from('appointments')
+      .update({ status: 'cancelled' })
+      .eq('workspace_id', workspaceId)
+      .eq('recurrence_group_id', groupId)
+      .in('status', ['scheduled', 'confirmed'])
+      .gte('start_time', from)
+      .select('id')
+    if (error) {
+      if (isMissingClassSchema(error)) throw new ConflictError(MIGRATION)
+      throw new DatabaseError('Failed to cancel the series', error)
+    }
+    return (data ?? []).length
+  }
+
+  /** Move every live session of a series from `from` on, all or none (shift_class_series). */
+  async shiftSeries(
+    workspaceId: string,
+    groupId: string,
+    input: { from: string; minutes: number; allowOverlap?: boolean | undefined },
+  ): Promise<number> {
+    const { data, error } = await this.db.rpc('shift_class_series', {
+      p_workspace_id: workspaceId,
+      p_recurrence_group_id: groupId,
+      p_from: input.from,
+      p_minutes: input.minutes,
+      p_allow_overlap: input.allowOverlap === true,
+    })
+    if (error) {
+      const message = error.message ?? ''
+      if (
+        ['PGRST202', '42883'].includes(error.code ?? '') &&
+        message.includes('shift_class_series')
+      ) {
+        throw new ConflictError(
+          'CLASS_SERIES_MIGRATION_REQUIRED: run docs/class-sessions-02-migration.sql',
+        )
+      }
+      if (message.includes('SCHEDULE_OVERLAP')) {
+        const clash = new Error('SCHEDULE_OVERLAP')
+        ;(clash as { code?: string }).code = 'SCHEDULE_OVERLAP'
+        throw clash
+      }
+      if (error.code === '23P01') {
+        const clash = new Error('APPOINTMENT_CONFLICT')
+        ;(clash as { code?: string }).code = 'APPOINTMENT_CONFLICT'
+        throw clash
+      }
+      if (message.includes('CLASS_SHIFT_INVALID')) throw new ValidationError('CLASS_SHIFT_INVALID')
+      throw new DatabaseError('Failed to move the series', error)
+    }
+    return Number(data ?? 0)
   }
 
   /** Add a student to a group session, within its capacity. */
@@ -324,6 +409,9 @@ export class ClassSessionService {
         attendance: row.attendance,
         invoiceId,
         markedAt: row.marked_at,
+        invoice: invoiceId
+          ? ((await this.invoiceStates(workspaceId, [invoiceId])).get(invoiceId) ?? null)
+          : null,
       },
       invoiceId,
       invoiceRefusal,

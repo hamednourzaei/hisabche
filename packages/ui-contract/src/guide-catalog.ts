@@ -130,6 +130,21 @@ export const GUIDE_CATALOG: Record<string, GuideStepDefinition[]> = {
       descriptionKey: 'guide.dashboard.warnings.desc',
       docs: { slug: 'dashboard-overview', section: 'warnings' },
     },
+    // The trade's own home strip (5 Dec 2026, industry-home.ts): every business has one.
+    {
+      id: 'dashboard-industry-home',
+      sectionId: 'industry-home',
+      titleKey: 'guide.dashboard.home.title',
+      descriptionKey: 'guide.dashboard.home.desc',
+    },
+    // Classes and bookings on the calendar: only a business that takes appointments.
+    {
+      id: 'dashboard-classes',
+      modules: ['appointments'],
+      sectionId: 'dashboard-calendar',
+      titleKey: 'guide.dashboard.classes.title',
+      descriptionKey: 'guide.dashboard.classes.desc',
+    },
   ]),
   invoices: steps('invoices', [
     {

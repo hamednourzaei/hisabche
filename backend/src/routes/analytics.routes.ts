@@ -6,6 +6,7 @@
 import { resolveTimeZone } from '../utils/local-day'
 import { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify'
 import { z } from 'zod'
+import { sendFailure } from '../errors/http-failure'
 import { AnalyticsService } from '../services/analytics.service'
 import { OrderDepositService } from '../services/sales/order-deposit.service'
 import { authenticate } from '../middleware/auth.middleware'
@@ -21,6 +22,11 @@ import {
 } from '../services/analytics/dashboard-visibility.domain'
 import { toJsonSchema } from '../utils/json-schema'
 import { IndustryDashboardService } from '../services/analytics/industry-dashboard.service'
+import {
+  TRADE_TODAY_PARTS,
+  TradeTodayService,
+  type TradeTodayPart,
+} from '../services/analytics/trade-today.service'
 
 // ═══════════════════════════════════════════════════════════
 // ✅ Production Schemas
@@ -347,6 +353,13 @@ export default async function analyticsRoutes(fastify: FastifyInstance) {
     todaySessions: 'sales',
     packageCreditsLow: 'customers',
     openRepairTickets: 'sales',
+    // «Today» for the priority trades (trade-today.service.ts, 5 Dec 2026).
+    todayAppointments: 'sales',
+    openTables: 'sales',
+    goldToday: 'stock',
+    fxPositions: 'sales',
+    contractsDue: 'customers',
+    tripsToday: 'sales',
   } as const
 
   function hiddenFor(request: FastifyRequest, part: keyof typeof industryPartGroup): boolean {
@@ -456,6 +469,36 @@ export default async function analyticsRoutes(fastify: FastifyInstance) {
       }
       const result = await industryDashboard.openRepairTickets(request.tenancy)
       return reply.send(result)
+    },
+  )
+
+  // ─── «Today» for the priority trades (5 Dec 2026) ───────────────────────
+  // One route, the part in the path; each part reads the service that owns it.
+  const tradeToday = new TradeTodayService()
+  fastify.get(
+    '/api/analytics/dashboard/trade-today/:part',
+    {
+      preHandler: [
+        authenticate,
+        requireWorkspaceContext,
+        requireOnboardingComplete,
+        cacheMiddleware({ scope: 'member', ttl: 30, keyPrefix: 'trade-today' }),
+      ],
+    },
+    async (request: FastifyRequest, reply: FastifyReply) => {
+      const parsed = z.object({ part: z.enum(TRADE_TODAY_PARTS) }).safeParse(request.params)
+      if (!parsed.success) {
+        return reply.code(400).send({ error: 'Unknown part', code: 'VALIDATION_ERROR' })
+      }
+      const part: TradeTodayPart = parsed.data.part
+      if (hiddenFor(request, part)) {
+        return reply.send({ part, rows: [], unavailable: false, hidden: true })
+      }
+      try {
+        return reply.send(await tradeToday.read(request.tenancy, part))
+      } catch (err) {
+        return sendFailure(reply, fastify.log, err, 'Failed to read today')
+      }
     },
   )
 }

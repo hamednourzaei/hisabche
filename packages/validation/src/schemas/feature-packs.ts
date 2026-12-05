@@ -185,6 +185,7 @@ export const FEATURE_PACKS: Readonly<Record<PackId, FeaturePackDefinition>> = {
       'repair_tickets',
       // A teacher's or translator's bookings (5 Dec 2026), read by the calendar offline.
       'appointments',
+      'appointment_participants',
     ],
     dependsOn: ['core'],
     budgetKb: 160,

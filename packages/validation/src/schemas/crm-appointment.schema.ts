@@ -148,3 +148,21 @@ export const AttendanceChangeSchema = z
   .strict()
 
 export const AddParticipantSchema = z.object({ customerId: z.string().uuid() }).strict()
+
+// ─── A whole weekly series (5 Dec 2026) ──────────────────────────────────────
+/** Cancel every live session of a series from `from` on (the past stays). */
+export const SeriesCancelSchema = z.object({ from: z.string().datetime() }).strict()
+
+/** Move every live session of a series from `from` on by `minutes` (± one week). */
+export const SeriesShiftSchema = z
+  .object({
+    from: z.string().datetime(),
+    minutes: z
+      .number()
+      .int()
+      .min(-10080)
+      .max(10080)
+      .refine((m) => m !== 0, 'CLASS_SHIFT_INVALID'),
+    allowOverlap: z.boolean().optional(),
+  })
+  .strict()

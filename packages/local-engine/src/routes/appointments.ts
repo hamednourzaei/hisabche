@@ -22,6 +22,7 @@ import { buildEnqueue } from '@hisabche/app-bridge'
 import {
   AppointmentRescheduleSchema,
   AppointmentStatusChangeSchema,
+  AttendanceChangeSchema,
   CrmAppointmentInputSchema,
   appointmentStatesLeadingTo,
 } from '@hisabche/validation'
@@ -250,4 +251,133 @@ export function registerAppointmentsRoutes(router: Router): void {
       return { data: mapAppointment(readOne(c.db, workspaceId, id)) }
     })
   })
+
+  // ─── A group class's students, offline (app-bridge v45) ───────────────────
+  // Pulled from the server (docs/appointments-sync-02); a mark made here is
+  // queued to PUT …/attendance, and the server issues the invoice at sync —
+  // so «present» here answers PENDING_SYNC instead of an invoice it cannot make.
+  router.get('/appointments/:id/participants', (c: RouteHandlerContext) => {
+    requireCapability(c.ctx, 'invoice.read')
+    const workspaceId = c.ctx.workspaceId
+    const appointment = c.db.get<
+      LocalAppointmentRow & {
+        class_kind?: string | null
+        meeting_url?: string | null
+        recurrence_group_id?: string | null
+      }
+    >('SELECT * FROM appointments WHERE workspace_id = ? AND id = ?', [
+      workspaceId,
+      c.params.id ?? '',
+    ])
+    if (!appointment) throw new NotFoundError('Appointment', c.params.id ?? '')
+    const rows = c.db.all<ParticipantRow>(
+      'SELECT * FROM appointment_participants WHERE workspace_id = ? AND appointment_id = ? ORDER BY created_at',
+      [workspaceId, appointment.id],
+    )
+    const list =
+      rows.length > 0
+        ? rows
+        : appointment.customer_id
+          ? [
+              {
+                id: null,
+                customer_id: appointment.customer_id,
+                attendance: 'expected',
+                invoice_id: null,
+                marked_at: null,
+              },
+            ]
+          : []
+    const names = new Map(
+      c.db
+        .all<{ id: string; full_name: string }>(
+          `SELECT id, full_name FROM customer WHERE workspace_id = ? AND id IN (${list.map(() => '?').join(', ') || "''"})`,
+          [workspaceId, ...list.map((row) => row.customer_id)],
+        )
+        .map((row) => [row.id, row.full_name]),
+    )
+    return {
+      data: list.map((row) => ({
+        id: row.id,
+        customerId: row.customer_id,
+        customerName: names.get(row.customer_id) ?? '',
+        attendance: row.attendance,
+        invoiceId: row.invoice_id,
+        markedAt: row.marked_at,
+        invoice: null,
+      })),
+      session: {
+        classKind: appointment.class_kind ?? null,
+        meetingUrl: appointment.meeting_url ?? null,
+        capacity: null,
+        recurrenceGroupId: appointment.recurrence_group_id ?? null,
+        startTime: appointment.start_time,
+      },
+    }
+  })
+
+  router.put('/appointments/:id/participants/:customerId/attendance', (c: RouteHandlerContext) => {
+    requireCapability(c.ctx, 'invoice.create')
+    const parsed = AttendanceChangeSchema.safeParse(c.body ?? {})
+    if (!parsed.success) throw new ValidationError('VALIDATION_ERROR', parsed.error.issues)
+    const { attendance } = parsed.data
+    const workspaceId = c.ctx.workspaceId
+    const appointmentId = c.params.id ?? ''
+    const customerId = c.params.customerId ?? ''
+
+    return c.db.transaction(() => {
+      const appointment = readOne(c.db, workspaceId, appointmentId)
+      if (appointment.status === 'cancelled') throw new ValidationError('CLASS_CANCELLED')
+      const rows = c.db.all<ParticipantRow>(
+        'SELECT * FROM appointment_participants WHERE workspace_id = ? AND appointment_id = ?',
+        [workspaceId, appointmentId],
+      )
+      const isStudent =
+        rows.some((row) => row.customer_id === customerId) ||
+        (rows.length === 0 && appointment.customer_id === customerId)
+      if (!isStudent) throw new ValidationError('CLASS_STUDENT_NOT_IN')
+      const now = nowIso()
+      const existing = rows.find((row) => row.customer_id === customerId)
+      if (existing) {
+        c.db.run('UPDATE appointment_participants SET attendance = ?, marked_at = ? WHERE id = ?', [
+          attendance,
+          now,
+          existing.id,
+        ])
+      } else {
+        c.db.run(
+          `INSERT INTO appointment_participants (id, workspace_id, appointment_id, customer_id, attendance, marked_at, created_at, origin, sync_state)
+           VALUES (?, ?, ?, ?, ?, ?, ?, 'local', 'local_only')`,
+          [newId(), workspaceId, appointmentId, customerId, attendance, now, now],
+        )
+      }
+      if (c.headers?.['x-hisabche-queue'] === '1') {
+        const enqueue = buildEnqueue({
+          entity: 'appointment_participants',
+          operation: 'update',
+          clientId: newId(),
+          payload: { appointmentId, customerId, attendance },
+          userId: c.headers?.['x-hisabche-user-id'] ?? c.ctx.userId,
+          workspaceId,
+        })
+        c.db.run(enqueue.sql, enqueue.params)
+      }
+      const invoiceId = existing?.invoice_id ?? null
+      return {
+        data: {
+          participant: { customerId, attendance, invoiceId, markedAt: now },
+          invoiceId,
+          invoiceRefusal: attendance === 'present' && !invoiceId ? 'PENDING_SYNC' : null,
+        },
+      }
+    })
+  })
+}
+
+interface ParticipantRow {
+  id: string | null
+  customer_id: string
+  attendance: string
+  invoice_id: string | null
+  marked_at: string | null
 }

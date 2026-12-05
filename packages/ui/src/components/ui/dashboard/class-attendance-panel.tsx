@@ -15,8 +15,11 @@ import {
   apiErrorCode,
   apiErrorMessage,
   useAddClassParticipant,
+  useCancelClassSeries,
   useClassParticipants,
   useMarkClassAttendance,
+  useRecordPayment,
+  useShiftClassSeries,
   type ClassParticipantRecord,
 } from '@hisabche/api'
 
@@ -36,7 +39,73 @@ export function ClassAttendancePanel({ t, appointmentId }: ClassAttendancePanelP
   const query = useClassParticipants(appointmentId)
   const mark = useMarkClassAttendance(appointmentId)
   const add = useAddClassParticipant(appointmentId)
+  const pay = useRecordPayment()
+  const cancelSeries = useCancelClassSeries()
+  const shiftSeries = useShiftClassSeries()
   const [notice, setNotice] = useState<{ tone: 'error' | 'ok'; text: string } | null>(null)
+  // Hours to move the rest of a weekly series by (e.g. 1 = an hour later, -24 = a day earlier).
+  const [shiftHours, setShiftHours] = useState('1')
+  const [seriesOverlap, setSeriesOverlap] = useState(false)
+
+  const fail = (cause: unknown, fallback: string) =>
+    setNotice({ tone: 'error', text: apiErrorMessage(cause, fallback) })
+
+  /** Money for this session's invoice, received in cash now, against that invoice only. */
+  const receive = (participant: ClassParticipantRecord) => {
+    const invoice = participant.invoice
+    if (!participant.invoiceId || !invoice) return
+    const due = Math.round((invoice.total - invoice.paid) * 100) / 100
+    if (!(due > 0)) return
+    setNotice(null)
+    pay.mutate(
+      {
+        direction: 'in',
+        partyType: 'customer',
+        partyId: participant.customerId,
+        amount: due,
+        method: 'cash',
+        ...(invoice.currency ? { currency: invoice.currency } : {}),
+        allocations: [{ invoiceId: participant.invoiceId, amount: due }],
+      },
+      {
+        onSuccess: () => {
+          setNotice({ tone: 'ok', text: t('classes.received', 'پول دریافت شد.') })
+          void query.refetch()
+        },
+        onError: (cause) => fail(cause, t('classes.receiveFailed', 'پرداخت ثبت نشد.')),
+      },
+    )
+  }
+
+  const moveSeries = (allowOverlap: boolean) => {
+    const group = query.data?.session.recurrenceGroupId
+    const from = query.data?.session.startTime
+    const minutes = Math.round(Number(shiftHours) * 60)
+    if (!group || !from || !Number.isFinite(minutes) || minutes === 0) return
+    setNotice(null)
+    shiftSeries.mutate(
+      { groupId: group, from, minutes, allowOverlap },
+      {
+        onSuccess: (result) => {
+          setSeriesOverlap(false)
+          setNotice({
+            tone: 'ok',
+            text: t('classes.seriesMoved', '{n} جلسه جابه‌جا شد.').replace(
+              '{n}',
+              String(result.moved),
+            ),
+          })
+        },
+        onError: (cause) => {
+          if (apiErrorCode(cause) === 'SCHEDULE_OVERLAP') {
+            setSeriesOverlap(true)
+            return
+          }
+          fail(cause, t('classes.seriesMoveFailed', 'سری جابه‌جا نشد.'))
+        },
+      },
+    )
+  }
 
   if (query.isLoading) {
     return (
@@ -64,6 +133,17 @@ export function ClassAttendancePanel({ t, appointmentId }: ClassAttendancePanelP
       { customerId: participant.customerId, attendance },
       {
         onSuccess: (result) => {
+          // Marked on the device with no network: the server invoices at sync.
+          if (result.invoiceRefusal === 'PENDING_SYNC') {
+            setNotice({
+              tone: 'ok',
+              text: t(
+                'classes.pendingSync',
+                'حضور روی دستگاه ثبت شد؛ فاکتور بعد از اتصال صادر می‌شود.',
+              ),
+            })
+            return
+          }
           if (result.invoiceRefusal) {
             setNotice({
               tone: 'error',
@@ -128,10 +208,24 @@ export function ClassAttendancePanel({ t, appointmentId }: ClassAttendancePanelP
               {participant.customerName || t('classes.unnamed', 'بدون نام')}
               {participant.invoiceId ? (
                 <span className="ms-2 text-[hsl(var(--color-success))]">
-                  {t('classes.invoiced', 'فاکتور شد')}
+                  {participant.invoice && participant.invoice.paid >= participant.invoice.total
+                    ? t('classes.paid', 'پرداخت شد')
+                    : t('classes.invoiced', 'فاکتور شد')}
                 </span>
               ) : null}
             </span>
+            {participant.invoiceId &&
+            participant.invoice &&
+            participant.invoice.paid < participant.invoice.total ? (
+              <button
+                type="button"
+                disabled={pay.isPending}
+                onClick={() => receive(participant)}
+                className="min-h-[36px] rounded-md bg-[hsl(var(--color-primary))] px-2 text-[hsl(var(--color-primary-fg))] disabled:opacity-50"
+              >
+                {t('classes.receive', 'دریافت پول')}
+              </button>
+            ) : null}
             <div className="flex gap-1" role="group" aria-label={participant.customerName}>
               {MARKS.map((value) => (
                 <button
@@ -180,6 +274,80 @@ export function ClassAttendancePanel({ t, appointmentId }: ClassAttendancePanelP
               })
             }}
           />
+        </div>
+      ) : null}
+
+      {session.recurrenceGroupId && session.startTime ? (
+        <div
+          data-guide="class-series"
+          className="flex flex-col gap-2 border-t border-[hsl(var(--border-default))] pt-2 text-xs"
+        >
+          <span className="font-medium text-[hsl(var(--fg-primary))]">
+            {t('classes.seriesTitle', 'این جلسه و جلسه‌های بعدی این سری')}
+          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="flex items-center gap-1 text-[hsl(var(--fg-secondary))]">
+              {t('classes.shiftHours', 'جابه‌جایی (ساعت)')}
+              <input
+                type="number"
+                step={0.5}
+                value={shiftHours}
+                onChange={(event) => setShiftHours(event.target.value)}
+                className="min-h-[36px] w-20 rounded-md border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] px-2"
+              />
+            </label>
+            <button
+              type="button"
+              disabled={shiftSeries.isPending}
+              onClick={() => moveSeries(false)}
+              className="min-h-[36px] rounded-md border border-[hsl(var(--border-default))] px-2 disabled:opacity-50"
+            >
+              {t('classes.shiftSeries', 'جابه‌جایی همه')}
+            </button>
+            <button
+              type="button"
+              disabled={cancelSeries.isPending}
+              onClick={() => {
+                const group = session.recurrenceGroupId
+                const from = session.startTime
+                if (!group || !from) return
+                setNotice(null)
+                cancelSeries.mutate(
+                  { groupId: group, from },
+                  {
+                    onSuccess: (result) =>
+                      setNotice({
+                        tone: 'ok',
+                        text: t('classes.seriesCancelled', '{n} جلسه لغو شد.').replace(
+                          '{n}',
+                          String(result.cancelled),
+                        ),
+                      }),
+                    onError: (cause) =>
+                      fail(cause, t('classes.seriesCancelFailed', 'سری لغو نشد.')),
+                  },
+                )
+              }}
+              className="min-h-[36px] rounded-md border border-[hsl(var(--color-destructive)/0.6)] px-2 text-[hsl(var(--color-destructive))] disabled:opacity-50"
+            >
+              {t('classes.cancelSeries', 'لغو همه')}
+            </button>
+          </div>
+          {seriesOverlap ? (
+            <div
+              role="alert"
+              className="flex flex-wrap items-center gap-2 text-[hsl(var(--color-warning))]"
+            >
+              <span>{t('classes.seriesOverlap', 'در ساعت جدید نوبت دیگری هست. هر دو بماند؟')}</span>
+              <button
+                type="button"
+                onClick={() => moveSeries(true)}
+                className="min-h-[36px] rounded-md border border-[hsl(var(--color-warning)/0.6)] px-2"
+              >
+                {t('booking.keepBoth', 'هر دو بماند')}
+              </button>
+            </div>
+          ) : null}
         </div>
       ) : null}
 

@@ -117,4 +117,47 @@ describe('appointments on the device', () => {
     const goodsRead = await engine.request({ method: 'GET', path: `/products/${goodsId}` })
     expect(goodsRead.data).toMatchObject({ offeringType: 'goods', sessionDurationMin: null })
   })
+
+  it('a pulled group class lists its students; a mark offline is queued and answers PENDING_SYNC', async () => {
+    const created = await book('2027-01-04T10:00:00.000Z', '2027-01-04T11:00:00.000Z')
+    const id = (created.data as { data: { id: string } }).data.id
+    db.run("UPDATE appointments SET class_kind = 'group' WHERE id = ?", [id])
+    db.run(
+      `INSERT INTO appointment_participants (id, workspace_id, appointment_id, customer_id, attendance, created_at, origin, sync_state)
+       SELECT 'p-1', workspace_id, id, customer_id, 'expected', '2027-01-01', 'server', 'synced' FROM appointments WHERE id = ?`,
+      [id],
+    )
+    const list = await engine.request({ method: 'GET', path: `/appointments/${id}/participants` })
+    expect(list.status, JSON.stringify(list.data)).toBe(200)
+    expect(list.data).toMatchObject({
+      data: [{ customerId: STUDENT, attendance: 'expected' }],
+      session: { classKind: 'group' },
+    })
+
+    const marked = await engine.request({
+      method: 'PUT',
+      path: `/appointments/${id}/participants/${STUDENT}/attendance`,
+      headers: QUEUED,
+      body: { attendance: 'present' },
+    })
+    expect(marked.status, JSON.stringify(marked.data)).toBe(200)
+    expect(marked.data).toMatchObject({ data: { invoiceRefusal: 'PENDING_SYNC' } })
+    const queued = db.all<QueueRow>(
+      "SELECT * FROM sync_queue WHERE entity = 'appointment_participants'",
+    )
+    expect(queued).toHaveLength(1)
+    expect(JSON.parse(queued[0]!.payload)).toEqual({
+      appointmentId: id,
+      customerId: STUDENT,
+      attendance: 'present',
+    })
+
+    const stranger = await engine.request({
+      method: 'PUT',
+      path: `/appointments/${id}/participants/99999999-9999-4999-8999-999999999999/attendance`,
+      headers: QUEUED,
+      body: { attendance: 'present' },
+    })
+    expect(stranger.status).toBe(400)
+  })
 })

@@ -130,6 +130,11 @@ const OFFLINE_POSITION: Record<string, { syncs: boolean; because: string }> = {
     syncs: true,
     because: 'a ticket opened on another shift is work this bench has to do',
   },
+  appointment_participants: {
+    syncs: true,
+    because:
+      'a teacher marks attendance in a group class with no network; the server invoices at sync',
+  },
   appointments: {
     syncs: true,
     because:

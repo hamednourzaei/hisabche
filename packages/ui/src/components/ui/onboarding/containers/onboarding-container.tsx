@@ -280,6 +280,8 @@ export const OnboardingContainer = memo(function OnboardingContainer() {
     })
     markProgressSaved(serverAt >= 0 ? serverAt : Date.now())
     lastResume.current = { workspaceId, savedAt: serverAt }
+    // Said, not silent (Part B): the person lands mid-wizard and knows why.
+    if (serverProgress.step > 0) setCompletionNotice(t('onboarding.recovery.resumed'))
   }, [serverProgress, workspaceId, localSavedAt, markProgressSaved, t])
 
   // Each answer is kept as it is given — debounced, latest-wins, and a failure

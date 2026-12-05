@@ -96,6 +96,7 @@ const ENTITY_TABLE: Record<SyncEntity, string> = {
   package_credit_ledger: 'package_credit_ledger',
   repair_tickets: 'repair_tickets',
   appointments: 'appointments',
+  appointment_participants: 'appointment_participants',
   // Sync entity coverage. The protocol name is singular for cost_layer; the
   // physical table keeps the server's plural name.
   cost_layer: 'cost_layers',
@@ -136,6 +137,8 @@ export const ENTITIES_WITH_VERSION: ReadonlySet<SyncEntity> = new Set([
   'repair_tickets',
   // docs/appointments-sync-01-migration.sql
   'appointments',
+  // docs/appointments-sync-02-migration.sql
+  'appointment_participants',
   // The change-log migration adds version to each of these tables. Without
   // it the optimistic-lock guard cannot compare an offline edit.
   'cost_layer',
@@ -240,6 +243,8 @@ const WRITABLE: Record<SyncEntity, readonly string[]> = {
   repair_tickets: [],
   // Pull-only: the clash rule and the state machine live in the appointment routes.
   appointments: [],
+  // Pull-only: an attendance mark goes through PUT …/attendance, which invoices once.
+  appointment_participants: [],
   // Cost layers, batches, serials, inventory settings and the chart of
   // accounts are the server's facts. A device that could write one could
   // invent stock, a costing method or an account balance.
@@ -284,6 +289,9 @@ export const PULL_COLUMNS: Record<SyncEntity, readonly string[] | null> = {
     // ⚠️ NEEDS docs/offering-type-01-migration.sql on the database BEFORE this backend is deployed: a pull that selects a
     // column the database lacks answers 500 for everybody (VERIFY-offering-type-01.sql).
     'offering_type',
+    // A service's usual length: the device's booking form ends a class at start + this.
+    // ⚠️ NEEDS docs/product-session-length-01-migration.sql (run by the owner, 5 Dec 2026).
+    'session_duration_min',
     'updated_at',
   ],
   customer: [
@@ -515,6 +523,22 @@ export const PULL_COLUMNS: Record<SyncEntity, readonly string[] | null> = {
     'end_time',
     'status',
     'notes',
+    'created_at',
+    // docs/class-sessions-01 (run by the owner): the class itself, for the calendar offline.
+    'class_kind',
+    'meeting_url',
+    'recurrence_group_id',
+  ],
+  // A group class's students and their attendance (docs/appointments-sync-02).
+  appointment_participants: [
+    'id',
+    'workspace_id',
+    'version',
+    'appointment_id',
+    'customer_id',
+    'attendance',
+    'invoice_id',
+    'marked_at',
     'created_at',
   ],
   // ─── Sync entity coverage: lean pull columns ────────────────────────────
@@ -760,6 +784,7 @@ const SYNC_WRITE_CAPABILITY: Record<
   package_credit_ledger: { create: 'invoice.create', update: 'invoice.create' },
   repair_tickets: { create: 'invoice.create', update: 'invoice.create' },
   appointments: { create: 'invoice.create', update: 'invoice.create' },
+  appointment_participants: { create: 'invoice.create', update: 'invoice.create' },
   // Unreachable: DOMAIN_ONLY_ENTITIES refuses these before the capability is
   // read. Named so the exhaustive record keeps compiling when a capability is
   // added or renamed.
@@ -792,6 +817,7 @@ const DOMAIN_ONLY_ENTITIES: ReadonlyMap<SyncEntity, string> = new Map([
   ['package_credit_ledger', 'POST /api/package-credits/consume'],
   ['repair_tickets', 'POST /api/repair-tickets'],
   ['appointments', 'POST /api/appointments'],
+  ['appointment_participants', 'PUT /api/appointments/:id/participants/:customerId/attendance'],
   // Sync entity coverage. Each of these rows is written by a service that
   // moves stock, money or the books; a bare row insert would be a balance with
   // nothing behind it. The owning domain, not this generic road, owns them.

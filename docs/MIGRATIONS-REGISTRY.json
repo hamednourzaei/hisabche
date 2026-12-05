@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "totalMigrations": 343,
-  "withVerifyScript": 213,
+  "totalMigrations": 345,
+  "withVerifyScript": 215,
   "withoutVerifyScript": 130,
-  "withPgTest": 229,
+  "withPgTest": 231,
   "withoutPgTest": 114,
   "migrations": [
     {
@@ -671,6 +671,27 @@
       "backfillBehavior": "CONTAINS_DML_BACKFILL",
       "verificationScript": "docs/VERIFY-appointments-sync-01.sql",
       "pgTest": "backend/src/__tests__/appointments-sync-01.pg.test.ts",
+      "rollbackPolicy": "EXPLICIT_ROLLBACK_BLOCK",
+      "minBackendVersion": "0.0.1",
+      "minClientVersion": "0.0.1",
+      "destructiveClassification": "DESTRUCTIVE_DROP_COLUMN"
+    },
+    {
+      "id": "appointments-sync-02",
+      "filename": "docs/appointments-sync-02-migration.sql",
+      "dependencies": ["base-schema-migration.sql", "appointments-sync-01-migration.sql"],
+      "tablesChanged": ["appointment_participants"],
+      "columnsAdded": ["updated_at", "version"],
+      "functionsChanged": [],
+      "triggersChanged": [
+        "appointment_participants_bump_version_trg",
+        "appointment_participants_change_log_trg"
+      ],
+      "rlsChanges": [],
+      "constraintsAndIndexes": [],
+      "backfillBehavior": "DDL_ONLY",
+      "verificationScript": "docs/VERIFY-appointments-sync-02.sql",
+      "pgTest": "backend/src/__tests__/appointments-sync-02.pg.test.ts",
       "rollbackPolicy": "EXPLICIT_ROLLBACK_BLOCK",
       "minBackendVersion": "0.0.1",
       "minClientVersion": "0.0.1",
@@ -1401,6 +1422,24 @@
       "minBackendVersion": "0.0.1",
       "minClientVersion": "0.0.1",
       "destructiveClassification": "DESTRUCTIVE_DROP_TABLE"
+    },
+    {
+      "id": "class-sessions-02",
+      "filename": "docs/class-sessions-02-migration.sql",
+      "dependencies": ["base-schema-migration.sql", "class-sessions-01-migration.sql"],
+      "tablesChanged": [],
+      "columnsAdded": [],
+      "functionsChanged": ["shift_class_series"],
+      "triggersChanged": [],
+      "rlsChanges": [],
+      "constraintsAndIndexes": [],
+      "backfillBehavior": "CONTAINS_DML_BACKFILL",
+      "verificationScript": "docs/VERIFY-class-sessions-02.sql",
+      "pgTest": "backend/src/__tests__/class-sessions-01.pg.test.ts",
+      "rollbackPolicy": "EXPLICIT_ROLLBACK_BLOCK",
+      "minBackendVersion": "0.0.1",
+      "minClientVersion": "0.0.1",
+      "destructiveClassification": "ADDITIVE_OR_IDEMPOTENT"
     },
     {
       "id": "cloud-migration-01",

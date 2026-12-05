@@ -60,6 +60,7 @@ const ENDPOINT_BY_ENTITY: Record<string, string> = {
   transaction: '/transactions',
   // A booking made on the phone (5 Dec 2026); its changes go to their own routes below.
   appointments: '/appointments',
+  appointment_participants: '/appointments',
 }
 
 function isPermanent(status: number): boolean {
@@ -93,6 +94,17 @@ async function pushEntry(entry: QueueEntry): Promise<void> {
 
   // A booking's status or move: the routes that keep its state machine and
   // clash rule — the same as packages/app-shell's sync engine.
+  // An attendance mark made on the phone: the server records it and invoices once.
+  if (entry.entity === 'appointment_participants') {
+    const payload = entry.payload as Record<string, unknown>
+    await apiClient.put(
+      `/appointments/${String(payload.appointmentId ?? '')}/participants/${String(payload.customerId ?? '')}/attendance`,
+      { attendance: payload.attendance },
+      { headers },
+    )
+    return
+  }
+
   if (entry.entity === 'appointments' && entry.operation === 'update') {
     const payload = entry.payload as Record<string, unknown>
     const id = String(payload.id ?? '')

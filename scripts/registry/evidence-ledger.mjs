@@ -245,7 +245,20 @@ const doc = [
 
 if (process.argv.includes('--check')) {
   const current = fs.existsSync(OUT) ? read(OUT) : ''
-  if (current !== doc) {
+  const normalized = (text) =>
+    text
+      .replace(/\r\n/g, '\n')
+      .split('\n')
+      .map((line) =>
+        /^\|[\s|:-]+\|$/.test(line)
+          ? '|---|'
+          : line.startsWith('|')
+            ? line.replace(/\s+/g, ' ')
+            : line,
+      )
+      .join('\n')
+      .trim()
+  if (normalized(current) !== normalized(doc)) {
     console.error('STALE: run node scripts/registry/evidence-ledger.mjs')
     process.exit(1)
   }

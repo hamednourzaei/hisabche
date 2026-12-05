@@ -2316,6 +2316,18 @@ export const CONCURRENCY_SAFETY_MAP: readonly RouteSafety[] = [
   },
   {
     routeFile: 'appointment.routes.ts',
+    route: 'POST /api/appointments/series/:groupId/cancel',
+    mechanisms: ['conditional-update'],
+    evidence: [{ file: `${SVC}/crm/class-session.service.ts`, text: 'async cancelSeries' }],
+  },
+  {
+    routeFile: 'appointment.routes.ts',
+    route: 'POST /api/appointments/series/:groupId/shift',
+    mechanisms: ['db-function'],
+    evidence: [{ file: `${SVC}/crm/class-session.service.ts`, text: "rpc('shift_class_series'" }],
+  },
+  {
+    routeFile: 'appointment.routes.ts',
     route: 'POST /api/appointments/:id/participants',
     mechanisms: ['unique-constraint'],
     evidence: [{ file: `${SVC}/crm/class-session.service.ts`, text: "'23505'" }],

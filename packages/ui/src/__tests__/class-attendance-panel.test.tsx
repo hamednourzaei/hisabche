@@ -9,11 +9,19 @@ interface MarkOptions {
   onSuccess?: (result: { invoiceId: string | null; invoiceRefusal: string | null }) => void
 }
 const marks: Array<Record<string, unknown>> = []
+const payments: Array<Record<string, unknown>> = []
+const seriesCalls: Array<Record<string, unknown>> = []
 let markResult: { invoiceId: string | null; invoiceRefusal: string | null } = {
   invoiceId: 'inv-1',
   invoiceRefusal: null,
 }
-let state: { isLoading: boolean; isError: boolean; error?: unknown; data?: unknown } = {
+let state: {
+  isLoading: boolean
+  isError: boolean
+  error?: unknown
+  data?: unknown
+  refetch?: () => Promise<unknown>
+} = {
   isLoading: false,
   isError: false,
 }
@@ -24,6 +32,24 @@ vi.mock('@hisabche/api', async (orig) => {
     ...actual,
     useClassParticipants: () => state,
     useAddClassParticipant: () => ({ isPending: false, mutate: vi.fn() }),
+    useRecordPayment: () => ({
+      isPending: false,
+      mutate: (input: Record<string, unknown>, options: { onSuccess?: () => void }) => {
+        payments.push(input)
+        options.onSuccess?.()
+      },
+    }),
+    useCancelClassSeries: () => ({
+      isPending: false,
+      mutate: (
+        input: Record<string, unknown>,
+        options: { onSuccess?: (r: { cancelled: number }) => void },
+      ) => {
+        seriesCalls.push(input)
+        options.onSuccess?.({ cancelled: 3 })
+      },
+    }),
+    useShiftClassSeries: () => ({ isPending: false, mutate: vi.fn() }),
     useMarkClassAttendance: () => ({
       isPending: false,
       mutate: (input: Record<string, unknown>, options: MarkOptions) => {
@@ -51,10 +77,13 @@ const participant = (customerId: string, name: string) => ({
 
 beforeEach(() => {
   marks.length = 0
+  payments.length = 0
+  seriesCalls.length = 0
   markResult = { invoiceId: 'inv-1', invoiceRefusal: null }
   state = {
     isLoading: false,
     isError: false,
+    refetch: async () => undefined,
     data: {
       participants: [participant('c1', 'امین'), participant('c2', 'سارا')],
       session: {
@@ -102,5 +131,36 @@ describe('ClassAttendancePanel', () => {
     }
     render(<ClassAttendancePanel t={t} appointmentId="a1" />)
     expect(screen.getByRole('alert').textContent).toContain('فعال نشده')
+  })
+
+  it('a student with an unpaid invoice gets «receive», which pays exactly what is due against that invoice', () => {
+    const data = state.data as { participants: Array<Record<string, unknown>> }
+    data.participants[0] = {
+      ...data.participants[0],
+      attendance: 'present',
+      invoiceId: 'inv-9',
+      invoice: { total: 500, paid: 200, currency: 'AFN', status: 'partial' },
+    }
+    render(<ClassAttendancePanel t={t} appointmentId="a1" />)
+    fireEvent.click(screen.getByRole('button', { name: 'دریافت پول' }))
+    expect(payments[0]).toMatchObject({
+      direction: 'in',
+      partyId: 'c1',
+      amount: 300,
+      allocations: [{ invoiceId: 'inv-9', amount: 300 }],
+    })
+  })
+
+  it('a session of a weekly series can cancel itself and the rest from its own start', () => {
+    const data = state.data as { session: Record<string, unknown> }
+    data.session = {
+      ...data.session,
+      recurrenceGroupId: 'g-1',
+      startTime: '2027-01-11T10:00:00.000Z',
+    }
+    render(<ClassAttendancePanel t={t} appointmentId="a1" />)
+    fireEvent.click(screen.getByRole('button', { name: 'لغو همه' }))
+    expect(seriesCalls[0]).toEqual({ groupId: 'g-1', from: '2027-01-11T10:00:00.000Z' })
+    expect(screen.getByRole('status').textContent).toContain('3')
   })
 })

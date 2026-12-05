@@ -79,13 +79,20 @@ export const INDUSTRY_HOME_OVERRIDES: Partial<Record<IndustryKey, readonly Indus
   education: [CALENDAR, SESSIONS, CUSTOMERS, BOOKING_PAGE, NEW_SALE, REPORTS],
 }
 
-/** Trades whose home shows the jobs panel (a job, its due day, the file handed over). */
-export const DELIVERABLE_JOB_INDUSTRIES: readonly IndustryKey[] = [
-  'translation',
-  'consulting',
-  'photography',
-  'printing',
-]
+/**
+ * Trades whose home shows the jobs panel (a job, its due day, the file handed
+ * over) — and which of them also carry two languages.
+ */
+export const JOBS_PANEL_OF: Readonly<Partial<Record<IndustryKey, 'jobs' | 'translation_jobs'>>> = {
+  translation: 'translation_jobs',
+  consulting: 'jobs',
+  photography: 'jobs',
+  printing: 'jobs',
+}
+
+export const DELIVERABLE_JOB_INDUSTRIES: readonly IndustryKey[] = Object.keys(
+  JOBS_PANEL_OF,
+) as IndustryKey[]
 
 export interface IndustryHome {
   readonly industry: IndustryKey
@@ -111,11 +118,6 @@ export function industryHomeFor(industry: IndustryKey): IndustryHome {
     operator,
     primaryRoute: pack.primary_action.route,
     tiles,
-    jobsPanel:
-      industry === 'translation'
-        ? 'translation_jobs'
-        : DELIVERABLE_JOB_INDUSTRIES.includes(industry)
-          ? 'jobs'
-          : 'none',
+    jobsPanel: JOBS_PANEL_OF[industry] ?? 'none',
   }
 }

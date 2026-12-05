@@ -11,6 +11,8 @@ import {
   AppointmentRescheduleSchema,
   AttendanceChangeSchema,
   ClassSessionsInputSchema,
+  SeriesCancelSchema,
+  SeriesShiftSchema,
   AppointmentStatusChangeSchema,
   CrmAppointmentInputSchema,
   allocateCapacityOrWaitlist,
@@ -201,6 +203,53 @@ export async function appointmentRoutes(fastify: FastifyInstance) {
       return classFailure(reply, err, 'Failed to create the class')
     }
   })
+
+  // A whole weekly series (5 Dec 2026): cancel the rest of it, or move it.
+  const seriesParams = z.object({ groupId: z.string().uuid() })
+
+  fastify.post(
+    '/api/appointments/series/:groupId/cancel',
+    { preHandler: write },
+    async (request, reply) => {
+      const params = seriesParams.safeParse(request.params)
+      const body = SeriesCancelSchema.safeParse(request.body)
+      if (!params.success || !body.success) {
+        return invalid(reply, [...(params.error?.issues ?? []), ...(body.error?.issues ?? [])])
+      }
+      try {
+        const cancelled = await classes.cancelSeries(
+          request.tenancy.workspaceId,
+          params.data.groupId,
+          body.data.from,
+        )
+        return reply.send({ data: { cancelled } })
+      } catch (err) {
+        return classFailure(reply, err, 'Failed to cancel the series')
+      }
+    },
+  )
+
+  fastify.post(
+    '/api/appointments/series/:groupId/shift',
+    { preHandler: write },
+    async (request, reply) => {
+      const params = seriesParams.safeParse(request.params)
+      const body = SeriesShiftSchema.safeParse(request.body)
+      if (!params.success || !body.success) {
+        return invalid(reply, [...(params.error?.issues ?? []), ...(body.error?.issues ?? [])])
+      }
+      try {
+        const moved = await classes.shiftSeries(
+          request.tenancy.workspaceId,
+          params.data.groupId,
+          body.data,
+        )
+        return reply.send({ data: { moved } })
+      } catch (err) {
+        return classFailure(reply, err, 'Failed to move the series')
+      }
+    },
+  )
 
   fastify.get(
     '/api/appointments/:id/participants',

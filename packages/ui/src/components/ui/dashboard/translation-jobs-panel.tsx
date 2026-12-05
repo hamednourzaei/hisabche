@@ -150,6 +150,10 @@ export function TranslationJobsPanel({ t, lang, withLanguages = true }: Translat
           {t('translationJobs.new', 'کار ترجمهٔ جدید')}
         </button>
       </div>
+      {/* Contextual guidance: the panel says what a job is, where it is shown. */}
+      <p className="text-xs text-[hsl(var(--fg-secondary))]">
+        {t('translationJobs.hint', 'هر کار: مشتری، مهلت تحویل، و فایل نهایی.')}
+      </p>
 
       {adding ? (
         <form

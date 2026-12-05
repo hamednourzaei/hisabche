@@ -1,6 +1,7 @@
 // packages/ui/src/components/ui/dashboard/containers/dashboard-container.tsx
 'use client'
 
+import { useSearchParams } from 'next/navigation'
 import {
   industryHomeFor,
   isScheduleFirstIndustry,
@@ -116,6 +117,7 @@ export function DashboardContainer() {
   // A saved look is the person's own arrangement and must win. Only without
   // one does the selected industry decide which section comes first.
   const { profile, declared, businessTypes, settled } = useBusinessProfile()
+  const searchParams = useSearchParams()
   // The trade the home is built for: the first one the business declared.
   const primaryIndustry = businessTypes[0] ?? null
   const primaryHome = primaryIndustry ? industryHomeFor(primaryIndustry) : null
@@ -515,7 +517,10 @@ export function DashboardContainer() {
         calendarError={calendarEnabled && calendar.isError}
         calendarTruncated={calendar.data?.truncated ?? false}
         calendarCanManage={may('calendar.manage')}
-        scheduleFirst={isScheduleFirstIndustry(profile.primary)}
+        // ?view=schedule (the home strip's calendar tile) opens on the calendar too.
+        scheduleFirst={
+          isScheduleFirstIndustry(profile.primary) || searchParams?.get('view') === 'schedule'
+        }
         calendarRange={calendarWindow}
         calendarCreating={createCalendarEvent.isPending}
         onCalendarCreateEvent={(input) =>

@@ -1114,6 +1114,8 @@ export interface ClassParticipantRecord {
   attendance: 'expected' | 'present' | 'absent' | 'excused'
   invoiceId: string | null
   markedAt: string | null
+  /** The student's invoice for this session: total and what is paid; null = none. */
+  invoice?: { total: number; paid: number; currency: string | null; status: string | null } | null
 }
 
 export interface ClassSessionRecord {
@@ -1122,6 +1124,53 @@ export interface ClassSessionRecord {
   meetingUrl: string | null
   capacity: number | null
   recurrenceGroupId: string | null
+  /** This session's start, so «from this one on» needs no second read. */
+  startTime?: string | undefined
+}
+
+/** Cancel every live session of a weekly series from `from` on. */
+export function useCancelClassSeries() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (input: { groupId: string; from: string }) => {
+      const { data } = await apiClient.post<{ data: { cancelled: number } }>(
+        `/appointments/series/${input.groupId}/cancel`,
+        { from: input.from },
+      )
+      return data.data
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: universalCoreKeys.appointments() })
+      queryClient.invalidateQueries({ queryKey: CALENDAR_QUERY_ROOT })
+    },
+  })
+}
+
+/** Move every live session of a weekly series from `from` on by `minutes`, all or none. */
+export function useShiftClassSeries() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (input: {
+      groupId: string
+      from: string
+      minutes: number
+      allowOverlap?: boolean | undefined
+    }) => {
+      const { data } = await apiClient.post<{ data: { moved: number } }>(
+        `/appointments/series/${input.groupId}/shift`,
+        {
+          from: input.from,
+          minutes: input.minutes,
+          ...(input.allowOverlap ? { allowOverlap: true } : {}),
+        },
+      )
+      return data.data
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: universalCoreKeys.appointments() })
+      queryClient.invalidateQueries({ queryKey: CALENDAR_QUERY_ROOT })
+    },
+  })
 }
 
 export function useCreateClassSessions() {
@@ -1160,10 +1209,20 @@ export function useClassParticipants(appointmentId: string | null | undefined) {
   return useQuery({
     queryKey: classParticipantsKey(appointmentId ?? ''),
     queryFn: async () => {
-      const { data } = await apiClient.get<{
-        data: ClassParticipantRecord[]
-        session?: ClassSessionRecord | undefined
-      }>(`/appointments/${appointmentId}/participants`)
+      type Answer = { data: ClassParticipantRecord[]; session?: ClassSessionRecord | undefined }
+      let data: Answer
+      try {
+        data = (await apiClient.get<Answer>(`/appointments/${appointmentId}/participants`)).data
+      } catch (error) {
+        // No network on a device: the students it holds (pulled, appointments-sync-02).
+        const local =
+          (error as { code?: string }).code === 'NETWORK_ERROR' &&
+          executionSiteFor('invoice.create') === 'device'
+            ? await localRequest<Answer>('GET', `/appointments/${appointmentId}/participants`)
+            : null
+        if (!local) throw error
+        data = local
+      }
       const session: ClassSessionRecord = data.session ?? {
         classKind: null,
         meetingUrl: null,
@@ -1200,16 +1259,29 @@ export function useMarkClassAttendance(appointmentId: string) {
       customerId: string
       attendance: 'present' | 'absent' | 'excused'
     }) => {
-      const { data } = await apiClient.put<{
+      type Answer = {
         data: {
           participant: ClassParticipantRecord
           invoiceId: string | null
+          /** PENDING_SYNC = marked on the device; the server invoices at sync. */
           invoiceRefusal: string | null
         }
-      }>(`/appointments/${appointmentId}/participants/${input.customerId}/attendance`, {
-        attendance: input.attendance,
-      })
-      return data.data
+      }
+      const path = `/appointments/${appointmentId}/participants/${input.customerId}/attendance`
+      try {
+        // Online first: the server issues the student's invoice right away.
+        const { data } = await apiClient.put<Answer>(path, { attendance: input.attendance })
+        return data.data
+      } catch (error) {
+        // No network on a device: marked there and queued (appointments-sync-02).
+        const local =
+          (error as { code?: string }).code === 'NETWORK_ERROR' &&
+          executionSiteFor('invoice.create') === 'device'
+            ? await localRequest<Answer>('PUT', path, { attendance: input.attendance })
+            : null
+        if (!local) throw error
+        return local.data
+      }
     },
     onSuccess: (result) => {
       queryClient.invalidateQueries({ queryKey: classParticipantsKey(appointmentId) })

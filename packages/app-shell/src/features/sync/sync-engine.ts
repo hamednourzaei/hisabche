@@ -115,6 +115,8 @@ const BACKGROUND_ENTITIES = [
   // A teacher's bookings (5 Dec 2026, docs/appointments-sync-01): the calendar
   // opens offline. Written on the device by the local appointment routes.
   'appointments',
+  // A group class's students and attendance (docs/appointments-sync-02).
+  'appointment_participants',
   // Sync entity coverage: the server can now emit change-log rows for these
   // five. They are READ-ONLY on the device — the mapper below stores the
   // server's version so a reader can show it, not so the device can edit it.
@@ -156,6 +158,11 @@ const FROM_LOG: Record<DeltaEntity, (r: Record<string, unknown>) => Record<strin
     buy_price: num(r.buy_price),
     sell_price: num(r.sell_price),
     offering_type: str(r.offering_type) ?? 'goods',
+    // A service's usual length (null = not stated); never invented.
+    session_duration_min:
+      r.session_duration_min === null || r.session_duration_min === undefined
+        ? null
+        : num(r.session_duration_min),
     // `deleted_at` was read here too; no such column exists (a delete is a
     // `delete` change), so it was always undefined. Guard: sync-pull-columns.test.ts.
     is_active: r.is_active === false ? 0 : 1,
@@ -386,9 +393,25 @@ const FROM_LOG: Record<DeltaEntity, (r: Record<string, unknown>) => Record<strin
     end_time: str(r.end_time) ?? '',
     status: str(r.status) ?? 'scheduled',
     notes: str(r.notes),
+    class_kind: str(r.class_kind),
+    meeting_url: str(r.meeting_url),
+    recurrence_group_id: str(r.recurrence_group_id),
     created_at: str(r.created_at) ?? nowIso(),
     // The pull carries no updated_at for a booking (docs/appointments-sync-01).
     updated_at: str(r.created_at) ?? nowIso(),
+    origin: 'server',
+    sync_state: 'synced',
+  }),
+  appointment_participants: (r) => ({
+    id: r.id,
+    workspace_id: str(r.workspace_id) ?? '',
+    version: num(r.version) || 1,
+    appointment_id: str(r.appointment_id) ?? '',
+    customer_id: str(r.customer_id) ?? '',
+    attendance: str(r.attendance) ?? 'expected',
+    invoice_id: str(r.invoice_id),
+    marked_at: str(r.marked_at),
+    created_at: str(r.created_at) ?? nowIso(),
     origin: 'server',
     sync_state: 'synced',
   }),
@@ -1101,6 +1124,7 @@ export const ENDPOINT_BY_ENTITY: Partial<Record<LocalTable, string>> = {
   courier_deliveries: '/deliveries/courier',
   delivery_vehicles: '/deliveries/fleet',
   appointments: '/appointments',
+  appointment_participants: '/appointments',
   local_assets: '/finance/assets',
   local_crop_cycles: '/agriculture/crops',
   local_livestock_groups: '/agriculture/livestock',
@@ -1453,6 +1477,22 @@ async function pushEntry(entry: QueueEntry): Promise<unknown> {
   // A booking changed on the device (5 Dec 2026): a status or a move goes to
   // its own route, which keeps the state machine and the clash rule. The
   // create carries the device's id, so these find the same row.
+  // An attendance mark made offline: the server records it and issues the
+  // student's invoice once (keyed by the participant), exactly as online.
+  if (entry.entity === 'appointment_participants') {
+    const payload = entry.payload as Record<string, unknown>
+    const appointmentId = String(payload.appointmentId ?? '')
+    const customerId = String(payload.customerId ?? '')
+    if (!appointmentId || !customerId)
+      throw new Error('MISSING_ATTENDANCE_KEYS:appointment_participants')
+    await apiClient.put(
+      `/appointments/${appointmentId}/participants/${customerId}/attendance`,
+      { attendance: payload.attendance },
+      { headers },
+    )
+    return
+  }
+
   if (entry.entity === 'appointments' && entry.operation === 'update') {
     const payload = entry.payload as Record<string, unknown>
     const id = String(payload.id ?? '')

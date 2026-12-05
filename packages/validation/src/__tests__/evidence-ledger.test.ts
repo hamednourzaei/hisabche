@@ -17,7 +17,8 @@ describe('docs/registry/EVIDENCE-LEDGER.md', () => {
     )
     expect(run.stderr.trim(), 'run node scripts/registry/evidence-ledger.mjs').toBe('')
     expect(run.status).toBe(0)
-  })
+    // Reads ~1,400 source files: slow under a full parallel run.
+  }, 120_000)
 
   it('has no endpoint without a guard or a written reason', () => {
     const doc = readFileSync(join(ROOT, 'docs', 'registry', 'EVIDENCE-LEDGER.md'), 'utf8')

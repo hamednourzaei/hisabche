@@ -62,7 +62,8 @@ beforeAll(async () => {
     VALUES ('${WS}', '${ALI}', '${SERVICE}', now(), now() + interval '1 hour');
   `)
   await sql.unsafe(read('class-sessions-01-migration.sql'))
-  await sql.unsafe(read('class-sessions-01-migration.sql'))
+  await sql.unsafe(read('class-sessions-02-migration.sql'))
+  await sql.unsafe(read('class-sessions-02-migration.sql'))
 }, 120_000)
 
 afterAll(async () => {
@@ -185,5 +186,32 @@ describe('class-sessions-01', () => {
   it('VERIFY says PASS on every row', async () => {
     const rows = await sql.unsafe(read('VERIFY-class-sessions-01.sql'))
     for (const row of rows) expect(row.status, String(row.item)).toBe('PASS')
+  })
+
+  it('class-sessions-02: a series moves whole from a date on; a solo clash refuses all of it', async () => {
+    const [{ r }] = await call([ALI], 'group', weekly(3))
+    const group = (r as { recurrence_group_id: string }).recurrence_group_id
+    const shift = (from: string, minutes: number, allow = false) =>
+      sql<
+        [{ n: number }]
+      >`SELECT public.shift_class_series(${WS}::uuid, ${group}::uuid, ${from}::timestamptz, ${minutes}, ${allow}) AS n`
+    // From the second week on, one hour later: two sessions move, the first stays.
+    const [{ n }] = await shift('2027-01-10T00:00:00Z', 60)
+    expect(n).toBe(2)
+    const hours = await sql<
+      Array<{ h: number }>
+    >`SELECT extract(hour FROM start_time AT TIME ZONE 'UTC')::int AS h
+      FROM public.appointments WHERE recurrence_group_id = ${group}::uuid ORDER BY start_time`
+    expect(hours.map((x) => x.h)).toEqual([10, 11, 11])
+    // A solo booking at the target hour: the whole move is refused, nothing moves.
+    await sql`INSERT INTO public.appointments (workspace_id, customer_id, service_product_id, start_time, end_time)
+      VALUES (${WS}, ${SARA}, ${SERVICE}, '2027-01-11T12:00:00Z', '2027-01-11T13:00:00Z')`
+    expect(await refusal(() => shift('2027-01-10T00:00:00Z', 60))).toContain('SCHEDULE_OVERLAP')
+    const again = await sql<
+      Array<{ h: number }>
+    >`SELECT extract(hour FROM start_time AT TIME ZONE 'UTC')::int AS h
+      FROM public.appointments WHERE recurrence_group_id = ${group}::uuid ORDER BY start_time`
+    expect(again.map((x) => x.h)).toEqual([10, 11, 11])
+    expect(await refusal(() => shift('2027-01-10T00:00:00Z', 0))).toContain('CLASS_SHIFT_INVALID')
   })
 })
