@@ -287,6 +287,11 @@ const SYNONYMS: Record<
   wedding: { fa: ['خدمات عروسی', 'تشریفات'], af: ['خدمات محافل'], en: ['wedding', 'events'] },
   security: { fa: ['خدمات امنیتی', 'دوربین مداربسته'], af: ['خدمات امنیتی'], en: ['security'] },
   consulting: { fa: ['مشاوره', 'دفتر خدمات'], af: ['مشاوره'], en: ['consulting'] },
+  translation: {
+    fa: ['ترجمه', 'دارالترجمه', 'مترجم'],
+    af: ['ترجمه', 'مترجم'],
+    en: ['translation', 'translator', 'interpreting'],
+  },
   other: { fa: ['سایر کسب‌وکارها', 'عمومی'], af: ['سایر تجارت‌ها'], en: ['other', 'general'] },
 }
 

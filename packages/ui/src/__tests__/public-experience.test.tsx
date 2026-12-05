@@ -103,6 +103,7 @@ vi.mock('@hisabche/api', () => ({
       collectFields: { name: true, phone: true, notes: true },
       cancelPolicy: null,
       timezone: 'Asia/Tehran',
+      contact: { whatsapp: '93700123456', telegram: null },
       services: [
         {
           serviceProductId: 'svc-1',
@@ -151,6 +152,13 @@ afterEach(() => {
 })
 
 describe('Public Experience UI & i18n', () => {
+  it('an opted-in WhatsApp number becomes a prefilled wa.me link; an empty channel is not shown', () => {
+    render(<PublicBookingView slug="salon" />)
+    const links = [...document.querySelectorAll('a')].map((a) => a.getAttribute('href') ?? '')
+    expect(links.some((href) => href.startsWith('https://wa.me/93700123456?text='))).toBe(true)
+    expect(links.some((href) => href.startsWith('https://t.me/'))).toBe(false)
+  })
+
   it('renders PublicShowcaseView and PublicBookingView cleanly at mobile width', () => {
     render(<PublicShowcaseView slug="spring" />)
     expect(screen.getByText('ویترین بهاره')).toBeTruthy()

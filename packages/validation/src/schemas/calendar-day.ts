@@ -106,3 +106,40 @@ export function monthBounds(
   }
   return { from, to, month, year }
 }
+
+/** The calendar a UI language keeps its months in: fa/af → solar Hijri, en → Gregorian. */
+export function calendarForLanguage(lang: string | null | undefined): ScheduleCalendar {
+  return (lang ?? '').toLowerCase().startsWith('en') ? 'gregory' : 'persian'
+}
+
+export interface MonthGridCell {
+  /** Gregorian ISO day — the storage key, never shown. */
+  iso: string
+  /** Day of month in the requested calendar — what the person reads. */
+  day: number
+  inMonth: boolean
+}
+
+/**
+ * The 6×7, Saturday-first grid of the calendar month containing `isoDay`
+ * (owner, 5 Dec 2026: «19 Dey» must sit in Dey, not in a Gregorian January).
+ * Pure; the dashboard calendar and the public booking page both draw from it.
+ */
+export function monthGridDays(
+  isoDay: string,
+  calendar: ScheduleCalendar,
+): { from: string; to: string; month: number; year: number; cells: MonthGridCell[] } {
+  const bounds = monthBounds(isoDay, calendar)
+  // 6 = Saturday: the week starts there in Iran and Afghanistan.
+  const offset = (utcDate(bounds.from).getUTCDay() + 1) % 7
+  const start = addIsoDays(bounds.from, -offset)
+  const cells = Array.from({ length: 42 }, (_, index) => {
+    const iso = addIsoDays(start, index)
+    return {
+      iso,
+      day: calendarDay(iso, calendar).day,
+      inMonth: iso >= bounds.from && iso <= bounds.to,
+    }
+  })
+  return { ...bounds, cells }
+}

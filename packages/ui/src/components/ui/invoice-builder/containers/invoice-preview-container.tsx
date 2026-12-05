@@ -380,6 +380,20 @@ export const InvoicePreviewContainer = memo(function InvoicePreviewContainer() {
       // the same lines, without this one's dates and payments. Only for an
       // invoice the server has actually recorded: one queued offline has not
       // been accepted yet, and an arrangement cannot be queued.
+      // The invoice IS saved; only its journal (or tax) is still to be booked —
+      // the server finishes it (posting-recovery tick). Said as exactly that,
+      // never as a failed invoice the cashier would raise again (5 Dec 2026).
+      const followUp = created as { postingStatus?: unknown; taxStatus?: unknown }
+      if (followUp.postingStatus === 'pending' || followUp.taxStatus === 'failed') {
+        toast.warning(
+          t('invoiceBuilder.postingPendingTitle', 'فاکتور ثبت شد؛ سند حسابداری آن در صف است.'),
+          t(
+            'invoiceBuilder.postingPendingHint',
+            'نیازی به ثبت دوباره نیست. سیستم آن را تا چند دقیقهٔ دیگر در دفاتر ثبت می‌کند.',
+          ),
+        )
+      }
+
       if (cadence && !created.pendingSync && !recurringAvailability.requiresOnline) {
         const dueInDays = draft.dueDate
           ? Math.max(

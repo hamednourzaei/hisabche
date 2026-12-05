@@ -19,7 +19,16 @@ import {
   BUSINESS_TYPE_OTHER,
   filterBusinessTypes,
 } from '@hisabche/ui-contract'
-import { INDUSTRY_PACKS, primaryIndustryKeyOf, type IndustryKey } from '@hisabche/validation'
+import {
+  INDUSTRY_OPERATOR,
+  INDUSTRY_PACKS,
+  primaryIndustryKeyOf,
+  type IndustryKey,
+} from '@hisabche/validation'
+
+/** The operator of a registered trade; undefined for «other» and the sales models. */
+const operatorOf = (id: string): string | undefined =>
+  (INDUSTRY_OPERATOR as Readonly<Record<string, string | undefined>>)[id]
 import { industrySupportNoteKey } from '../../../lib/industry-support-note'
 import { CurrencyPicker } from './currency-picker'
 import { SearchableOptionList } from './searchable-option-list'
@@ -61,6 +70,7 @@ export interface OnboardingPageProps {
   operatingAnswers: OperatingAnswers
   onSetOperatingAnswer: (question: OperatingQuestion, answer: string) => void
   onComplete: () => void
+  firstService?: FirstServiceFields | undefined
   /** True while the completion chain runs — the finish button is single-flight. */
   submitting: boolean
   /** Visible autosave failure/degraded notice (never silent). */
@@ -174,6 +184,11 @@ const BusinessTypeStep = memo(function BusinessTypeStep({
           label: t(option.labelKey, option.labelFa),
           keywords: pack
             ? [...pack.synonyms_fa, ...pack.synonyms_af, ...pack.synonyms_en]
+            : undefined,
+          // What the workspace is built around, from the trade's operator — one
+          // line per operator, never 67 hand-written promises (5 Dec 2026).
+          hint: operatorOf(option.id)
+            ? t(`onboarding.operatorHint.${operatorOf(option.id)}`)
             : undefined,
         }
       }),
@@ -630,6 +645,14 @@ OperatingStep.displayName = 'OperatingStep'
 
 // ─── Step 5: Complete ─────────────────────────────────────────────────────
 
+/** Booking trades only (owner, 5 Dec 2026): their usual class/session becomes their first service. */
+export interface FirstServiceFields {
+  name: string
+  price: string
+  onName: (value: string) => void
+  onPrice: (value: string) => void
+}
+
 const CompleteStep = memo(function CompleteStep({
   businessType,
   salesModelLabel,
@@ -638,6 +661,7 @@ const CompleteStep = memo(function CompleteStep({
   currencyLabel,
   onComplete,
   submitting,
+  firstService,
   t,
 }: {
   businessType: string
@@ -647,6 +671,7 @@ const CompleteStep = memo(function CompleteStep({
   currencyLabel: string
   onComplete: () => void
   submitting: boolean
+  firstService?: FirstServiceFields | undefined
   t: (key: string, fallback?: string) => string
 }) {
   const noteKey = industrySupportNoteKey(businessType)
@@ -685,6 +710,37 @@ const CompleteStep = memo(function CompleteStep({
         >
           {t(noteKey)}
         </p>
+      ) : null}
+      {firstService ? (
+        <fieldset
+          data-guide="onboarding-first-service"
+          className="mb-5 space-y-2 rounded-xl border border-[hsl(var(--border-default))] p-4 text-start sm:mb-8"
+        >
+          <legend className="px-1 text-sm font-semibold text-[hsl(var(--fg-primary))]">
+            {t('onboarding.firstService.title')}
+          </legend>
+          <p className="text-xs text-[hsl(var(--fg-secondary))]">
+            {t('onboarding.firstService.hint')}
+          </p>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <input
+              value={firstService.name}
+              onChange={(e) => firstService.onName(e.target.value)}
+              maxLength={120}
+              placeholder={t('onboarding.firstService.namePlaceholder')}
+              aria-label={t('onboarding.firstService.name')}
+              className="min-h-[44px] rounded-lg border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] px-3 text-sm text-[hsl(var(--fg-primary))]"
+            />
+            <input
+              value={firstService.price}
+              onChange={(e) => firstService.onPrice(e.target.value)}
+              inputMode="decimal"
+              placeholder={t('onboarding.firstService.pricePlaceholder')}
+              aria-label={t('onboarding.firstService.price')}
+              className="min-h-[44px] rounded-lg border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] px-3 text-sm text-[hsl(var(--fg-primary))]"
+            />
+          </div>
+        </fieldset>
       ) : null}
       <button
         type="button"
@@ -734,6 +790,7 @@ export const OnboardingPage = memo(function OnboardingPage({
   onSetOperatingAnswer,
   onComplete,
   submitting,
+  firstService,
   autosaveNotice,
   completionNotice,
   noteRequired,
@@ -846,6 +903,7 @@ export const OnboardingPage = memo(function OnboardingPage({
             currencyLabel={currencyLabel}
             onComplete={onComplete}
             submitting={submitting}
+            firstService={firstService}
             t={t}
           />
         )}

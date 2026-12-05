@@ -730,7 +730,7 @@
       "exports": [
         {
           "symbol": "registerPricingRoutes",
-          "line": 125
+          "line": 131
         }
       ]
     },

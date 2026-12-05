@@ -6,7 +6,12 @@
 
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
 import { z } from 'zod'
-import { CrmAppointmentInputSchema, allocateCapacityOrWaitlist } from '@hisabche/validation'
+import {
+  AppointmentRescheduleSchema,
+  AppointmentStatusChangeSchema,
+  CrmAppointmentInputSchema,
+  allocateCapacityOrWaitlist,
+} from '@hisabche/validation'
 import { authenticate } from '../middleware/auth.middleware'
 import { requireCapability } from '../middleware/authorize.middleware'
 import { requireAnyProfileCapability } from '../middleware/profile-capability.middleware'
@@ -58,6 +63,14 @@ export async function appointmentRoutes(fastify: FastifyInstance) {
         return reply.status(201).send({ data: appointment })
       } catch (err: unknown) {
         const error = err as { code?: string; message?: string }
+        if (error.code === 'SCHEDULE_OVERLAP') {
+          return reply.status(409).send({
+            error: 'Conflict',
+            code: 'SCHEDULE_OVERLAP',
+            message:
+              'Another booking already takes this time. Send allowOverlap to keep both (e.g. a group class).',
+          })
+        }
         if (
           error.code === 'APPOINTMENT_CONFLICT' ||
           error.code === 'SLOT_CONFLICT' ||
@@ -69,6 +82,90 @@ export async function appointmentRoutes(fastify: FastifyInstance) {
             .send({ error: error.message || 'SLOT_CONFLICT', code: 'SLOT_CONFLICT' })
         }
         throw err
+      }
+    },
+  )
+
+  // Lifecycle of one booking (owner, 5 Dec 2026): a class is held, missed or
+  // cancelled; a session is moved. 409 = the state or the window refuses it.
+  const idParams = z.object({ id: z.string().uuid() })
+  const lifecycleError = (reply: FastifyReply, err: unknown) => {
+    const code = (err as { code?: string }).code
+    if (code === 'APPOINTMENT_TRANSITION_REFUSED') {
+      return reply.status(409).send({
+        error: 'Conflict',
+        code,
+        message: 'This booking cannot make that change from its current state.',
+      })
+    }
+    if (code === 'SCHEDULE_OVERLAP') {
+      return reply.status(409).send({
+        error: 'Conflict',
+        code,
+        message:
+          'Another booking already takes this time. Send allowOverlap to keep both (e.g. a group class).',
+      })
+    }
+    if (code === 'APPOINTMENT_CONFLICT') {
+      return reply.status(409).send({
+        error: 'Conflict',
+        code: 'SLOT_CONFLICT',
+        message: 'Another booking already takes this time window.',
+      })
+    }
+    throw err
+  }
+
+  fastify.patch(
+    '/api/appointments/:id/status',
+    { preHandler: write },
+    async (request: FastifyRequest, reply: FastifyReply) => {
+      const params = idParams.safeParse(request.params)
+      const body = AppointmentStatusChangeSchema.safeParse(request.body)
+      if (!params.success || !body.success) {
+        return reply.status(400).send({
+          error: 'Bad Request',
+          code: 'VALIDATION_ERROR',
+          details: [...(params.error?.issues ?? []), ...(body.error?.issues ?? [])],
+        })
+      }
+      try {
+        const row = await service.setAppointmentStatus(
+          request.tenancy.workspaceId,
+          params.data.id,
+          body.data.status,
+          request.userId,
+        )
+        return reply.send({ data: row })
+      } catch (err: unknown) {
+        return lifecycleError(reply, err)
+      }
+    },
+  )
+
+  fastify.patch(
+    '/api/appointments/:id/reschedule',
+    { preHandler: write },
+    async (request: FastifyRequest, reply: FastifyReply) => {
+      const params = idParams.safeParse(request.params)
+      const body = AppointmentRescheduleSchema.safeParse(request.body)
+      if (!params.success || !body.success) {
+        return reply.status(400).send({
+          error: 'Bad Request',
+          code: 'VALIDATION_ERROR',
+          details: [...(params.error?.issues ?? []), ...(body.error?.issues ?? [])],
+        })
+      }
+      try {
+        const row = await service.rescheduleAppointment(
+          request.tenancy.workspaceId,
+          params.data.id,
+          body.data,
+          request.userId,
+        )
+        return reply.send({ data: row })
+      } catch (err: unknown) {
+        return lifecycleError(reply, err)
       }
     },
   )

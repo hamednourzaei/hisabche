@@ -1151,6 +1151,10 @@ export const INDUSTRY_ACCEPTANCE_TESTS = {
     'backend/src/__tests__/v60-http-families.test.ts',
     'backend/src/__tests__/financial-flows-e2e.test.ts',
   ],
+  translation: [
+    'backend/src/__tests__/v60-http-families.test.ts',
+    'backend/src/__tests__/financial-flows-e2e.test.ts',
+  ],
   itServices: [
     'backend/src/__tests__/v60-http-families.test.ts',
     'backend/src/__tests__/financial-flows-e2e.test.ts',

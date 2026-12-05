@@ -1,8 +1,8 @@
 # Hisabche 100% Completeness Gap Baseline
 
-- **Commit SHA:** `c9b88c9bb12a3582dd19f731580c724ae948b97b`
+- **Commit SHA:** `5e069ab5feac4e4481b5d1ebe25e8556bacbc808`
 - **Master Spec:** `docs/architecture/industry/HISABCHE-67-INDUSTRY-COMPLETENESS-MASTER-SPEC.md`
-- **Registered Industries:** 67 | **Showcase Profiles:** 74 | **Local Engine Route Files:** 61
+- **Registered Industries:** 68 | **Showcase Profiles:** 75 | **Local Engine Route Files:** 61
 
 ## Platform Blockers (Required before any industry ≥ 95)
 
@@ -13,6 +13,6 @@
 ## Phase Completion Summary
 
 - **Phase 0 (Public Showcase Visibility Gates):** `PASS`
-- **Phase 1 (67-Industry Showcase Registry):** `PASS` (74/67 profiles)
+- **Phase 1 (67-Industry Showcase Registry):** `PASS` (75/68 profiles)
 - **Phase 2 (5 Reference Industries):** `jewellery` (81/100, `BLOCKED`) · `pharmacy` (78/100, `BLOCKED`) · `restaurant` (83/100, `BLOCKED`) · `mechanic` (83/100, `BLOCKED`) · `currencyExchange` (81/100, `BLOCKED`)
 - **Phases 3–14 (Remaining 62 Industries):** `NOT_IMPLEMENTED` (12-section specs & E2E evidence pending Phase 2 live verification).

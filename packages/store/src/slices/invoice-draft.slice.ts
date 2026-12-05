@@ -23,11 +23,13 @@ import {
   applyInvoiceDefaults,
   defaultColumns,
   emptyRow,
+  sanitizeQuantityBreaks,
   seedQuantityForUnit,
   type GoldLineSnapshot,
   type InvoiceColumn,
   type InvoiceDefaultSelection,
   type InvoiceGridRow,
+  type QuantityBreak,
 } from '@hisabche/validation'
 
 import { useCurrencyStore, type CurrencyCode } from './currency.slice'
@@ -67,6 +69,17 @@ export interface InvoiceDraftState {
   rows: InvoiceGridRow[]
   /** App-filled line prices keyed by row id so type/currency/rate changes reprice safely. */
   autoPriced: Record<string, DraftAutoPricedLine>
+  /**
+   * The quantity ladder negotiated on a line, keyed by row id: «10+ at 2300,
+   * 50+ at 2100». Prices are in the BOOKS currency, exactly like a product's
+   * own price, so a currency or rate change converts them with the same rule
+   * every other app-filled price uses (`priceForInvoice`).
+   *
+   * Absent for a line with no ladder — the ordinary case. A ladder only ever
+   * replaces the BASE unit price; floor, promotions and drift stay with the one
+   * pricing engine, and a price a person typed is never touched.
+   */
+  tiers: Record<string, QuantityBreak[]>
   /**
    * Everyone on this invoice. The FIRST is the invoice's own customer — the
    * one `customers.id` points at and the one the receivable belongs to. The
@@ -142,6 +155,12 @@ export interface InvoiceDraftState {
   setRowGoldSnapshot: (rowId: string, snapshot: InvoiceGridRow['goldSnapshot']) => void
   /** Records or removes the dual-side app price record for a row. */
   setRowAutoPrice: (rowId: string, line: DraftAutoPricedLine | null) => void
+  /**
+   * Sets or clears the quantity ladder negotiated on a line. An empty array
+   * clears it. The caller validates with `quantityBreakIssues` first — the
+   * store keeps what it is given so a half-typed ladder is not silently lost.
+   */
+  setRowTiers: (rowId: string, breaks: readonly QuantityBreak[] | null) => void
   /** Applies batched real-time repricing updates atomically in one state transition. */
   applyRepricedLines: (updates: readonly RepricedLineUpdate[]) => void
 
@@ -174,6 +193,7 @@ export type InvoiceDraftSnapshot = Pick<
   | 'columnsInitialised'
   | 'rows'
   | 'autoPriced'
+  | 'tiers'
   | 'customers'
   | 'transactionType'
   | 'date'
@@ -201,6 +221,7 @@ export function invoiceDraftSnapshot(state: InvoiceDraftState): InvoiceDraftSnap
     columnsInitialised: state.columnsInitialised,
     rows: state.rows,
     autoPriced: state.autoPriced,
+    tiers: state.tiers,
     customers: state.customers,
     transactionType: state.transactionType,
     date: state.date,
@@ -264,6 +285,7 @@ function blankDraft(columns: InvoiceColumn[]) {
   return {
     rows: [emptyRow(nextRowId(), columns)],
     autoPriced: {} as Record<string, DraftAutoPricedLine>,
+    tiers: {} as Record<string, QuantityBreak[]>,
     customers: [],
     transactionType: 'sale' as const,
     date: todayAsDocumentDate(),
@@ -286,6 +308,21 @@ function blankDraft(columns: InvoiceColumn[]) {
 /** A fresh key for a fresh draft (see `submissionKey`). */
 function newSubmissionKey(): string {
   return `inv_web_${crypto.randomUUID()}`
+}
+
+/**
+ * Every ladder read back from storage, cleaned. A draft written by an older
+ * build has no `tiers` at all; one written by a newer build and hand-edited may
+ * hold anything. Neither is allowed to reach the grid as a NaN price.
+ */
+function savedTiers(raw: unknown): Record<string, QuantityBreak[]> {
+  if (!raw || typeof raw !== 'object') return {}
+  const out: Record<string, QuantityBreak[]> = {}
+  for (const [rowId, breaks] of Object.entries(raw as Record<string, unknown>)) {
+    const clean = sanitizeQuantityBreaks(breaks)
+    if (clean.length > 0) out[rowId] = clean
+  }
+  return out
 }
 
 export const useInvoiceDraftStore = create<InvoiceDraftState>()(
@@ -323,7 +360,12 @@ export const useInvoiceDraftStore = create<InvoiceDraftState>()(
           const autoPriced = srcAuto
             ? { ...state.autoPriced, [copy.id]: { ...srcAuto } }
             : state.autoPriced
-          return { rows, autoPriced }
+          // The negotiated ladder belongs to the line, so a copy carries it.
+          const srcTiers = state.tiers[id]
+          const tiers = srcTiers
+            ? { ...state.tiers, [copy.id]: srcTiers.map((b) => ({ ...b })) }
+            : state.tiers
+          return { rows, autoPriced, tiers }
         }),
 
       removeRow: (id) =>
@@ -331,10 +373,13 @@ export const useInvoiceDraftStore = create<InvoiceDraftState>()(
           const rows = state.rows.filter((r) => r.id !== id)
           const nextAuto = { ...state.autoPriced }
           delete nextAuto[id]
+          const nextTiers = { ...state.tiers }
+          delete nextTiers[id]
           // Never leave the grid with nothing to type into.
           return {
             rows: rows.length ? rows : [emptyRow(nextRowId(), state.columns)],
             autoPriced: nextAuto,
+            tiers: nextTiers,
           }
         }),
 
@@ -346,7 +391,9 @@ export const useInvoiceDraftStore = create<InvoiceDraftState>()(
           const dropped = state.rows[state.rows.length - 1]
           const nextAuto = { ...state.autoPriced }
           if (dropped) delete nextAuto[dropped.id]
-          return { rows: state.rows.slice(0, -1), autoPriced: nextAuto }
+          const nextTiers = { ...state.tiers }
+          if (dropped) delete nextTiers[dropped.id]
+          return { rows: state.rows.slice(0, -1), autoPriced: nextAuto, tiers: nextTiers }
         }),
 
       setCell: (rowId, columnId, value) =>
@@ -406,7 +453,18 @@ export const useInvoiceDraftStore = create<InvoiceDraftState>()(
             if (productUnit) next.productUnit = productUnit
             return next
           })
-          return { rows: withTrailingBlank(rows, state.columns) }
+          // A ladder was negotiated for the product that WAS on this line.
+          // Picking another one must not sell it at the previous deal's prices.
+          const before = state.rows.find((row) => row.id === rowId)
+          const tiers =
+            before?.productId !== productId && state.tiers[rowId]
+              ? (() => {
+                  const nextTiers = { ...state.tiers }
+                  delete nextTiers[rowId]
+                  return nextTiers
+                })()
+              : state.tiers
+          return { rows: withTrailingBlank(rows, state.columns), tiers }
         }),
 
       setRowAutoPrice: (rowId, line) =>
@@ -415,6 +473,14 @@ export const useInvoiceDraftStore = create<InvoiceDraftState>()(
           if (line) autoPriced[rowId] = line
           else delete autoPriced[rowId]
           return { autoPriced }
+        }),
+
+      setRowTiers: (rowId, breaks) =>
+        set((state) => {
+          const tiers = { ...state.tiers }
+          if (breaks && breaks.length > 0) tiers[rowId] = breaks.map((b) => ({ ...b }))
+          else delete tiers[rowId]
+          return { tiers }
         }),
 
       applyRepricedLines: (updates) =>
@@ -560,6 +626,7 @@ export const useInvoiceDraftStore = create<InvoiceDraftState>()(
           ),
           autoPriced:
             saved.autoPriced && typeof saved.autoPriced === 'object' ? saved.autoPriced : {},
+          tiers: savedTiers(saved.tiers),
           customers: Array.isArray(saved.customers) ? saved.customers : [],
           transactionType: saved.transactionType === 'purchase' ? 'purchase' : 'sale',
           date: text(saved.date, new Date().toISOString()),
@@ -593,7 +660,7 @@ export const useInvoiceDraftStore = create<InvoiceDraftState>()(
        * simply absent, which is how `customers.length` crashed the panel on a
        * draft saved minutes earlier.
        */
-      version: 2,
+      version: 3,
       migrate: (persisted, from) => {
         const state = (persisted ?? {}) as Record<string, unknown>
 
@@ -602,6 +669,12 @@ export const useInvoiceDraftStore = create<InvoiceDraftState>()(
           const legacy = state.customer as InvoiceDraftCustomer | null | undefined
           state.customers = legacy ? [legacy] : []
           delete state.customer
+        }
+
+        // v2 → v3: a line may carry a negotiated quantity ladder. A draft
+        // written before it existed simply has none.
+        if (from < 3) {
+          state.tiers = savedTiers(state.tiers)
         }
 
         return state
@@ -643,6 +716,7 @@ export const useInvoiceDraftStore = create<InvoiceDraftState>()(
             saved.autoPriced && typeof saved.autoPriced === 'object'
               ? saved.autoPriced
               : current.autoPriced,
+          tiers: savedTiers(saved.tiers),
           customers: Array.isArray(saved.customers)
             ? saved.customers
             : saved.customer

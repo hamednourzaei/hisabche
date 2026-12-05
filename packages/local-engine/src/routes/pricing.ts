@@ -15,11 +15,17 @@
 import {
   buildCustomerPriceList,
   buildPriceListDetail,
+  businessDayOf,
+  currencyCodeSchema,
   planPriceListChanges,
   priceListInputSchema,
   priceListItemsSchema,
+  priceListPricing,
   promotionColumns,
   promotionInputSchema,
+  promotionsFor,
+  quotePrice,
+  quoteTieredPrice,
   toSavedPriceList,
   toSavedPromotion,
   type PriceListItemRow,
@@ -421,4 +427,86 @@ export function registerPricingRoutes(router: Router): void {
       )
     },
   )
+
+  // ─── Quote ─────────────────────────────────────────────────
+  // The device's answer to «what would this line cost today?» — the SAME rule
+  // the server's PromotionService.quote runs (quotePrice / quoteTieredPrice in
+  // @hisabche/validation), read from SQLite instead of Postgres. A quantity
+  // ladder picks the base unit price; floor, promotion and drift stay with the
+  // one pricing engine. Nothing here writes: a quote never re-prices an invoice.
+  router.post('/promotions/quote', ({ db, ctx, body }: RouteHandlerContext) => {
+    const input = parse(
+      z.object({
+        productId: z.string().uuid(),
+        customerId: z.string().uuid().nullable().default(null),
+        quantity: z.number().positive(),
+        currency: currencyCodeSchema,
+        quantityBreaks: z
+          .array(
+            z.object({
+              minQty: z.number().positive(),
+              unitPrice: z.number().positive(),
+            }),
+          )
+          .max(25)
+          .optional(),
+      }),
+      body ?? {},
+    )
+
+    const product = db.get<{ id: string; sell_price: number }>(
+      'SELECT id, sell_price FROM product WHERE workspace_id = ? AND id = ?',
+      [ctx.workspaceId, input.productId],
+    )
+    if (!product) throw new NotFoundError('Product')
+
+    // The customer's live list, or null for a walk-in / nobody on a list.
+    let list = null
+    if (input.customerId) {
+      const customer = db.get<{ id: string; price_list_id: string | null }>(
+        'SELECT id, price_list_id FROM customer WHERE workspace_id = ? AND id = ? AND deleted_at IS NULL',
+        [ctx.workspaceId, input.customerId],
+      )
+      if (customer?.price_list_id) {
+        const row = db.get<PriceListRow>(
+          `SELECT ${LIST_COLUMNS} FROM price_list WHERE workspace_id = ? AND id = ?`,
+          [ctx.workspaceId, customer.price_list_id],
+        )
+        if (row) list = buildCustomerPriceList(row, activeItems(db, ctx, row.id))
+      }
+    }
+
+    const promotionRows = db.all<PromotionRow>(
+      `SELECT ${PROMOTION_COLUMNS} FROM promotion WHERE workspace_id = ? AND is_active = 1
+       ORDER BY created_at DESC, id ASC`,
+      [ctx.workspaceId],
+    )
+    const promotions = promotionsFor(promotionRows.map(toSavedPromotion), input.currency)
+    const today = businessDayOf(new Date(), ctx.timeZone)
+    const onList = priceListPricing(list, input.productId, input.currency, today)
+    const requestPayload = {
+      productId: input.productId,
+      kind: 'sale' as const,
+      customerId: input.customerId,
+      priceListId: onList.priceListId,
+      quantity: input.quantity,
+    }
+    const basePricing = {
+      productId: input.productId,
+      baseUnitPrice: Number(product.sell_price),
+      listPrices: onList.listPrices,
+    }
+    if (input.quantityBreaks && input.quantityBreaks.length > 0) {
+      const tiered = quoteTieredPrice(
+        requestPayload,
+        basePricing,
+        input.quantityBreaks,
+        promotions,
+        today,
+      )
+      return { __status: 200, __data: { ...tiered, currency: input.currency } }
+    }
+    const quote = quotePrice(requestPayload, basePricing, promotions, today)
+    return { __status: 200, __data: { ...quote, currency: input.currency } }
+  })
 }

@@ -73,7 +73,7 @@ inspecting the reported location.
 
 ### If only an error string is provided
 
-Search the indexed source/symbol graph (`graphify-out/`, §7) for:
+Search the code-intel index (`pnpm code-intel search` / MCP `code_intel_search_code`, §0.6) for:
 
 1. exact error string
 2. exact symbol
@@ -273,7 +273,9 @@ Access interfaces (**Single Query Engine** `CodeIntelQueryEngine` in `scripts/li
 
 ---
 
-### MANDATORY POSTFLIGHT (Execute After Every Prompt / Task Edit — ALL Harnesses)
+### MANDATORY POSTFLIGHT (Execute Once at the End of Every Task That Edited Code — ALL Harnesses)
+
+> Token budget (owner, 5 Dec 2026): questions and read-only turns skip this postflight entirely; run it once per finished task, not after every message.
 
 1. **Verify Actual Changes:**
    - Run `git diff --check` to catch whitespace or formatting errors.
@@ -476,12 +478,10 @@ A web page file is `metadata + <XContainer />` — no `'use client'`, no second 
 - Do not edit backend source while a `vitest run` is in progress.
 - `embedded-postgres` tests occasionally fail to bind a port (`EACCES` / `ECONNREFUSED`); rerun
   that one file before concluding anything.
-- The code graph is in `graphify-out/` (graphifyy 0.9.115, code + SQL, rebuilt 22 Nov 2026).
-  Query it before a wide grep:
-  `C:/Users/hamed/.qwenwork/bin/python/Scripts/graphify.exe explain "<Symbol>"`
-  (always that full path — a bare `graphify` on PATH may resolve to the infected legacy install).
-  Rebuild after code changes: `graphify.exe . --update --code-only` (docs/media need an LLM key;
-  the graph is code-only by policy).
+- The single code index is code-intel (`.ai/codebase/`, §0.6). Query it before a wide grep:
+  `pnpm code-intel context-pack "<task>"` / `search` / `symbol find`, or the `hisabche-intel` MCP.
+  `graphify-out/` is no longer required (owner, 5 Dec 2026): do not run or update graphify per task —
+  pip-made `.exe` launchers on this machine are suspect (infected Python install).
 
 ---
 

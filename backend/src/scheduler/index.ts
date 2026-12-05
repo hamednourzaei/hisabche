@@ -14,6 +14,7 @@ import { TrialExpirationWorker } from '../workers/trial-expiration.worker'
 import { eventService } from '../services/event.service'
 import { runScheduledOnce, slotOf } from '../services/distributed-work'
 import { runDepreciationPosting } from '../workers/depreciation-posting.worker'
+import { runInvoicePostingRecovery } from '../workers/invoice-posting-recovery.worker'
 import { automationService } from '../services/automation/automation.service'
 import { escalationService } from '../services/workflow/escalation.service'
 import { runDivergenceAlarm } from '../workers/divergence-alarm.worker'
@@ -79,6 +80,27 @@ export async function runEventRecoveryTick(now: Date = new Date()): Promise<bool
  * The daily cost is one indexed read of rows that are already `posted_at IS
  * NULL` — normally zero.
  */
+/**
+ * Posting completeness (5 Dec 2026): invoices committed without their journal
+ * are finished every 10 minutes, once across all instances. Idempotent per
+ * document; bounded per pass (workers/invoice-posting-recovery.worker.ts).
+ */
+export async function runPostingRecoveryTick(now: Date = new Date()): Promise<boolean> {
+  return runScheduledOnce('invoice-posting-recovery', slotOf(10 * 60, now), async () => {
+    const result = await runInvoicePostingRecovery(now)
+    if (result.unavailable) {
+      console.warn(`⏰ Posting recovery unavailable: ${result.unavailable}`)
+      return
+    }
+    if (result.candidates > 0) {
+      console.log(
+        `⏰ Posting recovery: candidates=${result.candidates} posted=${result.posted} ` +
+          `already=${result.alreadyPosted} unresolved=${result.unresolved.length}`,
+      )
+    }
+  })
+}
+
 export async function runDepreciationTick(now: Date = new Date()): Promise<boolean> {
   return runScheduledOnce('depreciation-posting', slotOf(DAY_SECONDS, now), async () => {
     const result = await runDepreciationPosting()
@@ -283,6 +305,18 @@ export function startScheduler() {
   // ─── Depreciation Posting (#۷۰) ──────────────
   // روزی یک‌بار، UTC. هر ردیف با `posted_at IS NULL` در تاریخ خودش ثبت می‌شود،
   // پس یک اجرای دیرهنگام هم درست است — فقط دیر است.
+  cron.schedule(
+    '*/10 * * * *',
+    async () => {
+      try {
+        await runPostingRecoveryTick()
+      } catch (err) {
+        console.error('❌ Invoice posting recovery failed:', err)
+      }
+    },
+    { timezone: SCHEDULER_TIMEZONE, name: 'invoice-posting-recovery' },
+  )
+
   cron.schedule(
     '15 0 * * *',
     async () => {

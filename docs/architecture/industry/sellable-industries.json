@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-04T13:17:21.643Z",
-  "head": "c9b88c9bb12a3582dd19f731580c724ae948b97b",
+  "generatedAt": "2026-12-05T09:33:14.930Z",
+  "head": "5e069ab5feac4e4481b5d1ebe25e8556bacbc808",
   "acceptanceCommit": "98a2520ef755bc564e2870763f624d9b17a19596",
   "evidenceFresh": false,
   "acceptanceWorktreeDirty": true,
@@ -10,14 +10,14 @@
       "section": "2.1",
       "title": "signup → workspace (workspace_create_with_owner) → books currency stored",
       "kind": "global",
-      "industriesMeeting": 67
+      "industriesMeeting": 68
     },
     {
       "code": "ONBOARDING_JOURNEY",
       "section": "2.2",
       "title": "onboarding: questions match the model, DNA from every selected trade, primary trade stated by the user",
       "kind": "global",
-      "industriesMeeting": 67
+      "industriesMeeting": 68
     },
     {
       "code": "FIRST_VALUE_JOURNEY",
@@ -31,28 +31,28 @@
       "section": "2.4",
       "title": "daily operations: the industry's own document → payment → stock/resource → ledger",
       "kind": "mapped",
-      "industriesMeeting": 67
+      "industriesMeeting": 68
     },
     {
       "code": "REPORTING_PROOF",
       "section": "2.5",
       "title": "reporting: profit with an explicit unknown, party balance by currency, stock or capacity",
       "kind": "mapped",
-      "industriesMeeting": 67
+      "industriesMeeting": 68
     },
     {
       "code": "OFFLINE_GATE_PROOF",
       "section": "2.6",
       "title": "offline: every action either runs on the device or is an explicit online-only row in the matrix",
       "kind": "global",
-      "industriesMeeting": 67
+      "industriesMeeting": 68
     },
     {
       "code": "RETURNS_PROOF",
       "section": "2.7",
       "title": "returns: cancelling/returning the same document restores the balances",
       "kind": "mapped",
-      "industriesMeeting": 67
+      "industriesMeeting": 68
     },
     {
       "code": "POSTGRES_JOURNEY",
@@ -73,7 +73,7 @@
       "section": "2.9",
       "title": "landing, help and onboarding copy claim only what 1–8 proved",
       "kind": "global",
-      "industriesMeeting": 67
+      "industriesMeeting": 68
     }
   ],
   "limitations": [
@@ -85,12 +85,12 @@
     "NO_INDUSTRY_PROVES:BROWSER_JOURNEY"
   ],
   "counts": {
-    "registered": 67,
-    "profiled": 67,
-    "workflowVerified": 67,
-    "operationsVerified": 67,
+    "registered": 68,
+    "profiled": 68,
+    "workflowVerified": 68,
+    "operationsVerified": 68,
     "sellable": 0,
-    "notYetSellable": 67,
+    "notYetSellable": 68,
     "postgresEvidence": 0,
     "browserEvidence": 0
   },
@@ -2333,6 +2333,41 @@
       "postgresEvidence": false,
       "browserEvidence": false,
       "missingEvidence": [
+        "POSTGRES_JOURNEY",
+        "BROWSER_JOURNEY",
+        "ACCEPTANCE_EVIDENCE_STALE",
+        "EVIDENCE_NOT_ON_COMMITTED_TREE"
+      ]
+    },
+    {
+      "key": "translation",
+      "status": "WORKFLOW_VERIFIED",
+      "sellable": false,
+      "registered": true,
+      "profiled": true,
+      "workflowComplete": true,
+      "tests": [
+        "backend/src/__tests__/v60-http-families.test.ts",
+        "backend/src/__tests__/financial-flows-e2e.test.ts",
+        "backend/src/__tests__/journey-industries-4.pg.test.ts"
+      ],
+      "criteria": {
+        "WORKSPACE_JOURNEY": true,
+        "ONBOARDING_JOURNEY": true,
+        "FIRST_VALUE_JOURNEY": false,
+        "DAILY_OPERATIONS_JOURNEY": true,
+        "REPORTING_PROOF": true,
+        "OFFLINE_GATE_PROOF": true,
+        "RETURNS_PROOF": true,
+        "POSTGRES_JOURNEY": false,
+        "BROWSER_JOURNEY": false,
+        "CLAIMS_PROOF": true
+      },
+      "operationsVerified": true,
+      "postgresEvidence": false,
+      "browserEvidence": false,
+      "missingEvidence": [
+        "FIRST_VALUE_JOURNEY",
         "POSTGRES_JOURNEY",
         "BROWSER_JOURNEY",
         "ACCEPTANCE_EVIDENCE_STALE",

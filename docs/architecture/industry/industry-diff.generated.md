@@ -9,9 +9,9 @@ Sources read by the generator: `packages/validation/src/schemas/industry-profile
 
 | Measure | Value |
 | --- | --- |
-| Industry keys in the registry | 67 |
-| Selectable in onboarding | 67 |
-| Specialised profile | 60 |
+| Industry keys in the registry | 68 |
+| Selectable in onboarding | 68 |
+| Specialised profile | 61 |
 | General-purpose baseline | 7 |
 | Exact match with `JOURNEY_INDUSTRIES` | 14 |
 | Available capabilities | 20 |
@@ -82,12 +82,13 @@ Sources read by the generator: `packages/validation/src/schemas/industry-profile
 | املاک و مشاورین | `realEstate` | بله | — | تخصصی | measurement، multi_unit، contracts_recurring | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | چاپ و تبلیغات | `printing` | بله | — | تخصصی | measurement، multi_unit، print_job | `piece` | — | — | unit، sellPrice، quantity | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | عکاسی و فیلم‌برداری | `photography` | بله | — | تخصصی | multi_unit، resource_capacity | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
-| آموزشگاه و کورس | `education` | بله | — | تخصصی | package_credits | `piece` | — | — | name، sellPrice | packageCreditsLow، todaySessions، kpis، workQueue، chart، insights، activities، manufacturing | customerKey=industry.vocabulary.student، productKey=industry.vocabulary.course |
+| آموزشگاه و کورس | `education` | بله | — | تخصصی | package_credits، resource_capacity | `piece` | — | — | name، sellPrice | packageCreditsLow، todaySessions، kpis، workQueue، chart، insights، activities، manufacturing | customerKey=industry.vocabulary.student، productKey=industry.vocabulary.course |
 | خشک‌شویی | `laundry` | بله | — | تخصصی | multi_unit، laundry_item_tracking، work_queue_sla | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | تعمیرات | `repairs` | بله | — | تخصصی | work_queue_sla، warranty_claims | `piece` | — | — | name، sellPrice | openRepairTickets، workQueue، kpis، chart، insights، activities، manufacturing | productKey=industry.vocabulary.repairItem |
 | تالار و خدمات عروسی | `wedding` | بله | — | تخصصی | resource_capacity، contracts_recurring | `piece` | — | — | — | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | خدمات امنیتی | `security` | بله | — | تخصصی | multi_unit، contracts_recurring | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | مشاوره و حسابداری | `consulting` | بله | — | تخصصی | contracts_recurring، project_costing، timesheet_billing | `piece` | — | — | — | kpis، workQueue، chart، insights، activities، manufacturing | — |
+| ترجمه و دارالترجمه | `translation` | بله | — | تخصصی | project_costing، timesheet_billing، resource_capacity | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
 | کسب‌وکارت پیدا نشد؟ (سایر) | `other` | بله | — | پایه (عمومی) | — | `piece` | — | — | name، sellPrice | kpis، workQueue، chart، insights، activities، manufacturing | — |
 <!-- /industry-registry-table -->
 

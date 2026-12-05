@@ -15,6 +15,7 @@ import {
   addIsoDays,
   calendarDay,
   type AutomationCadence,
+  calendarForLanguage,
   type ScheduleCalendar,
 } from '@hisabche/validation'
 
@@ -45,7 +46,7 @@ export const INITIAL_RECURRENCE: RecurrenceValue = {
  * English readers Gregorian ones.
  */
 export function scheduleCalendarFor(locale: string): ScheduleCalendar {
-  return locale.toLowerCase().startsWith('en') ? 'gregory' : 'persian'
+  return calendarForLanguage(locale)
 }
 
 /**

@@ -20,13 +20,13 @@
 | `auto_fitments` | partial | `EXISTING_BUT_INCOMPLETE` | `inventory_catalog` | partial | 2 |
 | `gold_purity` | available | `EXISTING_AND_VERIFIED` | `pricing_rates` | available | 1 |
 | `making_charges` | available | `EXISTING_AND_VERIFIED` | `pricing_rates` | available | 1 |
-| `resource_capacity` | partial | `EXISTING_BUT_INCOMPLETE` | `appointments_resources` | partial | 5 |
+| `resource_capacity` | partial | `EXISTING_BUT_INCOMPLETE` | `appointments_resources` | partial | 7 |
 | `work_queue_sla` | partial | `EXISTING_BUT_INCOMPLETE` | `work_orders_repair` | partial | 5 |
 | `sales_orders` | partial | `EXISTING_BUT_INCOMPLETE` | `sales_orders` | partial | ۰ |
 | `procurement_planning` | partial | `EXISTING_BUT_INCOMPLETE` | `procurement` | available | ۰ |
 | `three_way_match` | partial | `EXISTING_BUT_INCOMPLETE` | `procurement` | available | ۰ |
-| `project_costing` | partial | `EXISTING_BUT_INCOMPLETE` | `projects_time` | partial | 2 |
-| `timesheet_billing` | partial | `EXISTING_BUT_INCOMPLETE` | `projects_time` | partial | 2 |
+| `project_costing` | partial | `EXISTING_BUT_INCOMPLETE` | `projects_time` | partial | 3 |
+| `timesheet_billing` | partial | `EXISTING_BUT_INCOMPLETE` | `projects_time` | partial | 3 |
 | `contracts_recurring` | partial | `EXISTING_BUT_INCOMPLETE` | `contracts_recurring` | partial | 5 |
 | `deposits_liability` | partial | `EXISTING_BUT_INCOMPLETE` | `deposits_installments` | available | ۰ |
 | `installments` | partial | `EXISTING_BUT_INCOMPLETE` | `deposits_installments` | available | ۰ |

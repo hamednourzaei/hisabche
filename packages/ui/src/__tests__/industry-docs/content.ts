@@ -103,6 +103,7 @@ export const FAMILY_OF: Readonly<Record<IndustryKey, FamilyId>> = {
   wedding: 'personal_services',
   security: 'professional_office',
   consulting: 'professional_office',
+  translation: 'professional_office',
   other: 'retail',
 }
 

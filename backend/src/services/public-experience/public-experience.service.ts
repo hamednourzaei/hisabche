@@ -340,6 +340,11 @@ export class PublicExperienceService {
         timezone: input.timezone ?? defaultTimezone,
         branch_id: input.branchId ?? null,
         created_by: actorId,
+        // Written only when the owner filled them: before
+        // docs/booking-page-contact-01-migration.sql runs, the columns do not
+        // exist and an unconditional key would break every page creation.
+        ...(input.contactWhatsapp ? { contact_whatsapp: input.contactWhatsapp } : {}),
+        ...(input.contactTelegram ? { contact_telegram: input.contactTelegram } : {}),
       })
       .select('*')
       .single()
@@ -368,6 +373,8 @@ export class PublicExperienceService {
     if (input.cancelPolicy !== undefined) patch.cancel_policy = input.cancelPolicy
     if (input.timezone !== undefined) patch.timezone = input.timezone
     if (input.branchId !== undefined) patch.branch_id = input.branchId
+    if (input.contactWhatsapp !== undefined) patch.contact_whatsapp = input.contactWhatsapp
+    if (input.contactTelegram !== undefined) patch.contact_telegram = input.contactTelegram
 
     const { data, error } = await this.db
       .from('booking_pages')
@@ -541,6 +548,11 @@ export class PublicExperienceService {
       collectFields: page.collect_fields,
       cancelPolicy: (page.cancel_policy as string | null) ?? null,
       timezone: String(page.timezone ?? 'Asia/Tehran'),
+      // Opt-in only: absent column (migration pending) or empty value = not shown.
+      contact: {
+        whatsapp: typeof page.contact_whatsapp === 'string' ? page.contact_whatsapp : null,
+        telegram: typeof page.contact_telegram === 'string' ? page.contact_telegram : null,
+      },
       linkWarning,
       linkStatus,
       services: (services ?? []).map((s) => {
@@ -571,13 +583,16 @@ export class PublicExperienceService {
   ) {
     const page = await this.loadActiveBookingPage(slug)
     await this.appointmentService.expireStalePublicBookings().catch(() => 0)
-    const { data: serviceRow } = await this.db
+    const { data: serviceRow, error: serviceError } = await this.db
       .from('booking_page_services')
       .select('*')
       .eq('booking_page_id', page.id)
       .eq('workspace_id', page.workspace_id)
       .eq('service_product_id', query.serviceProductId)
       .maybeSingle()
+    // A failed read is a 500, never "this service is not offered" (404).
+    if (serviceError)
+      throw new PublicExperienceError(500, 'BOOKING_SERVICE_READ_FAILED', serviceError.message)
     if (!serviceRow) throw new PublicExperienceError(404, 'BOOKING_SERVICE_NOT_FOUND')
 
     const rangeStart = new Date(`${query.dateFrom}T00:00:00Z`)
@@ -601,6 +616,16 @@ export class PublicExperienceService {
         .lt('start_time', rangeEnd.toISOString())
         .gt('end_time', rangeStart.toISOString()),
     ])
+
+    // ⚠️ A FAILED READ IS NOT A FREE CALENDAR (5 Dec 2026). If the bookings read
+    // failed, every hour would look open to a visitor and invite a double booking;
+    // if the rules read failed, the page would show nothing as if closed.
+    if (rulesRes.error)
+      throw new PublicExperienceError(500, 'AVAILABILITY_READ_FAILED', rulesRes.error.message)
+    if (exRes.error)
+      throw new PublicExperienceError(500, 'EXCEPTIONS_READ_FAILED', exRes.error.message)
+    if (bookingsRes.error)
+      throw new PublicExperienceError(500, 'BOOKINGS_READ_FAILED', bookingsRes.error.message)
 
     const rulesList = rulesRes.data ?? []
     const configuredResourceId =
@@ -845,6 +870,15 @@ export class PublicExperienceService {
         notes: input.notes,
         notifyUserId: page.created_by as string,
       })
+
+      // An automatically confirmed visitor needs no approval to become a customer.
+      if (String(created.appointment.status ?? bookingStatus) === 'confirmed') {
+        await this.appointmentService.linkPublicBookingCustomer(
+          page.workspace_id as string,
+          String(created.appointment.id ?? ''),
+          null,
+        )
+      }
 
       return {
         appointmentId: String(created.appointment.id ?? ''),

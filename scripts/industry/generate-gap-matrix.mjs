@@ -41,8 +41,8 @@ export function expectedFiles(root = ROOT) {
     throw new Error(`duplicate gap ids: ${dupes.join(', ')}`)
   }
 
-  if (model.industries.length !== 67) {
-    throw new Error(`expected 67 industries, read ${model.industries.length}`)
+  if (model.industries.length !== 68) {
+    throw new Error(`expected 68 industries, read ${model.industries.length}`)
   }
 
   const thin = model.industries.filter((i) => i.gaps.length < MIN_GAPS_PER_INDUSTRY)

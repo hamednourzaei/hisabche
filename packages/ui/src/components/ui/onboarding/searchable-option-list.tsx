@@ -23,6 +23,8 @@ export interface SearchableOption {
   prefix?: string | undefined
   /** Optional synonyms (fa/af/en) matched during search. */
   keywords?: readonly string[] | undefined
+  /** One quiet line under the label: what this choice sets up (onboarding trades). */
+  hint?: string | undefined
 }
 
 export interface SearchableOptionListProps {
@@ -106,7 +108,14 @@ export const SearchableOptionList = memo(function SearchableOptionList({
         >
           <CheckBox checked={checked} />
           {option.prefix && <span className="shrink-0 text-base">{option.prefix}</span>}
-          <span className="min-w-0 flex-1 truncate">{option.label}</span>
+          <span className="flex min-w-0 flex-1 flex-col">
+            <span className="truncate">{option.label}</span>
+            {option.hint ? (
+              <span className="truncate text-[11px] text-[hsl(var(--fg-tertiary))]">
+                {option.hint}
+              </span>
+            ) : null}
+          </span>
         </button>
       )
     },

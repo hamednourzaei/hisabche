@@ -133,7 +133,7 @@ describe('V102 67-Industry HTTP Workspace Profile, DNA & Double-Entry Compositio
   })
 
   it('covers all 67 canonical INDUSTRY_KEYS', () => {
-    expect(INDUSTRY_KEYS).toHaveLength(67)
+    expect(INDUSTRY_KEYS).toHaveLength(68)
   })
 
   it.each(INDUSTRY_KEYS)(

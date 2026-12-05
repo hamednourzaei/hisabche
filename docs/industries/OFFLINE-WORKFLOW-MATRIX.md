@@ -2,7 +2,7 @@
 
 <!-- GENERATED from code by packages/ui/src/__tests__/industry-docs — do not edit by hand. Update: `node scripts/industry/generate-industry-docs.mjs` -->
 
-849 endpoint: 233 آفلاین در دسترس · 593 فقط آنلاین · 23 در نسخه‌ی آفلاین نیست.
+852 endpoint: 234 آفلاین در دسترس · 595 فقط آنلاین · 23 در نسخه‌ی آفلاین نیست.
 
 | قابلیت | در دسترس | فقط آنلاین | نیست |
 | --- | ---: | ---: | ---: |
@@ -134,7 +134,7 @@
 | `pos.gift_cards` | 0 | 3 | 0 |
 | `pos.store_credit` | 0 | 2 | 0 |
 | `pricing.price_lists` | 7 | 0 | 0 |
-| `pricing.promotions` | 3 | 0 | 0 |
+| `pricing.promotions` | 4 | 0 | 0 |
 | `product.barcode` | 0 | 4 | 0 |
 | `product.barcode_lookup` | 0 | 1 | 0 |
 | `product.bundles` | 0 | 2 | 0 |
@@ -187,7 +187,7 @@
 | `till.suspend` | 2 | 0 | 0 |
 | `timesheet.manage` | 0 | 5 | 0 |
 | `trade.agriculture` | 0 | 4 | 0 |
-| `trade.appointments` | 0 | 15 | 0 |
+| `trade.appointments` | 0 | 17 | 0 |
 | `trade.courier` | 0 | 3 | 0 |
 | `trade.delivery_notes` | 0 | 3 | 0 |
 | `trade.freight` | 0 | 3 | 0 |

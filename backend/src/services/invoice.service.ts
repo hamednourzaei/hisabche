@@ -1564,6 +1564,8 @@ export class InvoiceService {
     // duplicate invoices on retry): it is returned with taxStatus: 'failed' and
     // recorded durably so it can be retried.
     let taxWarning: { taxStatus: 'failed'; message: string } | undefined
+    // Set when the invoice is committed but its journal could not be booked now.
+    let postingWarning: { postingStatus: 'pending'; message: string } | undefined
     try {
       await this.applyTax(ctx, invoice.id, data)
     } catch (taxErr) {
@@ -1640,8 +1642,16 @@ export class InvoiceService {
           )
         }
       } catch (err) {
-        console.error('Accounting entry failed:', err)
-        throw err
+        // ⚠️ THE INVOICE IS ALREADY COMMITTED (5 Dec 2026, posting completeness).
+        // Throwing here answered 500 for a sale that exists: the cashier read
+        // «not saved» and raised it again. The document stays `document_status`
+        // ≠ 'posted'; the posting-recovery tick finishes it through the same
+        // idempotent bookToLedger a replay uses, and the response says so.
+        console.error(`[InvoiceService] ledger posting deferred for invoice ${invoice.id}:`, err)
+        postingWarning = {
+          postingStatus: 'pending',
+          message: err instanceof Error ? err.message : 'LEDGER_POSTING_FAILED',
+        }
       }
     } else {
       // Held. The invoice exists and is visible — it is a draft, not a hidden
@@ -1694,6 +1704,10 @@ export class InvoiceService {
     if (taxWarning && created && typeof created === 'object') {
       ;(created as Record<string, unknown>).taxStatus = taxWarning.taxStatus
       ;(created as Record<string, unknown>).taxWarning = taxWarning.message
+    }
+    if (postingWarning && created && typeof created === 'object') {
+      ;(created as Record<string, unknown>).postingStatus = postingWarning.postingStatus
+      ;(created as Record<string, unknown>).postingWarning = postingWarning.message
     }
     return created
   }
@@ -4709,6 +4723,10 @@ export class InvoiceService {
       invoiceNumber: textOrNull(invoice.invoiceNumber ?? invoice.invoice_number) ?? undefined,
       ...(date ? { date } : {}),
       costOfGoodsSold: cogs,
+      // ⚠️ THE TAX THE DOCUMENT FROZE (5 Dec 2026). create() books
+      // `money.taxTotal`; this repair/replay path booked nothing, so a
+      // recovered invoice put its whole total in revenue and no tax liability.
+      taxTotal: Number(invoice?.tax_total ?? invoice?.taxTotal) || 0,
     })
 
     if (result.status === 'posted' || result.status === 'already_posted') {

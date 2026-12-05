@@ -2,7 +2,7 @@
 
 <!-- GENERATED from code by packages/ui/src/__tests__/industry-docs — do not edit by hand. Update: `node scripts/industry/generate-industry-docs.mjs` -->
 
-67 شناسه در 13 خانواده. هر صنف یک README دارد؛ چهار صنف نماینده هشت فایل کامل دارند.
+68 شناسه در 13 خانواده. هر صنف یک README دارد؛ چهار صنف نماینده هشت فایل کامل دارند.
 
 ## سندهای مشترک
 
@@ -61,9 +61,9 @@
 
 [آژانس مسافرتی](./travelAgency/README.md)
 
-### [حرفه‌ای و اداری](./families/professional_office.md) — 3
+### [حرفه‌ای و اداری](./families/professional_office.md) — 4
 
-[املاک و مشاورین](./realEstate/README.md) · [خدمات امنیتی](./security/README.md) · [مشاوره و حسابداری](./consulting/README.md)
+[املاک و مشاورین](./realEstate/README.md) · [خدمات امنیتی](./security/README.md) · [مشاوره و حسابداری](./consulting/README.md) · [ترجمه و دارالترجمه](./translation/README.md)
 
 ### [مالی و بازرگانی](./families/finance_trading.md) — 2
 

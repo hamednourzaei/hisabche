@@ -32,7 +32,7 @@ const OTHER_WORKSPACE_ID = '99999999-9999-4999-8999-999999999999'
 
 describe('V102 67-Industry Local Engine SQLite + Offline Sync Journey', () => {
   it('registers all 67 canonical industry keys', () => {
-    expect(INDUSTRY_KEYS).toHaveLength(67)
+    expect(INDUSTRY_KEYS).toHaveLength(68)
   })
 
   it.each(INDUSTRY_KEYS)(

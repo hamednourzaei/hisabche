@@ -7,7 +7,14 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import type { NewDocumentKind } from '../../invoices/new-invoice-chooser'
-import { COLUMN, currencyPrecision, moveColumn, type InvoiceColumn } from '@hisabche/validation'
+import {
+  COLUMN,
+  currencyPrecision,
+  moveColumn,
+  parseCellNumber,
+  type InvoiceColumn,
+  type QuantityBreak,
+} from '@hisabche/validation'
 import { formatNumber } from '@hisabche/formatting'
 import {
   invoiceDraftSnapshot,
@@ -28,7 +35,9 @@ import { InvoiceBranchSelect } from '../invoice-branch-select'
 import { BarcodeScanDialog, type ScanProblem } from '../barcode-scan-dialog'
 import { CameraScanButton } from '../camera-scan-button'
 import { InvoiceExchangeRate } from '../invoice-exchange-rate'
+import { LineTiersDialog } from '../line-tiers-dialog'
 import {
+  booksPriceForSide,
   exchangeRateOf,
   inBooksAtRate,
   needsExchangeRate,
@@ -226,6 +235,9 @@ const InvoiceBuilderGrid = memo(function InvoiceBuilderGrid() {
   // Single real-time pricing engine for sale, purchase, pre_sale, and pre_purchase:
   // switching document kind, invoice currency, or exchange rate updates every
   // app-priced line immediately while leaving hand-typed prices untouched.
+  // A negotiated quantity ladder rides the SAME plan, so typing a quantity that
+  // crosses a tier reprices the line at once — and dropping below it restores
+  // the product's own price.
   useEffect(() => {
     if (Object.keys(draft.autoPriced).length === 0) return
     const rows = useInvoiceDraftStore.getState().rows
@@ -236,9 +248,56 @@ const InvoiceBuilderGrid = memo(function InvoiceBuilderGrid() {
       bookCurrency,
       lineRate,
       documentKind,
+      draft.tiers,
     )
     if (updates.length > 0) applyRepricedLines(updates)
-  }, [draft.autoPriced, documentKind, currency, bookCurrency, lineRate, applyRepricedLines])
+  }, [
+    draft.autoPriced,
+    draft.tiers,
+    draft.rows,
+    documentKind,
+    currency,
+    bookCurrency,
+    lineRate,
+    applyRepricedLines,
+  ])
+
+  // ─── The quantity ladder negotiated on one line ──────────────────────────
+  // Saving a ladder is a deliberate request for the APP to price this line, so
+  // the app takes ownership of the price again. A hand edit afterwards still
+  // releases it, exactly as everywhere else — the plan only writes while the
+  // cell holds what the app last wrote.
+  const setRowTiers = useInvoiceDraftStore((s) => s.setRowTiers)
+  const [tiersRowId, setTiersRowId] = useState<string | null>(null)
+  const handleEditTiers = useCallback((rowId: string) => setTiersRowId(rowId), [])
+  const handleSaveTiers = useCallback(
+    (breaks: QuantityBreak[]) => {
+      const rowId = tiersRowId
+      if (!rowId) return
+      setRowTiers(rowId, breaks)
+      if (breaks.length === 0) return
+      const state = useInvoiceDraftStore.getState()
+      const row = state.rows.find((r) => r.id === rowId)
+      if (!row) return
+      const current = (row.values[COLUMN.unitPrice] ?? '').trim()
+      const existing = state.autoPriced[rowId]
+      // The base stays the PRODUCT's own price, so dropping below the first
+      // tier restores it rather than keeping the last bulk price.
+      const booksBase = existing
+        ? booksPriceForSide(existing, documentKind)
+        : String(
+            inBooksAtRate(parseCellNumber(current), lineRate, bookCurrency, currency) ??
+              parseCellNumber(current),
+          )
+      setRowAutoPrice(rowId, {
+        ...(existing ?? { booksPrice: booksBase, sellBooksPrice: booksBase, buyBooksPrice: '' }),
+        booksPrice: booksBase,
+        filled: current,
+      })
+    },
+    [tiersRowId, setRowTiers, setRowAutoPrice, documentKind, lineRate, bookCurrency, currency],
+  )
+  const tiersRow = tiersRowId ? draft.rows.find((r) => r.id === tiersRowId) : undefined
 
   // The layout is created once, for the user's currency, and then persists.
   // Re-running it on every currency change would throw away columns the user
@@ -577,6 +636,19 @@ const InvoiceBuilderGrid = memo(function InvoiceBuilderGrid() {
         }}
         onClose={() => setScanProblem(null)}
       />
+      <LineTiersDialog
+        t={t}
+        open={tiersRowId !== null}
+        onOpenChange={(open) => {
+          if (!open) setTiersRowId(null)
+        }}
+        breaks={tiersRowId ? (draft.tiers[tiersRowId] ?? []) : []}
+        quantity={parseCellNumber(tiersRow?.values[COLUMN.quantity] ?? '')}
+        invoiceCurrency={currency}
+        bookCurrency={bookCurrency}
+        rate={lineRate}
+        onSave={handleSaveTiers}
+      />
       <InvoiceBuilderPage
         t={t}
         locale={locale}
@@ -645,6 +717,8 @@ const InvoiceBuilderGrid = memo(function InvoiceBuilderGrid() {
         onRemoveLastRow={draft.removeLastRow}
         onPickProduct={handlePickProduct}
         onPickVariant={draft.setRowVariant}
+        tiers={draft.tiers}
+        onEditTiers={handleEditTiers}
         onAddColumn={draft.addColumn}
         onUpdateColumn={draft.updateColumn}
         onSetColumnMultiplier={draft.setColumnMultiplier}

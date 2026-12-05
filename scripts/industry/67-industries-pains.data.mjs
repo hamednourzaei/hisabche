@@ -3245,6 +3245,43 @@ export const INDUSTRY_SPECIFIC_PAINS = {
       { gap: 'G28' },
     ),
   ],
+  translation: [
+    p(
+      'چطور جلسات ترجمهٔ شفاهی (حضوری، آنلاین، همزمان) را در یک تقویم بزرگ ببینم و با نگه‌داشتن موس روی هر روز بفهمم کدام ساعت با کدام مشتری است؟',
+      5,
+      'Calendly / Google Calendar · Day schedule',
+      'در نرم‌افزار حسابداری نیست',
+      ['calendar.manage', 'customer.read'],
+    ),
+    p(
+      'چطور پروژهٔ ترجمهٔ کتبی را با زبان مبدأ و مقصد، مهلت تحویل و وضعیت (در انتظار تأیید، در حال انجام، تحویل‌شده) پیگیری کنم؟',
+      5,
+      'Protemos / XTRF · Project & deadline tracking',
+      'دستی در اکسل',
+      ['project.manage', 'calendar.manage'],
+    ),
+    p(
+      'چطور نرخ جلسهٔ ساعتی و نرخ صفحه‌ای/کلمه‌ای پروژه را ثبت و ساعات واقعی کار را به فاکتور تبدیل کنم؟',
+      5,
+      'Harvest · Billable time & per-unit pricing',
+      'ندارند',
+      ['timesheet.manage', 'invoice.create'],
+    ),
+    p(
+      'چطور پیش‌پرداخت پروژه را تا تحویل ترجمه جدا از درآمد نگه دارم و مانده‌های دریافت‌نشده را ببینم؟',
+      4,
+      'Deposits · Advance liability',
+      'معمولاً اشتباه به درآمد می‌رود',
+      ['order.advances', 'accounting.general_ledger'],
+    ),
+    p(
+      'چطور لینک عمومی تقویمم را برای مشتری بفرستم تا روزهای پر و خالی را ببیند و از طریق تلگرام یا واتساپ وقت درخواست کند؟',
+      4,
+      'Calendly · Public availability link',
+      'ندارند',
+      ['calendar.manage', 'customer.read'],
+    ),
+  ],
   consulting: [
     p(
       'چطور قراردادهای مشاوره/وکالت (ساعتی، ثابت پروژه‌ای، یا درصدی از نتیجه/موفقیت) را مدیریت و فاکتور کنم؟',

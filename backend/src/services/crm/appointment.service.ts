@@ -12,6 +12,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { supabase } from '../../db'
 import { AuditService } from '../audit.service'
 import { NotificationService } from '../notification.service'
+import { appointmentStatesLeadingTo, type AppointmentStatusChange } from '@hisabche/validation'
 
 function getPublicTokenHmacSecret(): string {
   return (
@@ -63,39 +64,29 @@ export class AppointmentService {
     workspaceId: string,
     input: {
       customerId: string
-      staffEmployeeId: string
+      staffEmployeeId?: string | undefined
       serviceProductId: string
       startTime: string
       endTime: string
       notes?: string | undefined
+      allowOverlap?: boolean | undefined
     },
   ) {
-    // Check conflicts directly in SQL for the assigned staff member and time window
-    const { data: conflicts, error: conflictErr } = await this.db
-      .from('appointments')
-      .select('id, staff_employee_id, start_time, end_time, status')
-      .eq('workspace_id', workspaceId)
-      .eq('staff_employee_id', input.staffEmployeeId)
-      .neq('status', 'cancelled')
-      .lt('start_time', input.endTime)
-      .gt('end_time', input.startTime)
-
-    if (conflictErr) throw conflictErr
-
-    if (conflicts && conflicts.length > 0) {
-      const err = new Error(
-        'APPOINTMENT_CONFLICT: Selected staff member is already booked during this time window.',
-      )
-      ;(err as { code?: string }).code = 'APPOINTMENT_CONFLICT'
-      throw err
-    }
+    const staffEmployeeId = input.staffEmployeeId ?? null
+    await this.refuseClash(
+      workspaceId,
+      staffEmployeeId,
+      { startTime: input.startTime, endTime: input.endTime },
+      null,
+      input.allowOverlap === true,
+    )
 
     const { data, error } = await this.db
       .from('appointments')
       .insert({
         workspace_id: workspaceId,
         customer_id: input.customerId,
-        staff_employee_id: input.staffEmployeeId,
+        staff_employee_id: staffEmployeeId,
         service_product_id: input.serviceProductId,
         start_time: input.startTime,
         end_time: input.endTime,
@@ -116,6 +107,164 @@ export class AppointmentService {
     }
     if (error) throw error
     return data
+  }
+
+  /**
+   * Does [start, end) overlap a live booking of the same staff member? A null
+   * staff member is the solo owner: it clashes only with other null-staff
+   * bookings. `exceptId` skips the booking being moved.
+   */
+  private async hasClash(
+    workspaceId: string,
+    staffEmployeeId: string | null,
+    startTime: string,
+    endTime: string,
+    exceptId: string | null,
+  ): Promise<boolean> {
+    let query = this.db
+      .from('appointments')
+      .select('id')
+      .eq('workspace_id', workspaceId)
+      // Same rule as the exclusion constraint appointments_no_staff_overlap:
+      // every booking but a cancelled one holds its window.
+      .neq('status', 'cancelled')
+      .lt('start_time', endTime)
+      .gt('end_time', startTime)
+    query =
+      staffEmployeeId === null
+        ? query.is('staff_employee_id', null)
+        : query.eq('staff_employee_id', staffEmployeeId)
+    if (exceptId !== null) query = query.neq('id', exceptId)
+    const { data, error } = await query
+    if (error) throw error
+    return (data ?? []).length > 0
+  }
+
+  /**
+   * Throws when the window is taken. A staffed clash is a hard conflict (the
+   * exclusion constraint agrees); a solo clash is SCHEDULE_OVERLAP, which the
+   * person may override knowingly (group class).
+   */
+  private async refuseClash(
+    workspaceId: string,
+    staffEmployeeId: string | null,
+    window: { startTime: string; endTime: string },
+    exceptId: string | null,
+    allowOverlap: boolean,
+  ): Promise<void> {
+    if (staffEmployeeId === null && allowOverlap) return
+    const clash = await this.hasClash(
+      workspaceId,
+      staffEmployeeId,
+      window.startTime,
+      window.endTime,
+      exceptId,
+    )
+    if (!clash) return
+    const code = staffEmployeeId === null ? 'SCHEDULE_OVERLAP' : 'APPOINTMENT_CONFLICT'
+    const e = new Error(
+      code === 'APPOINTMENT_CONFLICT'
+        ? 'APPOINTMENT_CONFLICT: Selected staff member is already booked during this time window.'
+        : 'SCHEDULE_OVERLAP: Another booking already takes this time.',
+    )
+    ;(e as { code?: string }).code = code
+    throw e
+  }
+
+  /**
+   * Move a booking along its lifecycle (held, no-show, cancelled, confirmed).
+   * The state guard is IN the UPDATE (`.in('status', from)`), so two
+   * concurrent changes cannot both win; zero rows means not found or not allowed.
+   */
+  async setAppointmentStatus(
+    workspaceId: string,
+    appointmentId: string,
+    status: AppointmentStatusChange['status'],
+    actorId: string,
+  ) {
+    const { data, error } = await this.db
+      .from('appointments')
+      .update({ status })
+      .eq('workspace_id', workspaceId)
+      .eq('id', appointmentId)
+      .in('status', appointmentStatesLeadingTo(status))
+      .select()
+    if (error) throw error
+    const row = (data ?? [])[0] as Record<string, unknown> | undefined
+    if (!row) {
+      const e = new Error('APPOINTMENT_TRANSITION_REFUSED')
+      ;(e as { code?: string }).code = 'APPOINTMENT_TRANSITION_REFUSED'
+      throw e
+    }
+    await this.auditService
+      .log({
+        userId: actorId,
+        workspaceId,
+        action: 'update',
+        entityType: 'appointment',
+        entityId: appointmentId,
+        newData: { status },
+      })
+      .catch(() => null)
+    return row
+  }
+
+  /** Move a live booking to a new window, refusing a clash with the same staff. */
+  async rescheduleAppointment(
+    workspaceId: string,
+    appointmentId: string,
+    window: { startTime: string; endTime: string; allowOverlap?: boolean | undefined },
+    actorId: string,
+  ) {
+    const { data: current, error: readError } = await this.db
+      .from('appointments')
+      .select('id, staff_employee_id, start_time, end_time, status')
+      .eq('workspace_id', workspaceId)
+      .eq('id', appointmentId)
+      .in('status', ['scheduled', 'confirmed'])
+      .maybeSingle()
+    if (readError) throw readError
+    if (!current) {
+      const e = new Error('APPOINTMENT_TRANSITION_REFUSED')
+      ;(e as { code?: string }).code = 'APPOINTMENT_TRANSITION_REFUSED'
+      throw e
+    }
+    const staff = (current as { staff_employee_id: string | null }).staff_employee_id
+    await this.refuseClash(workspaceId, staff, window, appointmentId, window.allowOverlap === true)
+    const { data, error } = await this.db
+      .from('appointments')
+      .update({ start_time: window.startTime, end_time: window.endTime })
+      .eq('workspace_id', workspaceId)
+      .eq('id', appointmentId)
+      .in('status', ['scheduled', 'confirmed'])
+      .select()
+    if ((error as { code?: string } | null)?.code === '23P01') {
+      const e = new Error('APPOINTMENT_CONFLICT')
+      ;(e as { code?: string }).code = 'APPOINTMENT_CONFLICT'
+      throw e
+    }
+    if (error) throw error
+    const row = (data ?? [])[0] as Record<string, unknown> | undefined
+    if (!row) {
+      const e = new Error('APPOINTMENT_TRANSITION_REFUSED')
+      ;(e as { code?: string }).code = 'APPOINTMENT_TRANSITION_REFUSED'
+      throw e
+    }
+    await this.auditService
+      .log({
+        userId: actorId,
+        workspaceId,
+        action: 'update',
+        entityType: 'appointment',
+        entityId: appointmentId,
+        oldData: {
+          startTime: (current as { start_time: string }).start_time,
+          endTime: (current as { end_time: string }).end_time,
+        },
+        newData: { startTime: window.startTime, endTime: window.endTime },
+      })
+      .catch(() => null)
+    return row
   }
 
   async holdPublicSlot(input: {
@@ -478,7 +627,45 @@ export class AppointmentService {
       decision === 'approve' ? 'public_booking_confirmed' : 'public_booking_declined',
     )
 
+    // An approved visitor becomes a customer the business can find (5 Dec 2026).
+    // After the decision, never instead of it: the outcome is returned, not hidden.
+    if (decision === 'approve') {
+      const customerLink = await this.linkPublicBookingCustomer(workspaceId, appointmentId, actorId)
+      return { ...row, customerLink }
+    }
     return row
+  }
+
+  /**
+   * Link a public booking's visitor to a customer — atomically, in
+   * docs/public-booking-customer-01-migration.sql: one phone match → linked,
+   * none → created, several → 'ambiguous' (nothing guessed).
+   * 'unavailable' = that migration has not been applied yet.
+   */
+  async linkPublicBookingCustomer(
+    workspaceId: string,
+    appointmentId: string,
+    actorId: string | null,
+  ): Promise<{ outcome: string; customerId: string | null; candidates: string[] }> {
+    const { data, error } = await this.db.rpc('link_public_booking_customer', {
+      p_workspace_id: workspaceId,
+      p_appointment_id: appointmentId,
+      p_actor_id: actorId,
+    })
+    if (error) {
+      const missing = error.code === 'PGRST202' || error.code === '42883'
+      return { outcome: missing ? 'unavailable' : 'failed', customerId: null, candidates: [] }
+    }
+    const result = (data ?? {}) as {
+      outcome?: string
+      customer_id?: string
+      candidates?: string[]
+    }
+    return {
+      outcome: result.outcome ?? 'failed',
+      customerId: result.customer_id ?? null,
+      candidates: Array.isArray(result.candidates) ? result.candidates : [],
+    }
   }
 
   async expireStalePublicBookings(): Promise<number> {

@@ -8,11 +8,11 @@
 
 | شاخص | مقدار |
 | :--- | :--- |
-| **تعداد کل اصناف و مدل‌های ثبت‌شده** | **67** |
+| **تعداد کل اصناف و مدل‌های ثبت‌شده** | **68** |
 | **مدل‌های فروش اصلی (Onboarding Cards)** | **۲** (`retail`, `wholesale`) |
 | **اصناف تخصصی (Searchable Trades)** | **۶۴** |
 | **صنف سایر (Escape Hatch)** | **۱** (`other`) |
-| **پوشش برچسب‌های سه‌زبانه (fa / af / en)** | **۱۰۰٪ (67/67)** |
+| **پوشش برچسب‌های سه‌زبانه (fa / af / en)** | **۱۰۰٪ (68/68)** |
 
 ---
 
@@ -80,13 +80,14 @@
 | 58 | `realEstate` | املاک و مشاورین / املاک و مشاورین / Real estate | صنف | `GENERIC_BUSINESS` | `RETAIL_STORE` | available: measurement, multi_unit · partial: contracts_recurring | partial: asset_rental | `core, operations` | `production_project_land` |
 | 59 | `printing` | چاپ و تبلیغات / چاپ و تبلیغات / Printing and advertising | صنف | `GENERIC_BUSINESS` | `RETAIL_STORE` | available: measurement, multi_unit, print_job | available: print_job · planned: production_batch | `core, operations` | `production_project_land` |
 | 60 | `photography` | عکاسی و فیلم‌برداری / عکاسی و فیلم‌برداری / Photography and video | صنف | `GENERIC_BUSINESS` | `RETAIL_STORE` | available: multi_unit · partial: resource_capacity | partial: deposits_liability | `core, workforce` | `booking_services` |
-| 61 | `education` | آموزشگاه و کورس / آموزشگاه و کورس / Training and courses | صنف | `LANGUAGE_TEACHER` | `LANGUAGE_TEACHER` | partial: package_credits | partial: installments | `core, workforce` | `booking_services` |
+| 61 | `education` | آموزشگاه و کورس / آموزشگاه و کورس / Training and courses | صنف | `LANGUAGE_TEACHER` | `LANGUAGE_TEACHER` | partial: package_credits, resource_capacity | partial: installments | `core, workforce` | `booking_services` |
 | 62 | `laundry` | خشک‌شویی / خشک‌شویی / Dry cleaning | صنف | `GENERIC_BUSINESS` | `RETAIL_STORE` | available: multi_unit, laundry_item_tracking · partial: work_queue_sla | — | `core, operations, workforce` | `booking_services` |
 | 63 | `repairs` | تعمیرات / تعمیرات / Repairs | صنف | `SERVICE_REPAIR` | `SERVICE_REPAIR` | partial: work_queue_sla, warranty_claims | — | `core, workforce, operations` | `repair_ticket` |
 | 64 | `wedding` | تالار و خدمات عروسی / تالار و خدمات عروسی / Wedding venue and services | صنف | `GENERIC_BUSINESS` | `RETAIL_STORE` | partial: resource_capacity, contracts_recurring | partial: deposits_liability | `core, workforce, operations` | `booking_services` |
 | 65 | `security` | خدمات امنیتی / خدمات امنیتی / Security services | صنف | `GENERIC_BUSINESS` | `RETAIL_STORE` | available: multi_unit · partial: contracts_recurring | — | `core, operations` | `production_project_land` |
 | 66 | `consulting` | مشاوره و حسابداری / مشاوره و حسابداری / Consulting and accounting | صنف | `GENERIC_BUSINESS` | `RETAIL_STORE` | partial: contracts_recurring, project_costing, timesheet_billing | — | `core, operations, workforce` | `production_project_land` |
-| 67 | `other` | کسب‌وکارت پیدا نشد؟ (سایر) / تجارتت پیدا نشد؟ (سایر) / Business not listed? (Other) | سایر | `GENERIC_BUSINESS` | `RETAIL_STORE` | — | — | `core` | `generic` |
+| 67 | `translation` | ترجمه و دارالترجمه / ترجمه و دارالترجمه / Translation and interpreting | صنف | `GENERIC_BUSINESS` | `RETAIL_STORE` | partial: project_costing, timesheet_billing, resource_capacity | — | `core, workforce` | `booking_services` |
+| 68 | `other` | کسب‌وکارت پیدا نشد؟ (سایر) / تجارتت پیدا نشد؟ (سایر) / Business not listed? (Other) | سایر | `GENERIC_BUSINESS` | `RETAIL_STORE` | — | — | `core` | `generic` |
 
 
 ---
@@ -120,7 +121,7 @@
 | `value_trade` | معاملات ارزش‌محور | 2 | `jewellery`، `currencyExchange` | `exchange`, `pricing_rates`, `sales_invoice` | 1 از 2 |
 | `food_recipe` | غذا و دستور تهیه | 5 | `bakery`، `butcher`، `restaurant`، `cafe`، `dairy` | `inventory_catalog`, `production_bom`, `sales_invoice`, `sales_orders` | 5 از 5 |
 | `health` | سلامت | 3 | `pharmacy`، `clinic`، `optician` | `appointments_resources`, `inventory_catalog`, `sales_invoice`, `vertical_ops` | 3 از 3 |
-| `booking_services` | نوبت و خدمات | 6 | `barber`، `beautySalon`، `photography`، `education`، `laundry`، `wedding` | `appointments_resources`, `contracts_recurring`, `deposits_installments`, `package_credits`, `sales_invoice`, `vertical_ops`, `work_orders_repair` | 6 از 6 |
+| `booking_services` | نوبت و خدمات | 7 | `barber`، `beautySalon`، `photography`، `education`، `laundry`، `wedding`، `translation` | `appointments_resources`, `contracts_recurring`, `deposits_installments`, `package_credits`, `projects_time`, `sales_invoice`, `vertical_ops`, `work_orders_repair` | 7 از 7 |
 | `repair_ticket` | تعمیر و تیکت | 3 | `itServices`، `mechanic`، `repairs` | `contracts_recurring`, `quality_claims`, `work_orders_repair` | 3 از 3 |
 | `production_project_land` | تولید، پروژه و زمین | 8 | `construction`، `manufacturing`، `agriculture`، `livestock`، `realEstate`، `printing`، `security`، `consulting` | `agriculture_livestock`, `assets_rental`, `contracts_recurring`, `costing_ledger`, `deposits_installments`, `inventory_catalog`, `production_bom`, `projects_time`, `quality_claims`, `sales_invoice`, `vertical_ops` | 8 از 8 |
 | `transport_travel` | حمل‌ونقل و سفر | 5 | `transport`، `freightTransport`، `passengerTransport`، `courier`، `travelAgency` | `delivery_logistics`, `deposits_installments`, `sales_invoice`, `vertical_ops` | 5 از 5 |

@@ -3614,28 +3614,40 @@
           "line": 82
         },
         {
+          "symbol": "FORECAST_DEFAULT_WINDOWS",
+          "line": 85
+        },
+        {
+          "symbol": "FORECAST_MAX_HORIZON_DAYS",
+          "line": 88
+        },
+        {
+          "symbol": "parseForecastWindows",
+          "line": 102
+        },
+        {
           "symbol": "forecastCash",
-          "line": 131
+          "line": 173
         },
         {
           "symbol": "STALE_AFTER_DAYS",
-          "line": 207
+          "line": 249
         },
         {
           "symbol": "findStaleOpportunities",
-          "line": 238
+          "line": 280
         },
         {
           "symbol": "forecastMonthlyRevenue",
-          "line": 298
+          "line": 340
         },
         {
           "symbol": "zeroFilledMonths",
-          "line": 332
+          "line": 374
         },
         {
           "symbol": "monthKey",
-          "line": 357
+          "line": 399
         }
       ]
     },
@@ -4734,27 +4746,27 @@
         },
         {
           "symbol": "coreById",
-          "line": 569
+          "line": 570
         },
         {
           "symbol": "coreForRoute",
-          "line": 578
+          "line": 579
         },
         {
           "symbol": "operationGroupFor",
-          "line": 586
+          "line": 587
         },
         {
           "symbol": "PRESSURE_FORMULA_VERSION",
-          "line": 606
+          "line": 607
         },
         {
           "symbol": "PRESSURE_WEIGHTS",
-          "line": 608
+          "line": 609
         },
         {
           "symbol": "PRESSURE_THRESHOLDS",
-          "line": 616
+          "line": 617
         }
       ]
     },
@@ -5835,8 +5847,12 @@
       "file": "backend/src/services/pricing/metal-rates.service.ts",
       "exports": [
         {
+          "symbol": "buildGoldReportGroups",
+          "line": 57
+        },
+        {
           "symbol": "MetalRatesService",
-          "line": 45
+          "line": 125
         }
       ]
     },
@@ -7224,6 +7240,7 @@
     "packages/validation/src/schemas/budget-rules.ts",
     "packages/validation/src/schemas/bundles-consignment-commission.ts",
     "packages/validation/src/schemas/business-capabilities.ts",
+    "packages/validation/src/schemas/business-day.ts",
     "packages/validation/src/schemas/business-problems.ts",
     "packages/validation/src/schemas/calendar-day.ts",
     "packages/validation/src/schemas/capability-claims.domain.ts",

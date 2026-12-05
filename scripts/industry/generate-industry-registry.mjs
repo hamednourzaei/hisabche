@@ -410,7 +410,7 @@ function main() {
   }
 
   fs.writeFileSync(OUT_FILE, md, 'utf8')
-  console.log(`Generated ${OUT_FILE} (67 industries recorded).`)
+  console.log(`Generated ${OUT_FILE}.`)
 }
 
 if (

@@ -45,7 +45,7 @@ describe('Coverage Evidence Classes Integrity (Wave 0)', () => {
   it('industry acceptance coverage covers all registered industries', () => {
     const coveredTrades = Object.keys(INDUSTRY_ACCEPTANCE_TESTS)
     expect(coveredTrades.length).toBe(INDUSTRY_KEYS.length)
-    expect(coveredTrades.length).toBe(67)
+    expect(coveredTrades.length).toBe(68)
     for (const key of INDUSTRY_KEYS) {
       expect(coveredTrades).toContain(key)
     }

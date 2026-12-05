@@ -3,7 +3,7 @@
   "tableCount": 422,
   "functionCount": 313,
   "triggerCount": 176,
-  "rlsTableCount": 343,
+  "rlsTableCount": 351,
   "tables": [
     {
       "name": "accounting_period_locks",
@@ -5875,6 +5875,14 @@
     "messaging_outbox",
     "app_releases",
     "offline_license_signing_keys",
+    "omega_fraud_scans",
+    "omega_ifrs16_leases",
+    "omega_customs_declarations",
+    "omega_ssp_allocations",
+    "omega_dropship_orders",
+    "omega_transfer_pricing_records",
+    "omega_utility_bills",
+    "omega_carbon_records",
     "operational_events",
     "workspace_operational_dna_history",
     "overhead_policies",

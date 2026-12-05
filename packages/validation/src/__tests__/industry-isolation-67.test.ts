@@ -12,9 +12,9 @@ import {
 } from '../index'
 
 describe('67-Industry Registry & Single-Core Capability Isolation', () => {
-  it('verifies exactly 67 unique canonical industries', () => {
-    expect(INDUSTRY_KEYS).toHaveLength(67)
-    expect(new Set(INDUSTRY_KEYS).size).toBe(67)
+  it('verifies exactly 68 unique canonical industries', () => {
+    expect(INDUSTRY_KEYS).toHaveLength(68)
+    expect(new Set(INDUSTRY_KEYS).size).toBe(68)
   })
 
   it.each(INDUSTRY_KEYS)(

@@ -1,6 +1,6 @@
 # Hisabche 100% Industry Readiness Report
 
-- **Commit SHA:** `c9b88c9bb12a3582dd19f731580c724ae948b97b`
+- **Commit SHA:** `5e069ab5feac4e4481b5d1ebe25e8556bacbc808`
 - **Overall Verdict:** `BLOCKED`
 
 ## Platform Blockers
@@ -91,4 +91,5 @@
 |  64 | `wedding`            | PASS    | PASS     | PASS      | PASS    | PASS    | PASS    | PASS | PASS | PASS    | PASS | PARTIAL | BLOCKED | BLOCKED | BLOCKED |
 |  65 | `security`           | PASS    | PASS     | PASS      | PASS    | PASS    | PASS    | PASS | PASS | PASS    | PASS | PARTIAL | BLOCKED | BLOCKED | BLOCKED |
 |  66 | `consulting`         | PASS    | PASS     | PASS      | PASS    | PASS    | PASS    | PASS | PASS | PASS    | PASS | PARTIAL | BLOCKED | BLOCKED | BLOCKED |
-|  67 | `other`              | PASS    | PASS     | PASS      | PASS    | PASS    | PASS    | PASS | PASS | PASS    | PASS | PARTIAL | BLOCKED | BLOCKED | BLOCKED |
+|  67 | `translation`        | PASS    | PASS     | PASS      | PASS    | PASS    | PASS    | PASS | PASS | PASS    | PASS | PARTIAL | BLOCKED | BLOCKED | BLOCKED |
+|  68 | `other`              | PASS    | PASS     | PASS      | PASS    | PASS    | PASS    | PASS | PASS | PASS    | PASS | PARTIAL | BLOCKED | BLOCKED | BLOCKED |

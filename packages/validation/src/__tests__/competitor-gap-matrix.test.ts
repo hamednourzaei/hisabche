@@ -28,7 +28,7 @@ const SCRIPTS = resolve(ROOT, 'scripts/industry')
 
 const MIN_GAPS_PER_INDUSTRY = 5
 const TOTAL_GAPS = 60
-const TOTAL_INDUSTRIES = 67
+const TOTAL_INDUSTRIES = 68
 
 const run = (args: string[], cwd = ROOT) =>
   spawnSync(process.execPath, args, { cwd, encoding: 'utf8' })

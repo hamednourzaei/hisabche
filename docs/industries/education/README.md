@@ -44,13 +44,14 @@
 
 | قابلیت | وضعیت | موتور · آفلاین | شاهد یا محدودیت |
 | --- | --- | --- | --- |
+| `resource_capacity` | `EXISTING_BUT_INCOMPLETE` | `appointments_resources` · partial | `CONCURRENT_SLOT_LOCK_SERVER_ONLY` |
 | `package_credits` | `EXISTING_BUT_INCOMPLETE` | `package_credits` · partial | `GRANT_ACTIVATION_POLICY_BASIC` |
 
 ## تفاوت با خانواده‌ی «آموزش»
 
 ### هویت و مدل کسب‌وکار
 
-پروفایل اختصاصی دارد (1 قابلیت روشن).
+پروفایل اختصاصی دارد (2 قابلیت روشن).
 
 ### گردش کار روزانه
 

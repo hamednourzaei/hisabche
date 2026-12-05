@@ -23,6 +23,7 @@ import { apiClient, localRequest } from '../lib/client'
 import { executionSiteFor } from '../lib/execution-site'
 import { useIntentKey } from '../lib/intent-key'
 import { useAuthReady } from './useAuthReady'
+import { CALENDAR_QUERY_ROOT } from './calendar-query-key'
 import { invoiceKeys } from './invoices'
 import { paymentKeys } from './payments'
 import { accountingKeys } from './accounting'
@@ -1074,17 +1075,21 @@ export function useCreateAppointment() {
   return useMutation({
     mutationFn: async (input: {
       customerId: string
-      staffEmployeeId: string
+      /** Omitted for a solo teacher/translator: the owner is the only staff. */
+      staffEmployeeId?: string | undefined
       serviceProductId: string
       startTime: string
       endTime: string
       notes?: string | undefined
+      /** Keep a solo booking that shares its hour (group class) — after a warning. */
+      allowOverlap?: boolean | undefined
     }) => {
       const { data } = await apiClient.post<{ data: AppointmentRecord }>('/appointments', input)
       return data.data
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: universalCoreKeys.appointments() })
+      queryClient.invalidateQueries({ queryKey: CALENDAR_QUERY_ROOT })
     },
   })
 }

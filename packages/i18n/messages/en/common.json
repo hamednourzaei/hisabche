@@ -3490,7 +3490,12 @@
         "cancelled": "Cancelled"
       }
     },
-    "partUnavailable": "This number could not be read on this device."
+    "partUnavailable": "This number could not be read on this device.",
+    "totalIncome": "Total income",
+    "incomeChartTitle": "Income chart",
+    "viewIncomeTrend": "Income trend",
+    "incomeTrend": "Income trend",
+    "noIncomeInPeriod": "No income recorded in this period"
   },
   "quickInvoice": {
     "title": "Quick Invoice",
@@ -4801,6 +4806,29 @@
         "P10_owner_control": "P10 — Owner control & command alerts"
       },
       "none": "None"
+    },
+    "operatorHint": {
+      "everyday_sales": "Daily sales, till and stock",
+      "wholesale_measurement": "Sales by weight and length, units and receivables",
+      "sku_serial": "Goods with model, size and serial number",
+      "value_trade": "Trading by weight and rate (gold, currency)",
+      "food_recipe": "Orders, recipes and ingredients",
+      "health": "Health, pharmacy and optical services",
+      "booking_services": "Calendar of bookings and classes, clients and income",
+      "repair_ticket": "Job intake, repairs and parts",
+      "production_project_land": "Projects, contracts and production",
+      "transport_travel": "Shipping orders, drivers and delivery",
+      "generic": "Customers, invoices and payments"
+    },
+    "firstService": {
+      "title": "Your usual class or session",
+      "hint": "Optional. It becomes your first service so you can book on the calendar right away.",
+      "name": "Class or session name",
+      "namePlaceholder": "e.g. Private English class",
+      "price": "Price",
+      "pricePlaceholder": "Price per session (optional)",
+      "priceNotUnderstood": "The price could not be read, so the service was not created. Add it from products and services.",
+      "notCreated": "The first service was not created. Add it from products and services."
     }
   },
   "status": {
@@ -5536,7 +5564,8 @@
     "repairs": "Repairs",
     "wedding": "Wedding venue and services",
     "security": "Security services",
-    "consulting": "Consulting and accounting"
+    "consulting": "Consulting and accounting",
+    "translation": "Translation and interpreting"
   },
   "adminPanel": {
     "access": "Admin panel access",
@@ -5551,6 +5580,28 @@
     "mfaVerify": "Verify and sign in"
   },
   "invoiceBuilder": {
+    "tiers": {
+      "title": "Quantity price breaks",
+      "description": "At or above this quantity, the line's unit price changes.",
+      "open": "Quantity price breaks",
+      "minQty": "From quantity",
+      "unitPrice": "Unit price",
+      "add": "Add tier",
+      "remove": "Remove tier",
+      "save": "Save",
+      "clear": "Remove ladder",
+      "empty": "No tiers yet.",
+      "earned": "This line earns the {qty}+ tier.",
+      "noneEarned": "Quantity is below the first tier — the product's own price applies.",
+      "noRate": "Enter this invoice's exchange rate first.",
+      "errors": {
+        "BREAK_TOO_MANY": "At most 25 tiers can be saved.",
+        "BREAK_QTY_INVALID": "Each tier quantity must be a number greater than zero.",
+        "BREAK_PRICE_INVALID": "Each tier price must be a number greater than zero.",
+        "BREAK_QTY_DUPLICATE": "Two tiers cannot share the same quantity.",
+        "BREAK_NOT_ASCENDING": "Tier quantities must ascend from smallest to largest."
+      }
+    },
     "new": "New Invoice",
     "breadcrumb": "Breadcrumb",
     "stepOne": "Step 1: Details and line items",
@@ -5821,7 +5872,9 @@
         "notAMember": "The chosen seller is no longer a member of this business. Choose another seller.",
         "notInstalled": "Recording a seller is not enabled on the server yet. Choose «Me», or try again after the server update."
       }
-    }
+    },
+    "postingPendingTitle": "Invoice saved; its journal entry is queued.",
+    "postingPendingHint": "No need to enter it again. The system books it to the ledger within a few minutes."
   },
   "admin": {
     "cms": {
@@ -15922,7 +15975,16 @@
         "declined": "Declined",
         "expired": "Expired",
         "no_show": "No show"
-      }
+      },
+      "dayFull": "Full",
+      "dayFree": "{count} free",
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month",
+      "slotsFailed": "Free times could not be loaded. Please try again.",
+      "contactOr": "Or send a message:",
+      "contactWhatsapp": "WhatsApp",
+      "contactTelegram": "Telegram",
+      "contactMessage": "Hello, I am writing from the «{page}» page. I would like this time: {when}"
     },
     "hub": {
       "title": "Public Experience & Booking",
@@ -15959,7 +16021,12 @@
         "serviceAndHoursTitle": "Services & working hours",
         "pickService": "Select service",
         "saveService": "Add service to page",
-        "rulesCount": "Configured working-hour rules: {count}"
+        "rulesCount": "Configured working-hour rules: {count}",
+        "contactWhatsapp": "WhatsApp number (with country code)",
+        "contactTelegram": "Telegram username",
+        "contactHint": "Optional. When filled, visitors can message you instead of booking online.",
+        "contactSave": "Save contact options",
+        "contactSaved": "Contact options saved"
       },
       "links": {
         "createTitle": "Generate shareable link & QR",
@@ -15988,7 +16055,10 @@
         "declineReasonPlaceholder": "Decline reason (optional)",
         "empty": "No pending booking requests.",
         "approve": "Approve",
-        "decline": "Decline"
+        "decline": "Decline",
+        "customerCreated": "The requester was added as a new customer.",
+        "customerLinked": "The booking was linked to the existing customer with this phone.",
+        "customerAmbiguous": "Several customers share this phone, so the booking was not linked. Choose one on the customers page."
       }
     }
   },
@@ -16208,6 +16278,32 @@
       "wed": "Wed",
       "thu": "Thu",
       "fri": "Fri"
-    }
+    },
+    "showDay": "This day's schedule",
+    "dayFree": "This day is free.",
+    "bookingActions": "Booking actions",
+    "bookingHeld": "Held",
+    "bookingNoShow": "No-show",
+    "bookingCancel": "Cancel booking",
+    "bookingFailed": "The booking could not be changed",
+    "glanceToday": "Today",
+    "glanceNext": "Next",
+    "glanceNoNext": "Nothing ahead",
+    "glanceWeek": "This week",
+    "glanceMissed": "Cancelled or no-show"
+  },
+  "booking": {
+    "title": "Book a class or session",
+    "customer": "Student / client",
+    "service": "Class / service",
+    "notes": "Notes",
+    "endAfterStart": "The end must be after the start.",
+    "overlapWarning": "You already have a booking at this time. Keep both if this is a group class; otherwise change the time.",
+    "keepBoth": "Keep both",
+    "saveFailed": "The booking was not saved",
+    "saving": "Saving…",
+    "save": "Book",
+    "cancel": "Cancel",
+    "newOnDay": "Book a class or session on this day"
   }
 }

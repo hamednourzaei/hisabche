@@ -38,5 +38,8 @@
       "Bash(git push --force:*)",
       "Bash(rm -rf /:*)"
     ]
+  },
+  "enabledPlugins": {
+    "claude-seo@local-desktop-app-uploads": false
   }
 }

@@ -107,6 +107,10 @@ function from(table: string) {
       filters.push((row) => row[column] === value)
       return builder
     },
+    in: (column: string, values: readonly unknown[]) => {
+      filters.push((row) => values.includes(row[column]))
+      return builder
+    },
     is: (column: string, value: unknown) => {
       filters.push((row) => (row[column] ?? null) === value)
       return builder
@@ -224,6 +228,7 @@ beforeEach(() => {
       status: 'confirmed',
       staff_employee_id: 'emp-1',
       service_product_id: 'svc-1',
+      customer_id: 'cus-amin',
     },
     {
       id: 'apt-other',
@@ -235,6 +240,11 @@ beforeEach(() => {
       service_product_id: 'svc-2',
     },
   ]
+  tables.customers = [
+    { id: 'cus-amin', workspace_id: WS, full_name: 'امین' },
+    { id: 'cus-amin', workspace_id: OTHER, full_name: 'نام دیگری' },
+  ]
+  tables.products = [{ id: 'svc-1', workspace_id: OTHER, name: 'خدمت فضای دیگر' }]
   service = new OperationalCalendarService()
 })
 
@@ -260,6 +270,45 @@ describe('operational calendar — the merged axis', () => {
       status: 'confirmed',
       assigneeUserId: 'emp-1',
     })
+  })
+
+  it('a booking is named by its customer, read only from this workspace', async () => {
+    const result = await service.list(ctx, WINDOW)
+    const booking = result.items.find((item) => item.id === 'apt-1')
+    // The service row belongs to another workspace, so it is not used; the
+    // customer name comes from this workspace only.
+    expect(booking?.title).toBe('امین')
+  })
+
+  it('a booking with its service named reads «service — customer»', async () => {
+    tables.products = [{ id: 'svc-1', workspace_id: WS, name: 'کلاس خصوصی انگلیسی' }]
+    const result = await service.list(ctx, WINDOW)
+    expect(result.items.find((item) => item.id === 'apt-1')?.title).toBe(
+      'کلاس خصوصی انگلیسی — امین',
+    )
+  })
+
+  it('a public booking with no linked customer reads the visitor’s own name', async () => {
+    tables.appointments = [
+      {
+        id: 'apt-public',
+        workspace_id: WS,
+        start_time: '2026-12-02T09:00:00Z',
+        end_time: '2026-12-02T10:00:00Z',
+        status: 'pending',
+        staff_employee_id: null,
+        service_product_id: 'svc-1',
+        customer_id: null,
+        customer_snapshot: { name: ' شرکت الف ', phone: '0700' },
+      },
+    ]
+    const result = await service.list(ctx, WINDOW)
+    expect(result.items.find((item) => item.id === 'apt-public')?.title).toBe('شرکت الف')
+  })
+
+  it('a failed name lookup is an error, not a nameless calendar', async () => {
+    state.failOn = 'customers'
+    await expect(service.list(ctx, WINDOW)).rejects.toThrow()
   })
 
   it('a narrowed types= query does not read the tables it excluded', async () => {

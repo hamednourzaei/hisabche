@@ -6,23 +6,23 @@
 
 | معیار | چه چیزی | صنف‌هایی که دارند |
 | --- | --- | ---: |
-| `WORKSPACE_JOURNEY` | signup → workspace (workspace_create_with_owner) → books currency stored | 67 از 67 |
-| `ONBOARDING_JOURNEY` | onboarding: questions match the model, DNA from every selected trade, primary trade stated by the user | 67 از 67 |
-| `FIRST_VALUE_JOURNEY` | first value: checklist from DNA, every step opens a page that is unlocked for this business | 67 از 67 |
-| `DAILY_OPERATIONS_JOURNEY` | daily operations: the industry's own document → payment → stock/resource → ledger | 67 از 67 |
-| `REPORTING_PROOF` | reporting: profit with an explicit unknown, party balance by currency, stock or capacity | 67 از 67 |
-| `OFFLINE_GATE_PROOF` | offline: every action either runs on the device or is an explicit online-only row in the matrix | 67 از 67 |
-| `RETURNS_PROOF` | returns: cancelling/returning the same document restores the balances | 67 از 67 |
-| `POSTGRES_JOURNEY` | a chained journey on real PostgreSQL, recorded with the shipped commit | 0 از 67 |
-| `BROWSER_JOURNEY` | a Playwright scenario on the web app, recorded with the shipped commit | 0 از 67 |
-| `CLAIMS_PROOF` | landing, help and onboarding copy claim only what 1–8 proved | 67 از 67 |
+| `WORKSPACE_JOURNEY` | signup → workspace (workspace_create_with_owner) → books currency stored | 68 از 68 |
+| `ONBOARDING_JOURNEY` | onboarding: questions match the model, DNA from every selected trade, primary trade stated by the user | 68 از 68 |
+| `FIRST_VALUE_JOURNEY` | first value: checklist from DNA, every step opens a page that is unlocked for this business | 67 از 68 |
+| `DAILY_OPERATIONS_JOURNEY` | daily operations: the industry's own document → payment → stock/resource → ledger | 68 از 68 |
+| `REPORTING_PROOF` | reporting: profit with an explicit unknown, party balance by currency, stock or capacity | 68 از 68 |
+| `OFFLINE_GATE_PROOF` | offline: every action either runs on the device or is an explicit online-only row in the matrix | 68 از 68 |
+| `RETURNS_PROOF` | returns: cancelling/returning the same document restores the balances | 68 از 68 |
+| `POSTGRES_JOURNEY` | a chained journey on real PostgreSQL, recorded with the shipped commit | 0 از 68 |
+| `BROWSER_JOURNEY` | a Playwright scenario on the web app, recorded with the shipped commit | 0 از 68 |
+| `CLAIMS_PROOF` | landing, help and onboarding copy claim only what 1–8 proved | 68 از 68 |
 
 ## تجربه‌ی اختصاصی صنف
 
 | برچسب | تعداد صنف |
 | --- | ---: |
 | `EXISTING_AND_VERIFIED` | 11 |
-| `EXISTING_BUT_INCOMPLETE` | 49 |
+| `EXISTING_BUT_INCOMPLETE` | 50 |
 | `CONFIGURATION_REQUIRED` | 7 |
 | `NEW_CAPABILITY_REQUIRED` | 0 |
 | `NOT_SUPPORTED` | 0 |

@@ -17,7 +17,7 @@
 
 import { memo, useCallback, useMemo } from 'react'
 import type { KeyboardEvent } from 'react'
-import { ChevronLeft, ChevronRight, Copy, Trash2 } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Copy, Layers, Trash2 } from 'lucide-react'
 import {
   COLUMN,
   columnTotals,
@@ -30,6 +30,7 @@ import {
   type GridMoneyContext,
   type InvoiceColumn,
   type InvoiceGridRow,
+  type QuantityBreak,
 } from '@hisabche/validation'
 import { formatNumber } from '@hisabche/formatting'
 
@@ -59,6 +60,10 @@ export interface InvoiceItemsGridProps {
   invalidRowIds: ReadonlySet<string>
   /** See `DescriptionCell.pickAs`. Absent = an invoice line. */
   pickAs?: 'sale' | 'component' | undefined
+  /** Negotiated quantity ladders keyed by row id. Absent = the feature is not offered here. */
+  tiers?: Readonly<Record<string, readonly QuantityBreak[]>> | undefined
+  /** Opens the quantity-ladder editor for a line. Absent = no tier button. */
+  onEditTiers?: ((rowId: string) => void) | undefined
 }
 
 /**
@@ -119,6 +124,8 @@ export const InvoiceItemsGrid = memo(function InvoiceItemsGrid({
   onDuplicateRow,
   invalidRowIds,
   pickAs,
+  tiers,
+  onEditTiers,
 }: InvoiceItemsGridProps) {
   const shown = useMemo(() => visibleColumns(columns), [columns])
   const totals = useMemo(() => columnTotals(rows, columns, ctx), [rows, columns, ctx])
@@ -362,6 +369,28 @@ export const InvoiceItemsGrid = memo(function InvoiceItemsGrid({
 
                 <td className={cn('px-1 py-0.5', cellBorder)}>
                   <div className="flex items-center justify-center gap-0.5">
+                    {onEditTiers && row.productId ? (
+                      <button
+                        type="button"
+                        onClick={() => onEditTiers(row.id)}
+                        aria-label={t('invoiceBuilder.tiers.open', 'پلکان قیمت مقدار')}
+                        title={t('invoiceBuilder.tiers.open', 'پلکان قیمت مقدار')}
+                        data-tier-button={row.id}
+                        className={cn(
+                          'relative rounded p-1 hover:bg-[hsl(var(--surface-muted))]',
+                          tiers?.[row.id]?.length
+                            ? 'text-[hsl(var(--color-primary))]'
+                            : 'text-[hsl(var(--fg-tertiary))] hover:text-[hsl(var(--fg-primary))]',
+                        )}
+                      >
+                        <Layers className="size-3.5" aria-hidden="true" />
+                        {tiers?.[row.id]?.length ? (
+                          <span className="absolute -end-0.5 -top-0.5 rounded-full bg-[hsl(var(--color-primary))] px-1 text-[9px] font-semibold leading-tight text-[hsl(var(--surface-default))]">
+                            {formatNumber(tiers[row.id]!.length, locale, 0)}
+                          </span>
+                        ) : null}
+                      </button>
+                    ) : null}
                     <button
                       type="button"
                       onClick={() => onDuplicateRow(row.id)}

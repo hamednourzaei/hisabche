@@ -79,7 +79,7 @@ describe('docs/industries is complete', () => {
       .filter((file) => /^[A-Za-z]+\/README\.md$/.test(file.path))
       .map((file) => file.path.split('/')[0])
     expect([...readmes].sort()).toEqual([...INDUSTRY_KEYS].sort())
-    expect(INDUSTRY_KEYS).toHaveLength(67)
+    expect(INDUSTRY_KEYS).toHaveLength(68)
   })
 
   it('every id belongs to exactly one of the thirteen families, and none is empty', () => {

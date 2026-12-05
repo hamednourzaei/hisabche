@@ -25,9 +25,9 @@ describe('V69.0 — industry registry document guard', () => {
     expect(onDisk).toBe(expected)
   })
 
-  it('contains exactly 67 rows matching INDUSTRY_KEYS', () => {
+  it('contains exactly 68 rows matching INDUSTRY_KEYS', () => {
     const rows = buildRegistryData()
-    expect(rows.length).toBe(67)
+    expect(rows.length).toBe(68)
     expect(rows.length).toBe(INDUSTRY_KEYS.length)
 
     const rowIds = rows.map((r) => r.id)

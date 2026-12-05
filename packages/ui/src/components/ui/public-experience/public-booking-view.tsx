@@ -9,12 +9,14 @@ import {
   usePublicBookingSlots,
   type PublicSlotOption,
 } from '@hisabche/api'
-import { formatMoney, toIsoDay, type KnownCurrency } from '@hisabche/formatting'
+import { formatDate, formatMoney, toIsoDay, type KnownCurrency } from '@hisabche/formatting'
 import { Badge } from '../badge'
 import { Button } from '../button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../card'
 import { Input } from '../input'
+import { calendarForLanguage, monthGridDays } from '@hisabche/validation'
 import { PUBLIC_LINK_ERROR_COPY, publicLinkErrorKind } from './public-link-error'
+import { PublicAvailabilityMonth } from './public-availability-month'
 
 export interface PublicBookingViewProps {
   slug: string
@@ -30,6 +32,10 @@ export function PublicBookingView({ slug, linkToken }: PublicBookingViewProps) {
   const [selectedServiceId, setSelectedServiceId] = useState('')
   const [selectedStaffId, setSelectedStaffId] = useState<string>('any')
   const [selectedDate, setSelectedDate] = useState(() => toIsoDay(new Date()))
+  // The month on screen (owner, 5 Dec 2026): one read for the whole month shows
+  // which days are open and which are full, in the visitor's own calendar.
+  const [monthOf, setMonthOf] = useState(() => toIsoDay(new Date()))
+  const today = toIsoDay(new Date())
   const [selectedSlot, setSelectedSlot] = useState<PublicSlotOption | null>(null)
   const [customerName, setCustomerName] = useState('')
   const [customerPhone, setCustomerPhone] = useState('')
@@ -50,12 +56,36 @@ export function PublicBookingView({ slug, linkToken }: PublicBookingViewProps) {
     [pageQuery.data?.services, activeServiceId],
   )
 
+  const monthWindow = useMemo(() => {
+    const grid = monthGridDays(monthOf, calendarForLanguage(locale))
+    return { from: grid.from < today ? today : grid.from, to: grid.to }
+  }, [monthOf, locale, today])
+
   const slotsQuery = usePublicBookingSlots(slug, {
     serviceProductId: activeServiceId,
     ...(selectedStaffId !== 'any' ? { staffEmployeeId: selectedStaffId } : {}),
-    dateFrom: selectedDate,
-    dateTo: selectedDate,
+    dateFrom: monthWindow.from,
+    dateTo: monthWindow.to,
   })
+
+  const freeByDay = useMemo(() => {
+    const counts = new Map<string, number>()
+    for (const slot of slotsQuery.data?.slots ?? []) {
+      counts.set(slot.dateLocal, (counts.get(slot.dateLocal) ?? 0) + 1)
+    }
+    return counts
+  }, [slotsQuery.data?.slots])
+  // The day on show: the visitor's pick while it has free time, otherwise the
+  // first open day of the month — never an empty list when time is free nearby.
+  const shownDay = useMemo(() => {
+    if (freeByDay.has(selectedDate)) return selectedDate
+    const open = [...freeByDay.keys()].sort()
+    return open[0] ?? selectedDate
+  }, [freeByDay, selectedDate])
+  const daySlots = useMemo(
+    () => (slotsQuery.data?.slots ?? []).filter((slot) => slot.dateLocal === shownDay),
+    [slotsQuery.data?.slots, shownDay],
+  )
 
   const bookMutation = useCreatePublicBooking(slug)
 
@@ -282,13 +312,26 @@ export function PublicBookingView({ slug, linkToken }: PublicBookingViewProps) {
                 <Calendar className="size-4 text-[hsl(var(--color-primary))]" aria-hidden="true" />
                 <span>{t('booking.stepDate')}</span>
               </label>
-              <Input
-                type="date"
-                value={selectedDate}
-                min={toIsoDay(new Date())}
-                onChange={(e) => {
-                  setSelectedDate(e.target.value)
+              <PublicAvailabilityMonth
+                lang={locale}
+                monthOf={monthOf}
+                today={today}
+                freeByDay={freeByDay}
+                loading={slotsQuery.isLoading}
+                selected={shownDay}
+                onSelect={(day) => {
+                  setSelectedDate(day)
                   setSelectedSlot(null)
+                }}
+                onMonth={(day) => {
+                  setMonthOf(day)
+                  setSelectedSlot(null)
+                }}
+                labels={{
+                  full: t('booking.dayFull'),
+                  free: (count) => t('booking.dayFree', { count }),
+                  previous: t('booking.previousMonth'),
+                  next: t('booking.nextMonth'),
                 }}
               />
             </section>
@@ -301,13 +344,20 @@ export function PublicBookingView({ slug, linkToken }: PublicBookingViewProps) {
               </h2>
               {slotsQuery.isLoading ? (
                 <div className="text-xs text-[hsl(var(--fg-secondary))]">...</div>
-              ) : (slotsQuery.data?.slots.length ?? 0) === 0 ? (
+              ) : slotsQuery.isError ? (
+                <p
+                  role="alert"
+                  className="rounded-xl bg-[hsl(var(--surface-muted))] p-3 text-xs text-[hsl(var(--color-destructive))]"
+                >
+                  {t('booking.slotsFailed')}
+                </p>
+              ) : daySlots.length === 0 ? (
                 <p className="rounded-xl bg-[hsl(var(--surface-muted))] p-3 text-xs text-[hsl(var(--fg-secondary))]">
                   {t('booking.noSlots')}
                 </p>
               ) : (
                 <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
-                  {slotsQuery.data!.slots.map((slot) => {
+                  {daySlots.map((slot) => {
                     const label = `${String(Math.floor(slot.startMinuteLocal / 60)).padStart(2, '0')}:${String(slot.startMinuteLocal % 60).padStart(2, '0')}`
                     const isPicked = selectedSlot?.startTime === slot.startTime
                     return (
@@ -346,6 +396,53 @@ export function PublicBookingView({ slug, linkToken }: PublicBookingViewProps) {
                 </div>
               ) : null}
             </section>
+
+            {/* Opt-in contact (owner, 5 Dec 2026): message instead of booking online. */}
+            {pageQuery.data.contact?.whatsapp || pageQuery.data.contact?.telegram ? (
+              <section
+                className="flex flex-wrap items-center gap-2 rounded-xl border border-[hsl(var(--border-default))] p-3 text-xs"
+                data-guide="public-booking-contact"
+              >
+                <span className="text-[hsl(var(--fg-secondary))]">{t('booking.contactOr')}</span>
+                {pageQuery.data.contact.whatsapp ? (
+                  <a
+                    href={`https://wa.me/${pageQuery.data.contact.whatsapp}?text=${encodeURIComponent(
+                      t('booking.contactMessage', {
+                        page: pageQuery.data.name,
+                        when: selectedSlot
+                          ? formatDate(selectedSlot.startTime, locale, {
+                              weekday: 'long',
+                              day: 'numeric',
+                              month: 'long',
+                              hour: '2-digit',
+                              minute: '2-digit',
+                            })
+                          : formatDate(`${shownDay}T12:00:00Z`, locale, {
+                              weekday: 'long',
+                              day: 'numeric',
+                              month: 'long',
+                            }),
+                      }),
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    className="inline-flex min-h-[44px] items-center rounded-lg border border-[hsl(var(--border-default))] px-3 font-medium"
+                  >
+                    {t('booking.contactWhatsapp')}
+                  </a>
+                ) : null}
+                {pageQuery.data.contact.telegram ? (
+                  <a
+                    href={`https://t.me/${pageQuery.data.contact.telegram}`}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    className="inline-flex min-h-[44px] items-center rounded-lg border border-[hsl(var(--border-default))] px-3 font-medium"
+                  >
+                    {t('booking.contactTelegram')}
+                  </a>
+                ) : null}
+              </section>
+            ) : null}
 
             {/* Step 5: Details */}
             <section className="space-y-3">

@@ -140,7 +140,31 @@ export const createBookingPageSchema = z.object({
     )
     .optional(),
   branchId: z.string().uuid().nullable().optional(),
+  // Opt-in contact channels (5 Dec 2026). Stored normalised: WhatsApp digits only,
+  // Telegram username without '@'. Null clears. Persian/Arabic digits are folded.
+  contactWhatsapp: z
+    .string()
+    .trim()
+    .transform((raw) => foldDigits(raw).replace(/[^0-9]/g, ''))
+    .pipe(z.string().regex(/^[0-9]{7,15}$/, 'WhatsApp number: 7–15 digits, with country code'))
+    .nullable()
+    .optional(),
+  contactTelegram: z
+    .string()
+    .trim()
+    .transform((raw) => raw.replace(/^@/, ''))
+    .pipe(z.string().regex(/^[A-Za-z0-9_]{5,32}$/, 'Telegram username: 5–32 letters, digits or _'))
+    .nullable()
+    .optional(),
 })
+
+/** Persian (۰–۹) and Arabic-Indic (٠–٩) digits → ASCII. */
+function foldDigits(value: string): string {
+  return value.replace(/[۰-۹٠-٩]/g, (digit) => {
+    const code = digit.charCodeAt(0)
+    return String(code >= 0x06f0 ? code - 0x06f0 : code - 0x0660)
+  })
+}
 
 export const updateBookingPageSchema = createBookingPageSchema.partial()
 
@@ -189,12 +213,25 @@ export const availabilityExceptionInputSchema = z
     message: 'endAt must be after startAt',
   })
 
-export const publicSlotsQuerySchema = z.object({
-  serviceProductId: z.string().uuid(),
-  staffEmployeeId: z.string().uuid().optional(),
-  dateFrom: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  dateTo: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-})
+/** The widest window one public request may ask for: a month view plus its edges. */
+export const PUBLIC_SLOTS_MAX_DAYS = 42
+
+export const publicSlotsQuerySchema = z
+  .object({
+    serviceProductId: z.string().uuid(),
+    staffEmployeeId: z.string().uuid().optional(),
+    dateFrom: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    dateTo: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  })
+  // No unbounded work from an anonymous caller (Part C): one month view at most.
+  .refine(
+    (q) => {
+      const days =
+        (Date.parse(`${q.dateTo}T00:00:00Z`) - Date.parse(`${q.dateFrom}T00:00:00Z`)) / 86_400_000
+      return Number.isFinite(days) && days >= 0 && days <= PUBLIC_SLOTS_MAX_DAYS
+    },
+    { message: 'dateTo must be on or after dateFrom and at most 42 days later', path: ['dateTo'] },
+  )
 
 export const publicHoldBookingSchema = z.object({
   serviceProductId: z.string().uuid(),

@@ -53,8 +53,18 @@ import { Badge } from '../badge'
 import { Button } from '../button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../card'
 import { Input } from '../input'
+import { BookingPageContactEditor } from './booking-page-contact-editor'
 
 type HubTab = 'showcases' | 'bookingPages' | 'links' | 'approvals'
+
+/** The server's `customerLink.outcome` on an approval, read without trusting its shape. */
+function customerLinkOutcome(result: unknown): string | null {
+  if (typeof result !== 'object' || result === null) return null
+  const link = (result as { customerLink?: unknown }).customerLink
+  if (typeof link !== 'object' || link === null) return null
+  const outcome = (link as { outcome?: unknown }).outcome
+  return typeof outcome === 'string' ? outcome : null
+}
 
 export function PublicExperienceHubContainer() {
   const t = useTranslations('publicExperience')
@@ -163,6 +173,8 @@ export function PublicExperienceHubContainer() {
   const [bpMode, setBpMode] = useState<'manual' | 'automatic'>('manual')
   const [bpTimezone, setBpTimezone] = useState(locale === 'af' ? 'Asia/Kabul' : 'Asia/Tehran')
   const [bpVisibility, setBpVisibility] = useState<'public' | 'link_only'>('public')
+  const [bpWhatsapp, setBpWhatsapp] = useState('')
+  const [bpTelegram, setBpTelegram] = useState('')
   const [selectedPageId, setSelectedPageId] = useState('')
   const [bpServiceId, setBpServiceId] = useState('')
   const [bpDuration, setBpDuration] = useState('30')
@@ -648,6 +660,23 @@ export function PublicExperienceHubContainer() {
                       { value: 'link_only', label: 'Link Only' },
                     ]}
                   />
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    <Input
+                      value={bpWhatsapp}
+                      onChange={(e) => setBpWhatsapp(e.target.value)}
+                      placeholder={t('hub.booking.contactWhatsapp')}
+                      aria-label={t('hub.booking.contactWhatsapp')}
+                      inputMode="tel"
+                      dir="ltr"
+                    />
+                    <Input
+                      value={bpTelegram}
+                      onChange={(e) => setBpTelegram(e.target.value)}
+                      placeholder={t('hub.booking.contactTelegram')}
+                      aria-label={t('hub.booking.contactTelegram')}
+                      dir="ltr"
+                    />
+                  </div>
                   <Button
                     type="button"
                     disabled={!bpName.trim() || !bpSlug.trim() || createBookingPage.isPending}
@@ -666,6 +695,8 @@ export function PublicExperienceHubContainer() {
                           requirePhoneOtp: false,
                           collectFields: { name: true, phone: true, notes: true },
                           timezone: bpTimezone,
+                          ...(bpWhatsapp.trim() ? { contactWhatsapp: bpWhatsapp.trim() } : {}),
+                          ...(bpTelegram.trim() ? { contactTelegram: bpTelegram.trim() } : {}),
                         })
                         setSelectedPageId(created.id)
                         setBpName('')
@@ -727,6 +758,33 @@ export function PublicExperienceHubContainer() {
                         </Button>
                       ) : null}
                     </div>
+                    {(() => {
+                      const current = (bookingPagesQuery.data ?? []).find(
+                        (b) => b.id === effectivePageId,
+                      )
+                      return current ? (
+                        <BookingPageContactEditor
+                          key={current.id}
+                          whatsapp={current.contact_whatsapp ?? null}
+                          telegram={current.contact_telegram ?? null}
+                          saving={updateBookingPage.isPending}
+                          onSave={(contact) =>
+                            void updateBookingPage
+                              .mutateAsync({ id: current.id, ...contact })
+                              .then(() => toast.success(t('hub.booking.contactSaved')))
+                              .catch((err) =>
+                                toast.error(apiErrorMessage(err, t('errors.forbidden'))),
+                              )
+                          }
+                          labels={{
+                            whatsapp: t('hub.booking.contactWhatsapp'),
+                            telegram: t('hub.booking.contactTelegram'),
+                            hint: t('hub.booking.contactHint'),
+                            save: t('hub.booking.contactSave'),
+                          }}
+                        />
+                      ) : null
+                    })()}
                     <div className="grid grid-cols-4 gap-2">
                       <div className="col-span-2">
                         <SelectField
@@ -1145,7 +1203,17 @@ export function PublicExperienceHubContainer() {
                                 onClick={() =>
                                   void decideBooking
                                     .mutateAsync({ id: bk.id, decision: 'approve' })
-                                    .then(() => toast.success(t('hub.approvals.approve')))
+                                    .then((result: unknown) => {
+                                      toast.success(t('hub.approvals.approve'))
+                                      // Who the visitor became (5 Dec 2026): said, never assumed.
+                                      const outcome = customerLinkOutcome(result)
+                                      if (outcome === 'created')
+                                        toast.success(t('hub.approvals.customerCreated'))
+                                      else if (outcome === 'linked')
+                                        toast.success(t('hub.approvals.customerLinked'))
+                                      else if (outcome === 'ambiguous')
+                                        toast.warning(t('hub.approvals.customerAmbiguous'))
+                                    })
                                     .catch((err) =>
                                       toast.error(apiErrorMessage(err, t('errors.forbidden'))),
                                     )

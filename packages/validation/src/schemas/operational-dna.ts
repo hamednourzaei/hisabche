@@ -1242,6 +1242,7 @@ const EXPIRY_TRADES = new Set([
 const WHOLESALE_TRADES = new Set(['wholesale'])
 const CONSULTING_TRADES = new Set([
   'consulting',
+  'translation',
   'itServices',
   'realEstate',
   'travelAgency',

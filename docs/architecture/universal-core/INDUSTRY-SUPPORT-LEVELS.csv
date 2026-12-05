@@ -65,4 +65,5 @@
 "wedding","true","true","true","backend/src/__tests__/v60-http-families.test.ts; backend/src/__tests__/financial-flows-e2e.test.ts; backend/src/__tests__/journey-industries-3.pg.test.ts"
 "security","true","true","true","backend/src/__tests__/v60-http-families.test.ts; backend/src/__tests__/financial-flows-e2e.test.ts; backend/src/__tests__/journey-industries-1.pg.test.ts"
 "consulting","true","true","true","backend/src/__tests__/v60-http-families.test.ts; backend/src/__tests__/financial-flows-e2e.test.ts; backend/src/__tests__/journey-industries-3.pg.test.ts"
+"translation","true","true","true","backend/src/__tests__/v60-http-families.test.ts; backend/src/__tests__/financial-flows-e2e.test.ts; backend/src/__tests__/journey-industries-4.pg.test.ts"
 "other","true","true","true","backend/src/__tests__/http-e2e-business-day.test.ts; backend/src/__tests__/financial-flows-e2e.test.ts; backend/src/__tests__/journey-industries-3.pg.test.ts"

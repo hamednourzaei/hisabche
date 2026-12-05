@@ -28,6 +28,8 @@ import type {
 } from '@hisabche/validation'
 
 import apiClient from '../lib/client'
+import { CALENDAR_QUERY_ROOT } from './calendar-query-key'
+import { universalCoreKeys } from './universal-core'
 import { useAuthReady } from './useAuthReady'
 
 export interface OperationalEvent {
@@ -60,7 +62,7 @@ export interface CalendarWindow {
 }
 
 export const calendarKeys = {
-  all: ['operational-calendar'] as const,
+  all: CALENDAR_QUERY_ROOT,
   window: (window: CalendarWindow) => [...calendarKeys.all, window] as const,
 }
 
@@ -129,5 +131,56 @@ export function useArchiveOperationalEvent() {
       await apiClient.delete(`/operational-events/${id}`)
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: calendarKeys.all }),
+  })
+}
+
+// ─── Bookings on the calendar (owner, 5 Dec 2026) ─────────────────────────
+// A class or session is an appointment. These change it where it is shown;
+// the server owns the state machine and the clash rule (409 = refused).
+
+export function useSetAppointmentStatus() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (input: {
+      id: string
+      status: 'confirmed' | 'completed' | 'cancelled' | 'no_show'
+    }) =>
+      (
+        await apiClient.patch<{ data: Record<string, unknown> }>(
+          `/appointments/${input.id}/status`,
+          { status: input.status },
+        )
+      ).data.data,
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: calendarKeys.all })
+      void queryClient.invalidateQueries({ queryKey: universalCoreKeys.appointments() })
+    },
+  })
+}
+
+export function useRescheduleAppointment() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (input: {
+      id: string
+      startTime: string
+      endTime: string
+      /** Keep a solo booking that shares its hour — only after the person chose so. */
+      allowOverlap?: boolean | undefined
+    }) =>
+      (
+        await apiClient.patch<{ data: Record<string, unknown> }>(
+          `/appointments/${input.id}/reschedule`,
+          {
+            startTime: input.startTime,
+            endTime: input.endTime,
+            ...(input.allowOverlap ? { allowOverlap: true } : {}),
+          },
+        )
+      ).data.data,
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: calendarKeys.all })
+      void queryClient.invalidateQueries({ queryKey: universalCoreKeys.appointments() })
+    },
   })
 }

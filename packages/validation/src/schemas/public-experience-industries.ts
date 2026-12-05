@@ -183,5 +183,6 @@ export const PUBLIC_EXPERIENCE_BY_INDUSTRY: Readonly<
   wedding: appointmentFirst('wedding'),
   security: quoteOnly('security'),
   consulting: appointmentFirst('consulting'),
+  translation: appointmentFirst('translation'),
   other: quoteOnly('other'),
 }

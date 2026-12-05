@@ -114,6 +114,9 @@ export const INDUSTRY_KEYS = [
   'wedding',
   'security',
   'consulting',
+  // Owner, 5 Dec 2026: translators and interpreters — sessions, projects and
+  // delivery deadlines on the shared calendar. The 68th key.
+  'translation',
   // escape hatch
   'other',
 ] as const
@@ -212,7 +215,18 @@ export const INDUSTRY_OPERATOR: Record<IndustryKey, OperatorKey> = {
   wedding: 'booking_services',
   security: 'production_project_land',
   consulting: 'production_project_land',
+  translation: 'booking_services',
   other: 'generic',
+}
+
+/**
+ * A trade whose working day is a timetable, not a till (owner, 5 Dec 2026):
+ * classes, sessions, bookings. Its dashboard card opens on the calendar and its
+ * money figure is income, not sales. Derived from the operator — one rule, so a
+ * trade moved to `booking_services` follows without a second list.
+ */
+export function isScheduleFirstIndustry(key: IndustryKey | null | undefined): boolean {
+  return key !== null && key !== undefined && INDUSTRY_OPERATOR[key] === 'booking_services'
 }
 
 /** The two onboarding cards that describe HOW a business sells. */
@@ -526,7 +540,8 @@ const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
     },
   },
   education: {
-    capabilities: ['package_credits'],
+    // Classes are bookings: resource_capacity opens /api/appointments (5 Dec 2026).
+    capabilities: ['package_credits', 'resource_capacity'],
     requested: ['installments'],
     unit: 'piece',
     emphasizedFields: ['name', 'sellPrice'],
@@ -823,6 +838,12 @@ const OVERRIDES: Partial<Record<IndustryKey, ProfileOverride>> = {
   },
   consulting: {
     capabilities: ['contracts_recurring', 'project_costing', 'timesheet_billing'],
+  },
+  // Sessions are billed by time, written jobs by project; nothing on a shelf.
+  translation: {
+    capabilities: ['project_costing', 'timesheet_billing', 'resource_capacity'],
+    unit: 'piece',
+    emphasizedFields: ['name', 'sellPrice'],
   },
   other: {
     // The escape hatch: selectable, but it may never claim a specialised

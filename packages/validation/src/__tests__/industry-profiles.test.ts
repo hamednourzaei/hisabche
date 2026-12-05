@@ -155,7 +155,7 @@ describe('operator tree (17 Nov 2026 review §4)', () => {
       value_trade: 2,
       food_recipe: 5,
       health: 3,
-      booking_services: 6,
+      booking_services: 7,
       repair_ticket: 3,
       production_project_land: 8,
       transport_travel: 5,

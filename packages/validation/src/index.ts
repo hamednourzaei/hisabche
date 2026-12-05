@@ -761,9 +761,19 @@ export {
   isLastDayOfMonth,
   isMonthlySlot,
   monthBounds,
+  monthGridDays,
+  calendarForLanguage,
+  type MonthGridCell,
   type CalendarDay,
   type ScheduleCalendar,
 } from './schemas/calendar-day'
+
+export {
+  DEFAULT_BUSINESS_TIME_ZONE,
+  businessDayOf,
+  resolveTimeZone,
+  startOfLocalDayISO,
+} from './schemas/business-day'
 
 export {
   AUTOMATION_FAILURE_POLICIES,
@@ -1090,6 +1100,7 @@ export {
   applyProfileVocabulary,
   isSpecificTerm,
   primaryIndustryKeyOf,
+  isScheduleFirstIndustry,
   resolveBusinessProfile,
   industryKeysWithProfiles,
   requestedCapabilitiesForTypes,

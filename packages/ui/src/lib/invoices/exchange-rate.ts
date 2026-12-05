@@ -13,8 +13,11 @@ import { FRACTION_DIGITS, isMetal, metalFactor, metalFractionDigits } from '@his
 import {
   COLUMN,
   parseCellNumber,
+  quantityBreakIssues,
+  tierUnitPrice,
   type GoldLineSnapshot,
   type InvoiceGridRow,
+  type QuantityBreak,
 } from '@hisabche/validation'
 
 import { productCost, productPrice, type ProductPriceSource } from './products'
@@ -213,6 +216,7 @@ export function planRepricedLines(
   bookCurrency: string | undefined,
   rate: number | null,
   transactionType?: string | null | undefined,
+  tiers?: Readonly<Record<string, readonly QuantityBreak[]>> | undefined,
 ): RepricedLinePlan[] {
   const side = tradingSideOf(transactionType)
   const plans: RepricedLinePlan[] = []
@@ -221,7 +225,14 @@ export function planRepricedLines(
     if (!line) continue
     const currentPrice = row.values[COLUMN.unitPrice] ?? ''
     if (currentPrice.trim() !== line.filled.trim()) continue
-    const targetBooksPrice = booksPriceForSide(line, transactionType)
+    const baseBooksPrice = booksPriceForSide(line, transactionType)
+    // A negotiated quantity ladder replaces the BASE price only. Floor,
+    // promotions and drift are untouched, and a ladder that is invalid or not
+    // yet earned prices exactly as it did before — never at zero.
+    const targetBooksPrice =
+      side === 'sale'
+        ? (earnedTierBooksPrice(row, tiers?.[row.id]) ?? baseBooksPrice)
+        : baseBooksPrice
     const nextPrice = priceForInvoice(targetBooksPrice, invoiceCurrency, bookCurrency, rate)
     const nextGold = side === 'purchase' ? undefined : line.saleGoldSnapshot
     const priceChanged = nextPrice !== line.filled || currentPrice !== nextPrice
@@ -238,4 +249,21 @@ export function planRepricedLines(
     }
   }
   return plans
+}
+
+/**
+ * The books-currency unit price this line's quantity earns on its ladder, or
+ * null when there is no usable ladder (none, invalid, or quantity below the
+ * first tier). Null means «price as usual», which is what keeps a half-typed
+ * ladder from ever writing a wrong number onto an invoice.
+ */
+export function earnedTierBooksPrice(
+  row: InvoiceGridRow,
+  breaks: readonly QuantityBreak[] | undefined,
+): string | null {
+  if (!breaks || breaks.length === 0) return null
+  if (quantityBreakIssues(breaks) !== null) return null
+  const quantity = parseCellNumber(row.values[COLUMN.quantity] ?? '')
+  const earned = tierUnitPrice(quantity, breaks)
+  return earned ? String(earned.unitPrice) : null
 }

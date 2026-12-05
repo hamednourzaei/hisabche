@@ -1058,7 +1058,10 @@
     {
       "file": "backend/src/routes/intelligence-forecast.routes.ts",
       "endpointCount": 0,
-      "serviceImports": ["../services/intelligence/forecast.service"],
+      "serviceImports": [
+        "../services/intelligence/forecast.service",
+        "../services/intelligence/forecast.domain"
+      ],
       "endpoints": []
     },
     {

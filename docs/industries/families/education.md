@@ -19,7 +19,7 @@
 
 | صنف | پروفایل | archetype | قابلیت‌های روشن | ساخته‌نشده |
 | --- | --- | --- | --- | --- |
-| [آموزشگاه و کورس](../education/README.md) (`education`) | `specialized` | `LANGUAGE_TEACHER` | `package_credits` | — |
+| [آموزشگاه و کورس](../education/README.md) (`education`) | `specialized` | `LANGUAGE_TEACHER` | `resource_capacity`، `package_credits` | — |
 
 ## پنج گردش کار
 

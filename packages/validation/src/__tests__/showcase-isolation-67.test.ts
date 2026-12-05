@@ -14,8 +14,8 @@ import {
 } from '../schemas/showcase-profiles'
 
 describe('Phase 1 — Showcase Profiles Isolation across all 67 industries', () => {
-  it('defines a ShowcaseProfile for every registered INDUSTRY_KEYS entry (67 total)', () => {
-    expect(INDUSTRY_KEYS).toHaveLength(67)
+  it('defines a ShowcaseProfile for every registered INDUSTRY_KEYS entry (68 total)', () => {
+    expect(INDUSTRY_KEYS).toHaveLength(68)
     for (const key of INDUSTRY_KEYS) {
       const profile = getShowcaseProfile(key)
       expect(profile.key).toBe(key)

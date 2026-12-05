@@ -1,7 +1,7 @@
 // packages/ui/src/components/ui/dashboard/containers/dashboard-container.tsx
 'use client'
 
-import { profileAllowsCapability } from '@hisabche/validation'
+import { isScheduleFirstIndustry, profileAllowsCapability } from '@hisabche/validation'
 import { useTranslations } from 'next-intl'
 import { useCallback, useState } from 'react'
 
@@ -11,6 +11,7 @@ import { WorkQueueContainer } from '../../work-queue/containers/work-queue-conta
 import { type DateRange, type PresetKey } from '../date-range-picker'
 import {
   apiErrorMessage,
+  apiErrorCode,
   useDeleteCustomUnit,
   useMyCapabilities,
   useOperationalProfile,
@@ -24,6 +25,8 @@ import {
   useRescheduleOperationalEvent,
   useCancelOperationalEvent,
   useArchiveOperationalEvent,
+  useSetAppointmentStatus,
+  useRescheduleAppointment,
 } from '@hisabche/api'
 import { useAuthStore } from '@hisabche/store'
 import { X } from 'lucide-react'
@@ -182,6 +185,16 @@ export function DashboardContainer() {
   const rescheduleCalendarEvent = useRescheduleOperationalEvent()
   const cancelCalendarEvent = useCancelOperationalEvent()
   const archiveCalendarEvent = useArchiveOperationalEvent()
+  const setAppointmentStatus = useSetAppointmentStatus()
+  const rescheduleAppointment = useRescheduleAppointment()
+  // A refused booking change (409 clash, finished class) is said, not swallowed.
+  const [calendarActionError, setCalendarActionError] = useState<string | null>(null)
+  // Set only for an overlap the person may keep knowingly (group class).
+  const [calendarRetry, setCalendarRetry] = useState<(() => void) | null>(null)
+  const bookingFailed = (cause: unknown) =>
+    setCalendarActionError(
+      apiErrorMessage(cause, t('opsCalendar.bookingFailed', 'تغییر نوبت انجام نشد')),
+    )
 
   // ⚠️ ONLY THE DEVICE KNOWS THIS (D10): the cloud route has no outbox to
   // count. `null` while unknown — the line is then not drawn, because «0 sales
@@ -279,7 +292,14 @@ export function DashboardContainer() {
     custs.data && (custs.data.customers?.length > 0 || custs.data.total > 0),
   )
   const hasInvoices = Boolean(invs.data && (invs.data.invoices?.length > 0 || invs.data.total > 0))
-  const hasSessions = Boolean(sess.data && sess.data.length > 0)
+  // «The booked job» is done once there is a delivered session OR a booking on
+  // the calendar (5 Dec 2026: a teacher books classes from the calendar, which
+  // writes appointments, not sessions). Read from the calendar already loaded —
+  // its window only, so a booking far outside it is not counted yet.
+  const hasCalendarBooking = (calendar.data?.items ?? []).some(
+    (item) => item.kind === 'appointment' && item.status !== 'cancelled',
+  )
+  const hasSessions = Boolean(sess.data && sess.data.length > 0) || hasCalendarBooking
 
   const canUseManufacturing =
     settled &&
@@ -486,6 +506,7 @@ export function DashboardContainer() {
         calendarError={calendarEnabled && calendar.isError}
         calendarTruncated={calendar.data?.truncated ?? false}
         calendarCanManage={may('calendar.manage')}
+        scheduleFirst={isScheduleFirstIndustry(profile.primary)}
         calendarRange={calendarWindow}
         calendarCreating={createCalendarEvent.isPending}
         onCalendarCreateEvent={(input) =>
@@ -500,6 +521,35 @@ export function DashboardContainer() {
         onCalendarUpdateEvent={(input) => updateCalendarEvent.mutate(input)}
         onCalendarRescheduleEvent={(input) => rescheduleCalendarEvent.mutate(input)}
         onCalendarCancelEvent={(id) => cancelCalendarEvent.mutate(id)}
+        onCalendarAppointmentStatus={(input) => {
+          setCalendarActionError(null)
+          setAppointmentStatus.mutate(input, { onError: bookingFailed })
+        }}
+        onCalendarRescheduleAppointment={(input) => {
+          setCalendarActionError(null)
+          setCalendarRetry(null)
+          rescheduleAppointment.mutate(input, {
+            onError: (cause) => {
+              bookingFailed(cause)
+              if (apiErrorCode(cause) === 'SCHEDULE_OVERLAP') {
+                setCalendarRetry(() => () => {
+                  setCalendarActionError(null)
+                  setCalendarRetry(null)
+                  rescheduleAppointment.mutate(
+                    { ...input, allowOverlap: true },
+                    { onError: bookingFailed },
+                  )
+                })
+              }
+            },
+          })
+        }}
+        onCalendarActionRetry={calendarRetry ?? undefined}
+        calendarActionError={calendarActionError}
+        calendarCanBook={
+          may('invoice.create') &&
+          profileAllowsCapability(profile, 'resource_capacity', { declared, businessTypes })
+        }
         onCalendarArchiveEvent={(id) => archiveCalendarEvent.mutate(id)}
       />
 

@@ -124,6 +124,7 @@ export const BUSINESS_TYPES: readonly BusinessTypeOption[] = [
   { id: 'wedding', labelKey: 'businessType.wedding', labelFa: 'تالار و خدمات عروسی' },
   { id: 'security', labelKey: 'businessType.security', labelFa: 'خدمات امنیتی' },
   { id: 'consulting', labelKey: 'businessType.consulting', labelFa: 'مشاوره و حسابداری' },
+  { id: 'translation', labelKey: 'businessType.translation', labelFa: 'ترجمه و دارالترجمه' },
 ]
 
 /**

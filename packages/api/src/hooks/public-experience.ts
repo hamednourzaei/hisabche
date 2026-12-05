@@ -40,6 +40,9 @@ export interface ShowcaseRecord {
 
 export interface BookingPageRecord {
   id: string
+  /** Opt-in contact channels (absent before docs/booking-page-contact-01-migration.sql). */
+  contact_whatsapp?: string | null | undefined
+  contact_telegram?: string | null | undefined
   workspace_id: string
   name: string
   slug: string
@@ -106,6 +109,8 @@ export interface PublicBookingPageResponse {
   collectFields: { name: boolean; phone: boolean; notes: boolean }
   cancelPolicy: string | null
   timezone: string
+  /** Opt-in contact channels; absent on a server without them. */
+  contact?: { whatsapp: string | null; telegram: string | null } | undefined
   linkWarning: boolean | null
   linkStatus: 'valid' | 'expired' | 'revoked' | 'none'
   services: Array<{

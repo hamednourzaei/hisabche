@@ -148,7 +148,9 @@ export class OperationalCalendarService {
     if (wants('appointment')) {
       const { data, error } = await supabase
         .from('appointments')
-        .select('id, start_time, end_time, status, staff_employee_id, service_product_id')
+        .select(
+          'id, start_time, end_time, status, staff_employee_id, service_product_id, customer_id, customer_snapshot',
+        )
         .eq('workspace_id', ctx.workspaceId)
         .gte('start_time', query.from)
         .lte('start_time', query.to)
@@ -162,13 +164,58 @@ export class OperationalCalendarService {
         status: string
         staff_employee_id: string | null
         service_product_id: string
+        customer_id: string | null
+        // A public booking keeps the visitor here until a customer is linked.
+        customer_snapshot: { name?: unknown } | null
       }>
       if (rows.length === SOURCE_LIMIT) truncated = true
+      // A booking is read by WHO and WHAT (owner, 5 Dec 2026: «Amin's private
+      // class — 11:00»). One batched read per table, scoped to this workspace;
+      // a name that cannot be found leaves the title empty and the client
+      // falls back to the kind label — it is never guessed.
+      const customerIds = [
+        ...new Set(
+          rows.map((row) => row.customer_id).filter((id): id is string => typeof id === 'string'),
+        ),
+      ]
+      const productIds = [...new Set(rows.map((row) => row.service_product_id))]
+      const customerName = new Map<string, string>()
+      const serviceName = new Map<string, string>()
+      if (customerIds.length > 0) {
+        const { data: people, error: peopleError } = await supabase
+          .from('customers')
+          .select('id, full_name')
+          .eq('workspace_id', ctx.workspaceId)
+          .in('id', customerIds)
+        if (peopleError) fail(peopleError, 'Failed to read appointment customers')
+        for (const person of (people ?? []) as Array<{ id: string; full_name: string | null }>) {
+          if (person.full_name) customerName.set(person.id, person.full_name)
+        }
+      }
+      if (productIds.length > 0) {
+        const { data: services, error: servicesError } = await supabase
+          .from('products')
+          .select('id, name')
+          .eq('workspace_id', ctx.workspaceId)
+          .in('id', productIds)
+        if (servicesError) fail(servicesError, 'Failed to read appointment services')
+        for (const item of (services ?? []) as Array<{ id: string; name: string | null }>) {
+          if (item.name) serviceName.set(item.id, item.name)
+        }
+      }
+      const whoBooked = (row: (typeof rows)[number]): string | undefined => {
+        const linked = row.customer_id ? customerName.get(row.customer_id) : undefined
+        if (linked) return linked
+        const visitor = row.customer_snapshot?.name
+        return typeof visitor === 'string' && visitor.trim().length > 0 ? visitor.trim() : undefined
+      }
       sources.push(
         rows.map((row) => ({
           id: row.id,
           kind: 'appointment' as const,
-          title: 'appointment',
+          title: [serviceName.get(row.service_product_id), whoBooked(row)]
+            .filter((part): part is string => part !== undefined)
+            .join(' — '),
           startsAt: row.start_time,
           endsAt: row.end_time,
           allDay: false,

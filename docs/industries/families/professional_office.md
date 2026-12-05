@@ -22,6 +22,7 @@
 | [املاک و مشاورین](../realEstate/README.md) (`realEstate`) | `specialized` | `GENERIC_BUSINESS` | `measurement`، `multi_unit`، `contracts_recurring` | — |
 | [خدمات امنیتی](../security/README.md) (`security`) | `specialized` | `GENERIC_BUSINESS` | `multi_unit`، `contracts_recurring` | — |
 | [مشاوره و حسابداری](../consulting/README.md) (`consulting`) | `specialized` | `GENERIC_BUSINESS` | `project_costing`، `timesheet_billing`، `contracts_recurring` | — |
+| [ترجمه و دارالترجمه](../translation/README.md) (`translation`) | `specialized` | `GENERIC_BUSINESS` | `resource_capacity`، `project_costing`، `timesheet_billing` | — |
 
 ## پنج گردش کار
 

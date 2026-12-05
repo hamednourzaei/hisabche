@@ -244,6 +244,7 @@ const NO_SHELF = new Set([
   'photography',
   'education',
   'consulting',
+  'translation',
   'itServices',
   'repairs',
   'laundry',

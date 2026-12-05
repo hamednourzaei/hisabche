@@ -28,6 +28,7 @@ import {
 import type { ChartDataPoint } from './sales-chart'
 import { DateRangePicker, type DateRange, type PresetKey } from './date-range-picker'
 import { OperationalCalendarPanel } from './operational-calendar-panel'
+import { BookingForm } from './booking-form'
 import type {
   CalendarItem,
   OperationalEventType,
@@ -48,6 +49,20 @@ import { nameOfCurrency } from '../../../lib/currency-name'
 // ─── Types ────────────────────────────────────────────────────────────────
 
 type Translate = (key: string, fallback?: string) => string
+
+/** Sales-worded keys and their income twins (all three locales carry both). */
+const INCOME_KEYS: Readonly<Record<string, string>> = {
+  'dashboard.totalSales': 'dashboard.totalIncome',
+  'dashboard.salesChartTitle': 'dashboard.incomeChartTitle',
+  'dashboard.viewTrend': 'dashboard.viewIncomeTrend',
+  'dashboard.salesTrend': 'dashboard.incomeTrend',
+  'dashboard.noSalesInPeriod': 'dashboard.noIncomeInPeriod',
+}
+
+/** The same translator, reading the income twin wherever one exists. */
+export function incomeWording(t: Translate): Translate {
+  return (key, fallback) => t(INCOME_KEYS[key] ?? key, fallback)
+}
 
 interface DashboardViewProps {
   t: Translate
@@ -118,6 +133,20 @@ interface DashboardViewProps {
   calendarError?: boolean | undefined
   calendarTruncated?: boolean | undefined
   calendarCanManage?: boolean | undefined
+  /**
+   * A timetable trade (teacher, salon, …): the card opens on the calendar and
+   * the money figure reads as income, because these businesses sell no goods.
+   */
+  scheduleFirst?: boolean | undefined
+  onCalendarAppointmentStatus?:
+    ((input: { id: string; status: 'completed' | 'no_show' | 'cancelled' }) => void) | undefined
+  onCalendarRescheduleAppointment?:
+    ((input: { id: string; startTime: string; endTime: string }) => void) | undefined
+  /** Why the last booking change was refused; null when nothing failed. */
+  calendarActionError?: string | null | undefined
+  /** The trade books classes/sessions here (server-gated profile + permission). */
+  calendarCanBook?: boolean | undefined
+  onCalendarActionRetry?: (() => void) | undefined
   /** The window the calendar items were read for; the panel's arrows stop at it. */
   calendarRange?: { from: string; to: string } | undefined
   onCalendarCreateEvent?:
@@ -577,11 +606,13 @@ export const DashboardView = memo(function DashboardView(props: DashboardViewPro
    * pipeline instead and cost the dashboard a separate 1525ms request (seen
    * in the production log) for data already in memory.
    */
-  const [view, setView] = useState<'chart' | 'funnel' | 'schedule'>('chart')
+  const [view, setView] = useState<'chart' | 'funnel' | 'schedule'>(() =>
+    props.scheduleFirst === true && props.calendarItems !== undefined ? 'schedule' : 'chart',
+  )
   const locale = useLocale()
 
   const {
-    t,
+    t: baseT,
     fmt,
     totalSales,
     todaySales,
@@ -621,7 +652,17 @@ export const DashboardView = memo(function DashboardView(props: DashboardViewPro
     onCalendarCancelEvent,
     onCalendarArchiveEvent,
     onCalendarSelect,
+    scheduleFirst = false,
+    onCalendarAppointmentStatus,
+    onCalendarRescheduleAppointment,
+    calendarActionError = null,
+    calendarCanBook = false,
+    onCalendarActionRetry,
   } = props
+  const [bookingDay, setBookingDay] = useState<string | null>(null)
+  // Income wording for timetable trades: the same figures, named for what
+  // they are. One mapping, applied to every child that receives `t`.
+  const t = useMemo(() => (scheduleFirst ? incomeWording(baseT) : baseT), [scheduleFirst, baseT])
 
   const rank = useMemo(() => {
     const map = new Map<string, number>()
@@ -925,6 +966,12 @@ export const DashboardView = memo(function DashboardView(props: DashboardViewPro
                 ) : (
                   <OperationalCalendarPanel
                     t={t}
+                    lang={locale}
+                    onAppointmentStatus={onCalendarAppointmentStatus}
+                    onRescheduleAppointment={onCalendarRescheduleAppointment}
+                    actionError={calendarActionError}
+                    onActionRetry={onCalendarActionRetry}
+                    onNewBooking={calendarCanBook ? setBookingDay : undefined}
                     items={[...(calendarItems ?? [])]}
                     isLoading={calendarLoading}
                     isError={calendarError}
@@ -940,6 +987,17 @@ export const DashboardView = memo(function DashboardView(props: DashboardViewPro
                     onSelect={onCalendarSelect}
                   />
                 )}
+                {view === 'schedule' && calendarCanBook && bookingDay !== null ? (
+                  <div className="mt-3">
+                    <BookingForm
+                      key={bookingDay}
+                      t={t}
+                      day={bookingDay}
+                      onDone={() => setBookingDay(null)}
+                      onCancel={() => setBookingDay(null)}
+                    />
+                  </div>
+                ) : null}
               </div>
             </section>
           )}

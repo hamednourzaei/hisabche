@@ -17,6 +17,7 @@ import {
   type InvoiceColumn,
   type InvoiceGridRow,
   type InvoiceSummary,
+  type QuantityBreak,
 } from '@hisabche/validation'
 import type { CurrencyCode, InvoiceDraftCustomer } from '@hisabche/store'
 
@@ -83,6 +84,10 @@ export interface InvoiceBuilderPageProps {
   onPickProduct: (rowId: string, product: PickedProduct) => void
   /** The size / colour of a line whose product has variants. */
   onPickVariant: (rowId: string, variantId: string | undefined) => void
+  /** Negotiated quantity ladders keyed by row id (books currency). */
+  tiers?: Readonly<Record<string, readonly QuantityBreak[]>> | undefined
+  /** Opens the quantity-ladder editor for a line. Absent = not offered here. */
+  onEditTiers?: ((rowId: string) => void) | undefined
   onAddColumn: (column: InvoiceColumn) => void
   onUpdateColumn: (id: string, patch: Partial<InvoiceColumn>) => void
   onSetColumnMultiplier: (id: string, sourceId: string | null) => void
@@ -139,6 +144,8 @@ export const InvoiceBuilderPage = memo(function InvoiceBuilderPage({
   onRemoveLastRow: _onRemoveLastRow,
   onPickProduct,
   onPickVariant,
+  tiers,
+  onEditTiers,
   onAddColumn,
   onUpdateColumn,
   onSetColumnMultiplier,
@@ -415,6 +422,8 @@ export const InvoiceBuilderPage = memo(function InvoiceBuilderPage({
               onRemoveRow={onRemoveRow}
               onDuplicateRow={onDuplicateRow}
               invalidRowIds={invalidRowIds}
+              tiers={tiers}
+              onEditTiers={onEditTiers}
             />
           </div>
 

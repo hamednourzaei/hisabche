@@ -10,6 +10,7 @@ import {
   useSaveOperationalDna,
   useSaveOnboardingProgress,
   apiClient,
+  useCreateProduct,
 } from '@hisabche/api'
 import { useLocale, useTranslations } from 'next-intl'
 import {
@@ -20,10 +21,24 @@ import {
   type Currency,
 } from '@hisabche/store'
 import { OnboardingPage } from '../onboarding-page'
+
+/** A typed amount: Persian/Arabic digits folded, separators dropped. Blank → 0; junk → null. */
+function parseTypedAmount(raw: string): number | null {
+  const folded = raw
+    .trim()
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[,٬\s]/g, '')
+    .replace('٫', '.')
+  if (folded === '') return 0
+  if (!/^\d+(\.\d+)?$/.test(folded)) return null
+  return Number(folded)
+}
 import { useCallback, useEffect, useMemo, memo, useRef, useState } from 'react'
 import { useAuthStore, useWorkspaceStore } from '@hisabche/store'
 import {
   inferOperationalDna,
+  isScheduleFirstIndustry,
   primaryIndustryKeyOf,
   canonicalIndustryTypes,
   suggestedOperatingAnswersFor,
@@ -178,7 +193,15 @@ export const OnboardingContainer = memo(function OnboardingContainer() {
 
   const [autosaveIssue, setAutosaveIssue] = useState<'failed' | 'unavailable' | null>(null)
   const [completionNotice, setCompletionNotice] = useState<string | null>(null)
+  const offersFirstService =
+    isScheduleFirstIndustry(primaryTrade ?? null) ||
+    (operatingAnswers as { takesAppointments?: unknown }).takesAppointments === 'yes'
   const [submitting, setSubmitting] = useState(false)
+  // Booking trades (owner, 5 Dec 2026): their usual class/session becomes their
+  // first real service at activation — what they typed, nothing invented.
+  const [firstServiceName, setFirstServiceName] = useState('')
+  const [firstServicePrice, setFirstServicePrice] = useState('')
+  const createProduct = useCreateProduct()
   const inFlight = useRef(false)
   const autosaveSeq = useRef(0)
   const lastResume = useRef<{ workspaceId: string | null; savedAt: number }>({
@@ -430,6 +453,29 @@ export const OnboardingContainer = memo(function OnboardingContainer() {
         setCompletionNotice(t('onboarding.recovery.draftNotSaved'))
       }
 
+      // 8. Their first service — after activation, never instead of it: a
+      // refusal here is said and the workspace stays active.
+      if (offersFirstService && firstServiceName.trim()) {
+        const price = parseTypedAmount(firstServicePrice)
+        if (price === null) {
+          setCompletionNotice(t('onboarding.firstService.priceNotUnderstood'))
+        } else {
+          try {
+            await createProduct.mutateAsync({
+              name: firstServiceName.trim(),
+              offeringType: 'service',
+              sellPrice: price,
+              quantity: 0,
+              minStockLevel: 0,
+            } as Parameters<typeof createProduct.mutateAsync>[0])
+          } catch (serviceError) {
+            setCompletionNotice(
+              apiErrorMessage(serviceError, t('onboarding.firstService.notCreated')),
+            )
+          }
+        }
+      }
+
       if (degraded) setCompletionNotice(t('onboarding.recovery.degraded'))
     } catch (error) {
       // Name the failed step and the exact prerequisites — never a generic
@@ -470,6 +516,10 @@ export const OnboardingContainer = memo(function OnboardingContainer() {
     completeOnboarding()
     push('/dashboard')
   }, [
+    offersFirstService,
+    firstServiceName,
+    firstServicePrice,
+    createProduct,
     businessNote,
     businessType,
     completeOnboarding,
@@ -582,6 +632,16 @@ export const OnboardingContainer = memo(function OnboardingContainer() {
       onSetOperatingAnswer={setOperatingAnswer}
       onComplete={handleComplete}
       submitting={submitting}
+      firstService={
+        offersFirstService
+          ? {
+              name: firstServiceName,
+              price: firstServicePrice,
+              onName: setFirstServiceName,
+              onPrice: setFirstServicePrice,
+            }
+          : undefined
+      }
       autosaveNotice={autosaveNotice}
       completionNotice={completionNotice ?? profileDiagnostic}
       noteRequired={selectedTrades.includes('other')}

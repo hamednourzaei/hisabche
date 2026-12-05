@@ -245,6 +245,7 @@ export const SHOWCASE_PROFILES: Record<IndustryKey, ShowcaseProfile> = {
   wedding: serviceBooking('wedding', ['title', 'packageTier', 'price']),
   security: serviceBooking('security', ['title', 'serviceTier', 'price']),
   consulting: serviceBooking('consulting', ['title', 'sessionDurationMin', 'price']),
+  translation: serviceBooking('translation', ['title', 'sessionDurationMin', 'price']),
   other: retailCatalog('other'),
 }
 

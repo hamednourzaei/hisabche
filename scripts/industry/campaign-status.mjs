@@ -388,7 +388,7 @@ for (const line of read('docs/industries/INDUSTRY-REGISTRY.md').split('\n')) {
     requirements: parseBuckets(cells[8]),
   })
 }
-if (REGISTRY.length !== 67) throw new Error(`registry parsed ${REGISTRY.length} rows, expected 67`)
+if (REGISTRY.length !== 68) throw new Error(`registry parsed ${REGISTRY.length} rows, expected 68`)
 
 /** Does this industry ask for the capability — as an ON feature or as a requirement? */
 const needs = (industry, capability) =>

@@ -37,10 +37,10 @@ import {
 } from '../index'
 
 describe('v11 Architecture & 67-Industry Acceptance', () => {
-  it('registers all 12 cores, 15 feature flags, and 67 industry packs with 10x67 matrices', () => {
+  it('registers all 12 cores, 15 feature flags, and 68 industry packs with 10x68 matrices', () => {
     expect(CORE_IDS).toHaveLength(12)
     expect(FEATURE_FLAG_KEYS).toHaveLength(15)
-    expect(INDUSTRY_KEYS).toHaveLength(67)
+    expect(INDUSTRY_KEYS).toHaveLength(68)
 
     let erpCells = 0
     let engagementCells = 0
@@ -64,8 +64,8 @@ describe('v11 Architecture & 67-Industry Acceptance', () => {
       engagementCells += engEntries.length
     }
 
-    expect(erpCells).toBe(670)
-    expect(engagementCells).toBe(670)
+    expect(erpCells).toBe(680)
+    expect(engagementCells).toBe(680)
   })
 
   it('enforces negative industry isolation (irrelevant capabilities excluded)', () => {

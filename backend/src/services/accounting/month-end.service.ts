@@ -50,12 +50,12 @@ import {
   type MonthEndPlan,
   type StepOutcome,
 } from './month-end.domain'
+import { SYSTEM_ACTOR } from '../system-actor'
 
 const assetsService = new AssetsService()
 const currencyService = new CurrencyService()
 
 /** The actor recorded on entries nobody pressed a button for. See the worker. */
-const SYSTEM_ACTOR = '00000000-0000-0000-0000-000000000000'
 
 export interface MonthEndInput {
   fromDate: string
