@@ -7,7 +7,10 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
 import { z } from 'zod'
 import {
+  AddParticipantSchema,
   AppointmentRescheduleSchema,
+  AttendanceChangeSchema,
+  ClassSessionsInputSchema,
   AppointmentStatusChangeSchema,
   CrmAppointmentInputSchema,
   allocateCapacityOrWaitlist,
@@ -17,6 +20,8 @@ import { requireCapability } from '../middleware/authorize.middleware'
 import { requireAnyProfileCapability } from '../middleware/profile-capability.middleware'
 import { requireWorkspaceContext } from '../middleware/workspace.middleware'
 import { AppointmentService } from '../services/crm/appointment.service'
+import { ClassSessionService } from '../services/crm/class-session.service'
+import { sendFailure } from '../errors/http-failure'
 
 export async function appointmentRoutes(fastify: FastifyInstance) {
   const service = new AppointmentService()
@@ -63,6 +68,9 @@ export async function appointmentRoutes(fastify: FastifyInstance) {
         return reply.status(201).send({ data: appointment })
       } catch (err: unknown) {
         const error = err as { code?: string; message?: string }
+        if (error.code === 'APPOINTMENT_ID_TAKEN') {
+          return reply.status(409).send({ error: 'Conflict', code: 'APPOINTMENT_ID_TAKEN' })
+        }
         if (error.code === 'SCHEDULE_OVERLAP') {
           return reply.status(409).send({
             error: 'Conflict',
@@ -166,6 +174,92 @@ export async function appointmentRoutes(fastify: FastifyInstance) {
         return reply.send({ data: row })
       } catch (err: unknown) {
         return lifecycleError(reply, err)
+      }
+    },
+  )
+
+  // ─── Classes (owner, 5 Dec 2026) ─────────────────────────────────────────
+  // Private/group, online link, weekly series, attendance per student, and an
+  // invoice for each student who attended (ClassSessionService).
+  const classes = new ClassSessionService()
+  const classFailure = (reply: FastifyReply, err: unknown, fallback: string) => {
+    const code = (err as { code?: string }).code
+    if (code === 'SCHEDULE_OVERLAP' || code === 'APPOINTMENT_CONFLICT')
+      return lifecycleError(reply, err)
+    return sendFailure(reply, fastify.log, err, fallback)
+  }
+  const invalid = (reply: FastifyReply, issues: unknown[]) =>
+    reply.status(400).send({ error: 'Bad Request', code: 'VALIDATION_ERROR', details: issues })
+
+  fastify.post('/api/appointments/classes', { preHandler: write }, async (request, reply) => {
+    const parsed = ClassSessionsInputSchema.safeParse(request.body)
+    if (!parsed.success) return invalid(reply, parsed.error.issues)
+    try {
+      const created = await classes.createSessions(request.tenancy.workspaceId, parsed.data)
+      return reply.status(201).send({ data: created })
+    } catch (err) {
+      return classFailure(reply, err, 'Failed to create the class')
+    }
+  })
+
+  fastify.get(
+    '/api/appointments/:id/participants',
+    { preHandler: read },
+    async (request, reply) => {
+      const params = idParams.safeParse(request.params)
+      if (!params.success) return invalid(reply, params.error.issues)
+      try {
+        const found = await classes.readClass(request.tenancy.workspaceId, params.data.id)
+        return reply.send({ data: found.participants, session: found.session })
+      } catch (err) {
+        return classFailure(reply, err, 'Failed to read the students')
+      }
+    },
+  )
+
+  fastify.post(
+    '/api/appointments/:id/participants',
+    { preHandler: write },
+    async (request, reply) => {
+      const params = idParams.safeParse(request.params)
+      const body = AddParticipantSchema.safeParse(request.body)
+      if (!params.success || !body.success) {
+        return invalid(reply, [...(params.error?.issues ?? []), ...(body.error?.issues ?? [])])
+      }
+      try {
+        const data = await classes.addParticipant(
+          request.tenancy.workspaceId,
+          params.data.id,
+          body.data.customerId,
+        )
+        return reply.status(201).send({ data })
+      } catch (err) {
+        return classFailure(reply, err, 'Failed to add the student')
+      }
+    },
+  )
+
+  fastify.put(
+    '/api/appointments/:id/participants/:customerId/attendance',
+    { preHandler: write },
+    async (request, reply) => {
+      const params = z
+        .object({ id: z.string().uuid(), customerId: z.string().uuid() })
+        .safeParse(request.params)
+      const body = AttendanceChangeSchema.safeParse(request.body)
+      if (!params.success || !body.success) {
+        return invalid(reply, [...(params.error?.issues ?? []), ...(body.error?.issues ?? [])])
+      }
+      try {
+        const data = await classes.markAttendance(
+          request.tenancy,
+          params.data.id,
+          params.data.customerId,
+          body.data.attendance,
+        )
+        return reply.send({ data })
+      } catch (err) {
+        return classFailure(reply, err, 'Failed to record attendance')
       }
     },
   )

@@ -112,6 +112,9 @@ const BACKGROUND_ENTITIES = [
   'service_delivery_sessions',
   'package_credit_ledger',
   'repair_tickets',
+  // A teacher's bookings (5 Dec 2026, docs/appointments-sync-01): the calendar
+  // opens offline. Written on the device by the local appointment routes.
+  'appointments',
   // Sync entity coverage: the server can now emit change-log rows for these
   // five. They are READ-ONLY on the device — the mapper below stores the
   // server's version so a reader can show it, not so the device can edit it.
@@ -367,6 +370,22 @@ const FROM_LOG: Record<DeltaEntity, (r: Record<string, unknown>) => Record<strin
     notes: str(r.notes),
     expires_at: str(r.expires_at),
     effective_date: str(r.effective_date) ?? '',
+    created_at: str(r.created_at) ?? nowIso(),
+    updated_at: str(r.updated_at) ?? nowIso(),
+    origin: 'server',
+    sync_state: 'synced',
+  }),
+  appointments: (r) => ({
+    id: r.id,
+    workspace_id: str(r.workspace_id) ?? '',
+    version: num(r.version) || 1,
+    customer_id: str(r.customer_id),
+    staff_employee_id: str(r.staff_employee_id),
+    service_product_id: str(r.service_product_id) ?? '',
+    start_time: str(r.start_time) ?? '',
+    end_time: str(r.end_time) ?? '',
+    status: str(r.status) ?? 'scheduled',
+    notes: str(r.notes),
     created_at: str(r.created_at) ?? nowIso(),
     updated_at: str(r.updated_at) ?? nowIso(),
     origin: 'server',
@@ -1080,6 +1099,7 @@ export const ENDPOINT_BY_ENTITY: Partial<Record<LocalTable, string>> = {
   service_delivery_sessions: '/service-delivery/sessions',
   courier_deliveries: '/deliveries/courier',
   delivery_vehicles: '/deliveries/fleet',
+  appointments: '/appointments',
   local_assets: '/finance/assets',
   local_crop_cycles: '/agriculture/crops',
   local_livestock_groups: '/agriculture/livestock',
@@ -1427,6 +1447,34 @@ async function pushEntry(entry: QueueEntry): Promise<unknown> {
       await apiClient.post(`/accounting/journal/${id}/reverse`, payload, { headers })
       return
     }
+  }
+
+  // A booking changed on the device (5 Dec 2026): a status or a move goes to
+  // its own route, which keeps the state machine and the clash rule. The
+  // create carries the device's id, so these find the same row.
+  if (entry.entity === 'appointments' && entry.operation === 'update') {
+    const payload = entry.payload as Record<string, unknown>
+    const id = String(payload.id ?? '')
+    if (!id) throw new Error('MISSING_APPOINTMENT_ID:appointments')
+    if (payload.action === 'status') {
+      await apiClient.patch(`/appointments/${id}/status`, { status: payload.status }, { headers })
+      return
+    }
+    if (payload.action === 'reschedule') {
+      await apiClient.patch(
+        `/appointments/${id}/reschedule`,
+        {
+          startTime: payload.startTime,
+          endTime: payload.endTime,
+          ...(payload.allowOverlap ? { allowOverlap: true } : {}),
+        },
+        { headers },
+      )
+      return
+    }
+    const unknown = new Error('UNKNOWN_APPOINTMENT_ACTION:appointments')
+    ;(unknown as unknown as { permanent: boolean }).permanent = true
+    throw unknown
   }
 
   if (entry.entity === 'local_manufacturing_defs') {

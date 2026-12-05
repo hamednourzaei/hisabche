@@ -4827,8 +4827,14 @@
       "namePlaceholder": "e.g. Private English class",
       "price": "Price",
       "pricePlaceholder": "Price per session (optional)",
-      "priceNotUnderstood": "The price could not be read, so the service was not created. Add it from products and services.",
-      "notCreated": "The first service was not created. Add it from products and services."
+      "priceNotUnderstood": "The price or length could not be read, so the service was not created. Add it from products and services.",
+      "notCreated": "The first service was not created. Add it from products and services.",
+      "length": "Length (minutes)",
+      "lengthPlaceholder": "Length of one session, e.g. 60 (optional)"
+    },
+    "goals": {
+      "title": "What do you want to do first?",
+      "hint": "Optional. These come first in your dashboard start list; nothing is hidden or added."
     }
   },
   "status": {
@@ -10599,7 +10605,14 @@
     "packageTerm1": "1 month",
     "packageTerm6": "6 months",
     "packageTerm12": "12 months",
-    "packageTermHint": "The term starts at the first use, not at the sale."
+    "packageTermHint": "The term starts at the first use, not at the sale.",
+    "sessionLength": "Usual session length (minutes)",
+    "sessionLengthPlaceholder": "e.g. 60",
+    "sessionLengthHint": "Calendar bookings end after this length. Blank means not stated.",
+    "sessionLengthInvalid": "Enter a number from 5 to 1440 minutes.",
+    "sessionLengthSave": "Save length",
+    "sessionLengthSaved": "Session length saved",
+    "sessionLengthSaveFailed": "The session length was not saved"
   },
   "table": {
     "columns": "Table settings",
@@ -16258,7 +16271,8 @@
       "appointment": "Appointment",
       "deliveryNote": "Delivery note",
       "courierDelivery": "Courier delivery",
-      "freightTrip": "Freight trip"
+      "freightTrip": "Freight trip",
+      "projectDeadline": "Project due"
     },
     "type": {
       "teamMeeting": "Team meeting",
@@ -16304,6 +16318,60 @@
     "saving": "Saving…",
     "save": "Book",
     "cancel": "Cancel",
-    "newOnDay": "Book a class or session on this day"
+    "newOnDay": "Book a class or session on this day",
+    "usualLength": "Usual length of this service: {minutes} minutes",
+    "classKind": "Class type",
+    "classPrivate": "Private",
+    "classGroup": "Group",
+    "otherStudents": "Other students in this class",
+    "removeStudent": "Remove from class",
+    "meetingUrl": "Online class link (optional)",
+    "repeatWeeks": "Repeat weekly (number of weeks)",
+    "meetingUrlInvalid": "The link must start with https:// or http://."
+  },
+  "classes": {
+    "title": "Students and attendance",
+    "loading": "Loading students…",
+    "loadFailed": "The student list could not be read.",
+    "migrationRequired": "Attendance is not enabled on the database yet.",
+    "join": "Join the online class",
+    "unnamed": "No name",
+    "invoiced": "Invoiced",
+    "present": "Present",
+    "absent": "Absent",
+    "excused": "Excused",
+    "marked": "Saved.",
+    "markedInvoiced": "Attendance saved and the invoice issued.",
+    "noPrice": "Attendance saved; this service has no price, so no invoice was issued.",
+    "invoiceRefused": "Attendance saved, but no invoice was issued: ",
+    "markFailed": "Attendance was not saved.",
+    "addStudent": "Add a student",
+    "addFailed": "The student was not added."
+  },
+  "translationJobs": {
+    "title": "Translation jobs",
+    "new": "New translation job",
+    "name": "Job title",
+    "client": "Customer",
+    "due": "Due",
+    "from": "From",
+    "to": "Into",
+    "sameLanguage": "The source and target languages must differ.",
+    "save": "Save job",
+    "saveFailed": "The translation job was not saved.",
+    "loading": "Loading…",
+    "loadFailed": "The job list could not be read.",
+    "empty": "No open translation jobs.",
+    "overdue": "Overdue",
+    "files": "Files and delivery",
+    "complete": "Done",
+    "deliver": "Deliver the translated file (PDF, Word, text — up to 5 MB)",
+    "tooLarge": "The file is larger than 5 MB.",
+    "uploadFailed": "The file was not delivered.",
+    "linkOnce": "Customer download link (shown only this once):",
+    "copy": "Copy link",
+    "copied": "Copied",
+    "downloads": "Downloads",
+    "newLink": "New link"
   }
 }

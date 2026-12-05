@@ -117,6 +117,10 @@ function from(table: string) {
     },
     not: (column: string, operator: string, value: unknown) => {
       if (operator === 'is') filters.push((row) => (row[column] ?? null) !== value)
+      if (operator === 'in') {
+        const listed = String(value).replace(/[()]/g, '').split(',')
+        filters.push((row) => !listed.includes(String(row[column] ?? '')))
+      }
       return builder
     },
     gte: (column: string, value: string) => {
@@ -304,6 +308,41 @@ describe('operational calendar — the merged axis', () => {
     ]
     const result = await service.list(ctx, WINDOW)
     expect(result.items.find((item) => item.id === 'apt-public')?.title).toBe('شرکت الف')
+  })
+
+  it('a project due in the window shows on its day; a finished one and another workspace’s do not', async () => {
+    tables.projects = [
+      {
+        id: 'prj-due',
+        workspace_id: WS,
+        name: 'ترجمهٔ قرارداد',
+        end_date: '2026-12-05',
+        status: 'in_progress',
+      },
+      {
+        id: 'prj-done',
+        workspace_id: WS,
+        name: 'done',
+        end_date: '2026-12-05',
+        status: 'completed',
+      },
+      {
+        id: 'prj-other',
+        workspace_id: 'other-ws',
+        name: 'x',
+        end_date: '2026-12-05',
+        status: 'planning',
+      },
+    ]
+    const result = await service.list(ctx, WINDOW)
+    const due = result.items.filter((item) => item.kind === 'project_deadline')
+    expect(due.map((item) => item.id)).toEqual(['prj-due'])
+    expect(due[0]).toMatchObject({
+      allDay: true,
+      startsAt: '2026-12-05',
+      editable: false,
+      href: '/projects/prj-due',
+    })
   })
 
   it('a failed name lookup is an error, not a nameless calendar', async () => {

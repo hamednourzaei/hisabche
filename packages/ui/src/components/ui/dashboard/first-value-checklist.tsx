@@ -15,7 +15,12 @@
 import React, { memo, useMemo } from 'react'
 import { useTranslations } from 'next-intl'
 import { CheckCircle2, Circle, ArrowRight, Sparkles, AlertCircle } from 'lucide-react'
-import { firstValueSteps, type FirstValueCompletion } from '@hisabche/validation'
+import {
+  firstValueSteps,
+  orderByGoals,
+  type FirstValueStepId,
+  type FirstValueCompletion,
+} from '@hisabche/validation'
 import { useOperationalDna } from '../../../hooks/use-operational-dna'
 import { useLocalePush } from '../../../hooks/use-locale-push'
 import { cn } from '../../../lib/utils'
@@ -25,6 +30,8 @@ export interface FirstValueChecklistProps {
   hasCustomers: boolean
   hasInvoices: boolean
   hasSessions?: boolean
+  /** Onboarding goals: these steps first (ordering only, 5 Dec 2026). */
+  goals?: readonly FirstValueStepId[] | undefined
   /** At least one core read failed: do not present the steps as pending. */
   unavailable?: boolean
   className?: string
@@ -37,6 +44,7 @@ export const FirstValueChecklist = memo(function FirstValueChecklist({
   hasCustomers,
   hasInvoices,
   hasSessions = false,
+  goals,
   unavailable = false,
   className,
 }: FirstValueChecklistProps) {
@@ -51,11 +59,14 @@ export const FirstValueChecklist = memo(function FirstValueChecklist({
       invoices: hasInvoices,
       sessions: hasSessions,
     }
-    return firstValueSteps(resolution.dna, resolution.activeModules).map((step) => ({
-      ...step,
-      completed: done[step.completesOn],
-    }))
+    return orderByGoals(firstValueSteps(resolution.dna, resolution.activeModules), goals).map(
+      (step) => ({
+        ...step,
+        completed: done[step.completesOn],
+      }),
+    )
   }, [
+    goals,
     resolution.dna,
     resolution.activeModules,
     hasProducts,

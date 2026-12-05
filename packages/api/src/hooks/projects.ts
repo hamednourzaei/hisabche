@@ -16,6 +16,7 @@ import { applyOptimisticPatch, rollbackOptimisticPatch } from '../lib/optimistic
 import { apiClient, localRequest } from '../lib/client'
 import { useAuthReady } from './useAuthReady'
 import { useRealtime } from './useRealtime'
+import { CALENDAR_QUERY_ROOT } from './calendar-query-key'
 
 export const projectKeys = {
   all: ['projects'] as const,
@@ -391,5 +392,145 @@ export function useApproveProjectTime() {
         {},
       ))!,
     onSuccess: () => qc.invalidateQueries({ queryKey: projectKeys.all }),
+  })
+}
+
+// ─── Translation jobs (owner, 5 Dec 2026) ──────────────────────────────────
+// A translation is a project with two languages; its translated files are
+// deliveries with a private customer link (docs/translation-projects-01).
+
+export interface TranslationJobRecord {
+  id: string
+  name: string
+  status: string
+  /** YYYY-MM-DD — the project's end_date. */
+  dueDate: string | null
+  clientId: string | null
+  clientName: string | null
+  sourceLanguage: string | null
+  targetLanguage: string | null
+}
+
+export interface ProjectDeliveryRecord {
+  id: string
+  fileName: string
+  mimeType: string
+  sizeBytes: number
+  note: string | null
+  linkExpiresAt: string
+  downloadCount: number
+  lastDownloadedAt: string | null
+  createdAt: string
+  /** Only in the answer that made or renewed the link — never readable again. */
+  link?: string | undefined
+}
+
+const translationKeys = {
+  jobs: ['translation', 'jobs'] as const,
+  deliveries: (projectId: string) => ['translation', 'deliveries', projectId] as const,
+}
+
+export function useTranslationJobs(enabled = true) {
+  const authReady = useAuthReady()
+  return useQuery({
+    queryKey: translationKeys.jobs,
+    queryFn: async () => {
+      const { data } = await apiClient.get<{ data: TranslationJobRecord[] }>('/translation/jobs')
+      return Array.isArray(data.data) ? data.data : []
+    },
+    enabled: authReady && enabled,
+    staleTime: 30_000,
+  })
+}
+
+/** Create the job as a project, then set its languages. */
+export function useCreateTranslationJob() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (input: {
+      name: string
+      clientId: string | null
+      dueDate: string | null
+      sourceLanguage: string
+      targetLanguage: string
+    }) => {
+      const { data: project } = await apiClient.post<{ id?: string; data?: { id: string } }>(
+        '/projects',
+        {
+          name: input.name,
+          clientId: input.clientId,
+          ...(input.dueDate ? { endDate: input.dueDate } : {}),
+          status: 'in_progress',
+        },
+      )
+      const id = project.id ?? project.data?.id
+      if (!id) throw new Error('PROJECT_NOT_CREATED')
+      await apiClient.put(`/projects/${id}/translation`, {
+        sourceLanguage: input.sourceLanguage,
+        targetLanguage: input.targetLanguage,
+      })
+      return { id }
+    },
+    onSettled: () => {
+      qc.invalidateQueries({ queryKey: translationKeys.jobs })
+      qc.invalidateQueries({ queryKey: projectKeys.all })
+      qc.invalidateQueries({ queryKey: CALENDAR_QUERY_ROOT })
+    },
+  })
+}
+
+export function useProjectDeliveries(projectId: string | null) {
+  const authReady = useAuthReady()
+  return useQuery({
+    queryKey: translationKeys.deliveries(projectId ?? ''),
+    queryFn: async () => {
+      const { data } = await apiClient.get<{ data: ProjectDeliveryRecord[] }>(
+        `/projects/${projectId}/deliveries`,
+      )
+      return Array.isArray(data.data) ? data.data : []
+    },
+    enabled: authReady && Boolean(projectId),
+    staleTime: 30_000,
+  })
+}
+
+export function useAddProjectDelivery(projectId: string) {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (input: { base64: string; fileName: string; note?: string | undefined }) => {
+      const { data } = await apiClient.post<{ data: ProjectDeliveryRecord }>(
+        `/projects/${projectId}/deliveries`,
+        input,
+      )
+      return data.data
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: translationKeys.deliveries(projectId) }),
+  })
+}
+
+export function useRenewDeliveryLink(projectId: string) {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (deliveryId: string) => {
+      const { data } = await apiClient.post<{ data: ProjectDeliveryRecord }>(
+        `/projects/${projectId}/deliveries/${deliveryId}/link`,
+      )
+      return data.data
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: translationKeys.deliveries(projectId) }),
+  })
+}
+
+export function useCompleteTranslationJob() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (id: string) => {
+      await apiClient.patch(`/projects/${id}`, { status: 'completed' })
+      return id
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: translationKeys.jobs })
+      qc.invalidateQueries({ queryKey: projectKeys.all })
+    },
   })
 }

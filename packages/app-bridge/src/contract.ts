@@ -174,6 +174,9 @@ export const localTableSchema = z.enum([
   'local_manufacturing_defs',
   'local_approval_queue',
   'local_vertical_ops',
+  // v44: bookings (classes, sessions) — pulled, and written offline by the
+  // local appointment routes; pushed through the appointment endpoints.
+  'appointments',
 ])
 
 export type LocalTable = z.infer<typeof localTableSchema>

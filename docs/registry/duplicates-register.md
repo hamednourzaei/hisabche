@@ -1,7 +1,7 @@
 # Live Product Surface Registry — Duplicates & Cross-Check Register
 
 - **scope_paths:** `docs/registry/*.md`, `packages/ui/src/components/ui/**`, `packages/app-shell/src/**`, `backend/src/services/**`, `packages/api/src/**`, `docs/*-migration.sql`
-- **last_verified_commit:** `5e069ab5`
+- **last_verified_commit:** `38f1cb1d`
 - **last_verified_date:** `2026-12-05`
 - **entry_count:** `16`
 

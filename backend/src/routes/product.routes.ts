@@ -9,8 +9,8 @@ import {
   buildBarcodeLabelHtml,
   buildBarcodeLabelZpl,
   flagFilter,
-  type CreateProduct,
-  type UpdateProduct,
+  createProductSchema,
+  updateProductSchema,
   stockWasteSchema,
   unitSchema,
 } from '@hisabche/validation'
@@ -38,6 +38,23 @@ const REFUSAL_FIELD: Record<string, string> = {
   PRODUCT_WAREHOUSE_REQUIRED: 'warehouseId',
   PRODUCT_WAREHOUSE_NOT_FOUND: 'warehouseId',
   PRODUCT_QUANTITY_INVALID: 'quantity',
+}
+
+/** The body of PATCH /api/products/:id — the id comes from the URL, not the body. */
+const updateBodySchema = updateProductSchema.omit({ id: true })
+
+/**
+ * A body the shared product schema refuses (a negative price, a length out of
+ * range, a name missing): 400 with each field path, before the service runs.
+ * The route used to cast the body unchecked (gap found 5 Dec 2026).
+ */
+function sendInvalidBody(reply: FastifyReply, error: z.ZodError) {
+  return reply.code(400).send({
+    error: 'VALIDATION_ERROR',
+    code: 'VALIDATION_ERROR',
+    message: 'VALIDATION_ERROR',
+    details: error.issues.map((issue) => ({ path: issue.path, message: issue.message })),
+  })
 }
 
 function sendRefusal(reply: FastifyReply, err: ValidationError) {
@@ -274,7 +291,9 @@ export async function productRoutes(fastify: FastifyInstance) {
     },
     async (request: FastifyRequest, reply: FastifyReply) => {
       try {
-        const body = request.body as CreateProduct
+        const parsed = createProductSchema.safeParse(request.body)
+        if (!parsed.success) return sendInvalidBody(reply, parsed.error)
+        const body = parsed.data
         const { workspaceId } = request.tenancy
         const product = await productService.create(request.tenancy, body, {
           clientRequestId: readClientRequestId(request),
@@ -315,7 +334,9 @@ export async function productRoutes(fastify: FastifyInstance) {
     async (request: FastifyRequest, reply: FastifyReply) => {
       try {
         const { id } = request.params as { id: string }
-        const body = request.body as UpdateProduct
+        const parsed = updateBodySchema.safeParse(request.body)
+        if (!parsed.success) return sendInvalidBody(reply, parsed.error)
+        const body = { ...parsed.data, id }
         const { workspaceId } = request.tenancy
         const product = await productService.update(id, request.tenancy, body)
 

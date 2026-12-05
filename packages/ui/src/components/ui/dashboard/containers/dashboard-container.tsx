@@ -33,6 +33,7 @@ import { X } from 'lucide-react'
 import { FirstValueChecklist } from '../first-value-checklist'
 import { usePageLook } from '../../../../lib/page-look'
 import { useBusinessProfile } from '../../../../hooks/use-business-profile'
+import { TranslationJobsPanel } from '../translation-jobs-panel'
 import { useActionAvailability } from '../../../../lib/capability'
 // import { NAV_ITEMS } from '../../../../lib/menu/nav-items'
 import { RegisterCustomizer } from '../../register-customizer'
@@ -553,11 +554,17 @@ export function DashboardContainer() {
         onCalendarArchiveEvent={(id) => archiveCalendarEvent.mutate(id)}
       />
 
+      {/* A translator works in jobs with due days and delivered files (5 Dec 2026). */}
+      {businessTypes.includes('translation') ? (
+        <TranslationJobsPanel t={t} lang={routeLang ?? 'fa'} />
+      ) : null}
+
       <FirstValueChecklist
         hasProducts={hasProducts}
         hasCustomers={hasCustomers}
         hasInvoices={hasInvoices}
         hasSessions={hasSessions}
+        goals={operationalProfile.data?.onboarding?.answers.goals}
         unavailable={prods.isError || custs.isError || invs.isError}
       />
 

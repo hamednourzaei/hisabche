@@ -30,6 +30,7 @@ import {
   useMyCapabilities,
   usePendingBookings,
   useProducts,
+  useProduct,
   usePublicLinks,
   useReplaceAvailabilityRules,
   useRevokePublicLink,
@@ -178,6 +179,17 @@ export function PublicExperienceHubContainer() {
   const [selectedPageId, setSelectedPageId] = useState('')
   const [bpServiceId, setBpServiceId] = useState('')
   const [bpDuration, setBpDuration] = useState('30')
+  // The service's usual length (5 Dec 2026) is the slot length on the page —
+  // until the owner types one for this page, which then wins.
+  const [bpDurationTouched, setBpDurationTouched] = useState(false)
+  const bpServiceDetail = useProduct(bpServiceId || undefined)
+  const bpServiceLength =
+    typeof (bpServiceDetail.data as { sessionDurationMin?: unknown } | undefined)
+      ?.sessionDurationMin === 'number'
+      ? (bpServiceDetail.data as { sessionDurationMin: number }).sessionDurationMin
+      : null
+  const effectiveBpDuration =
+    !bpDurationTouched && bpServiceLength !== null ? String(bpServiceLength) : bpDuration
   const [bpBufferBefore, setBpBufferBefore] = useState('0')
   const [bpBufferAfter, setBpBufferAfter] = useState('0')
 
@@ -789,7 +801,10 @@ export function PublicExperienceHubContainer() {
                       <div className="col-span-2">
                         <SelectField
                           value={bpServiceId}
-                          onChange={setBpServiceId}
+                          onChange={(value) => {
+                            setBpServiceId(value)
+                            setBpDurationTouched(false)
+                          }}
                           options={(productsQuery.data?.products ?? []).map((p) => ({
                             value: p.id ?? '',
                             label: p.name,
@@ -799,8 +814,11 @@ export function PublicExperienceHubContainer() {
                       </div>
                       <Input
                         type="number"
-                        value={bpDuration}
-                        onChange={(e) => setBpDuration(e.target.value)}
+                        value={effectiveBpDuration}
+                        onChange={(e) => {
+                          setBpDurationTouched(true)
+                          setBpDuration(e.target.value)
+                        }}
                         placeholder="30"
                       />
                       <Input
@@ -831,7 +849,7 @@ export function PublicExperienceHubContainer() {
                           })),
                           {
                             serviceProductId: bpServiceId,
-                            durationMin: Math.max(5, Number(bpDuration) || 30),
+                            durationMin: Math.max(5, Number(effectiveBpDuration) || 30),
                             bufferBeforeMin: Math.max(0, Number(bpBufferBefore) || 0),
                             bufferAfterMin: Math.max(0, Number(bpBufferAfter) || 0),
                             priceDisplay: 'live' as const,
@@ -845,6 +863,7 @@ export function PublicExperienceHubContainer() {
                             services: merged,
                           })
                           setBpServiceId('')
+                          setBpDurationTouched(false)
                           setBpBufferBefore('0')
                           toast.success(t('hub.booking.saveService'))
                         } catch (err) {

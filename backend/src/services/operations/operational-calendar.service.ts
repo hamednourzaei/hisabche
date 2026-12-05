@@ -292,6 +292,43 @@ export class OperationalCalendarService {
       )
     }
 
+    // A project's due day (owner, 5 Dec 2026: a translator sees every deadline).
+    // Only columns every database has; a finished or cancelled project is not due.
+    if (wants('project_deadline')) {
+      const { data, error } = await supabase
+        .from('projects')
+        .select('id, name, end_date, status')
+        .eq('workspace_id', ctx.workspaceId)
+        .gte('end_date', query.from.slice(0, 10))
+        .lte('end_date', query.to.slice(0, 10))
+        .not('status', 'in', '(completed,cancelled)')
+        .order('end_date', { ascending: true })
+        .limit(SOURCE_LIMIT)
+      if (error) fail(error, 'Failed to read project deadlines')
+      const rows = (data ?? []) as Array<{
+        id: string
+        name: string
+        end_date: string
+        status: string
+      }>
+      if (rows.length === SOURCE_LIMIT) truncated = true
+      sources.push(
+        rows.map((row) => ({
+          id: row.id,
+          kind: 'project_deadline' as const,
+          title: row.name,
+          startsAt: row.end_date,
+          endsAt: null,
+          allDay: true,
+          status: row.status,
+          branchId: null,
+          assigneeUserId: null,
+          editable: false,
+          href: '/projects/' + row.id,
+        })),
+      )
+    }
+
     if (wants('freight_trip')) {
       const { data, error } = await supabase
         .from('freight_trips')

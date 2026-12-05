@@ -1084,12 +1084,137 @@ export function useCreateAppointment() {
       /** Keep a solo booking that shares its hour (group class) — after a warning. */
       allowOverlap?: boolean | undefined
     }) => {
+      // Offline-capable (5 Dec 2026): on a device the booking is written by the
+      // local engine and queued with its own id (local-engine routes/appointments.ts).
+      if (executionSiteFor('invoice.create') === 'device') {
+        const local = await localRequest<{ data: AppointmentRecord }>(
+          'POST',
+          '/appointments',
+          input,
+        )
+        if (local) return local.data
+      }
       const { data } = await apiClient.post<{ data: AppointmentRecord }>('/appointments', input)
       return data.data
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: universalCoreKeys.appointments() })
       queryClient.invalidateQueries({ queryKey: CALENDAR_QUERY_ROOT })
+    },
+  })
+}
+
+// ─── Classes: private/group, online link, weekly series, attendance (5 Dec 2026)
+
+export interface ClassParticipantRecord {
+  /** Null for a booking made before class-sessions-01 that was never marked. */
+  id: string | null
+  customerId: string
+  customerName: string
+  attendance: 'expected' | 'present' | 'absent' | 'excused'
+  invoiceId: string | null
+  markedAt: string | null
+}
+
+export interface ClassSessionRecord {
+  classKind: 'private' | 'group' | null
+  /** http(s) only — the server refuses any other scheme. */
+  meetingUrl: string | null
+  capacity: number | null
+  recurrenceGroupId: string | null
+}
+
+export function useCreateClassSessions() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (input: {
+      classKind: 'private' | 'group'
+      customerIds: string[]
+      serviceProductId: string
+      staffEmployeeId?: string | undefined
+      startTime: string
+      endTime: string
+      repeatWeeks?: number | undefined
+      meetingUrl?: string | undefined
+      capacity?: number | undefined
+      notes?: string | undefined
+      allowOverlap?: boolean | undefined
+    }) => {
+      const { data } = await apiClient.post<{
+        data: { recurrenceGroupId: string | null; appointmentIds: string[] }
+      }>('/appointments/classes', input)
+      return data.data
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: universalCoreKeys.appointments() })
+      queryClient.invalidateQueries({ queryKey: CALENDAR_QUERY_ROOT })
+    },
+  })
+}
+
+const classParticipantsKey = (appointmentId: string) =>
+  ['appointments', 'participants', appointmentId] as const
+
+export function useClassParticipants(appointmentId: string | null | undefined) {
+  const authReady = useAuthReady()
+  return useQuery({
+    queryKey: classParticipantsKey(appointmentId ?? ''),
+    queryFn: async () => {
+      const { data } = await apiClient.get<{
+        data: ClassParticipantRecord[]
+        session?: ClassSessionRecord | undefined
+      }>(`/appointments/${appointmentId}/participants`)
+      const session: ClassSessionRecord = data.session ?? {
+        classKind: null,
+        meetingUrl: null,
+        capacity: null,
+        recurrenceGroupId: null,
+      }
+      return { participants: asList<ClassParticipantRecord>(data.data), session }
+    },
+    enabled: authReady && Boolean(appointmentId),
+    staleTime: 30_000,
+  })
+}
+
+export function useAddClassParticipant(appointmentId: string) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (customerId: string) => {
+      const { data } = await apiClient.post<{ data: ClassParticipantRecord[] }>(
+        `/appointments/${appointmentId}/participants`,
+        { customerId },
+      )
+      return data.data
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: classParticipantsKey(appointmentId) })
+    },
+  })
+}
+
+export function useMarkClassAttendance(appointmentId: string) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (input: {
+      customerId: string
+      attendance: 'present' | 'absent' | 'excused'
+    }) => {
+      const { data } = await apiClient.put<{
+        data: {
+          participant: ClassParticipantRecord
+          invoiceId: string | null
+          invoiceRefusal: string | null
+        }
+      }>(`/appointments/${appointmentId}/participants/${input.customerId}/attendance`, {
+        attendance: input.attendance,
+      })
+      return data.data
+    },
+    onSuccess: (result) => {
+      queryClient.invalidateQueries({ queryKey: classParticipantsKey(appointmentId) })
+      // A present student was invoiced: every money figure moved.
+      if (result.invoiceId) queryClient.invalidateQueries({ queryKey: invoiceKeys.all })
     },
   })
 }

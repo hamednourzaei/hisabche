@@ -91,6 +91,10 @@ export const syncEntitySchema = z.enum([
   'service_delivery_sessions',
   'package_credit_ledger',
   'repair_tickets',
+  // A teacher's calendar offline (5 Dec 2026): bookings are pulled; a device's
+  // new booking or status change travels by the appointment routes, never /sync/push.
+  // Needs docs/appointments-sync-01-migration.sql.
+  'appointments',
   // Sync entity coverage: the five server-owned tables a local route reads but
   // no pull delivered until the change-log migration was applied. They are
   // PULL-ONLY — their rows are money, stock or the chart of accounts, so a

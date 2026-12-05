@@ -12,7 +12,7 @@
 // 4. No hardcoded currency (AFN default removed).
 // ============================================
 
-export const SCHEMA_VERSION = 43
+export const SCHEMA_VERSION = 44
 
 import { BOOKS_STOCK_STATEMENTS } from './local-books-schema'
 import { SALES_SIDE_STATEMENTS } from './local-sales-schema'
@@ -25,6 +25,7 @@ import {
   PAYMENT_GATEWAY_EVENTS_STATEMENTS,
   INVOICE_DRAFTS_STATEMENTS,
   VERTICAL_OPS_STATEMENTS,
+  APPOINTMENTS_STATEMENTS,
 } from './local-universal-core-schema'
 
 export const CREATE_STATEMENTS: readonly string[] = [
@@ -45,6 +46,7 @@ export const CREATE_STATEMENTS: readonly string[] = [
     is_active INTEGER NOT NULL DEFAULT 1,
     offering_type TEXT NOT NULL DEFAULT 'goods',
     package_term_months INTEGER,
+    session_duration_min INTEGER,
     image_url TEXT,
     created_at TEXT NOT NULL DEFAULT '',
     updated_at TEXT NOT NULL,
@@ -743,6 +745,7 @@ export const CREATE_STATEMENTS: readonly string[] = [
   ...PAYMENT_GATEWAY_EVENTS_STATEMENTS,
   ...INVOICE_DRAFTS_STATEMENTS,
   ...VERTICAL_OPS_STATEMENTS,
+  ...APPOINTMENTS_STATEMENTS,
 ]
 
 /** Columns that may be written per table — anything else in a payload is dropped. */
@@ -762,6 +765,7 @@ export const WRITABLE_COLUMNS: Record<string, readonly string[]> = {
     'wholesale_price',
     'is_active',
     'image_url',
+    'session_duration_min',
     'created_at',
     'updated_at',
     'deleted_at',
@@ -1389,6 +1393,22 @@ export const WRITABLE_COLUMNS: Record<string, readonly string[]> = {
     'created_at',
     'updated_at',
     'deleted_at',
+    'origin',
+    'sync_state',
+  ],
+  appointments: [
+    'id',
+    'workspace_id',
+    'version',
+    'customer_id',
+    'staff_employee_id',
+    'service_product_id',
+    'start_time',
+    'end_time',
+    'status',
+    'notes',
+    'created_at',
+    'updated_at',
     'origin',
     'sync_state',
   ],

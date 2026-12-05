@@ -63,6 +63,7 @@ export class AppointmentService {
   async createAppointment(
     workspaceId: string,
     input: {
+      id?: string | undefined
       customerId: string
       staffEmployeeId?: string | undefined
       serviceProductId: string
@@ -72,6 +73,17 @@ export class AppointmentService {
       allowOverlap?: boolean | undefined
     },
   ) {
+    // A device's retried create (offline queue): the first booking answers.
+    if (input.id) {
+      const { data: existing, error: existingError } = await this.db
+        .from('appointments')
+        .select('*')
+        .eq('workspace_id', workspaceId)
+        .eq('id', input.id)
+        .maybeSingle()
+      if (existingError) throw existingError
+      if (existing) return existing
+    }
     const staffEmployeeId = input.staffEmployeeId ?? null
     await this.refuseClash(
       workspaceId,
@@ -84,6 +96,7 @@ export class AppointmentService {
     const { data, error } = await this.db
       .from('appointments')
       .insert({
+        ...(input.id ? { id: input.id } : {}),
         workspace_id: workspaceId,
         customer_id: input.customerId,
         staff_employee_id: staffEmployeeId,
@@ -98,6 +111,12 @@ export class AppointmentService {
 
     // 23P01 = exclusion_violation: a concurrent booking took the window between the
     // check above and this insert (docs/appointment-conflict-02-migration.sql).
+    // The id is taken by a row this workspace cannot see: never overwrite it.
+    if ((error as { code?: string } | null)?.code === '23505' && input.id) {
+      const taken = new Error('APPOINTMENT_ID_TAKEN')
+      ;(taken as { code?: string }).code = 'APPOINTMENT_ID_TAKEN'
+      throw taken
+    }
     if ((error as { code?: string } | null)?.code === '23P01') {
       const clash = new Error(
         'APPOINTMENT_CONFLICT: Selected staff member is already booked during this time window.',
@@ -145,7 +164,7 @@ export class AppointmentService {
    * exclusion constraint agrees); a solo clash is SCHEDULE_OVERLAP, which the
    * person may override knowingly (group class).
    */
-  private async refuseClash(
+  async refuseClash(
     workspaceId: string,
     staffEmployeeId: string | null,
     window: { startTime: string; endTime: string },

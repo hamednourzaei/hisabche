@@ -363,6 +363,9 @@ export const FEATURE_REGISTRY = {
   'hr.commission': { execution: 'server', plans: ALL },
   'finance.currency_exchange': { execution: 'server', plans: ALL },
   'trade.appointments': { execution: 'server', plans: CLOUD },
+  // A booking made, held or moved on the device (5 Dec 2026): the local engine's
+  // routes/appointments.ts, queued to the same server routes.
+  'trade.appointments_device': { execution: 'local', plans: CLOUD },
   'operations.service_delivery': { execution: 'local', plans: ALL },
   // Suspending ONE package GRANT is a manager's decision recorded on the server (append-only events): online only.
   'operations.pkg_suspension': { execution: 'server', plans: ALL },

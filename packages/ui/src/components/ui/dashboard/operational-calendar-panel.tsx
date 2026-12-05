@@ -18,7 +18,7 @@
 // ============================================
 
 import { CalendarDays, ChevronLeft, ChevronRight, Clock, Plus } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 
 import {
   addIsoDays,
@@ -78,6 +78,11 @@ export interface OperationalCalendarPanelProps {
   onNewBooking?: ((day: string) => void) | undefined
   /** Offered with `actionError` when the refusal can be overridden knowingly. */
   onActionRetry?: (() => void) | undefined
+  /**
+   * More about one booking in its drawer (a class's students and attendance).
+   * Passed by the screen so this panel stays presentational.
+   */
+  renderBookingDetail?: ((appointmentId: string) => ReactNode) | undefined
 }
 
 const KIND_KEY: Record<CalendarItem['kind'], string> = {
@@ -86,6 +91,7 @@ const KIND_KEY: Record<CalendarItem['kind'], string> = {
   delivery_note: 'opsCalendar.kind.deliveryNote',
   courier_delivery: 'opsCalendar.kind.courierDelivery',
   freight_trip: 'opsCalendar.kind.freightTrip',
+  project_deadline: 'opsCalendar.kind.projectDeadline',
 }
 
 function dayKeyOf(item: CalendarItem): string {
@@ -163,6 +169,7 @@ export function OperationalCalendarPanel({
   actionError = null,
   onNewBooking,
   onActionRetry,
+  renderBookingDetail,
 }: OperationalCalendarPanelProps) {
   const [view, setView] = useState<CalendarPanelView>('month')
   // The day whose summary is shown under the grid: hover previews it, a tap
@@ -661,6 +668,9 @@ export function OperationalCalendarPanel({
               </button>
             ) : null}
           </div>
+          {editing.kind === 'appointment' && renderBookingDetail
+            ? renderBookingDetail(editing.id)
+            : null}
         </div>
       ) : null}
 

@@ -1090,6 +1090,32 @@ export const INVOICE_DRAFTS_STATEMENTS: readonly string[] = [
 ]
 
 // ─── 11. Single-Core Vertical Operation Records (v43, 13 capabilities) ──
+/**
+ * v44 (owner, 5 Dec 2026): a teacher's or translator's bookings on the device.
+ * Same columns the server's pull carries (docs/appointments-sync-01), plus the
+ * local sync markers. The clash rule and the state machine are the local
+ * routes' (packages/local-engine/src/routes/appointments.ts) and the server's.
+ */
+export const APPOINTMENTS_STATEMENTS: readonly string[] = [
+  `CREATE TABLE IF NOT EXISTS appointments (
+    id TEXT PRIMARY KEY,
+    workspace_id TEXT NOT NULL DEFAULT '',
+    version INTEGER NOT NULL DEFAULT 1,
+    customer_id TEXT,
+    staff_employee_id TEXT,
+    service_product_id TEXT NOT NULL DEFAULT '',
+    start_time TEXT NOT NULL,
+    end_time TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'scheduled',
+    notes TEXT,
+    created_at TEXT NOT NULL DEFAULT '',
+    updated_at TEXT NOT NULL DEFAULT '',
+    origin TEXT NOT NULL DEFAULT 'local',
+    sync_state TEXT NOT NULL DEFAULT 'local_only'
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_appointments_ws_start ON appointments(workspace_id, start_time)`,
+]
+
 export const VERTICAL_OPS_STATEMENTS: readonly string[] = [
   `CREATE TABLE IF NOT EXISTS local_vertical_ops (
     id TEXT PRIMARY KEY,

@@ -102,6 +102,7 @@ export const PULLED_TABLES: readonly LocalTable[] = [
   'service_delivery_sessions',
   'package_credit_ledger',
   'repair_tickets',
+  'appointments',
   // Sync entity coverage — the server now emits change-log rows for all five.
   'cost_layer',
   'stock_batches',

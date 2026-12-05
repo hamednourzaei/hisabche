@@ -40,6 +40,8 @@ export const CALENDAR_ITEM_KINDS = [
   'delivery_note',
   'courier_delivery',
   'freight_trip',
+  /** A project's due day (end_date) — a translation's deadline (5 Dec 2026). */
+  'project_deadline',
 ] as const
 
 export type CalendarItemKind = (typeof CALENDAR_ITEM_KINDS)[number]

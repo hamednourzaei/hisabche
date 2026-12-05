@@ -57,6 +57,7 @@ import { registerPackageCreditsRoutes } from './routes/package-credits'
 import { registerCourierDeliveryRoutes } from './routes/courier-deliveries'
 import { registerServiceDeliveryRoutes } from './routes/service-delivery'
 import { registerBookingsRoutes } from './routes/bookings'
+import { registerAppointmentsRoutes } from './routes/appointments'
 import { registerTaxRoutes } from './routes/tax'
 import { registerWarehouseRoutes } from './routes/warehouses'
 import { registerWorkspaceProfileRoutes } from './routes/workspace-profile'
@@ -174,6 +175,7 @@ export function createLocalEngine(db: LocalDb): LocalEngine {
   registerCourierDeliveryRoutes(router)
   registerServiceDeliveryRoutes(router)
   registerBookingsRoutes(router)
+  registerAppointmentsRoutes(router)
   registerTaxRoutes(router)
   registerAssetRoutes(router)
   registerAgricultureRoutes(router)

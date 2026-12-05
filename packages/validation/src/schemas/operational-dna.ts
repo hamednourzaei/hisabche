@@ -8,6 +8,7 @@
 // ============================================
 
 import { z } from 'zod'
+import { FIRST_VALUE_STEP_IDS } from './first-value-ids'
 import { resolveCapabilityPlan, type CapabilityResolution } from './business-capabilities'
 
 // ─── AXIS 1: Offering Model ──────────────────────────────────────────
@@ -1419,6 +1420,9 @@ export const onboardingProgressSchema = z
         businessNote: z.string().max(2000).nullable().optional(),
         /** Epoch ms of the save that produced this draft; recency reconciliation. */
         savedAt: z.number().int().nonnegative().optional(),
+        // Onboarding «goals» (owner, 5 Dec 2026): which first-value steps come
+        // first. Additive + optional; ordering only, never a permission.
+        goals: z.array(z.enum(FIRST_VALUE_STEP_IDS)).max(4).optional(),
       })
       .strict(),
   })

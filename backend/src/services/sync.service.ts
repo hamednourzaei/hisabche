@@ -95,6 +95,7 @@ const ENTITY_TABLE: Record<SyncEntity, string> = {
   service_delivery_sessions: 'service_delivery_sessions',
   package_credit_ledger: 'package_credit_ledger',
   repair_tickets: 'repair_tickets',
+  appointments: 'appointments',
   // Sync entity coverage. The protocol name is singular for cost_layer; the
   // physical table keeps the server's plural name.
   cost_layer: 'cost_layers',
@@ -133,6 +134,8 @@ export const ENTITIES_WITH_VERSION: ReadonlySet<SyncEntity> = new Set([
   'service_delivery_sessions',
   'package_credit_ledger',
   'repair_tickets',
+  // docs/appointments-sync-01-migration.sql
+  'appointments',
   // The change-log migration adds version to each of these tables. Without
   // it the optimistic-lock guard cannot compare an offline edit.
   'cost_layer',
@@ -235,6 +238,8 @@ const WRITABLE: Record<SyncEntity, readonly string[]> = {
   service_delivery_sessions: [],
   package_credit_ledger: [],
   repair_tickets: [],
+  // Pull-only: the clash rule and the state machine live in the appointment routes.
+  appointments: [],
   // Cost layers, batches, serials, inventory settings and the chart of
   // accounts are the server's facts. A device that could write one could
   // invent stock, a costing method or an account balance.
@@ -496,6 +501,22 @@ export const PULL_COLUMNS: Record<SyncEntity, readonly string[] | null> = {
     'updated_at',
     'closed_at',
   ],
+  // A booking, as the calendar reads it offline (docs/appointments-sync-01).
+  // Only columns every database has: the class fields of class-sessions-01
+  // are read online, so a server without that migration still pulls.
+  appointments: [
+    'id',
+    'workspace_id',
+    'version',
+    'customer_id',
+    'staff_employee_id',
+    'service_product_id',
+    'start_time',
+    'end_time',
+    'status',
+    'notes',
+    'created_at',
+  ],
   // ─── Sync entity coverage: lean pull columns ────────────────────────────
   // No soft-delete flags travel: a delete is a delete change in the log.
   // Every list carries id, workspace_id and version (guarded by
@@ -738,6 +759,7 @@ const SYNC_WRITE_CAPABILITY: Record<
   service_delivery_sessions: { create: 'invoice.create', update: 'invoice.create' },
   package_credit_ledger: { create: 'invoice.create', update: 'invoice.create' },
   repair_tickets: { create: 'invoice.create', update: 'invoice.create' },
+  appointments: { create: 'invoice.create', update: 'invoice.create' },
   // Unreachable: DOMAIN_ONLY_ENTITIES refuses these before the capability is
   // read. Named so the exhaustive record keeps compiling when a capability is
   // added or renamed.
@@ -769,6 +791,7 @@ const DOMAIN_ONLY_ENTITIES: ReadonlyMap<SyncEntity, string> = new Map([
   ['service_delivery_sessions', 'POST /api/service-delivery/sessions'],
   ['package_credit_ledger', 'POST /api/package-credits/consume'],
   ['repair_tickets', 'POST /api/repair-tickets'],
+  ['appointments', 'POST /api/appointments'],
   // Sync entity coverage. Each of these rows is written by a service that
   // moves stock, money or the books; a bare row insert would be a balance with
   // nothing behind it. The owning domain, not this generic road, owns them.

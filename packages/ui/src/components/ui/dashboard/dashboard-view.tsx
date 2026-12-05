@@ -29,6 +29,7 @@ import type { ChartDataPoint } from './sales-chart'
 import { DateRangePicker, type DateRange, type PresetKey } from './date-range-picker'
 import { OperationalCalendarPanel } from './operational-calendar-panel'
 import { BookingForm } from './booking-form'
+import { ClassAttendancePanel } from './class-attendance-panel'
 import type {
   CalendarItem,
   OperationalEventType,
@@ -968,6 +969,9 @@ export const DashboardView = memo(function DashboardView(props: DashboardViewPro
                     t={t}
                     lang={locale}
                     onAppointmentStatus={onCalendarAppointmentStatus}
+                    renderBookingDetail={(appointmentId) => (
+                      <ClassAttendancePanel t={t} appointmentId={appointmentId} />
+                    )}
                     onRescheduleAppointment={onCalendarRescheduleAppointment}
                     actionError={calendarActionError}
                     onActionRetry={onCalendarActionRetry}

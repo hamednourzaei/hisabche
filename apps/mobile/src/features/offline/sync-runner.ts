@@ -58,6 +58,8 @@ const ENDPOINT_BY_ENTITY: Record<string, string> = {
   customer: '/customers',
   product: '/products',
   transaction: '/transactions',
+  // A booking made on the phone (5 Dec 2026); its changes go to their own routes below.
+  appointments: '/appointments',
 }
 
 function isPermanent(status: number): boolean {
@@ -87,6 +89,30 @@ async function pushEntry(entry: QueueEntry): Promise<void> {
   if (entry.operation === 'create') {
     await apiClient.post(endpoint, entry.payload, { headers })
     return
+  }
+
+  // A booking's status or move: the routes that keep its state machine and
+  // clash rule — the same as packages/app-shell's sync engine.
+  if (entry.entity === 'appointments' && entry.operation === 'update') {
+    const payload = entry.payload as Record<string, unknown>
+    const id = String(payload.id ?? '')
+    if (payload.action === 'status') {
+      await apiClient.patch(`/appointments/${id}/status`, { status: payload.status }, { headers })
+      return
+    }
+    if (payload.action === 'reschedule') {
+      await apiClient.patch(
+        `/appointments/${id}/reschedule`,
+        {
+          startTime: payload.startTime,
+          endTime: payload.endTime,
+          ...(payload.allowOverlap ? { allowOverlap: true } : {}),
+        },
+        { headers },
+      )
+      return
+    }
+    throw new Error('UNKNOWN_APPOINTMENT_ACTION:appointments')
   }
 
   if (entry.operation === 'update') {

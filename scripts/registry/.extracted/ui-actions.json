@@ -1,5 +1,5 @@
 {
-  "fileCount": 416,
+  "fileCount": 419,
   "containers": [
     {
       "file": "packages/ui/src/components/ui/accounting/accounting-treasury-panel.tsx",
@@ -5656,6 +5656,34 @@
       ]
     },
     {
+      "file": "packages/ui/src/components/ui/dashboard/booking-form.tsx",
+      "actionCount": 3,
+      "apiHooks": ["useState", "useCreateAppointment"],
+      "sampleActions": [
+        {
+          "line": 92,
+          "kind": "submit",
+          "i18n": null,
+          "handler": "event",
+          "snippet": "onSubmit={(event) => {"
+        },
+        {
+          "line": 166,
+          "kind": "action",
+          "i18n": null,
+          "handler": "submit",
+          "snippet": "onClick={() => submit(true)}"
+        },
+        {
+          "line": 191,
+          "kind": "action",
+          "i18n": null,
+          "handler": "onCancel",
+          "snippet": "onClick={onCancel}"
+        }
+      ]
+    },
+    {
       "file": "packages/ui/src/components/ui/dashboard/business-health-panel.tsx",
       "actionCount": 4,
       "apiHooks": ["useMemo", "useId", "useTranslations", "useCurrency"],
@@ -5712,28 +5740,28 @@
       ],
       "sampleActions": [
         {
-          "line": 364,
+          "line": 384,
           "kind": "action",
           "i18n": null,
           "handler": "setRateOpen",
           "snippet": "onClick={() => setRateOpen('new')}"
         },
         {
-          "line": 376,
+          "line": 396,
           "kind": "action",
           "i18n": null,
           "handler": "setRateOpen",
           "snippet": "onClick={() => setRateOpen('edit')}"
         },
         {
-          "line": 418,
+          "line": 438,
           "kind": "action",
           "i18n": null,
           "handler": "handleRemoveUnit",
           "snippet": "onClick={() => handleRemoveUnit(unit.name)}"
         },
         {
-          "line": 532,
+          "line": 583,
           "kind": "action",
           "i18n": null,
           "handler": "push",
@@ -5897,91 +5925,91 @@
       ],
       "sampleActions": [
         {
-          "line": 351,
+          "line": 380,
           "kind": "action",
           "i18n": null,
           "handler": "onAction",
           "snippet": "onClick={() => onAction(insight.action!)}"
         },
         {
-          "line": 395,
+          "line": 424,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick,"
         },
         {
-          "line": 400,
+          "line": 429,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick: () => void"
         },
         {
-          "line": 405,
+          "line": 434,
           "kind": "action",
           "i18n": null,
           "handler": "onClick",
           "snippet": "onClick={onClick}"
         },
         {
-          "line": 474,
+          "line": 503,
           "kind": "action",
           "i18n": null,
           "handler": "onNavigate",
           "snippet": "onClick={() => onNavigate('/activities')}"
         },
         {
-          "line": 530,
+          "line": 559,
           "kind": "action",
           "i18n": null,
           "handler": "a",
           "snippet": "onClick={() => a.entitySummary.route && onNavigate(a.entitySummary.route)}"
         },
         {
-          "line": 664,
+          "line": 705,
           "kind": "action",
           "i18n": null,
           "handler": "onNavigate",
           "snippet": "onClick={() => onNavigate('/invoices/new')}"
         },
         {
-          "line": 676,
+          "line": 717,
           "kind": "action",
           "i18n": null,
           "handler": "onNavigate",
           "snippet": "onClick={() => onNavigate('/till')}"
         },
         {
-          "line": 688,
+          "line": 729,
           "kind": "action",
           "i18n": null,
           "handler": "onNavigate",
           "snippet": "onClick={() => onNavigate('/warehouse')}"
         },
         {
-          "line": 701,
+          "line": 742,
           "kind": "action",
           "i18n": null,
           "handler": "onNavigate",
           "snippet": "onClick={() => onNavigate('/customers')}"
         },
         {
-          "line": 864,
+          "line": 905,
           "kind": "action",
           "i18n": null,
           "handler": "setView",
           "snippet": "onClick={() => setView('chart')}"
         },
         {
-          "line": 870,
+          "line": 911,
           "kind": "action",
           "i18n": null,
           "handler": "setView",
           "snippet": "onClick={() => setView('funnel')}"
         },
         {
-          "line": 877,
+          "line": 918,
           "kind": "action",
           "i18n": null,
           "handler": "setView",
@@ -6102,7 +6130,7 @@
       "apiHooks": ["useMemo", "useTranslations", "useOperationalDna", "useLocalePush"],
       "sampleActions": [
         {
-          "line": 114,
+          "line": 125,
           "kind": "action",
           "i18n": null,
           "handler": "push",
@@ -6168,95 +6196,109 @@
     },
     {
       "file": "packages/ui/src/components/ui/dashboard/operational-calendar-panel.tsx",
-      "actionCount": 13,
-      "apiHooks": ["useMemo", "useState"],
+      "actionCount": 20,
+      "apiHooks": ["useMemo", "useState", "useNow"],
       "sampleActions": [
         {
-          "line": 32,
+          "line": 36,
           "kind": "tab",
           "i18n": null,
           "handler": null,
           "snippet": "import { SegmentedControl } from '../segmented-control'"
         },
         {
-          "line": 237,
+          "line": 315,
           "kind": "action",
           "i18n": null,
           "handler": "openActions",
           "snippet": "onClick={() => openActions(item)}"
         },
         {
-          "line": 263,
+          "line": 339,
           "kind": "tab",
           "i18n": null,
           "handler": null,
           "snippet": "<SegmentedControl<CalendarPanelView>"
         },
         {
-          "line": 276,
+          "line": 352,
           "kind": "action",
           "i18n": null,
           "handler": "move",
           "snippet": "onClick={() => move(-1)}"
         },
         {
-          "line": 288,
+          "line": 364,
           "kind": "action",
           "i18n": null,
           "handler": "move",
           "snippet": "onClick={() => move(1)}"
         },
         {
-          "line": 298,
+          "line": 374,
           "kind": "action",
           "i18n": null,
           "handler": "setFormOpen",
           "snippet": "onClick={() => setFormOpen((open) => !open)}"
         },
         {
-          "line": 342,
+          "line": 418,
           "kind": "action",
           "i18n": null,
           "handler": "setEventType",
           "snippet": "onClick={() => setEventType(type)}"
         },
         {
-          "line": 388,
+          "line": 464,
           "kind": "action",
           "i18n": null,
           "handler": "submit",
           "snippet": "onClick={submit}"
         },
         {
-          "line": 409,
+          "line": 487,
           "kind": "action",
           "i18n": null,
           "handler": "setEditing",
           "snippet": "onClick={() => setEditing(null)}"
         },
         {
-          "line": 478,
+          "line": 557,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 493,
+          "line": 572,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 513,
+          "line": 592,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 525,
+          "line": 604,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "onClick={() => {"
+        },
+        {
+          "line": 621,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "onClick={() => {"
+        },
+        {
+          "line": 631,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -10176,84 +10218,84 @@
           "snippet": "const created = await createInvoice.mutateAsync("
         },
         {
-          "line": 394,
+          "line": 408,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "await createRecurring.mutateAsync({"
         },
         {
-          "line": 621,
+          "line": 635,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "const created = await createAdvance.mutateAsync({"
         },
         {
-          "line": 852,
+          "line": 866,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 853,
+          "line": 867,
           "kind": "action",
           "i18n": null,
           "handler": "onConfirm",
           "snippet": "onClick={onConfirm}"
         },
         {
-          "line": 864,
+          "line": 878,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 866,
+          "line": 880,
           "kind": "action",
           "i18n": null,
           "handler": "push",
           "snippet": "onClick={() => push(editHref)}"
         },
         {
-          "line": 874,
+          "line": 888,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 876,
+          "line": 890,
           "kind": "action",
           "i18n": null,
           "handler": "window",
           "snippet": "onClick={() => window.print()}"
         },
         {
-          "line": 899,
+          "line": 913,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 901,
+          "line": 915,
           "kind": "action",
           "i18n": null,
           "handler": "push",
           "snippet": "onClick={() => push(editHref)}"
         },
         {
-          "line": 908,
+          "line": 922,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 910,
+          "line": 924,
           "kind": "action",
           "i18n": null,
           "handler": "onConfirm",
@@ -13601,7 +13643,7 @@
     },
     {
       "file": "packages/ui/src/components/ui/onboarding/containers/onboarding-container.tsx",
-      "actionCount": 1,
+      "actionCount": 3,
       "apiHooks": [
         "useToast",
         "useSetBaseCurrency",
@@ -13609,6 +13651,7 @@
         "useOperationalProfile",
         "useSaveOperationalDna",
         "useSaveOnboardingProgress",
+        "useCreateProduct",
         "useLocale",
         "useTranslations",
         "useOnboardingStore",
@@ -13616,16 +13659,29 @@
         "useCallback",
         "useEffect",
         "useMemo",
-        "useRef",
-        "useState"
+        "useRef"
       ],
       "sampleActions": [
         {
-          "line": 358,
+          "line": 402,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "await saveBookCurrency.mutateAsync(defaultCurrency)"
+        },
+        {
+          "line": 486,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "await createProduct.mutateAsync({"
+        },
+        {
+          "line": 492,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "} as Parameters<typeof createProduct.mutateAsync>[0])"
         }
       ]
     },
@@ -13673,95 +13729,102 @@
     },
     {
       "file": "packages/ui/src/components/ui/onboarding/onboarding-page.tsx",
-      "actionCount": 13,
+      "actionCount": 14,
       "apiHooks": ["useCallback", "useMemo", "useState"],
       "sampleActions": [
         {
-          "line": 122,
+          "line": 133,
           "kind": "action",
           "i18n": null,
           "handler": "onStart",
           "snippet": "onClick={onStart}"
         },
         {
-          "line": 238,
+          "line": 254,
           "kind": "action",
           "i18n": null,
           "handler": "handleToggle",
           "snippet": "onClick={() => handleToggle(item.id)}"
         },
         {
-          "line": 294,
+          "line": 310,
           "kind": "action",
           "i18n": null,
           "handler": "onSetPrimaryTradeKey",
           "snippet": "onClick={() => onSetPrimaryTradeKey?.(id)}"
         },
         {
-          "line": 313,
+          "line": 329,
           "kind": "action",
           "i18n": null,
           "handler": "onBack",
           "snippet": "onClick={onBack}"
         },
         {
-          "line": 328,
+          "line": 344,
           "kind": "action",
           "i18n": null,
           "handler": "onNext",
           "snippet": "onClick={onNext}"
         },
         {
-          "line": 393,
+          "line": 409,
           "kind": "action",
           "i18n": null,
           "handler": "onSetStoreSize",
           "snippet": "onClick={() => onSetStoreSize(item.id)}"
         },
         {
-          "line": 461,
+          "line": 477,
           "kind": "action",
           "i18n": null,
           "handler": "onBack",
           "snippet": "onClick={onBack}"
         },
         {
-          "line": 476,
+          "line": 492,
           "kind": "action",
           "i18n": null,
           "handler": "onNext",
           "snippet": "onClick={onNext}"
         },
         {
-          "line": 532,
+          "line": 548,
           "kind": "action",
           "i18n": null,
           "handler": "onBack",
           "snippet": "onClick={onBack}"
         },
         {
-          "line": 547,
+          "line": 563,
           "kind": "action",
           "i18n": null,
           "handler": "onNext",
           "snippet": "onClick={onNext}"
         },
         {
-          "line": 600,
+          "line": 616,
           "kind": "action",
           "i18n": null,
           "handler": "onBack",
           "snippet": "onClick={onBack}"
         },
         {
-          "line": 614,
+          "line": 630,
           "kind": "action",
           "i18n": null,
           "handler": "onNext",
           "snippet": "onClick={onNext}"
         },
         {
-          "line": 691,
+          "line": 742,
+          "kind": "action",
+          "i18n": null,
+          "handler": "goals",
+          "snippet": "onClick={() => goals.onToggle(option.id)}"
+        },
+        {
+          "line": 788,
           "kind": "action",
           "i18n": null,
           "handler": "onComplete",
@@ -13796,7 +13859,7 @@
       "apiHooks": ["useCallback", "useMemo", "useState"],
       "sampleActions": [
         {
-          "line": 99,
+          "line": 101,
           "kind": "action",
           "i18n": null,
           "handler": "onToggle",
@@ -14646,6 +14709,55 @@
       ]
     },
     {
+      "file": "packages/ui/src/components/ui/public-experience/booking-page-contact-editor.tsx",
+      "actionCount": 2,
+      "apiHooks": ["useState"],
+      "sampleActions": [
+        {
+          "line": 52,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 57,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "onClick={() =>"
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/public-experience/public-availability-month.tsx",
+      "actionCount": 3,
+      "apiHooks": ["useMemo"],
+      "sampleActions": [
+        {
+          "line": 66,
+          "kind": "action",
+          "i18n": null,
+          "handler": "step",
+          "snippet": "onClick={() => step(-1)}"
+        },
+        {
+          "line": 78,
+          "kind": "action",
+          "i18n": null,
+          "handler": "step",
+          "snippet": "onClick={() => step(1)}"
+        },
+        {
+          "line": 118,
+          "kind": "action",
+          "i18n": null,
+          "handler": "onSelect",
+          "snippet": "onClick={() => onSelect(cell.iso)}"
+        }
+      ]
+    },
+    {
       "file": "packages/ui/src/components/ui/public-experience/public-booking-status-view.tsx",
       "actionCount": 2,
       "apiHooks": [
@@ -14685,77 +14797,77 @@
       ],
       "sampleActions": [
         {
-          "line": 71,
+          "line": 101,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "const res = await bookMutation.mutateAsync({"
         },
         {
-          "line": 202,
+          "line": 232,
           "kind": "submit",
           "i18n": null,
           "handler": "handleSubmit",
           "snippet": "<form onSubmit={handleSubmit} className=\"space-y-5\">"
         },
         {
-          "line": 214,
+          "line": 244,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 250,
+          "line": 280,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 254,
+          "line": 284,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 262,
+          "line": 292,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 267,
+          "line": 297,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 317,
+          "line": 367,
           "kind": "action",
           "i18n": null,
           "handler": "setSelectedSlot",
           "snippet": "onClick={() => setSelectedSlot(slot)}"
         },
         {
-          "line": 335,
+          "line": 385,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 340,
+          "line": 390,
           "kind": "action",
           "i18n": null,
           "handler": "setSelectedSlot",
           "snippet": "onClick={() => setSelectedSlot(alt)}"
         },
         {
-          "line": 392,
+          "line": 489,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -14765,7 +14877,7 @@
     },
     {
       "file": "packages/ui/src/components/ui/public-experience/public-experience-hub.tsx",
-      "actionCount": 54,
+      "actionCount": 55,
       "apiHooks": [
         "useMemo",
         "useState",
@@ -14799,53 +14911,39 @@
           "snippet": "import { SegmentedControl } from '../segmented-control'"
         },
         {
-          "line": 273,
+          "line": 285,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 278,
+          "line": 290,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 298,
+          "line": 310,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 303,
+          "line": 315,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() =>"
         },
         {
-          "line": 304,
+          "line": 316,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "void sendLink.mutateAsync({"
-        },
-        {
-          "line": 316,
-          "kind": "action",
-          "i18n": null,
-          "handler": null,
-          "snippet": "<Button"
-        },
-        {
-          "line": 321,
-          "kind": "mutation",
-          "i18n": null,
-          "handler": "void",
-          "snippet": "onClick={() => void revokeLink.mutateAsync(link.id)}"
         },
         {
           "line": 328,
@@ -14856,34 +14954,48 @@
         },
         {
           "line": 333,
-          "kind": "action",
-          "i18n": null,
-          "handler": "async",
-          "snippet": "onClick={async () => {"
-        },
-        {
-          "line": 335,
           "kind": "mutation",
           "i18n": null,
-          "handler": null,
-          "snippet": "await deleteLink.mutateAsync(link.id)"
+          "handler": "void",
+          "snippet": "onClick={() => void revokeLink.mutateAsync(link.id)}"
         },
         {
-          "line": 390,
-          "kind": "tab",
-          "i18n": null,
-          "handler": null,
-          "snippet": "<SegmentedControl"
-        },
-        {
-          "line": 452,
+          "line": 340,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 455,
+          "line": 345,
+          "kind": "action",
+          "i18n": null,
+          "handler": "async",
+          "snippet": "onClick={async () => {"
+        },
+        {
+          "line": 347,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "await deleteLink.mutateAsync(link.id)"
+        },
+        {
+          "line": 402,
+          "kind": "tab",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<SegmentedControl"
+        },
+        {
+          "line": 464,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 467,
           "kind": "action",
           "i18n": null,
           "handler": "async",

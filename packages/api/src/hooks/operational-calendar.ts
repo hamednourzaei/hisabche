@@ -27,7 +27,8 @@ import type {
   UpdateOperationalEventInput,
 } from '@hisabche/validation'
 
-import apiClient from '../lib/client'
+import apiClient, { localRequest } from '../lib/client'
+import { executionSiteFor } from '../lib/execution-site'
 import { CALENDAR_QUERY_ROOT } from './calendar-query-key'
 import { universalCoreKeys } from './universal-core'
 import { useAuthReady } from './useAuthReady'
@@ -74,7 +75,16 @@ export function useOperationalCalendar(window: CalendarWindow, requested = true)
       const params = new URLSearchParams({ from: window.from, to: window.to })
       if (window.types && window.types.length > 0) params.set('types', window.types.join(','))
       if (window.branchId) params.set('branchId', window.branchId)
-      return (await apiClient.get<CalendarResult>('/operational-events', { params })).data
+      try {
+        return (await apiClient.get<CalendarResult>('/operational-events', { params })).data
+      } catch (error) {
+        // No network on a device: show the bookings it holds (5 Dec 2026).
+        if ((error as { code?: string }).code === 'NETWORK_ERROR') {
+          const offline = await deviceCalendar(window)
+          if (offline) return offline
+        }
+        throw error
+      }
     },
     enabled: ready && requested && !!window.from && !!window.to,
     staleTime: 30_000,
@@ -138,6 +148,58 @@ export function useArchiveOperationalEvent() {
 // A class or session is an appointment. These change it where it is shown;
 // the server owns the state machine and the clash rule (409 = refused).
 
+/**
+ * A booking change on a device (5 Dec 2026): the local engine applies it and
+ * queues it for the server. Null when there is no device engine (web).
+ */
+async function onDevice<T>(method: 'PATCH', path: string, body: unknown): Promise<T | null> {
+  if (executionSiteFor('invoice.create') !== 'device') return null
+  try {
+    const local = await localRequest<{ data: T }>(method, path, body)
+    return local ? local.data : null
+  } catch (error) {
+    // Not on the device yet (booked elsewhere, not pulled): the server decides.
+    if ((error as { response?: { status?: number } }).response?.status === 404) return null
+    throw error
+  }
+}
+
+interface DeviceAppointment {
+  id: string
+  staffEmployeeId: string | null
+  startTime: string
+  endTime: string
+  status: string
+}
+
+/**
+ * The calendar with no network, on a device: the bookings the device holds
+ * (pulled, or made here). Events and deliveries need the server; the result
+ * says `truncated` so the screen does not present it as the whole calendar.
+ */
+async function deviceCalendar(window: CalendarWindow): Promise<CalendarResult | null> {
+  if (executionSiteFor('invoice.create') !== 'device') return null
+  if (window.types && window.types.length > 0 && !window.types.includes('appointment')) return null
+  const local = await localRequest<{ data: DeviceAppointment[] }>('GET', '/appointments')
+  if (!local) return null
+  const items: CalendarItem[] = (Array.isArray(local.data) ? local.data : [])
+    .filter((row) => row.startTime >= window.from && row.startTime <= window.to)
+    .map((row) => ({
+      id: row.id,
+      kind: 'appointment',
+      title: '',
+      startsAt: row.startTime,
+      endsAt: row.endTime,
+      allDay: false,
+      status: row.status,
+      branchId: null,
+      assigneeUserId: row.staffEmployeeId,
+      editable: false,
+      href: null,
+    }))
+  return { items, truncated: true }
+}
+
 export function useSetAppointmentStatus() {
   const queryClient = useQueryClient()
   return useMutation({
@@ -145,6 +207,9 @@ export function useSetAppointmentStatus() {
       id: string
       status: 'confirmed' | 'completed' | 'cancelled' | 'no_show'
     }) =>
+      (await onDevice<Record<string, unknown>>('PATCH', '/appointments/' + input.id + '/status', {
+        status: input.status,
+      })) ??
       (
         await apiClient.patch<{ data: Record<string, unknown> }>(
           `/appointments/${input.id}/status`,
@@ -168,6 +233,15 @@ export function useRescheduleAppointment() {
       /** Keep a solo booking that shares its hour — only after the person chose so. */
       allowOverlap?: boolean | undefined
     }) =>
+      (await onDevice<Record<string, unknown>>(
+        'PATCH',
+        '/appointments/' + input.id + '/reschedule',
+        {
+          startTime: input.startTime,
+          endTime: input.endTime,
+          ...(input.allowOverlap ? { allowOverlap: true } : {}),
+        },
+      )) ??
       (
         await apiClient.patch<{ data: Record<string, unknown> }>(
           `/appointments/${input.id}/reschedule`,

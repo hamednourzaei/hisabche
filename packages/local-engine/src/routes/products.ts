@@ -38,6 +38,8 @@ export interface ProductRow {
   is_active: number
   image_url: string | null
   offering_type?: string | null
+  /** v44: a service's usual length in minutes; absent on caches before it. */
+  session_duration_min?: number | null
   created_at: string
   updated_at: string
   deleted_at: string | null
@@ -64,6 +66,8 @@ export function mapProduct(raw: ProductRow) {
     wholesale_price: raw.wholesale_price,
     offeringType: raw.offering_type ?? 'goods',
     offering_type: raw.offering_type ?? 'goods',
+    // A service's usual length (app-bridge v44); null = not stated.
+    sessionDurationMin: raw.session_duration_min ?? null,
     isActive: Boolean(raw.is_active),
     is_active: Boolean(raw.is_active),
     createdAt: raw.created_at,
@@ -387,6 +391,25 @@ export function registerProductRoutes(router: Router): void {
         ],
       )
 
+      // ⚠️ The kind of offering (5 Dec 2026): the INSERT above never wrote it, so
+      // a service made offline was stored as goods and an offline sale of it
+      // moved stock. A service's usual length (v44) is written only when stated.
+      const offeringType = data.offeringType ?? 'goods'
+      if (offeringType !== 'goods') {
+        db.run('UPDATE product SET offering_type = ? WHERE id = ? AND workspace_id = ?', [
+          offeringType,
+          id,
+          workspaceId,
+        ])
+        if (typeof data.sessionDurationMin === 'number') {
+          db.run('UPDATE product SET session_duration_min = ? WHERE id = ? AND workspace_id = ?', [
+            data.sessionDurationMin,
+            id,
+            workspaceId,
+          ])
+        }
+      }
+
       recordOpeningStock(db, {
         workspaceId,
         productId: id,
@@ -501,6 +524,15 @@ export function registerProductRoutes(router: Router): void {
         workspaceId,
       ],
     )
+
+    // A service's usual length (v44): null clears it; goods never carry one.
+    if (data.sessionDurationMin !== undefined && (existing.offering_type ?? 'goods') !== 'goods') {
+      db.run('UPDATE product SET session_duration_min = ? WHERE id = ? AND workspace_id = ?', [
+        data.sessionDurationMin,
+        id,
+        workspaceId,
+      ])
+    }
 
     const updated = db.get<ProductRow>('SELECT * FROM product WHERE id = ? AND workspace_id = ?', [
       id,

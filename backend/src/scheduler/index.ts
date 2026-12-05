@@ -15,6 +15,7 @@ import { eventService } from '../services/event.service'
 import { runScheduledOnce, slotOf } from '../services/distributed-work'
 import { runDepreciationPosting } from '../workers/depreciation-posting.worker'
 import { runInvoicePostingRecovery } from '../workers/invoice-posting-recovery.worker'
+import { runInvoiceTaxRetry } from '../workers/invoice-tax-retry.worker'
 import { automationService } from '../services/automation/automation.service'
 import { escalationService } from '../services/workflow/escalation.service'
 import { runDivergenceAlarm } from '../workers/divergence-alarm.worker'
@@ -96,6 +97,26 @@ export async function runPostingRecoveryTick(now: Date = new Date()): Promise<bo
       console.log(
         `⏰ Posting recovery: candidates=${result.candidates} posted=${result.posted} ` +
           `already=${result.alreadyPosted} unresolved=${result.unresolved.length}`,
+      )
+    }
+  })
+}
+
+/**
+ * Tax failure auto-retry (5 Dec 2026): an invoice whose tax snapshot failed is
+ * retried every 10 minutes, once across all instances (workers/invoice-tax-retry).
+ */
+export async function runTaxRetryTick(now: Date = new Date()): Promise<boolean> {
+  return runScheduledOnce('invoice-tax-retry', slotOf(10 * 60, now), async () => {
+    const result = await runInvoiceTaxRetry(now)
+    if (result.unavailable) {
+      console.warn(`⏰ Tax retry unavailable: ${result.unavailable}`)
+      return
+    }
+    if (result.candidates > 0) {
+      console.log(
+        `⏰ Tax retry: candidates=${result.candidates} computed=${result.computed} ` +
+          `unresolved=${result.unresolved.length}`,
       )
     }
   })
@@ -312,6 +333,11 @@ export function startScheduler() {
         await runPostingRecoveryTick()
       } catch (err) {
         console.error('❌ Invoice posting recovery failed:', err)
+      }
+      try {
+        await runTaxRetryTick()
+      } catch (err) {
+        console.error('❌ Invoice tax retry failed:', err)
       }
     },
     { timezone: SCHEDULER_TIMEZONE, name: 'invoice-posting-recovery' },

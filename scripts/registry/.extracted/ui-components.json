@@ -1,5 +1,5 @@
 {
-  "count": 505,
+  "count": 508,
   "components": [
     {
       "file": "packages/ui/src/components/ui/accounting/accounting-treasury-panel.tsx",
@@ -1597,6 +1597,15 @@
       ]
     },
     {
+      "file": "packages/ui/src/components/ui/dashboard/booking-form.tsx",
+      "exports": [
+        {
+          "symbol": "BookingForm",
+          "line": 38
+        }
+      ]
+    },
+    {
       "file": "packages/ui/src/components/ui/dashboard/business-health-panel.tsx",
       "exports": [
         {
@@ -1610,15 +1619,15 @@
       "exports": [
         {
           "symbol": "DASHBOARD_PARTS",
-          "line": 63
+          "line": 66
         },
         {
           "symbol": "MENU_ALWAYS",
-          "line": 73
+          "line": 76
         },
         {
           "symbol": "DashboardContainer",
-          "line": 75
+          "line": 78
         }
       ]
     },
@@ -1654,7 +1663,7 @@
       "exports": [
         {
           "symbol": "DashboardView",
-          "line": 570
+          "line": 599
         }
       ]
     },
@@ -1711,7 +1720,7 @@
       "exports": [
         {
           "symbol": "FirstValueChecklist",
-          "line": 35
+          "line": 42
         }
       ]
     },
@@ -1738,7 +1747,7 @@
       "exports": [
         {
           "symbol": "OperationalCalendarPanel",
-          "line": 127
+          "line": 145
         }
       ]
     },
@@ -2623,7 +2632,7 @@
       "exports": [
         {
           "symbol": "InvoiceBuilderContainer",
-          "line": 80
+          "line": 87
         }
       ]
     },
@@ -2842,11 +2851,11 @@
       "exports": [
         {
           "symbol": "INITIAL_RECURRENCE",
-          "line": 35
+          "line": 36
         },
         {
           "symbol": "RecurrencePanel",
-          "line": 82
+          "line": 83
         }
       ]
     },
@@ -3927,7 +3936,7 @@
       "exports": [
         {
           "symbol": "OnboardingContainer",
-          "line": 78
+          "line": 102
         }
       ]
     },
@@ -3954,7 +3963,7 @@
       "exports": [
         {
           "symbol": "OnboardingPage",
-          "line": 714
+          "line": 811
         }
       ]
     },
@@ -3972,7 +3981,7 @@
       "exports": [
         {
           "symbol": "SearchableOptionList",
-          "line": 66
+          "line": 68
         }
       ]
     },
@@ -4151,6 +4160,24 @@
       ]
     },
     {
+      "file": "packages/ui/src/components/ui/public-experience/booking-page-contact-editor.tsx",
+      "exports": [
+        {
+          "symbol": "BookingPageContactEditor",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/public-experience/public-availability-month.tsx",
+      "exports": [
+        {
+          "symbol": "PublicAvailabilityMonth",
+          "line": 42
+        }
+      ]
+    },
+    {
       "file": "packages/ui/src/components/ui/public-experience/public-booking-status-view.tsx",
       "exports": [
         {
@@ -4164,7 +4191,7 @@
       "exports": [
         {
           "symbol": "PublicBookingView",
-          "line": 24
+          "line": 26
         }
       ]
     },
@@ -4173,7 +4200,7 @@
       "exports": [
         {
           "symbol": "PublicExperienceHubContainer",
-          "line": 59
+          "line": 69
         }
       ]
     },

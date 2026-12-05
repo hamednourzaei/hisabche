@@ -513,8 +513,39 @@ Appointments had no status/reschedule endpoints; `staffEmployeeId` was mandatory
 - First-value checklist: «the booked job» completes on a delivered session **or** a calendar booking (window-limited).
 - Evidence: onboarding/guard UI tests 110/110, i18n 29/29, tsc/eslint 0.
 
-### 5 Dec 2026 — Part B slice 2 (IN PROGRESS, stopped at usage limit)
+### 5 Dec 2026 — Part B slice 2 (superseded by the entry below)
 
 - Owner decisions: booking trades create their first service at activation; goals reorder the first-value checklist.
 - Done: name+price fields on the completion step (booking trades only), product created after activation (failure stated), keys x3, hook deps fixed. tsc 0.
 - Open: `onboarding-one-screen.test.ts` red after this change (not yet diagnosed); product has no duration field (needs schema); goals step not started.
+
+### 5 Dec 2026 — Part B slice 2 complete: first service + goals (`IMPLEMENTED_NOT_LIVE_VERIFIED`)
+
+- First service (owner: create it): booking trades (operator `booking_services` or «takes appointments» = yes) type name +
+  price on the completion step; a `service` product is created after activation (never instead of it); a refusal or an
+  unreadable price is stated. Price parsing reuses `toLatinDigits`; junk is refused, not read as 0.
+  The `onboarding-one-screen` guard caught Persian characters in code — fixed with code points.
+  The booking-contact schema's own digit folder was replaced by the shared `toLatinDigits` (one implementation).
+- Goals (owner: order the checklist): chips on the completion step, offered from `firstValueSteps(inferredDna)` only;
+  saved in `onboarding_progress.answers.goals` (additive optional, no migration); dashboard checklist =
+  `orderByGoals(steps, goals)` — ordering only, never adds or hides. Ids in `first-value-ids.ts` (no cycle).
+- Evidence: validation goals 4/4 (+ related 38/38 total); onboarding/dashboard/guide UI 132/132; i18n 29/29; tsc 0; eslint 0 new.
+- Not done: default session **length** (products have no duration field — needs a schema change);
+  live browser walk-through of the wizard.
+
+### 5 Dec 2026 — Session length end-to-end (`IMPLEMENTED_NOT_LIVE_VERIFIED` · migration PENDING HUMAN)
+
+- **Migration** `docs/product-session-length-01-migration.sql` (+ VERIFY): `products.session_duration_min` int NULL, CHECK 5–1440;
+  existing products stay NULL (no guessed backfill). Real PG17 (Docker): applied twice, range enforced 3/3.
+- Contract: `productSchema.sessionDurationMin` (int 5–1440, nullish) — web, local engine and its outbox all carry it.
+- Backend: create/update write the column only when stated (works before the migration); goods refused
+  (`SESSION_LENGTH_ONLY_FOR_SERVICES`); range refused in the service (`SESSION_LENGTH_OUT_OF_RANGE`) because
+  **the products POST route casts its body with no schema (existing gap, reported)**; missing column → named error;
+  `GET /products/:id` returns `sessionDurationMin` via a separate read that treats a missing column as «not stated».
+  HTTP 4/4 (stored, read back, changed, cleared, goods/range refused, absent stays absent); product suites 153/153.
+- UI: add-product modal field (services/packages); product page `ProductSessionLengthPanel` (edit/clear);
+  onboarding first service asks name · price · length; calendar booking form ends at start + length unless the end
+  is typed (4/4); public booking-page service defaults its slot length from the service unless typed.
+  One parser `lib/session-minutes.ts` (2/2). Keys × 3 locales.
+- Limitation: offline (local SQLite has no column) the booking form does not pre-fill the end — the length still
+  syncs to the server through the outbox.

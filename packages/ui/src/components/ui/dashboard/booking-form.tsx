@@ -15,7 +15,14 @@
 // ============================================
 
 import { useState } from 'react'
-import { apiErrorCode, apiErrorMessage, useCreateAppointment } from '@hisabche/api'
+import {
+  apiErrorCode,
+  apiErrorMessage,
+  useCreateAppointment,
+  useCreateClassSessions,
+  useProduct,
+} from '@hisabche/api'
+import { CLASS_MAX_WEEKS, type ClassKind } from '@hisabche/validation'
 
 import { CustomerPicker } from '../customer-picker'
 import { ProductPicker } from '../product-picker'
@@ -30,6 +37,15 @@ export interface BookingFormProps {
   day: string
   onDone: () => void
   onCancel: () => void
+}
+
+/** HH:MM + minutes on the same day; null when it would pass midnight (then the person sets the end). */
+function addMinutes(time: string, minutes: number): string | null {
+  const [hours, mins] = time.split(':').map(Number)
+  if (!Number.isFinite(hours) || !Number.isFinite(mins)) return null
+  const total = (hours as number) * 60 + (mins as number) + minutes
+  if (total >= 24 * 60) return null
+  return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`
 }
 
 const FIELD =
@@ -47,18 +63,76 @@ export function BookingForm({ t, day: initialDay, onDone, onCancel }: BookingFor
   const [day, setDay] = useState(initialDay)
   const [startTime, setStartTime] = useState('10:00')
   const [endTime, setEndTime] = useState('11:00')
+  // The service's usual length (5 Dec 2026) sets the end — until the person
+  // types an end of their own, which then wins.
+  const [endTouched, setEndTouched] = useState(false)
+  const serviceDetail = useProduct(service?.id)
+  const usualLength =
+    typeof (serviceDetail.data as { sessionDurationMin?: unknown } | undefined)
+      ?.sessionDurationMin === 'number'
+      ? (serviceDetail.data as { sessionDurationMin: number }).sessionDurationMin
+      : null
+  const derivedEnd = !endTouched && usualLength !== null ? addMinutes(startTime, usualLength) : null
+  const effectiveEnd = derivedEnd ?? endTime
   const [notes, setNotes] = useState('')
   const [overlap, setOverlap] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  // A class (owner, 5 Dec 2026): private or group, online link, weekly series.
+  const createClass = useCreateClassSessions()
+  const [classKind, setClassKind] = useState<ClassKind>('private')
+  const [others, setOthers] = useState<Array<{ id: string; name: string }>>([])
+  const [meetingUrl, setMeetingUrl] = useState('')
+  const [repeatWeeks, setRepeatWeeks] = useState('1')
 
   const startsAt = new Date(`${day}T${startTime}:00`)
-  const endsAt = new Date(`${day}T${endTime}:00`)
+  const endsAt = new Date(`${day}T${effectiveEnd}:00`)
   const windowValid = endsAt.getTime() > startsAt.getTime()
-  const ready = customer !== null && service !== null && windowValid && !create.isPending
+  const trimmedUrl = meetingUrl.trim()
+  const urlValid = trimmedUrl.length === 0 || /^https?:\/\/\S+$/i.test(trimmedUrl)
+  const weeks = Number(repeatWeeks)
+  const weeksValid = Number.isInteger(weeks) && weeks >= 1 && weeks <= CLASS_MAX_WEEKS
+  const pending = create.isPending || createClass.isPending
+  const ready =
+    customer !== null && service !== null && windowValid && urlValid && weeksValid && !pending
+  // The plain booking route stays the path for a one-off private session, so
+  // that works before docs/class-sessions-01-migration.sql has run.
+  const asClass = classKind === 'group' || weeks > 1 || trimmedUrl.length > 0
+
+  const onFailure = (cause: unknown) => {
+    if (apiErrorCode(cause) === 'SCHEDULE_OVERLAP') {
+      setOverlap(true)
+      return
+    }
+    setOverlap(false)
+    setError(apiErrorMessage(cause, t('booking.saveFailed', 'نوبت ثبت نشد')))
+  }
 
   const submit = (allowOverlap: boolean) => {
-    if (!customer || !service || !windowValid) return
+    if (!customer || !service || !windowValid || !urlValid || !weeksValid) return
     setError(null)
+    if (asClass) {
+      createClass.mutate(
+        {
+          classKind,
+          customerIds: [customer.id, ...(classKind === 'group' ? others.map((o) => o.id) : [])],
+          serviceProductId: service.id,
+          startTime: startsAt.toISOString(),
+          endTime: endsAt.toISOString(),
+          repeatWeeks: weeks,
+          meetingUrl: trimmedUrl.length > 0 ? trimmedUrl : undefined,
+          notes: notes.trim().length > 0 ? notes.trim() : undefined,
+          allowOverlap: allowOverlap ? true : undefined,
+        },
+        {
+          onSuccess: () => {
+            setOverlap(false)
+            onDone()
+          },
+          onError: onFailure,
+        },
+      )
+      return
+    }
     create.mutate(
       {
         customerId: customer.id,
@@ -73,14 +147,7 @@ export function BookingForm({ t, day: initialDay, onDone, onCancel }: BookingFor
           setOverlap(false)
           onDone()
         },
-        onError: (cause) => {
-          if (apiErrorCode(cause) === 'SCHEDULE_OVERLAP') {
-            setOverlap(true)
-            return
-          }
-          setOverlap(false)
-          setError(apiErrorMessage(cause, t('booking.saveFailed', 'نوبت ثبت نشد')))
-        },
+        onError: onFailure,
       },
     )
   }
@@ -126,8 +193,11 @@ export function BookingForm({ t, day: initialDay, onDone, onCancel }: BookingFor
             {t('opsCalendar.endsAt', 'پایان')}
             <input
               type="time"
-              value={endTime}
-              onChange={(event) => setEndTime(event.target.value)}
+              value={effectiveEnd}
+              onChange={(event) => {
+                setEndTouched(true)
+                setEndTime(event.target.value)
+              }}
               aria-invalid={!windowValid}
               className={cn(FIELD, !windowValid && 'border-[hsl(var(--color-destructive))]')}
             />
@@ -142,7 +212,102 @@ export function BookingForm({ t, day: initialDay, onDone, onCancel }: BookingFor
             className={FIELD}
           />
         </label>
+        <fieldset className="flex flex-col gap-1 text-xs text-[hsl(var(--fg-secondary))] sm:col-span-2">
+          <legend>{t('booking.classKind', 'نوع کلاس')}</legend>
+          <div className="flex gap-2" role="radiogroup">
+            {(['private', 'group'] as const).map((kind) => (
+              <button
+                key={kind}
+                type="button"
+                role="radio"
+                aria-checked={classKind === kind}
+                onClick={() => setClassKind(kind)}
+                className={cn(
+                  'min-h-[40px] rounded-md border px-3 text-sm',
+                  classKind === kind
+                    ? 'border-[hsl(var(--color-primary))] bg-[hsl(var(--color-primary)/0.1)] text-[hsl(var(--fg-primary))]'
+                    : 'border-[hsl(var(--border-default))] text-[hsl(var(--fg-secondary))]',
+                )}
+              >
+                {kind === 'private'
+                  ? t('booking.classPrivate', 'خصوصی')
+                  : t('booking.classGroup', 'گروهی')}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+        {classKind === 'group' ? (
+          <div className="flex flex-col gap-1 text-xs text-[hsl(var(--fg-secondary))] sm:col-span-2">
+            <span>{t('booking.otherStudents', 'شاگردان دیگر این کلاس')}</span>
+            <CustomerPicker
+              value={null}
+              onChange={(picked) => {
+                if (!picked || picked.id === customer?.id) return
+                setOthers((list) =>
+                  list.some((o) => o.id === picked.id)
+                    ? list
+                    : [...list, { id: picked.id, name: picked.name }],
+                )
+              }}
+            />
+            {others.length > 0 ? (
+              <ul className="flex flex-wrap gap-1">
+                {others.map((other) => (
+                  <li key={other.id}>
+                    <button
+                      type="button"
+                      onClick={() => setOthers((list) => list.filter((o) => o.id !== other.id))}
+                      aria-label={t('booking.removeStudent', 'حذف از کلاس') + ' ' + other.name}
+                      className="min-h-[32px] rounded-full border border-[hsl(var(--border-default))] px-3 text-xs text-[hsl(var(--fg-primary))]"
+                    >
+                      {other.name} ×
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+        ) : null}
+        <label className="flex flex-col gap-1 text-xs text-[hsl(var(--fg-secondary))]">
+          {t('booking.meetingUrl', 'لینک کلاس آنلاین (اختیاری)')}
+          <input
+            value={meetingUrl}
+            onChange={(event) => setMeetingUrl(event.target.value)}
+            inputMode="url"
+            dir="ltr"
+            placeholder="https://"
+            maxLength={500}
+            aria-invalid={!urlValid}
+            className={cn(FIELD, !urlValid && 'border-[hsl(var(--color-destructive))]')}
+          />
+        </label>
+        <label className="flex flex-col gap-1 text-xs text-[hsl(var(--fg-secondary))]">
+          {t('booking.repeatWeeks', 'تکرار هفتگی (تعداد هفته)')}
+          <input
+            type="number"
+            min={1}
+            max={CLASS_MAX_WEEKS}
+            value={repeatWeeks}
+            onChange={(event) => setRepeatWeeks(event.target.value)}
+            aria-invalid={!weeksValid}
+            className={cn(FIELD, !weeksValid && 'border-[hsl(var(--color-destructive))]')}
+          />
+        </label>
       </div>
+      {!urlValid ? (
+        <p className="text-xs text-[hsl(var(--color-destructive))]">
+          {t('booking.meetingUrlInvalid', 'لینک باید با https:// یا http:// شروع شود.')}
+        </p>
+      ) : null}
+
+      {usualLength !== null ? (
+        <p className="text-xs text-[hsl(var(--fg-secondary))]">
+          {t('booking.usualLength', 'مدت معمول این خدمت: {minutes} دقیقه').replace(
+            '{minutes}',
+            String(usualLength),
+          )}
+        </p>
+      ) : null}
 
       {!windowValid ? (
         <p className="text-xs text-[hsl(var(--color-destructive))]">
@@ -164,7 +329,7 @@ export function BookingForm({ t, day: initialDay, onDone, onCancel }: BookingFor
           <button
             type="button"
             onClick={() => submit(true)}
-            disabled={create.isPending}
+            disabled={pending}
             className="min-h-[40px] self-start rounded-md border border-[hsl(var(--color-warning)/0.6)] px-3 font-medium text-[hsl(var(--color-warning))] disabled:opacity-50"
           >
             {t('booking.keepBoth', 'هر دو بماند')}
@@ -184,7 +349,7 @@ export function BookingForm({ t, day: initialDay, onDone, onCancel }: BookingFor
           disabled={!ready}
           className="min-h-[40px] rounded-md bg-[hsl(var(--color-primary))] px-4 text-sm font-medium text-[hsl(var(--color-primary-fg))] disabled:opacity-50"
         >
-          {create.isPending ? t('booking.saving', 'در حال ثبت…') : t('booking.save', 'ثبت نوبت')}
+          {pending ? t('booking.saving', 'در حال ثبت…') : t('booking.save', 'ثبت نوبت')}
         </button>
         <button
           type="button"

@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl'
 import { DollarSign, Package, Loader2 } from 'lucide-react'
 import { Button } from './button'
 import { Input } from './input'
+import { parseSessionMinutes } from '../../lib/session-minutes'
 import { MoneyInput } from './money-input'
 import { Label } from './label'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './dialog'
@@ -46,6 +47,8 @@ type FormData = {
   offeringType: 'goods' | 'service' | 'package'
   /** 1 / 6 / 12 months once the package is first used; null = it never expires. Only a package has one. */
   packageTermMonths: 1 | 6 | 12 | null
+  /** The usual length of one session, typed (minutes). Services and packages only. */
+  sessionDurationMin: string
 }
 
 const inputClass =
@@ -73,6 +76,7 @@ export const AddProductModal = memo(function AddProductModal({
     unit: profile.productDefaults.unit,
     offeringType: 'goods',
     packageTermMonths: null,
+    sessionDurationMin: '',
   })
   const [errors, setErrors] = useState<Record<string, string>>({})
 
@@ -94,6 +98,12 @@ export const AddProductModal = memo(function AddProductModal({
     }
     if (formData.sellPrice < 0) {
       newErrors.sellPrice = t('validation.min')
+    }
+    if (
+      formData.offeringType !== 'goods' &&
+      parseSessionMinutes(formData.sessionDurationMin) === undefined
+    ) {
+      newErrors.sessionDurationMin = t('product.sessionLengthInvalid')
     }
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
@@ -139,6 +149,9 @@ export const AddProductModal = memo(function AddProductModal({
         ...(formData.offeringType === 'package' && formData.packageTermMonths
           ? { packageTermMonths: formData.packageTermMonths }
           : {}),
+        ...(isService && parseSessionMinutes(formData.sessionDurationMin)
+          ? { sessionDurationMin: parseSessionMinutes(formData.sessionDurationMin) }
+          : {}),
         isActive: true,
       })
 
@@ -161,6 +174,7 @@ export const AddProductModal = memo(function AddProductModal({
         unit: profile.productDefaults.unit,
         offeringType: 'goods',
         packageTermMonths: null,
+        sessionDurationMin: '',
       })
       setErrors({})
 
@@ -197,6 +211,7 @@ export const AddProductModal = memo(function AddProductModal({
       unit: profile.productDefaults.unit,
       offeringType: 'goods',
       packageTermMonths: null,
+      sessionDurationMin: '',
     })
     setErrors({})
     onClose()
@@ -251,6 +266,27 @@ export const AddProductModal = memo(function AddProductModal({
               ]}
             />
           </div>
+
+          {/* A service's usual length (5 Dec 2026): the calendar ends a booking at start + this. */}
+          {formData.offeringType !== 'goods' ? (
+            <div className="space-y-1">
+              <Label htmlFor="product-session-length">{t('product.sessionLength')}</Label>
+              <Input
+                id="product-session-length"
+                value={formData.sessionDurationMin}
+                onChange={(e) => handleChange('sessionDurationMin', e.target.value)}
+                inputMode="numeric"
+                placeholder={t('product.sessionLengthPlaceholder')}
+                aria-invalid={Boolean(errors.sessionDurationMin)}
+                className={inputClass}
+              />
+              {errors.sessionDurationMin ? (
+                <p className="text-xs text-[hsl(var(--color-destructive))]">
+                  {errors.sessionDurationMin}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
 
           {/* A package has a term: it starts at its first use (never at the sale) and ends 1 / 6 / 12 months later. */}
           {formData.offeringType === 'package' ? (

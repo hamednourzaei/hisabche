@@ -30,6 +30,8 @@ import { summarizeInvoices, type InvoiceSummaryRow } from './invoices/invoice-li
 import { toBaseQuantity, type ProductUnitOption } from './inventory/unit-conversion.domain'
 import { conflicts } from './conflict'
 import { detectBreaches } from './pos/negative-stock.domain'
+import { wakeJobPoller } from './distributed-work'
+import { INVOICE_AFTER_CREATE_JOB, type InvoiceAfterCreate } from './invoice-after-create'
 import { netReversal, type MovementRow } from './invoices/stock-reversal.domain'
 import { selectAllPages } from '../utils/fetch-all-pages'
 import { WorkflowService } from '../services/workflow.service'
@@ -1485,11 +1487,6 @@ export class InvoiceService {
       currency: header.currency,
     }
 
-    // M2 — did this sale take stock below zero? Read back after the write.
-    if (movementRows.length > 0 && direction === -1) {
-      await this.flagNegativeStock(ctx, invoiceId, movementRows)
-    }
-
     if (approvalOutcome.kind === 'hold') {
       const started = await this.startApprovalWorkflows(ctx, invoiceId, approvalOutcome.workflowIds)
       if (!started) {
@@ -1574,12 +1571,35 @@ export class InvoiceService {
         taxStatus: 'failed',
         message: taxErr instanceof Error ? taxErr.message : 'TAX_COMPUTE_FAILED',
       }
-      void supabase
+      // Recorded so workers/invoice-tax-retry finishes it (docs/invoice-tax-status-01).
+      // Awaited but never thrown: the invoice is committed; a failed mark is logged.
+      const { error: markError } = await supabase
         .from('invoices')
         .update({ tax_status: 'failed' })
         .eq('id', invoice.id)
         .eq('workspace_id', workspaceId)
+      if (markError) {
+        console.error(
+          `[InvoiceService] tax failure of ${invoice.id} could not be recorded:`,
+          markError,
+        )
+      }
     }
+
+    // ─── After the sale, off the cashier's wait (Part C step 1, 5 Dec 2026) ───
+    // M2's negative-stock flag (a sale), and a purchase's auto-shelving and
+    // buy-price refresh: none is financial, none is shown in this response.
+    // On the running server they become ONE job row and run at once on the job
+    // runtime (claimed once across instances, retried); elsewhere — and if the
+    // job cannot be written — they run here, inline, as they always did.
+    await this.scheduleAfterCreate(ctx, {
+      invoiceId,
+      negativeStock:
+        movementRows.length > 0 && direction === -1
+          ? movementRows.map((row) => ({ product_id: row.product_id, quantity: row.quantity }))
+          : null,
+      shelve: !isHeld && direction === 1 && movementRows.length > 0,
+    })
 
     // ─── G6 — APPROVAL DECIDES BEFORE ANYTHING IS BOOKED ─────────────────────
     //
@@ -1593,11 +1613,6 @@ export class InvoiceService {
       // on each product's auto shelf, up to its capacity (shelf-capacity-01).
       // Once per invoice and product, inside one row-locked function; it never
       // throws, and it touches no stock, cost or ledger figure.
-      if (direction === 1 && movementRows.length > 0) {
-        await shelves.autoShelveInvoice(ctx, invoiceId)
-        // «قیمت خرید» follows the last purchase (buy-price.domain.ts).
-        await this.refreshBuyPrices(ctx, invoiceId)
-      }
       // Costing FIRST, then the ledger: the journal entry needs the cost that
       // was actually consumed, and only the costing core can say what that was.
       // Chaining them also stops a failed costing run from booking a sale with
@@ -3914,6 +3929,39 @@ export class InvoiceService {
    * here costs the warning, not the record — the negative stock is still
    * visible in the product list and in H4's movement history either way.
    */
+  /** Queue the after-sale side effects as one job, or run them inline (see create()). */
+  private async scheduleAfterCreate(ctx: TenancyContext, input: InvoiceAfterCreate): Promise<void> {
+    if (!input.negativeStock && !input.shelve) return
+    const wake = wakeJobPoller()
+    if (wake) {
+      const { error } = await supabase.from('background_jobs').insert({
+        job_type: INVOICE_AFTER_CREATE_JOB,
+        status: 'pending',
+        payload: { ...input, workspaceId: ctx.workspaceId, userId: ctx.userId, role: ctx.role },
+        scheduled_at: new Date().toISOString(),
+        max_retries: 3,
+      })
+      if (!error) {
+        wake()
+        return
+      }
+      console.warn('[InvoiceService] after-sale job not queued; running inline:', error.message)
+    }
+    await this.runAfterCreate(ctx, input)
+  }
+
+  /** The after-sale side effects themselves; each is idempotent per invoice. */
+  async runAfterCreate(ctx: TenancyContext, input: InvoiceAfterCreate): Promise<void> {
+    if (input.negativeStock && input.negativeStock.length > 0) {
+      await this.flagNegativeStock(ctx, input.invoiceId, input.negativeStock)
+    }
+    if (input.shelve) {
+      await shelves.autoShelveInvoice(ctx, input.invoiceId)
+      // «قیمت خرید» follows the last purchase (buy-price.domain.ts).
+      await this.refreshBuyPrices(ctx, input.invoiceId)
+    }
+  }
+
   private async flagNegativeStock(
     ctx: TenancyContext,
     invoiceId: string,
@@ -4022,6 +4070,63 @@ export class InvoiceService {
    * is what a return is filed from, written once and never recomputed on
    * read), and the snapshot itself.
    */
+  /**
+   * Freeze the tax of an invoice whose tax failed at creation (Part C, 5 Dec
+   * 2026). The same applyTax the create runs — idempotent: the snapshot is an
+   * UPDATE and the breakdown an UPSERT. The ledger is untouched: it booked the
+   * tax derived from the lines when the invoice was written.
+   */
+  async retryTax(
+    ctx: TenancyContext,
+    invoiceId: string,
+  ): Promise<'computed' | 'not_found' | 'not_failed'> {
+    const { data: invoice, error } = await supabase
+      .from('invoices')
+      .select('id, type, date, customer_id, tax_status')
+      .eq('workspace_id', ctx.workspaceId)
+      .eq('id', invoiceId)
+      .maybeSingle()
+    if (error) throw new DatabaseError('Failed to read the invoice', error)
+    if (!invoice) return 'not_found'
+    const row = invoice as {
+      type: string | null
+      date: string | null
+      customer_id: string | null
+      tax_status: string | null
+    }
+    if (row.tax_status !== 'failed') return 'not_failed'
+
+    const { data: items, error: itemsError } = await supabase
+      .from('invoice_items')
+      .select('id, product_id, quantity, unit_price, discount')
+      .eq('invoice_id', invoiceId)
+      .order('created_at', { ascending: true })
+    if (itemsError) throw new DatabaseError('Failed to read the invoice items', itemsError)
+
+    await this.applyTax(ctx, invoiceId, {
+      type: row.type ?? 'sale',
+      date: row.date ?? undefined,
+      customerId: row.customer_id,
+      items: ((items ?? []) as Array<Record<string, unknown>>).map((item) => ({
+        id: String(item.id),
+        productId: (item.product_id as string | null) ?? undefined,
+        productName: '',
+        quantity: Number(item.quantity) || 0,
+        unitPrice: Number(item.unit_price) || 0,
+        discount: Number(item.discount) || 0,
+      })) as InvoiceLine[],
+    })
+
+    const { error: markError } = await supabase
+      .from('invoices')
+      .update({ tax_status: 'computed' })
+      .eq('workspace_id', ctx.workspaceId)
+      .eq('id', invoiceId)
+      .eq('tax_status', 'failed')
+    if (markError) throw new DatabaseError('Failed to record the computed tax', markError)
+    return 'computed'
+  }
+
   private async applyTax(
     ctx: TenancyContext,
     invoiceId: string,

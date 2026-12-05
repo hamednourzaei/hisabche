@@ -2,7 +2,18 @@ import { FastifyInstance } from 'fastify'
 import { JobService } from '../services/job.service'
 import { NotificationService } from '../services/notification.service'
 import { supabase } from '../db'
-import { claimJobs, completeJob, failJob, type ClaimedJob } from '../services/distributed-work'
+import {
+  claimJobs,
+  completeJob,
+  failJob,
+  setJobPollTrigger,
+  type ClaimedJob,
+} from '../services/distributed-work'
+import InvoiceService from '../services/invoice.service'
+import {
+  INVOICE_AFTER_CREATE_JOB,
+  invoiceAfterCreatePayloadSchema,
+} from '../services/invoice-after-create'
 import { emailService } from '../services/email.service'
 import { developerService } from '../services/developer/developer.service'
 import { NotConfiguredError } from '../services/developer/developer.repository'
@@ -238,7 +249,26 @@ export async function sweepSupportSlasPeriodic(): Promise<void> {
   }
 }
 
+/**
+ * The after-sale side effects (Part C step 1): the claimed row's payload,
+ * checked, run as the person who raised the invoice in their workspace.
+ */
+async function runInvoiceAfterCreate(job: HandlerJob): Promise<void> {
+  const payload = invoiceAfterCreatePayloadSchema.parse(job.payload ?? {})
+  const ctx = {
+    workspaceId: payload.workspaceId,
+    userId: payload.userId,
+    role: payload.role,
+  } as unknown as TenancyContext
+  await new InvoiceService().runAfterCreate(ctx, {
+    invoiceId: payload.invoiceId,
+    negativeStock: payload.negativeStock,
+    shelve: payload.shelve,
+  })
+}
+
 const JOB_HANDLERS: Record<string, JobHandler> = {
+  [INVOICE_AFTER_CREATE_JOB]: runInvoiceAfterCreate,
   CHECK_OVERDUE_INVOICES: checkOverdueInvoices,
   CONTENT_RESEARCH: runContentResearch,
   CONTENT_DRAFT: runContentDraft,
@@ -382,6 +412,12 @@ export async function jobSchedulerPlugin(fastify: FastifyInstance) {
   // هیچ‌جا trigger نمی‌شود)، این فقط یک safety net است، نه چیزی
   // که تأخیرش اهمیت عملیاتی داشته باشد.
   const interval = setInterval(() => void pollJobs(), 10 * 60_000)
+  // A job written by a request (the after-sale side effects) runs now, not at
+  // the next 10-minute poll. The claim still picks one instance.
+  // Not under the test runner: there an HTTP test asserts the side effects of
+  // the request itself, and a stray poll would race the fake database.
+  // invoice-after-create-job.test.ts sets the trigger and drives the job path.
+  if (process.env.NODE_ENV !== 'test') setJobPollTrigger(() => void pollJobs())
 
   // Email outbox (docs/email-outbox-migration.sql): retries that are due, and
   // emails whose sending instance died before finishing. Every instance polls;
@@ -394,6 +430,7 @@ export async function jobSchedulerPlugin(fastify: FastifyInstance) {
   const publicBookingExpiryInterval = setInterval(() => void expirePublicBookings(), 60_000)
   const slaSweepInterval = setInterval(() => void sweepSupportSlasPeriodic(), 5 * 60_000)
   fastify.addHook('onClose', () => {
+    setJobPollTrigger(null)
     clearInterval(interval)
     clearInterval(emailInterval)
     clearInterval(webhookInterval)

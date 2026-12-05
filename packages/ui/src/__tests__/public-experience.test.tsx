@@ -43,6 +43,7 @@ vi.mock('@hisabche/api', () => ({
   },
   useBookingPageServices: () => ({ data: [], isLoading: false }),
   useProducts: () => ({ data: { products: [] }, isLoading: false }),
+  useProduct: () => ({ data: undefined }),
   useAvailability: () => ({ data: { rules: [], exceptions: [] }, isLoading: false }),
   usePublicLinks: () => ({ data: [], isLoading: false }),
   usePendingBookings: (enabled = true) => {

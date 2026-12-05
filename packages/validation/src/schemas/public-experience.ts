@@ -10,6 +10,7 @@
 // ============================================
 
 import { z } from 'zod'
+import { toLatinDigits } from '@hisabche/formatting'
 
 export const SHOWCASE_STATUSES = ['draft', 'active', 'archived'] as const
 export type ShowcaseStatus = (typeof SHOWCASE_STATUSES)[number]
@@ -145,7 +146,7 @@ export const createBookingPageSchema = z.object({
   contactWhatsapp: z
     .string()
     .trim()
-    .transform((raw) => foldDigits(raw).replace(/[^0-9]/g, ''))
+    .transform((raw) => toLatinDigits(raw).replace(/[^0-9]/g, ''))
     .pipe(z.string().regex(/^[0-9]{7,15}$/, 'WhatsApp number: 7–15 digits, with country code'))
     .nullable()
     .optional(),
@@ -157,14 +158,6 @@ export const createBookingPageSchema = z.object({
     .nullable()
     .optional(),
 })
-
-/** Persian (۰–۹) and Arabic-Indic (٠–٩) digits → ASCII. */
-function foldDigits(value: string): string {
-  return value.replace(/[۰-۹٠-٩]/g, (digit) => {
-    const code = digit.charCodeAt(0)
-    return String(code >= 0x06f0 ? code - 0x06f0 : code - 0x0660)
-  })
-}
 
 export const updateBookingPageSchema = createBookingPageSchema.partial()
 

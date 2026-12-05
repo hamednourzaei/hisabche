@@ -1,7 +1,7 @@
 {
-  "sqlFileCount": 365,
+  "sqlFileCount": 367,
   "tableCount": 422,
-  "functionCount": 313,
+  "functionCount": 314,
   "triggerCount": 176,
   "rlsTableCount": 351,
   "tables": [
@@ -4238,6 +4238,11 @@
       "name": "create_project_change_order_v2",
       "definedIn": "docs/project-change-orders-04-idempotent-lock-migration.sql:13",
       "migrations": ["docs/project-change-orders-04-idempotent-lock-migration.sql:13"]
+    },
+    {
+      "name": "link_public_booking_customer",
+      "definedIn": "docs/public-booking-customer-01-migration.sql:29",
+      "migrations": ["docs/public-booking-customer-01-migration.sql:29"]
     },
     {
       "name": "expire_stale_public_bookings",

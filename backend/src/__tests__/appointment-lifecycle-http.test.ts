@@ -177,3 +177,37 @@ describe('appointment lifecycle over HTTP', () => {
     expect(backwards.statusCode).toBe(400)
   })
 })
+
+describe('a booking made offline keeps the device’s id', () => {
+  const DEVICE_ID = '99999999-9999-4999-8999-999999999999'
+  const payload = {
+    id: DEVICE_ID,
+    customerId: STUDENT,
+    serviceProductId: LESSON,
+    startTime: '2027-02-01T10:00:00.000Z',
+    endTime: '2027-02-01T11:00:00.000Z',
+  }
+  const post = (workspaceId = TEACHER) =>
+    app.inject({ method: 'POST', url: '/api/appointments', headers: as(workspaceId), payload })
+
+  it('stores that id, and a retried create answers the same booking', async () => {
+    const first = await post()
+    expect(first.statusCode, first.body).toBe(201)
+    expect(first.json().data.id).toBe(DEVICE_ID)
+    const again = await post()
+    expect(again.statusCode, again.body).toBe(201)
+    expect(again.json().data.id).toBe(DEVICE_ID)
+    expect(db.rows('appointments')).toHaveLength(1)
+  })
+
+  it('a later status change from the device finds it', async () => {
+    await post()
+    const held = await app.inject({
+      method: 'PATCH',
+      url: `/api/appointments/${DEVICE_ID}/status`,
+      headers: as(TEACHER),
+      payload: { status: 'completed' },
+    })
+    expect(held.statusCode, held.body).toBe(200)
+  })
+})

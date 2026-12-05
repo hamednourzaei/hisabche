@@ -45,6 +45,8 @@ export const productSchema = z.object({
 
   // Offering Type (goods | service | package)
   offeringType: offeringTypeSchema.optional().default('goods'),
+  /** A service's usual length in minutes (5–1440); goods never carry one. */
+  sessionDurationMin: z.number().int().min(5).max(1440).nullish(),
 
   // How long a PACKAGE lasts once it is first used (M5, OD-5): 1, 6 or 12 months; none = it never expires.
   packageTermMonths: packageTermMonthsSchema.nullish(),

@@ -66,6 +66,28 @@ const PRODUCT_LIST_COLUMNS = `
   is_active, image_url, offering_type, created_at, updated_at
 `
 
+/** Before docs/product-session-length-01-migration.sql there is no such column. */
+const SESSION_LENGTH_MIGRATION =
+  'SESSION_LENGTH_MIGRATION_REQUIRED: run docs/product-session-length-01-migration.sql'
+function isMissingSessionLength(error: { code?: string; message?: string } | null): boolean {
+  return (
+    error !== null &&
+    (error.code === '42703' || error.code === 'PGRST204') &&
+    (error.message ?? '').includes('session_duration_min')
+  )
+}
+
+/**
+ * The route casts its body without a schema, so the range is checked here — the
+ * same 5–1440 the database CHECK holds, refused with a name instead of a 500.
+ */
+function assertSessionLength(minutes: number | null): void {
+  if (minutes === null) return
+  if (!Number.isInteger(minutes) || minutes < 5 || minutes > 1440) {
+    throw new ValidationError('SESSION_LENGTH_OUT_OF_RANGE')
+  }
+}
+
 const PRODUCT_MINIMAL = `
   id, name, quantity, min_stock_level, unit, sell_price, offering_type
 `
@@ -347,9 +369,42 @@ export class ProductService {
     if (isFailedRead(error)) throw new DatabaseError('Failed to read product', error)
     if (!product) throw new NotFoundError('Product')
 
-    const result = mapProduct(product)
+    const result = {
+      ...mapProduct(product),
+      sessionDurationMin: await this.sessionLengthOf(workspaceId, id),
+    }
     await memoryCache.set(cacheKey, result, 300)
     return result
+  }
+
+  /**
+   * A service's usual length, read on its own: the list columns cannot name
+   * session_duration_min before product-session-length-01 has run. A missing
+   * column is «not stated» (null); any other failure is an error.
+   */
+  private async sessionLengthOf(workspaceId: string, id: string): Promise<number | null> {
+    const { data, error } = await supabase
+      .from('products')
+      .select('session_duration_min')
+      .eq('id', id)
+      .eq('workspace_id', workspaceId)
+      .maybeSingle()
+    if (isMissingSessionLength(error)) return null
+    if (error) throw new DatabaseError('Failed to read the session length', error)
+    const value = (data as { session_duration_min?: unknown } | null)?.session_duration_min
+    return typeof value === 'number' ? value : null
+  }
+
+  private async offeringOf(workspaceId: string, id: string): Promise<string> {
+    const { data, error } = await supabase
+      .from('products')
+      .select('offering_type')
+      .eq('id', id)
+      .eq('workspace_id', workspaceId)
+      .maybeSingle()
+    if (error) throw new DatabaseError('Failed to read the product', error)
+    if (!data) throw new NotFoundError('Product')
+    return (data as { offering_type?: string | null }).offering_type ?? 'goods'
   }
 
   // ─── Create ──────────────────────────────────────────────────
@@ -391,6 +446,13 @@ export class ProductService {
     if (packageTermMonths !== null && offeringType !== 'package') {
       throw new ValidationError('PACKAGE_TERM_ONLY_FOR_PACKAGES')
     }
+    // A usual session length belongs to a service or a package, never to goods.
+    const sessionDurationMin =
+      (data as { sessionDurationMin?: number | null }).sessionDurationMin ?? null
+    if (sessionDurationMin !== null && offeringType === 'goods') {
+      throw new ValidationError('SESSION_LENGTH_ONLY_FOR_SERVICES')
+    }
+    assertSessionLength(sessionDurationMin)
     // Request #94 — «افزودن به انبار»: the opening stock lands in a warehouse —
     // the one named, or the business's only one (stockEditWarehouse).
     const openingWarehouseId =
@@ -433,6 +495,8 @@ export class ProductService {
         offering_type: offeringType,
         // Named only when set: a database that has not run package-deferred-revenue-01 has no such column.
         ...(packageTermMonths !== null ? { package_term_months: packageTermMonths } : {}),
+        // Named only when set: before product-session-length-01 there is no such column.
+        ...(sessionDurationMin !== null ? { session_duration_min: sessionDurationMin } : {}),
         workspace_id: workspaceId,
         user_id: userId,
         ...(clientRequestId ? { client_request_id: clientRequestId } : {}),
@@ -451,6 +515,7 @@ export class ProductService {
       }
       if (isMissingIdempotencySupport(error)) throw new IdempotencyUnavailableError('product')
     }
+    if (isMissingSessionLength(error)) throw new DatabaseError(SESSION_LENGTH_MIGRATION, error)
     if (error) throw new DatabaseError('Failed to create product', error)
 
     // The opening stock as a MOVEMENT, so the warehouse figure and the product
@@ -738,6 +803,15 @@ export class ProductService {
       }
       updates.package_term_months = term
     }
+    if ((data as { sessionDurationMin?: number | null }).sessionDurationMin !== undefined) {
+      const minutes = (data as { sessionDurationMin?: number | null }).sessionDurationMin ?? null
+      assertSessionLength(minutes)
+      if (minutes !== null) {
+        const offering = data.offeringType ?? (await this.offeringOf(workspaceId, id))
+        if (offering === 'goods') throw new ValidationError('SESSION_LENGTH_ONLY_FOR_SERVICES')
+      }
+      updates.session_duration_min = minutes
+    }
 
     if (quantityTarget !== undefined) {
       const target = Number(quantityTarget)
@@ -792,6 +866,7 @@ export class ProductService {
       .single()
 
     if (isBarcodeTaken(error)) throw new ConflictError('BARCODE_TAKEN')
+    if (isMissingSessionLength(error)) throw new DatabaseError(SESSION_LENGTH_MIGRATION, error)
     if (error) throw new DatabaseError('Failed to update product', error)
     if (!product) throw new NotFoundError('Product')
 

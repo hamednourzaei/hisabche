@@ -11,6 +11,8 @@
  */
 export interface ProductRow {
   id: string
+  /** Absent from the list columns; present when a full row is read. */
+  session_duration_min?: number | null
   name: string
   quantity: number
   unit: string
@@ -49,6 +51,9 @@ export function mapProduct(value: object) {
     wholesalePrice: raw.wholesale_price,
     isActive: raw.is_active,
     offeringType: raw.offering_type ?? raw.offeringType ?? 'goods',
+    // A service's usual length in minutes; null when not stated or not read.
+    sessionDurationMin:
+      typeof raw.session_duration_min === 'number' ? raw.session_duration_min : null,
     createdAt: raw.created_at,
     updatedAt: raw.updated_at,
   }

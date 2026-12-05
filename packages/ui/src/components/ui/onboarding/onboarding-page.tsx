@@ -71,6 +71,7 @@ export interface OnboardingPageProps {
   onSetOperatingAnswer: (question: OperatingQuestion, answer: string) => void
   onComplete: () => void
   firstService?: FirstServiceFields | undefined
+  goals?: GoalChoices | undefined
   /** True while the completion chain runs — the finish button is single-flight. */
   submitting: boolean
   /** Visible autosave failure/degraded notice (never silent). */
@@ -649,8 +650,18 @@ OperatingStep.displayName = 'OperatingStep'
 export interface FirstServiceFields {
   name: string
   price: string
+  /** Typed minutes; blank = not stated. */
+  length: string
   onName: (value: string) => void
   onPrice: (value: string) => void
+  onLength: (value: string) => void
+}
+
+/** Onboarding goals (owner, 5 Dec 2026): only the steps this business's DNA offers. */
+export interface GoalChoices {
+  options: ReadonlyArray<{ id: string; label: string }>
+  selected: ReadonlySet<string>
+  onToggle: (id: string) => void
 }
 
 const CompleteStep = memo(function CompleteStep({
@@ -662,6 +673,7 @@ const CompleteStep = memo(function CompleteStep({
   onComplete,
   submitting,
   firstService,
+  goals,
   t,
 }: {
   businessType: string
@@ -672,6 +684,7 @@ const CompleteStep = memo(function CompleteStep({
   onComplete: () => void
   submitting: boolean
   firstService?: FirstServiceFields | undefined
+  goals?: GoalChoices | undefined
   t: (key: string, fallback?: string) => string
 }) {
   const noteKey = industrySupportNoteKey(businessType)
@@ -711,6 +724,37 @@ const CompleteStep = memo(function CompleteStep({
           {t(noteKey)}
         </p>
       ) : null}
+      {goals && goals.options.length > 1 ? (
+        <fieldset
+          data-guide="onboarding-goals"
+          className="mb-5 space-y-2 rounded-xl border border-[hsl(var(--border-default))] p-4 text-start sm:mb-8"
+        >
+          <legend className="px-1 text-sm font-semibold text-[hsl(var(--fg-primary))]">
+            {t('onboarding.goals.title')}
+          </legend>
+          <p className="text-xs text-[hsl(var(--fg-secondary))]">{t('onboarding.goals.hint')}</p>
+          <div className="flex flex-wrap gap-2">
+            {goals.options.map((option) => {
+              const on = goals.selected.has(option.id)
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  role="checkbox"
+                  aria-checked={on}
+                  onClick={() => goals.onToggle(option.id)}
+                  className={cn(
+                    'min-h-[44px] rounded-full border px-4 text-sm',
+                    on ? selectedClasses : unselectedClasses,
+                  )}
+                >
+                  {option.label}
+                </button>
+              )
+            })}
+          </div>
+        </fieldset>
+      ) : null}
       {firstService ? (
         <fieldset
           data-guide="onboarding-first-service"
@@ -722,7 +766,7 @@ const CompleteStep = memo(function CompleteStep({
           <p className="text-xs text-[hsl(var(--fg-secondary))]">
             {t('onboarding.firstService.hint')}
           </p>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             <input
               value={firstService.name}
               onChange={(e) => firstService.onName(e.target.value)}
@@ -737,6 +781,14 @@ const CompleteStep = memo(function CompleteStep({
               inputMode="decimal"
               placeholder={t('onboarding.firstService.pricePlaceholder')}
               aria-label={t('onboarding.firstService.price')}
+              className="min-h-[44px] rounded-lg border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] px-3 text-sm text-[hsl(var(--fg-primary))]"
+            />
+            <input
+              value={firstService.length}
+              onChange={(e) => firstService.onLength(e.target.value)}
+              inputMode="numeric"
+              placeholder={t('onboarding.firstService.lengthPlaceholder')}
+              aria-label={t('onboarding.firstService.length')}
               className="min-h-[44px] rounded-lg border border-[hsl(var(--border-default))] bg-[hsl(var(--surface-elevated))] px-3 text-sm text-[hsl(var(--fg-primary))]"
             />
           </div>
@@ -791,6 +843,7 @@ export const OnboardingPage = memo(function OnboardingPage({
   onComplete,
   submitting,
   firstService,
+  goals,
   autosaveNotice,
   completionNotice,
   noteRequired,
@@ -904,6 +957,7 @@ export const OnboardingPage = memo(function OnboardingPage({
             onComplete={onComplete}
             submitting={submitting}
             firstService={firstService}
+            goals={goals}
             t={t}
           />
         )}

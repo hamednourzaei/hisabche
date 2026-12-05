@@ -40,6 +40,7 @@ import {
   PAYMENT_GATEWAY_EVENTS_STATEMENTS,
   INVOICE_DRAFTS_STATEMENTS,
   VERTICAL_OPS_STATEMENTS,
+  APPOINTMENTS_STATEMENTS,
   SERVICE_CANCELLATION_REASON_ALTERS,
   SERVICE_DELIVERY_AUDIT_ALTERS,
   SERVICE_DELIVERY_STATEMENTS,
@@ -1014,6 +1015,18 @@ const V42_INVOICE_DRAFTS: LocalMigration = {
 /**
  * v43 — single-core vertical operations table for the 13 industry workflows.
  */
+/**
+ * v43 -> v44 (owner, 5 Dec 2026): bookings offline, and a service's usual
+ * session length on the device's product.
+ */
+const V44_APPOINTMENTS: LocalMigration = {
+  to: 44,
+  statements: [
+    'ALTER TABLE product ADD COLUMN session_duration_min INTEGER',
+    ...APPOINTMENTS_STATEMENTS,
+  ],
+}
+
 const V43_VERTICAL_OPS: LocalMigration = {
   to: 43,
   statements: [...VERTICAL_OPS_STATEMENTS],
@@ -1062,6 +1075,7 @@ export const LOCAL_MIGRATIONS: readonly LocalMigration[] = [
   V41_PAYMENT_GATEWAY_EVENTS,
   V42_INVOICE_DRAFTS,
   V43_VERTICAL_OPS,
+  V44_APPOINTMENTS,
 ]
 
 /**

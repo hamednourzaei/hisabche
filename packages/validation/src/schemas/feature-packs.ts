@@ -183,6 +183,8 @@ export const FEATURE_PACKS: Readonly<Record<PackId, FeaturePackDefinition>> = {
       'service_delivery_sessions',
       'package_credit_ledger',
       'repair_tickets',
+      // A teacher's or translator's bookings (5 Dec 2026), read by the calendar offline.
+      'appointments',
     ],
     dependsOn: ['core'],
     budgetKb: 160,

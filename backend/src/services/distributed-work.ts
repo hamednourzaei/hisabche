@@ -36,6 +36,21 @@ function isMissingFunction(error: { code?: string } | null): boolean {
   return !!error && (error.code === 'PGRST202' || error.code === '42883')
 }
 
+/**
+ * Wakes the job poller now (Part C, 5 Dec 2026): set by the job-scheduler
+ * plugin while the server runs. A caller that enqueued a job asks for it to
+ * run at once instead of at the next 10-minute poll; the claim still decides
+ * which instance runs it. Null outside the server (tests, scripts): callers
+ * then do the work inline, as before.
+ */
+let jobPollTrigger: (() => void) | null = null
+export function setJobPollTrigger(trigger: (() => void) | null): void {
+  jobPollTrigger = trigger
+}
+export function wakeJobPoller(): (() => void) | null {
+  return jobPollTrigger
+}
+
 /** Claim due jobs for this process. `null` = the claim function is not installed yet. */
 export async function claimJobs(limit = 5): Promise<ClaimedJob[] | null> {
   const { data, error } = await supabase.rpc('claim_background_jobs', {

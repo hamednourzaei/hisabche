@@ -16,12 +16,16 @@
 // ============================================
 
 import type { OperationalDna } from './operational-dna'
+import type { FirstValueStepId } from './first-value-ids'
 
 /** The real record that marks a step done. One key per dashboard read. */
 export type FirstValueCompletion = 'products' | 'customers' | 'invoices' | 'sessions'
 
+/** Also the onboarding «goals» vocabulary (owner, 5 Dec 2026). */
+export { FIRST_VALUE_STEP_IDS, type FirstValueStepId } from './first-value-ids'
+
 export interface FirstValueStep {
-  readonly id: 'catalogue' | 'party' | 'appointment' | 'document'
+  readonly id: FirstValueStepId
   readonly titleKey: string
   readonly descKey: string
   /** A real address. `?add=true` opens the existing create dialog. */
@@ -115,4 +119,20 @@ export function firstValueSteps(
   })
 
   return steps
+}
+
+/**
+ * The person's goals first, in the steps' own order; every other step after.
+ * Goals only ORDER — they never add a step the DNA did not offer, nor hide one.
+ */
+export function orderByGoals(
+  steps: readonly FirstValueStep[],
+  goals: readonly FirstValueStepId[] | null | undefined,
+): readonly FirstValueStep[] {
+  if (!goals || goals.length === 0) return steps
+  const wanted = new Set(goals)
+  return [
+    ...steps.filter((step) => wanted.has(step.id)),
+    ...steps.filter((step) => !wanted.has(step.id)),
+  ]
 }

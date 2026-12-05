@@ -26,6 +26,7 @@ import {
 import { useQueryClient } from '@tanstack/react-query'
 import { barcodeTakenMessage } from '../../../../lib/barcode/barcode-errors'
 import { ProductExpiryPanel } from '../product-expiry-panel'
+import { ProductSessionLengthPanel } from '../product-session-length-panel'
 import { ProductWastePanel } from '../product-waste-panel'
 import { ProductUnitsPanel } from '../product-units-panel'
 import { BundleEditor } from '../../erp-core/bundle-editor'
@@ -396,6 +397,19 @@ ${t('warehouse.deactivateInstead')}`)
       specialties={
         id ? (
           <>
+            {!isStocked ? (
+              <ProductSessionLengthPanel
+                key={`${id}:${String((product as { sessionDurationMin?: unknown } | undefined)?.sessionDurationMin ?? '')}`}
+                t={safeT}
+                productId={id}
+                current={
+                  typeof (product as { sessionDurationMin?: unknown } | undefined)
+                    ?.sessionDurationMin === 'number'
+                    ? (product as { sessionDurationMin: number }).sessionDurationMin
+                    : null
+                }
+              />
+            ) : null}
             {profileAllowsCapability(profile, 'serialized_items', { declared, businessTypes }) ? (
               <ProductSerialsPanel
                 t={safeT}

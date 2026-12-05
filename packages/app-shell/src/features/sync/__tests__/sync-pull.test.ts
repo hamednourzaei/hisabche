@@ -137,6 +137,8 @@ describe('first pull: complete snapshot through /sync/snapshot, then the log fro
           'service_delivery_sessions',
           'package_credit_ledger',
           'repair_tickets',
+          // A teacher's bookings (5 Dec 2026): empty here too.
+          'appointments',
           // Sync entity coverage: these five arrive the same way — empty in
           // this fixture, not an error the pull has to hide.
           'cost_layer',

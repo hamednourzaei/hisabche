@@ -1,5 +1,5 @@
 {
-  "serviceCount": 389,
+  "serviceCount": 390,
   "services": [
     {
       "file": "backend/src/services/accounting/accounting.domain.ts",
@@ -2702,19 +2702,19 @@
       "exports": [
         {
           "symbol": "hashPublicToken",
-          "line": 25
+          "line": 26
         },
         {
           "symbol": "generatePublicToken",
-          "line": 29
+          "line": 30
         },
         {
           "symbol": "deriveIdempotentPublicToken",
-          "line": 34
+          "line": 35
         },
         {
           "symbol": "AppointmentService",
-          "line": 45
+          "line": 46
         }
       ]
     },
@@ -5140,7 +5140,7 @@
         },
         {
           "symbol": "operationalCalendarService",
-          "line": 433
+          "line": 480
         }
       ]
     },
@@ -5938,7 +5938,7 @@
         },
         {
           "symbol": "publicExperienceService",
-          "line": 1181
+          "line": 1215
         }
       ]
     },
@@ -6500,6 +6500,15 @@
         {
           "symbol": "syncService",
           "line": 1520
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/system-actor.ts",
+      "exports": [
+        {
+          "symbol": "SYSTEM_ACTOR",
+          "line": 4
         }
       ]
     },
@@ -7091,6 +7100,7 @@
     "packages/api/src/hooks/budgets.ts",
     "packages/api/src/hooks/business-packs.ts",
     "packages/api/src/hooks/business-rules.ts",
+    "packages/api/src/hooks/calendar-query-key.ts",
     "packages/api/src/hooks/campaigns.ts",
     "packages/api/src/hooks/cms/remote-content.ts",
     "packages/api/src/hooks/compensation.ts",
@@ -7279,6 +7289,7 @@
     "packages/validation/src/schemas/feature-packs.ts",
     "packages/validation/src/schemas/feature-registry.ts",
     "packages/validation/src/schemas/filter-contract.ts",
+    "packages/validation/src/schemas/first-value-ids.ts",
     "packages/validation/src/schemas/first-value.ts",
     "packages/validation/src/schemas/hr-org-appraisal.ts",
     "packages/validation/src/schemas/human-resources.schema.ts",

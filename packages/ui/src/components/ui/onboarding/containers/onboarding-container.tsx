@@ -21,23 +21,15 @@ import {
   type Currency,
 } from '@hisabche/store'
 import { OnboardingPage } from '../onboarding-page'
+import { parseSessionMinutes } from '../../../../lib/session-minutes'
+import { toLatinDigits } from '@hisabche/formatting'
 
-/** A typed amount: Persian/Arabic digits folded, separators dropped. Blank → 0; junk → null. */
-function parseTypedAmount(raw: string): number | null {
-  const folded = raw
-    .trim()
-    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
-    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
-    .replace(/[,٬\s]/g, '')
-    .replace('٫', '.')
-  if (folded === '') return 0
-  if (!/^\d+(\.\d+)?$/.test(folded)) return null
-  return Number(folded)
-}
 import { useCallback, useEffect, useMemo, memo, useRef, useState } from 'react'
 import { useAuthStore, useWorkspaceStore } from '@hisabche/store'
 import {
   inferOperationalDna,
+  firstValueSteps,
+  type FirstValueStepId,
   isScheduleFirstIndustry,
   primaryIndustryKeyOf,
   canonicalIndustryTypes,
@@ -54,6 +46,24 @@ import {
   CURRENCIES,
 } from '@hisabche/ui-contract'
 import { useLocalePush } from '../../../../hooks/use-locale-push'
+
+/** A typed amount: any digits (via the shared toLatinDigits), separators dropped. Blank → 0; junk → null. */
+function parseTypedAmount(raw: string): number | null {
+  // Arabic thousands (U+066C) and decimal (U+066B) separators, written as code
+  // points so no script character sits in the source.
+  const latin = toLatinDigits(raw.trim())
+    .split(String.fromCharCode(0x066c))
+    .join('')
+    .split(',')
+    .join('')
+    .split(' ')
+    .join('')
+    .split(String.fromCharCode(0x066b))
+    .join('.')
+  if (latin === '') return 0
+  if (!/^[0-9]+([.][0-9]+)?$/.test(latin)) return null
+  return Number(latin)
+}
 
 /* ═══════════════════════════════════════════════════════════════════════════
    OnboardingContainer — forensic remediation R1/R2/R4 (22 Nov 2026)
@@ -201,7 +211,20 @@ export const OnboardingContainer = memo(function OnboardingContainer() {
   // first real service at activation — what they typed, nothing invented.
   const [firstServiceName, setFirstServiceName] = useState('')
   const [firstServicePrice, setFirstServicePrice] = useState('')
+  const [firstServiceLength, setFirstServiceLength] = useState('')
   const createProduct = useCreateProduct()
+  // Goals: which first steps to see first. Offered only from the steps the
+  // answers so far would give this business — nothing it cannot do.
+  const [goals, setGoals] = useState<ReadonlySet<FirstValueStepId>>(() => new Set())
+  const goalOptions = useMemo(() => {
+    const dna = inferOperationalDna({
+      tradeKey: primaryTrade,
+      tradeKeys: selectedTrades,
+      primaryTradeKey: primaryTrade,
+      ...operatingAnswers,
+    })
+    return firstValueSteps(dna).map((step) => ({ id: step.id, label: t(step.titleKey) }))
+  }, [primaryTrade, selectedTrades, operatingAnswers, t])
   const inFlight = useRef(false)
   const autosaveSeq = useRef(0)
   const lastResume = useRef<{ workspaceId: string | null; savedAt: number }>({
@@ -447,6 +470,7 @@ export const OnboardingContainer = memo(function OnboardingContainer() {
             primaryTradeKey: primaryTradeKey ?? null,
             businessNote: businessNote.trim() ? businessNote.trim() : null,
             savedAt: Date.now(),
+            ...(goals.size > 0 ? { goals: [...goals] } : {}),
           },
         })
       } catch {
@@ -457,7 +481,8 @@ export const OnboardingContainer = memo(function OnboardingContainer() {
       // refusal here is said and the workspace stays active.
       if (offersFirstService && firstServiceName.trim()) {
         const price = parseTypedAmount(firstServicePrice)
-        if (price === null) {
+        const minutes = parseSessionMinutes(firstServiceLength)
+        if (price === null || minutes === undefined) {
           setCompletionNotice(t('onboarding.firstService.priceNotUnderstood'))
         } else {
           try {
@@ -465,6 +490,7 @@ export const OnboardingContainer = memo(function OnboardingContainer() {
               name: firstServiceName.trim(),
               offeringType: 'service',
               sellPrice: price,
+              ...(minutes !== null ? { sessionDurationMin: minutes } : {}),
               quantity: 0,
               minStockLevel: 0,
             } as Parameters<typeof createProduct.mutateAsync>[0])
@@ -516,6 +542,8 @@ export const OnboardingContainer = memo(function OnboardingContainer() {
     completeOnboarding()
     push('/dashboard')
   }, [
+    goals,
+    firstServiceLength,
     offersFirstService,
     firstServiceName,
     firstServicePrice,
@@ -632,11 +660,25 @@ export const OnboardingContainer = memo(function OnboardingContainer() {
       onSetOperatingAnswer={setOperatingAnswer}
       onComplete={handleComplete}
       submitting={submitting}
+      goals={{
+        options: goalOptions,
+        selected: goals,
+        onToggle: (id) =>
+          setGoals((current) => {
+            const next = new Set(current)
+            const key = id as FirstValueStepId
+            if (next.has(key)) next.delete(key)
+            else next.add(key)
+            return next
+          }),
+      }}
       firstService={
         offersFirstService
           ? {
               name: firstServiceName,
               price: firstServicePrice,
+              length: firstServiceLength,
+              onLength: setFirstServiceLength,
               onName: setFirstServiceName,
               onPrice: setFirstServicePrice,
             }
