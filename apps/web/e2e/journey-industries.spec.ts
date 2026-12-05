@@ -263,6 +263,49 @@ async function firstDay(page: Page, trade: string, index: number) {
       expect(text, `${trade}: ${part} was readable`).not.toContain('خوانده نشد')
     }
 
+    // 2b. The trade's own home (5 Dec 2026, industry-home.ts): its strip with at
+    // least three daily tiles, leading with what this kind of work opens first.
+    const strip = page.locator('[data-guide="industry-home"]')
+    await expect(strip, `${trade}: its home strip is on the dashboard`).toBeVisible({
+      timeout: 60_000,
+    })
+    const tiles = strip.locator('[data-tile]')
+    expect(await tiles.count(), `${trade}: at least three daily tiles`).toBeGreaterThanOrEqual(3)
+    const firstTile = await tiles.first().getAttribute('data-tile')
+    const leadsWith: Partial<Record<string, string>> = {
+      education: 'calendar',
+      translation: 'jobs',
+      consulting: 'jobs',
+      grocery: 'newSale',
+      mechanic: 'operations',
+      clinic: 'calendar',
+      restaurant: 'newSale',
+      transport: 'operations',
+    }
+    if (leadsWith[trade]) expect(firstTile, `${trade}: home leads with`).toBe(leadsWith[trade])
+    expect(await strip.innerText(), `${trade}: home strip has no raw key`).not.toMatch(RAW_KEY)
+
+    // 2c. 360px wide (the smallest phone): the dashboard does not scroll sideways.
+    await page.setViewportSize({ width: 360, height: 780 })
+    await page.waitForTimeout(500)
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    )
+    expect(overflow, `${trade}: no horizontal scroll at 360px`).toBeLessThanOrEqual(1)
+    await page.setViewportSize({ width: 1280, height: 900 })
+
+    // 2d. A translator (and every job trade) records a job from the dashboard.
+    if (['translation', 'consulting', 'photography', 'printing'].includes(trade)) {
+      const jobs = page.locator('#translation-jobs')
+      await expect(jobs, `${trade}: the jobs panel is on the dashboard`).toBeVisible()
+      await jobs.getByRole('button').first().click()
+      await jobs.locator('form input').first().fill(`کار ${trade}`)
+      await jobs.locator('form button[type=submit]').click()
+      await expect(jobs.getByText(`کار ${trade}`), `${trade}: the job is listed`).toBeVisible({
+        timeout: 30_000,
+      })
+    }
+
     // 3. The trade's first product, with an opening stock of 50.
     await pace()
     await page.goto(`${WEB}/fa/warehouse?add=true`)

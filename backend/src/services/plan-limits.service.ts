@@ -27,6 +27,24 @@ const CACHE_PREFIX = 'plan-limits:'
 
 export type LimitPatch = Partial<PlanLimitValues>
 
+/**
+ * The slice of the Supabase client the POLICY functions below use. Narrowed to
+ * a structural type so a test can pass an adapter backed by a real Postgres
+ * connection, without `any` and without pretending to be a Supabase client.
+ */
+export interface LimitQuery {
+  eq(column: string, value: string): LimitQuery
+  order?(column: string, options?: { ascending?: boolean }): LimitQuery
+  limit?(count: number): LimitQuery
+  maybeSingle(): PromiseLike<{ data: unknown; error: { code?: string } | null }>
+}
+
+export interface LimitReader {
+  from(table: string): { select(columns: string): LimitQuery }
+}
+
+const defaultReader = supabase as unknown as LimitReader
+
 /** Only known keys, each a non-negative integer or null. Anything else is dropped. */
 export function cleanPatch(raw: unknown): LimitPatch {
   const out: LimitPatch = {}
@@ -52,11 +70,11 @@ async function readJson(
   table: string,
   column: string,
   value: string,
-  db = supabase,
+  db: LimitReader = defaultReader,
 ): Promise<LimitPatch> {
   const { data, error } = await db.from(table).select('limits').eq(column, value).maybeSingle()
   if (error) {
-    if (SCHEMA_ABSENT.has(error.code)) return {}
+    if (SCHEMA_ABSENT.has(error.code ?? '')) return {}
     throw new DatabaseError(`Failed to read ${table}`, error)
   }
   return cleanPatch((data as { limits?: unknown } | null)?.limits)
@@ -65,7 +83,7 @@ async function readJson(
 export async function effectiveLimits(
   workspaceId: string,
   plan: string,
-  db = supabase,
+  db: LimitReader = defaultReader,
 ): Promise<PlanLimitValues> {
   const key = `${CACHE_PREFIX}${plan}:${workspaceId}`
   const cached = await memoryCache.getShared<PlanLimitValues>(key)
@@ -175,6 +193,11 @@ export async function saveWorkspaceOverride(
   await memoryCache.invalidate(CACHE_PREFIX)
 }
 
+/** Drop every cached limit resolution for a workspace (plan change / reset). */
+export async function invalidatePlanLimits(workspaceId?: string): Promise<void> {
+  await memoryCache.invalidate(workspaceId ? `${CACHE_PREFIX}*:${workspaceId}` : `${CACHE_PREFIX}*`)
+}
+
 // ─── Enforcement ───────────────────────────────────────────────────────────
 
 export type EnforcedLimit = 'invoices' | 'invoices_daily' | 'users' | 'public_links'
@@ -227,17 +250,13 @@ async function workspaceStartOfDayIso(
  */
 async function readSubscriptionPlan(
   workspaceId: string,
-  db = supabase,
+  db: LimitReader = defaultReader,
 ): Promise<{ plan?: string; is_trial?: boolean } | null | 'SKIP'> {
-  const ordered = db
-    .from('subscriptions')
-    .select('plan, is_trial')
-    .eq('workspace_id', workspaceId)
-    .order('created_at', { ascending: false })
-  if (typeof (ordered as { limit?: unknown }).limit !== 'function') {
-    return 'SKIP'
-  }
-  const { data: sub, error: subError } = await ordered.limit(1).maybeSingle()
+  const base = db.from('subscriptions').select('plan, is_trial').eq('workspace_id', workspaceId)
+  const ordered = base.order ? base.order('created_at', { ascending: false }) : null
+  const limited = ordered?.limit ? ordered.limit(1) : null
+  if (!limited) return 'SKIP'
+  const { data: sub, error: subError } = await limited.maybeSingle()
   if (subError) {
     if (SCHEMA_ABSENT.has(subError.code ?? '')) return null
     throw new DatabaseError('Failed to read the subscription for a plan limit', subError)
@@ -255,16 +274,21 @@ async function readSubscriptionPlan(
  */
 export async function resolvePublicLinkCeiling(
   workspaceId: string,
-  db = supabase,
+  db: object = defaultReader,
 ): Promise<number | null> {
-  const row = await readSubscriptionPlan(workspaceId, db)
+  // Narrow once, here: the caller's Supabase client and the test's real-Postgres
+  // adapter share the four methods the policy needs, and nothing else. Typing
+  // the parameter as `object` keeps the generic Supabase client out of the
+  // comparison — matching it structurally is what exhausted the type checker.
+  const reader = db as LimitReader
+  const row = await readSubscriptionPlan(workspaceId, reader)
   if (row === 'SKIP') return null
 
   const isFreePlan = !row?.plan || row.plan.toLowerCase() === 'free'
   if (row?.is_trial && !isFreePlan) return null
 
   const planName = row?.plan ?? 'FREE'
-  const limits = await effectiveLimits(workspaceId, planName, db)
+  const limits = await effectiveLimits(workspaceId, planName, reader)
   const mode = limits.publicLinksEnabled
   if (mode === 0 || (mode === 2 && planName.toLowerCase() !== 'enterprise')) {
     throw new PlanLimitError('public_links', 0, 0)
@@ -298,7 +322,7 @@ export type CountedLimit = Exclude<EnforcedLimit, 'public_links'>
 export async function assertWithinLimit(
   workspaceId: string,
   feature: CountedLimit,
-  db = supabase,
+  db: LimitReader = defaultReader,
 ): Promise<void> {
   const row = await readSubscriptionPlan(workspaceId, db)
   if (row === 'SKIP') return
@@ -381,7 +405,10 @@ export async function assertPublicExperienceAllowed(
   workspaceId: string,
   db = supabase,
 ): Promise<void> {
-  const row = await readSubscriptionPlan(workspaceId, db)
+  // `db` stays the Supabase client (the caller's own handle); the policy reader
+  // needs only the four methods in `LimitReader`, and comparing the full generic
+  // client against that shape is what exhausted the type checker here.
+  const row = await readSubscriptionPlan(workspaceId, db as unknown as LimitReader)
   if (row === 'SKIP') return
 
   const isFreePlan = !row?.plan || row.plan.toLowerCase() === 'free'

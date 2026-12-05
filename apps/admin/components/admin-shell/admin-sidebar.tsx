@@ -159,6 +159,8 @@ export function AdminSidebar({
           <LogOut className="h-[18px] w-[18px] shrink-0 rtl:-scale-x-100" aria-hidden="true" />
           {t('auth.signOut')}
         </button>
+
+        <BuildStamp />
       </div>
     </div>
   )
@@ -167,4 +169,36 @@ export function AdminSidebar({
 function initialOf(email: string | null): string {
   const first = email?.trim().charAt(0)
   return first ? first.toUpperCase() : '—'
+}
+
+/**
+ * Which build is actually deployed. Read from `next.config.js` `env`, which is
+ * filled by the BUILD environment (CI supplies GIT_COMMIT_SHA / BUILD_TIME).
+ * No runtime git, no invented value: without metadata it says «unknown», so a
+ * stale deployment is visible instead of guessed at.
+ */
+function BuildStamp() {
+  const t = useTranslations()
+  const sha = (process.env.NEXT_PUBLIC_BUILD_SHA ?? '').trim()
+  const built = (process.env.NEXT_PUBLIC_BUILD_TIME ?? '').trim()
+  const env = (process.env.NEXT_PUBLIC_BUILD_ENV ?? '').trim()
+  const day = built.slice(0, 10)
+
+  return (
+    <p
+      data-build-stamp=""
+      className="mt-2 truncate px-3 text-xs leading-4 text-muted-foreground"
+      dir="ltr"
+    >
+      {sha ? (
+        <>
+          <span>{t('admin.shell.buildSha')}</span> <span>{sha.slice(0, 7)}</span>
+          {day ? <span>{` · ${day}`}</span> : null}
+          {env ? <span>{` · ${env}`}</span> : null}
+        </>
+      ) : (
+        <span>{t('admin.shell.buildUnknown')}</span>
+      )}
+    </p>
+  )
 }

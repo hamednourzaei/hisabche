@@ -1,7 +1,11 @@
 // packages/ui/src/components/ui/dashboard/containers/dashboard-container.tsx
 'use client'
 
-import { isScheduleFirstIndustry, profileAllowsCapability } from '@hisabche/validation'
+import {
+  industryHomeFor,
+  isScheduleFirstIndustry,
+  profileAllowsCapability,
+} from '@hisabche/validation'
 import { useTranslations } from 'next-intl'
 import { useCallback, useState } from 'react'
 
@@ -34,6 +38,7 @@ import { FirstValueChecklist } from '../first-value-checklist'
 import { usePageLook } from '../../../../lib/page-look'
 import { useBusinessProfile } from '../../../../hooks/use-business-profile'
 import { TranslationJobsPanel } from '../translation-jobs-panel'
+import { IndustryHomeStrip } from '../industry-home-strip'
 import { useActionAvailability } from '../../../../lib/capability'
 // import { NAV_ITEMS } from '../../../../lib/menu/nav-items'
 import { RegisterCustomizer } from '../../register-customizer'
@@ -111,6 +116,9 @@ export function DashboardContainer() {
   // A saved look is the person's own arrangement and must win. Only without
   // one does the selected industry decide which section comes first.
   const { profile, declared, businessTypes, settled } = useBusinessProfile()
+  // The trade the home is built for: the first one the business declared.
+  const primaryIndustry = businessTypes[0] ?? null
+  const primaryHome = primaryIndustry ? industryHomeFor(primaryIndustry) : null
   const operationalProfile = useOperationalProfile()
   const { term, isUnresolved: terminologyUnresolved } = useTerminology()
   const authRole = useAuthStore((s) => s.user?.role)
@@ -554,9 +562,15 @@ export function DashboardContainer() {
         onCalendarArchiveEvent={(id) => archiveCalendarEvent.mutate(id)}
       />
 
-      {/* A translator works in jobs with due days and delivered files (5 Dec 2026). */}
-      {businessTypes.includes('translation') ? (
-        <TranslationJobsPanel t={t} lang={routeLang ?? 'fa'} />
+      {/* The trade's own home (5 Dec 2026): its main action and daily tiles, and —
+          for a translator, photographer, printer or consultant — the jobs panel. */}
+      {primaryIndustry ? <IndustryHomeStrip t={t} industry={primaryIndustry} /> : null}
+      {primaryHome && primaryHome.jobsPanel !== 'none' ? (
+        <TranslationJobsPanel
+          t={t}
+          lang={routeLang ?? 'fa'}
+          withLanguages={primaryHome.jobsPanel === 'translation_jobs'}
+        />
       ) : null}
 
       <FirstValueChecklist

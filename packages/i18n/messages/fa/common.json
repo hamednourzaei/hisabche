@@ -4846,6 +4846,10 @@
     "goals": {
       "title": "اول می‌خواهید کدام کار را انجام دهید؟",
       "hint": "اختیاری. این‌ها در فهرست شروع داشبورد اول می‌آیند؛ چیزی پنهان یا اضافه نمی‌شود."
+    },
+    "preview": {
+      "title": "محیط کار شما این‌طور شروع می‌شود",
+      "hint": "کار اصلی و جاهایی که هر روز باز می‌کنید، به همین ترتیب."
     }
   },
   "months": {
@@ -5924,7 +5928,8 @@
       "inherit": "پیش‌فرض",
       "publicLinksModeEnabled": "فعال برای این پلن",
       "publicLinksModeDisabled": "غیرفعال (بدون دسترسی)",
-      "publicLinksModeEnterprise": "فقط سازمانی"
+      "publicLinksModeEnterprise": "فقط سازمانی",
+      "emptyPlans": "هیچ پلنی برای تنظیم محدودیت تعریف نشده است."
     },
     "servers": {
       "title": "سرورها",
@@ -6118,6 +6123,7 @@
       "resetSubscription": "ریست اشتراک",
       "renewSamePlan": "تمدید با همین پلن",
       "renewSamePlanHint": "همین پلن برای یک دوره‌ی دیگر تمدید می‌شود و پایان دوره به‌روز خواهد شد.",
+      "trialConversionHint": "این اشتراک آزمایشی است (پایان آزمایش: {date}). این تغییر، آزمایش را به یک دوره‌ی پرداختی تبدیل می‌کند.",
       "confirmResetTitle": "ریست و تمدید اشتراک",
       "confirmPlanTitle": "تغییر پلن اشتراک",
       "confirmStatusTitle": "تغییر وضعیت اشتراک",
@@ -6146,6 +6152,8 @@
     },
     "shell": {
       "consoleLabel": "کنسول مدیریت",
+      "buildSha": "نسخه",
+      "buildUnknown": "نسخه: نامشخص",
       "superAdmin": "مدیر سیستم",
       "mainNav": "ناوبری اصلی",
       "openMenu": "باز کردن منو",
@@ -6344,7 +6352,8 @@
       "tabs": {
         "posts": "مقاله‌ها",
         "comments": "نظرها",
-        "taxonomy": "دسته‌ها و برچسب‌ها"
+        "taxonomy": "دسته‌ها و برچسب‌ها",
+        "label": "بخش‌های وبلاگ"
       },
       "filters": {
         "allLocales": "همه‌ی زبان‌ها",
@@ -6922,7 +6931,9 @@
       "copyFailed": "کپی نشد — کد را دستی انتخاب کنید",
       "issueFailed": "لایسنس صادر نشد",
       "signingNotConfigured": "کلید امضای لایسنس روی سرور تنظیم نشده است",
-      "invalidDeviceId": "شناسه‌ی دستگاه معتبر نیست"
+      "invalidDeviceId": "شناسه‌ی دستگاه معتبر نیست",
+      "signingConfigured": "پیکربندی شده",
+      "signingMissing": "فاقد کلید"
     },
     "operations": {
       "actions": "عملیات",
@@ -7147,7 +7158,8 @@
         "eventOpen": "باز",
         "eventResolved": "رفع‌شده",
         "noAlertEvents": "رویداد هشداری ثبت نشده است",
-        "seriesError": "تاریخچه خوانده نشد."
+        "seriesError": "تاریخچه خوانده نشد.",
+        "loading": "در حال بارگذاری پایش سیستم…"
       },
       "healthProbesTitle": "پایش سلامت زیرساخت",
       "jobId": "شناسه",
@@ -7732,7 +7744,13 @@
         "receivedAt": "زمان دریافت",
         "empty": "هیچ رخداد وب‌هوکی ثبت نشده است.",
         "emptyHint": "تماس‌های امضاشده درگاه‌ها در این بخش ثبت می‌شوند.",
-        "loadError": "بارگذاری رخدادهای درگاه ناموفق بود."
+        "loadError": "بارگذاری رخدادهای درگاه ناموفق بود.",
+        "status": {
+          "processed": "پردازش‌شده",
+          "replayed": "تکراری (Replay)",
+          "failed": "ناموفق",
+          "rejectedSignature": "امضای نامعتبر"
+        }
       },
       "changeOrders": {
         "title": "کنترل تغییرات بودجه پروژه‌ها",
@@ -16398,6 +16416,29 @@
     "copy": "کپی لینک",
     "copied": "کپی شد",
     "downloads": "دانلود",
-    "newLink": "لینک تازه"
+    "newLink": "لینک تازه",
+    "titleGeneric": "کارها و تحویل فایل"
+  },
+  "industryHome": {
+    "title": "کارهای روزانهٔ شما",
+    "mainAction": "کار اصلی",
+    "tile": {
+      "newSale": "فروش جدید",
+      "invoices": "فاکتورها",
+      "customers": "مشتریان",
+      "stock": "کالاها و موجودی",
+      "reorder": "سفارش دوباره",
+      "transfers": "انتقال بین انبارها",
+      "calendar": "تقویم و نوبت‌ها",
+      "sessions": "جلسه‌ها و بسته‌ها",
+      "tables": "میزها",
+      "till": "صندوق",
+      "production": "تولید",
+      "operations": "کارهای جاری",
+      "bookingPage": "صفحهٔ رزرو",
+      "reports": "گزارش‌ها",
+      "team": "کارکنان",
+      "jobs": "کارها و تحویل"
+    }
   }
 }

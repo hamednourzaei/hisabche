@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "totalMigrations": 336,
-  "withVerifyScript": 206,
+  "totalMigrations": 343,
+  "withVerifyScript": 213,
   "withoutVerifyScript": 130,
-  "withPgTest": 222,
+  "withPgTest": 229,
   "withoutPgTest": 114,
   "migrations": [
     {
@@ -659,6 +659,24 @@
       "destructiveClassification": "ADDITIVE_OR_IDEMPOTENT"
     },
     {
+      "id": "appointments-sync-01",
+      "filename": "docs/appointments-sync-01-migration.sql",
+      "dependencies": ["base-schema-migration.sql"],
+      "tablesChanged": ["appointments"],
+      "columnsAdded": ["version"],
+      "functionsChanged": ["sync_bump_version", "sync_record_change"],
+      "triggersChanged": ["appointments_bump_version_trg", "appointments_change_log_trg"],
+      "rlsChanges": [],
+      "constraintsAndIndexes": [],
+      "backfillBehavior": "CONTAINS_DML_BACKFILL",
+      "verificationScript": "docs/VERIFY-appointments-sync-01.sql",
+      "pgTest": "backend/src/__tests__/appointments-sync-01.pg.test.ts",
+      "rollbackPolicy": "EXPLICIT_ROLLBACK_BLOCK",
+      "minBackendVersion": "0.0.1",
+      "minClientVersion": "0.0.1",
+      "destructiveClassification": "DESTRUCTIVE_DROP_COLUMN"
+    },
+    {
       "id": "approval-policy-01",
       "filename": "docs/approval-policy-01-migration.sql",
       "dependencies": ["base-schema-migration.sql"],
@@ -1096,6 +1114,27 @@
       "destructiveClassification": "DESTRUCTIVE_DROP_TABLE"
     },
     {
+      "id": "booking-page-contact-01",
+      "filename": "docs/booking-page-contact-01-migration.sql",
+      "dependencies": ["base-schema-migration.sql"],
+      "tablesChanged": ["booking_pages"],
+      "columnsAdded": ["contact_telegram", "contact_whatsapp"],
+      "functionsChanged": [],
+      "triggersChanged": [],
+      "rlsChanges": [],
+      "constraintsAndIndexes": [
+        "booking_pages_contact_telegram_format",
+        "booking_pages_contact_whatsapp_format"
+      ],
+      "backfillBehavior": "DDL_ONLY",
+      "verificationScript": "docs/VERIFY-booking-page-contact-01.sql",
+      "pgTest": "backend/src/__tests__/booking-page-contact-01.pg.test.ts",
+      "rollbackPolicy": "EXPLICIT_ROLLBACK_BLOCK",
+      "minBackendVersion": "0.0.1",
+      "minClientVersion": "0.0.1",
+      "destructiveClassification": "DESTRUCTIVE_DROP_COLUMN"
+    },
+    {
       "id": "branch",
       "filename": "docs/branch-migration.sql",
       "dependencies": ["base-schema-migration.sql"],
@@ -1333,6 +1372,31 @@
       "backfillBehavior": "DDL_ONLY",
       "verificationScript": "docs/VERIFY-cheques-01.sql",
       "pgTest": "backend/src/__tests__/cheques-01.pg.test.ts",
+      "rollbackPolicy": "EXPLICIT_ROLLBACK_BLOCK",
+      "minBackendVersion": "0.0.1",
+      "minClientVersion": "0.0.1",
+      "destructiveClassification": "DESTRUCTIVE_DROP_TABLE"
+    },
+    {
+      "id": "class-sessions-01",
+      "filename": "docs/class-sessions-01-migration.sql",
+      "dependencies": ["base-schema-migration.sql"],
+      "tablesChanged": ["appointment_participants", "appointments"],
+      "columnsAdded": ["capacity", "class_kind", "meeting_url", "recurrence_group_id"],
+      "functionsChanged": ["create_class_sessions"],
+      "triggersChanged": [],
+      "rlsChanges": ["appointment_participants_workspace_members ON public"],
+      "constraintsAndIndexes": [
+        "appointment_participants_appointment_idx",
+        "appointment_participants_customer_idx",
+        "appointments_capacity_check",
+        "appointments_class_kind_check",
+        "appointments_meeting_url_check",
+        "appointments_recurrence_idx"
+      ],
+      "backfillBehavior": "CONTAINS_DML_BACKFILL",
+      "verificationScript": "docs/VERIFY-class-sessions-01.sql",
+      "pgTest": "backend/src/__tests__/class-sessions-01.pg.test.ts",
       "rollbackPolicy": "EXPLICIT_ROLLBACK_BLOCK",
       "minBackendVersion": "0.0.1",
       "minClientVersion": "0.0.1",
@@ -3406,6 +3470,24 @@
       "minBackendVersion": "0.0.1",
       "minClientVersion": "0.0.1",
       "destructiveClassification": "ADDITIVE_OR_IDEMPOTENT"
+    },
+    {
+      "id": "invoice-tax-status-01",
+      "filename": "docs/invoice-tax-status-01-migration.sql",
+      "dependencies": ["base-schema-migration.sql"],
+      "tablesChanged": ["invoices"],
+      "columnsAdded": ["tax_status"],
+      "functionsChanged": [],
+      "triggersChanged": [],
+      "rlsChanges": [],
+      "constraintsAndIndexes": ["invoices_tax_failed_idx", "invoices_tax_status_check"],
+      "backfillBehavior": "DDL_ONLY",
+      "verificationScript": "docs/VERIFY-invoice-tax-status-01.sql",
+      "pgTest": "backend/src/__tests__/invoice-tax-status-01.pg.test.ts",
+      "rollbackPolicy": "EXPLICIT_ROLLBACK_BLOCK",
+      "minBackendVersion": "0.0.1",
+      "minClientVersion": "0.0.1",
+      "destructiveClassification": "DESTRUCTIVE_DROP_COLUMN"
     },
     {
       "id": "invoice-write-document",
@@ -5548,6 +5630,24 @@
       "destructiveClassification": "DESTRUCTIVE_DROP_TABLE"
     },
     {
+      "id": "product-session-length-01",
+      "filename": "docs/product-session-length-01-migration.sql",
+      "dependencies": ["base-schema-migration.sql"],
+      "tablesChanged": ["products"],
+      "columnsAdded": ["session_duration_min"],
+      "functionsChanged": [],
+      "triggersChanged": [],
+      "rlsChanges": [],
+      "constraintsAndIndexes": ["products_session_duration_min_range"],
+      "backfillBehavior": "DDL_ONLY",
+      "verificationScript": "docs/VERIFY-product-session-length-01.sql",
+      "pgTest": "backend/src/__tests__/product-session-length-01.pg.test.ts",
+      "rollbackPolicy": "EXPLICIT_ROLLBACK_BLOCK",
+      "minBackendVersion": "0.0.1",
+      "minClientVersion": "0.0.1",
+      "destructiveClassification": "DESTRUCTIVE_DROP_COLUMN"
+    },
+    {
       "id": "production-batch-01",
       "filename": "docs/production-batch-01-migration.sql",
       "dependencies": ["base-schema-migration.sql"],
@@ -5693,6 +5793,24 @@
       "minBackendVersion": "0.0.1",
       "minClientVersion": "0.0.1",
       "destructiveClassification": "DESTRUCTIVE_DROP_TABLE"
+    },
+    {
+      "id": "public-booking-customer-01",
+      "filename": "docs/public-booking-customer-01-migration.sql",
+      "dependencies": ["base-schema-migration.sql"],
+      "tablesChanged": ["customers"],
+      "columnsAdded": ["merged_into_id"],
+      "functionsChanged": ["link_public_booking_customer"],
+      "triggersChanged": [],
+      "rlsChanges": [],
+      "constraintsAndIndexes": [],
+      "backfillBehavior": "CONTAINS_DML_BACKFILL",
+      "verificationScript": "docs/VERIFY-public-booking-customer-01.sql",
+      "pgTest": "backend/src/__tests__/public-booking-customer-01.pg.test.ts",
+      "rollbackPolicy": "EXPLICIT_ROLLBACK_BLOCK",
+      "minBackendVersion": "0.0.1",
+      "minClientVersion": "0.0.1",
+      "destructiveClassification": "ADDITIVE_OR_IDEMPOTENT"
     },
     {
       "id": "public-experience-01",
@@ -7469,6 +7587,24 @@
       "minBackendVersion": "0.0.1",
       "minClientVersion": "0.0.1",
       "destructiveClassification": "ADDITIVE_OR_IDEMPOTENT"
+    },
+    {
+      "id": "translation-projects-01",
+      "filename": "docs/translation-projects-01-migration.sql",
+      "dependencies": ["base-schema-migration.sql"],
+      "tablesChanged": ["project_deliveries", "projects"],
+      "columnsAdded": ["source_language", "target_language"],
+      "functionsChanged": ["claim_project_delivery_download"],
+      "triggersChanged": [],
+      "rlsChanges": ["project_deliveries_workspace_members ON public"],
+      "constraintsAndIndexes": ["project_deliveries_project_idx", "projects_languages_check"],
+      "backfillBehavior": "CONTAINS_DML_BACKFILL",
+      "verificationScript": "docs/VERIFY-translation-projects-01.sql",
+      "pgTest": "backend/src/__tests__/translation-projects-01.pg.test.ts",
+      "rollbackPolicy": "EXPLICIT_ROLLBACK_BLOCK",
+      "minBackendVersion": "0.0.1",
+      "minClientVersion": "0.0.1",
+      "destructiveClassification": "DESTRUCTIVE_DROP_TABLE"
     },
     {
       "id": "unified-sale-purchase",

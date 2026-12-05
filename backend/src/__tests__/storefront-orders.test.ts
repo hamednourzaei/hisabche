@@ -379,6 +379,10 @@ describe('everything under /api/public/ is public by design', () => {
     'POST /api/public/booking-page/:slug/book',
     'GET /api/public/booking/:token',
     'POST /api/public/booking/:token/cancel',
+    // A translator's delivered file (project-deliveries.routes.ts, 5 Dec 2026):
+    // a random token (only its SHA-256 stored), 30-day expiry, rate-limited,
+    // answered with a 60-second signed redirect from a PRIVATE bucket.
+    'GET /api/public/deliveries/:token',
     // Engagement micro-engines (engagement.routes.ts): public portal, visual
     // approvals, group sessions, product passport, inquiry & booking requests.
     'GET /api/public/p/:slug',

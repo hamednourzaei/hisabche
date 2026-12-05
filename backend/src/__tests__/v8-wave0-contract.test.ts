@@ -20,7 +20,7 @@ import {
 } from './helpers/v8-test-matrix'
 
 describe('V8 Wave 0 — canonical registry baseline', () => {
-  it('has exactly 67 unique industries', () => {
+  it('has exactly 68 unique industries', () => {
     expect(V8_REGISTRY.industries).toHaveLength(V8_REGISTRY_COUNTS.industries)
     expect(new Set(V8_REGISTRY.industries).size).toBe(V8_REGISTRY_COUNTS.industries)
   })

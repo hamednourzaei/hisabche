@@ -199,3 +199,146 @@ describe('renewing the SAME plan has a route and an effect', () => {
     expect(Date.parse(String(stored.period_end))).toBeGreaterThan(Date.now() + 27 * DAY)
   })
 })
+
+describe('a write that did not take is never reported as success', () => {
+  beforeEach(() => {
+    tables.clear()
+    vi.restoreAllMocks()
+  })
+
+  it('a plan write that leaves the stored plan unchanged raises SUBSCRIPTION_EFFECT_NOT_VERIFIED', async () => {
+    const { AdminService } = await import('../services/admin.service')
+    const { BillingService } = await import('../services/billing.service')
+
+    const admin = new AdminService()
+    seedSubscription({ plan: 'free', status: 'active' })
+
+    // The defect itself: the row mutation answers, the row does not change.
+    vi.spyOn(BillingService.prototype, 'upgradeSubscriptionRow').mockImplementation(
+      async () => ({}) as never,
+    )
+    const invalidate = vi
+      .spyOn(BillingService.prototype, 'invalidateCache')
+      .mockResolvedValue(undefined)
+
+    await expect(admin.updateSubscriptionPlan(actor, 'sub-1', 'pro')).rejects.toMatchObject({
+      name: 'ConflictError',
+      statusCode: 409,
+      context: expect.objectContaining({ code: 'SUBSCRIPTION_EFFECT_NOT_VERIFIED' }),
+    })
+
+    // The stored row is what it is; the API refused to call it an upgrade.
+    expect(rowsOf('subscriptions')[0]!.plan).toBe('free')
+    // The stale caches are dropped anyway, so the next read is honest.
+    expect(invalidate).toHaveBeenCalled()
+  })
+
+  it('a plan write that lands returns the stored row and flushes the workspace caches', async () => {
+    const { AdminService } = await import('../services/admin.service')
+    const { BillingService } = await import('../services/billing.service')
+
+    const admin = new AdminService()
+    seedSubscription({ plan: 'free', status: 'active' })
+    const invalidate = vi
+      .spyOn(BillingService.prototype, 'invalidateCache')
+      .mockResolvedValue(undefined)
+
+    const result = (await admin.updateSubscriptionPlan(actor, 'sub-1', 'pro')) as {
+      subscription: Row
+    }
+
+    expect(rowsOf('subscriptions')[0]!.plan).toBe('pro')
+    expect(rowsOf('subscriptions')[0]!.status).toBe('active')
+    expect(result.subscription.plan).toBe('pro')
+    expect(invalidate).toHaveBeenCalledWith('user-1', 'ws-1')
+  })
+
+  it('a status write that does not change the stored status raises a conflict', async () => {
+    const { AdminService } = await import('../services/admin.service')
+    const { BillingService } = await import('../services/billing.service')
+
+    const admin = new AdminService()
+    seedSubscription({ plan: 'pro', status: 'active' })
+    vi.spyOn(BillingService.prototype, 'setSubscriptionRowStatus').mockImplementation(
+      async () => undefined,
+    )
+    vi.spyOn(BillingService.prototype, 'invalidateCache').mockResolvedValue(undefined)
+
+    await expect(admin.updateSubscriptionStatus(actor, 'sub-1', 'cancelled')).rejects.toMatchObject(
+      {
+        name: 'ConflictError',
+        context: expect.objectContaining({ code: 'SUBSCRIPTION_EFFECT_NOT_VERIFIED' }),
+      },
+    )
+  })
+})
+
+describe('the daily trial worker cannot undo an operator activation', () => {
+  // TrialExpirationWorker.getExpiredTrials selects exactly:
+  //   is_trial = true, trial_used = false, trial_ends_at < now - grace,
+  //   status in ('trial', 'active')
+  // A reactivated trial row that still matched those four would be expired on
+  // the next run — the account the operator just turned on goes off overnight.
+  const trialWorkerWouldSelect = (row: Row, now = new Date()): boolean => {
+    const trialEnd = Date.parse(String(row.trial_ends_at ?? ''))
+    return (
+      row.is_trial === true &&
+      row.trial_used === false &&
+      Number.isFinite(trialEnd) &&
+      trialEnd < now.getTime() &&
+      (row.status === 'active' || row.status === 'trial')
+    )
+  }
+
+  beforeEach(() => {
+    tables.clear()
+  })
+
+  it('reactivating an ended trial clears the trial flag in the same write', async () => {
+    const { AdminService } = await import('../services/admin.service')
+    const admin = new AdminService()
+
+    const past = new Date(Date.now() - 40 * DAY).toISOString()
+    seedSubscription({
+      status: 'expired',
+      is_trial: true,
+      trial_used: false,
+      trial_started_at: new Date(Date.now() - 54 * DAY).toISOString(),
+      trial_ends_at: past,
+      period_start: past,
+      period_end: past,
+    })
+    expect(trialWorkerWouldSelect(rowsOf('subscriptions')[0]!)).toBe(false) // status expired
+
+    await admin.updateSubscriptionStatus(actor, 'sub-1', 'active')
+
+    const stored = rowsOf('subscriptions')[0]!
+    expect(stored.status).toBe('active')
+    expect(stored.is_trial).toBe(false)
+    expect(stored.trial_used).toBe(true)
+    // The trial dates stay as history, and the worker's predicate is now false.
+    expect(stored.trial_ends_at).toBe(past)
+    expect(trialWorkerWouldSelect(stored)).toBe(false)
+  })
+
+  it('renewing a trial converts it to a paid period', async () => {
+    const { AdminService } = await import('../services/admin.service')
+    const admin = new AdminService()
+
+    const endsSoon = new Date(Date.now() + 2 * DAY).toISOString()
+    seedSubscription({
+      status: 'trial',
+      is_trial: true,
+      trial_used: false,
+      trial_started_at: new Date(Date.now() - 12 * DAY).toISOString(),
+      trial_ends_at: endsSoon,
+    })
+
+    await admin.renewSubscription(actor, 'sub-1')
+
+    const stored = rowsOf('subscriptions')[0]!
+    expect(stored.is_trial).toBe(false)
+    expect(stored.trial_used).toBe(true)
+    expect(trialWorkerWouldSelect(stored, new Date(Date.now() + 30 * DAY))).toBe(false)
+  })
+})

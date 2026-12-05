@@ -57,6 +57,7 @@ import swaggerUi from '@fastify/swagger-ui'
 import { authenticate } from './middleware/auth.middleware'
 import { correlateRequests } from './middleware/correlation.middleware'
 import { adminRateLimitHook } from './middleware/admin-rate-limit.middleware'
+import { registerTenantBudget } from './middleware/tenant-budget.middleware'
 import { supabase } from './db'
 
 // ──────────────────────────────────────────────
@@ -982,6 +983,11 @@ export async function buildServer(options: { testRuntime?: boolean } = {}): Prom
   // Registered as a hook, not a plugin, so it runs before every admin route
   // regardless of which file registered it.
   server.addHook('onRequest', adminRateLimitHook)
+
+  // Part C step 3 (5 Dec 2026): a per-workspace budget on reports, exports and
+  // imports, so one business's heavy burst cannot crowd out anyone's sales.
+  // Before the routes: it is an onRoute hook (tenant-budget.middleware.ts).
+  registerTenantBudget(server)
 
   // ⚠️ V63 · S-4 — an admin API response is personalised (customer names,
   // balances, sessions). `no-store` keeps it out of every shared cache; the

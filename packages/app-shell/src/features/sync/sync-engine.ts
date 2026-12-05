@@ -387,7 +387,8 @@ const FROM_LOG: Record<DeltaEntity, (r: Record<string, unknown>) => Record<strin
     status: str(r.status) ?? 'scheduled',
     notes: str(r.notes),
     created_at: str(r.created_at) ?? nowIso(),
-    updated_at: str(r.updated_at) ?? nowIso(),
+    // The pull carries no updated_at for a booking (docs/appointments-sync-01).
+    updated_at: str(r.created_at) ?? nowIso(),
     origin: 'server',
     sync_state: 'synced',
   }),

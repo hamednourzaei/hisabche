@@ -26,6 +26,7 @@ import { memoryCache } from '../utils/pagination'
 import { DatabaseError } from '../errors/database.error'
 import { countBusinesses } from './workspace-counts'
 import { effectiveLimits } from './plan-limits.service'
+import { entitlementCacheKeys, invalidateEntitlementCache } from '../utils/entitlement-cache'
 import { startOfLocalDayISO } from '../utils/local-day'
 
 // ✅ Types
@@ -82,16 +83,18 @@ export class EntitlementService {
   }
 
   // ─── Cache Keys ──────────────────────────────────────────────
+  // Defined in utils/entitlement-cache.ts so the billing side can clear the
+  // same keys without importing this service (it already imports BillingService).
   private getEntitlementsCacheKey(userId: string) {
-    return `entitlements:${userId}`
+    return entitlementCacheKeys.entitlements(userId)
   }
 
   private getFeatureFlagsCacheKey(userId: string) {
-    return `feature_flags:${userId}`
+    return entitlementCacheKeys.featureFlags(userId)
   }
 
   private getLimitsCacheKey(userId: string) {
-    return `limits:${userId}`
+    return entitlementCacheKeys.limits(userId)
   }
 
   // ─── Get all entitlements (live from DB, no stale cache) ─────
@@ -460,9 +463,7 @@ export class EntitlementService {
 
   // ─── Invalidate cache ──────────────────────────────────────
   async invalidateCache(userId: string): Promise<void> {
-    await memoryCache.invalidate(this.getEntitlementsCacheKey(userId))
-    await memoryCache.invalidate(this.getFeatureFlagsCacheKey(userId))
-    await memoryCache.invalidate(this.getLimitsCacheKey(userId))
+    await invalidateEntitlementCache(userId)
   }
 }
 

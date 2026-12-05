@@ -11,6 +11,7 @@ import { z } from 'zod'
 
 import { authenticate } from '../middleware/auth.middleware'
 import { requireWorkspaceContext } from '../middleware/workspace.middleware'
+import { requireCapability } from '../middleware/authorize.middleware'
 import { sendFailure } from '../errors/http-failure'
 import { ProjectDeliveryService } from '../services/project-deliveries/project-delivery.service'
 
@@ -46,6 +47,9 @@ function linkOf(request: FastifyRequest, token: string): string {
 export async function projectDeliveriesRoutes(fastify: FastifyInstance) {
   const service = new ProjectDeliveryService()
   const member = [authenticate, requireWorkspaceContext]
+  // A change to a job or a file handed to a customer: the same capability the
+  // project money routes require.
+  const writer = [authenticate, requireWorkspaceContext, requireCapability('invoice.create')]
 
   fastify.get('/api/translation/jobs', { preHandler: member }, async (request, reply) => {
     try {
@@ -65,7 +69,7 @@ export async function projectDeliveriesRoutes(fastify: FastifyInstance) {
     }
   })
 
-  fastify.put('/api/projects/:id/translation', { preHandler: member }, async (request, reply) => {
+  fastify.put('/api/projects/:id/translation', { preHandler: writer }, async (request, reply) => {
     try {
       const { id } = projectParams.parse(request.params)
       const body = languagesBody.parse(request.body)
@@ -85,7 +89,7 @@ export async function projectDeliveriesRoutes(fastify: FastifyInstance) {
     }
   })
 
-  fastify.post('/api/projects/:id/deliveries', { preHandler: member }, async (request, reply) => {
+  fastify.post('/api/projects/:id/deliveries', { preHandler: writer }, async (request, reply) => {
     try {
       const { id } = projectParams.parse(request.params)
       const body = addBody.parse(request.body)
@@ -98,7 +102,7 @@ export async function projectDeliveriesRoutes(fastify: FastifyInstance) {
 
   fastify.post(
     '/api/projects/:id/deliveries/:deliveryId/link',
-    { preHandler: member },
+    { preHandler: writer },
     async (request, reply) => {
       try {
         const { id, deliveryId } = deliveryParams.parse(request.params)

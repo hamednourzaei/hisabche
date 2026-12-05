@@ -8,13 +8,16 @@ import { apiClient, apiErrorMessage } from '@hisabche/api'
 import {
   Button,
   Card,
+  EmptyState,
   Input,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
+  Skeleton,
 } from '@/components/ui'
+import { ErrorState } from '@/components/admin-shell/admin-ui'
 
 /**
  * Plan limits — per plan, and per workspace (which wins).
@@ -181,7 +184,9 @@ function PlanRowEditor({ row }: { row: PlanRow }) {
           {t('admin.limits.save')}
         </Button>
         {save.isSuccess ? (
-          <span className="text-xs text-emerald-500">{t('admin.limits.saved')}</span>
+          <span className="text-xs text-[hsl(var(--color-success))]">
+            {t('admin.limits.saved')}
+          </span>
         ) : null}
         {save.isError ? (
           <span role="alert" className="text-xs text-destructive">
@@ -195,7 +200,7 @@ function PlanRowEditor({ row }: { row: PlanRow }) {
 
 export function PlanLimitsPanel() {
   const t = useTranslations()
-  const { data } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ['admin', 'plan-limits'],
     queryFn: async ({ signal }) => {
       const { data: body } = await apiClient.get('/admin/plan-limits', { signal })
@@ -207,11 +212,31 @@ export function PlanLimitsPanel() {
     <Card className="space-y-3 p-4" data-plan-limits="">
       <h2 className="text-sm font-semibold">{t('admin.limits.title')}</h2>
       <p className="text-xs text-muted-foreground">{t('admin.limits.hint')}</p>
+
+      {isLoading ? (
+        <div className="space-y-2" aria-busy="true">
+          <Skeleton className="h-24 w-full rounded-xl" />
+          <Skeleton className="h-24 w-full rounded-xl" />
+        </div>
+      ) : null}
+
+      {isError && !isLoading ? (
+        <ErrorState
+          message={apiErrorMessage(error, t('admin.error.generic'))}
+          onRetry={() => void refetch()}
+        />
+      ) : null}
+
       {data && !data.configured ? (
-        <p className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-2 text-xs">
+        <p className="rounded-lg border border-[hsl(var(--color-warning)/0.4)] bg-[hsl(var(--color-warning)/0.1)] p-2 text-xs">
           {t('admin.limits.notConfigured')}
         </p>
       ) : null}
+
+      {data?.configured && data.plans.length === 0 ? (
+        <EmptyState title={t('admin.limits.emptyPlans')} />
+      ) : null}
+
       {data?.plans.map((row) => (
         <PlanRowEditor key={row.plan} row={row} />
       ))}
@@ -283,7 +308,9 @@ function WorkspaceLimits() {
               {t('admin.limits.save')}
             </Button>
             {save.isSuccess ? (
-              <span className="text-xs text-emerald-500">{t('admin.limits.saved')}</span>
+              <span className="text-xs text-[hsl(var(--color-success))]">
+                {t('admin.limits.saved')}
+              </span>
             ) : null}
             {save.isError ? (
               <span role="alert" className="text-xs text-destructive">

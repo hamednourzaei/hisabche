@@ -30,6 +30,7 @@ import { Plan, SubscriptionStatus, planEnum, subscriptionStatusEnum } from '@his
 import { DatabaseError, NotFoundError, ConflictError, isFailedRead } from '../errors/database.error'
 import { ForbiddenError } from '../errors/auth.error'
 import { countBusinesses } from './workspace-counts'
+import { effectiveBy } from './effective-subscription'
 
 // ─── Column projections ──────────────────────────────────────
 // Deliberate exclusions: workspaces.logo_url / stamp_url (multi-MB data URIs),
@@ -519,22 +520,21 @@ export class AdminService {
 
     const ownerById = ownersResult
 
-    // Earliest row wins, exactly as the write lock reads it.
-    const subscriptionByWorkspace = new Map<string, SubscriptionSummary>()
-    for (const subscription of (subscriptionsResult.data ?? []) as SubscriptionSummary[]) {
-      if (subscription.workspace_id && !subscriptionByWorkspace.has(subscription.workspace_id)) {
-        subscriptionByWorkspace.set(subscription.workspace_id, subscription)
-      }
-    }
+    // The NEWEST row wins — the same rule the entitlement and plan-limit
+    // readers apply (see services/effective-subscription.ts). Reading the
+    // earliest here was the reason a second row made the console show one plan
+    // while the customer was enforced on another.
+    const subscriptionByWorkspace = effectiveBy(
+      (subscriptionsResult.data ?? []) as SubscriptionSummary[],
+      (subscription) => subscription.workspace_id,
+    )
 
     // A legacy row belongs to its owner, and only fills a workspace that has
-    // no subscription of its own.
-    const legacyByOwner = new Map<string, SubscriptionSummary>()
-    for (const subscription of (legacySubscriptionsResult.data ?? []) as SubscriptionSummary[]) {
-      if (subscription.user_id && !legacyByOwner.has(subscription.user_id)) {
-        legacyByOwner.set(subscription.user_id, subscription)
-      }
-    }
+    // no subscription of its own. Newest wins here for the same reason.
+    const legacyByOwner = effectiveBy(
+      (legacySubscriptionsResult.data ?? []) as SubscriptionSummary[],
+      (subscription) => subscription.user_id,
+    )
 
     // Active seats only: a suspended or access-revoked row is not a member for
     // any purpose the admin cares about.
@@ -969,6 +969,15 @@ export class AdminService {
       subscriptionId,
       (row) => this.billingService.upgradeSubscriptionRow(row.id, parsed.data, 'month'),
       workspaceId,
+      (after) => {
+        if (after.plan !== parsed.data) {
+          return `plan is "${String(after.plan)}" instead of "${parsed.data}"`
+        }
+        if (after.status !== 'active') {
+          return `status is "${String(after.status)}" instead of "active"`
+        }
+        return null
+      },
     )
   }
 
@@ -1000,6 +1009,10 @@ export class AdminService {
           ? this.billingService.extendSubscriptionRow(row.id)
           : this.billingService.setSubscriptionRowStatus(row.id, parsed.data),
       workspaceId,
+      (after) =>
+        after.status === parsed.data
+          ? null
+          : `status is "${String(after.status)}" instead of "${parsed.data}"`,
     )
   }
 
@@ -1020,6 +1033,18 @@ export class AdminService {
       subscriptionId,
       (row) => this.billingService.extendSubscriptionRow(row.id),
       workspaceId,
+      (after, before) => {
+        const end = after.period_end ? Date.parse(after.period_end) : Number.NaN
+        const previous = before.period_end ? Date.parse(before.period_end) : Number.NaN
+        if (after.status !== 'active') {
+          return `status is "${String(after.status)}" after renewal`
+        }
+        if (!Number.isFinite(end)) return 'period_end is not a date after renewal'
+        if (Number.isFinite(previous) && end <= previous) {
+          return 'period_end did not move forward'
+        }
+        return null
+      },
     )
   }
 
@@ -1057,16 +1082,24 @@ export class AdminService {
   }
 
   /**
-   * Shared mutation spine: read BEFORE → mutate by PK → read AFTER → audit.
+   * Shared mutation spine: read BEFORE → mutate by PK → read AFTER → verify →
+   * audit → drop every cached view of the row.
+   *
    * The audit row is written even if only to record an identical-value change;
    * a manual action with no trace is treated as never having happened, which
    * is worse than a no-op entry.
+   *
+   * ⚠️ `verify` IS THE GREEN-TOAST RULE. A 2xx whose stored row does not match
+   * the intent is the defect this panel was opened for, so the mismatch is
+   * raised as a 409 named `SUBSCRIPTION_EFFECT_NOT_VERIFIED` — never returned
+   * as success with a warn-only toast.
    */
   private async auditedSubscriptionUpdate(
     actor: AdminActorContext,
     subscriptionId: string,
     mutate: (row: SubscriptionRow) => Promise<unknown>,
     explicitWorkspaceId?: string,
+    verify?: (after: SubscriptionRow, before: SubscriptionRow) => string | null,
   ): Promise<Record<string, unknown>> {
     const before = await this.fetchSubscriptionRow(subscriptionId)
     if (!before) throw new NotFoundError('Subscription')
@@ -1076,6 +1109,22 @@ export class AdminService {
     // Re-read so new_data reflects the ROW, not the intention.
     const after = await this.fetchSubscriptionRow(subscriptionId)
     if (!after) throw new DatabaseError('Subscription disappeared during update')
+
+    const mismatch = verify?.(after, before) ?? null
+    if (mismatch) {
+      // The write is already committed; refusing to call it success is the
+      // only honest answer. The operator sees the reason, the audit row below
+      // still records what actually landed.
+      await this.billingService.invalidateCache(
+        after.user_id ?? before.user_id,
+        after.workspace_id ?? before.workspace_id ?? explicitWorkspaceId ?? undefined,
+      )
+      throw new ConflictError(`Subscription effect not verified: ${mismatch}`, {
+        code: 'SUBSCRIPTION_EFFECT_NOT_VERIFIED',
+        subscriptionId,
+        mismatch,
+      })
+    }
 
     let auditWorkspaceId = after.workspace_id ?? before.workspace_id ?? explicitWorkspaceId ?? null
     if (!auditWorkspaceId && (after.user_id ?? before.user_id)) {
@@ -1108,6 +1157,16 @@ export class AdminService {
       ipAddress: actor.ipAddress ?? undefined,
       userAgent: actor.userAgent ?? undefined,
     })
+
+    // Drop every cached view of this subscription — `subscription:<uid>`,
+    // `usage:<uid>`, `plan-limits:*:<ws>` and the 300 s entitlement views —
+    // regardless of which row mutation ran above. The billing layer does this
+    // itself, but the admin path must not depend on that detail: a cache that
+    // is only cleared by one of three write paths is the bug, not the guard.
+    await this.billingService.invalidateCache(
+      after.user_id ?? before.user_id,
+      after.workspace_id ?? before.workspace_id ?? explicitWorkspaceId ?? undefined,
+    )
 
     return { subscription: after, previous: snapshot(before) }
   }

@@ -93,7 +93,7 @@ export function MemberList({
 
   return (
     <div id={regionId} className="py-2">
-      <ul className="ms-4 space-y-2 border-s-2 border-blue-500/30 ps-4 sm:ms-8 sm:ps-6">
+      <ul className="ms-4 space-y-2 border-s-2 border-[hsl(var(--color-info)/0.3)] ps-4 sm:ms-8 sm:ps-6">
         {members.map((member) => {
           const isOwner = member.role === 'owner'
           const busy =
@@ -116,8 +116,8 @@ export function MemberList({
                     className={cn(
                       'inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium',
                       isOwner
-                        ? 'border-violet-500/40 bg-violet-500/15 text-violet-400'
-                        : 'border-blue-500/40 bg-blue-500/15 text-blue-400',
+                        ? 'border-[hsl(var(--color-primary)/0.4)] bg-[hsl(var(--color-primary)/0.15)] text-[hsl(var(--color-primary))]'
+                        : 'border-[hsl(var(--color-info)/0.4)] bg-[hsl(var(--color-info)/0.15)] text-[hsl(var(--color-info))]',
                     )}
                   >
                     {t(`admin.member.role${capitalise(member.role)}`)}

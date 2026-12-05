@@ -12,7 +12,7 @@
 //   6. every new i18n key exists in fa, af AND en.
 // ============================================
 
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
@@ -20,7 +20,26 @@ import { describe, expect, it } from 'vitest'
 const ROOT = join(__dirname, '../../../..')
 const read = (relative: string) => readFileSync(join(ROOT, relative), 'utf-8')
 
-const panel = read('apps/admin/app/[lang]/(admin)/operations/monitor/monitor-panel.tsx')
+/**
+ * The monitor tab is one shell plus the cards it composes (`monitor-bits`,
+ * `monitor-detail`, `sections/*`). The wiring rules below apply to the whole
+ * surface, so a rule cannot be satisfied by moving the code into a sibling
+ * file — the guard reads every file in the folder.
+ */
+const readMonitorSurface = () => {
+  const dir = join(ROOT, 'apps/admin/app/[lang]/(admin)/operations/monitor')
+  const walk = (current: string): string =>
+    readdirSync(current, { withFileTypes: true })
+      .flatMap((entry) => {
+        const full = join(current, entry.name)
+        if (entry.isDirectory()) return walk(full)
+        return entry.name.endsWith('.tsx') ? [readFileSync(full, 'utf-8')] : []
+      })
+      .join('\n')
+  return walk(dir)
+}
+
+const panel = readMonitorSurface()
 const hooks = read('apps/admin/hooks/use-admin-monitor.ts')
 const streamClient = read('apps/admin/lib/monitor-stream.ts')
 const routes = read('backend/src/routes/admin-monitor.routes.ts')

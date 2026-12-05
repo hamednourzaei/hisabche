@@ -334,13 +334,21 @@ export function startScheduler() {
       } catch (err) {
         console.error('❌ Invoice posting recovery failed:', err)
       }
+    },
+    { timezone: SCHEDULER_TIMEZONE, name: 'invoice-posting-recovery' },
+  )
+
+  // Tax failure auto-retry (Part C, 5 Dec 2026): its own tick, offset by 5 minutes.
+  cron.schedule(
+    '5-59/10 * * * *',
+    async () => {
       try {
         await runTaxRetryTick()
       } catch (err) {
         console.error('❌ Invoice tax retry failed:', err)
       }
     },
-    { timezone: SCHEDULER_TIMEZONE, name: 'invoice-posting-recovery' },
+    { timezone: SCHEDULER_TIMEZONE, name: 'invoice-tax-retry' },
   )
 
   cron.schedule(

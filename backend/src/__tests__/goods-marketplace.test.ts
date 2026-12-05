@@ -172,7 +172,12 @@ describe('off means off', () => {
 
   it('the sitemap is empty, not an error', async () => {
     off()
-    expect(await marketService.sitemap()).toEqual({ enabled: false, sellers: [], listings: [] })
+    expect(await marketService.sitemap()).toEqual({
+      enabled: false,
+      truncated: false,
+      sellers: [],
+      listings: [],
+    })
   })
 
   it('a seller cannot write while off', async () => {

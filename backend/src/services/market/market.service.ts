@@ -28,6 +28,9 @@ import type { TenancyContext } from '../tenancy.service'
 
 export const MARKET_SWITCH = 'goods_marketplace_enabled'
 
+/** The sitemap protocol allows 50,000 URLs per file; an anonymous read stops there. */
+export const MARKET_SITEMAP_MAX_URLS = 50_000
+
 export class MarketError extends BaseError {
   constructor(code: string, statusCode: number) {
     super(code, statusCode)
@@ -347,16 +350,27 @@ export class MarketService {
     }
   }
 
-  /** Every public URL, for the sitemap. Empty (not an error) while off. */
+  /** Every public URL (up to MARKET_SITEMAP_MAX_URLS), for the sitemap. Empty (not an error) while off. */
   async sitemap(): Promise<{
     enabled: boolean
+    /** True when the 50,000-URL cap stopped the read (Part C step 4). */
+    truncated: boolean
     sellers: Array<{ slug: string }>
     listings: Array<{ seller: string; slug: string; updatedAt: string }>
   }> {
-    if (!(await this.isEnabled())) return { enabled: false, sellers: [], listings: [] }
+    if (!(await this.isEnabled()))
+      return { enabled: false, truncated: false, sellers: [], listings: [] }
     const rows: Row[] = []
-    // Paged to the end: a sitemap that stops at one page hides the rest (§7.4).
+    // Paged to the end: a sitemap that stops at one page hides the rest (§7.4) —
+    // but BOUNDED (Part C step 4, 5 Dec 2026): an anonymous request must not
+    // read the whole table. 50,000 is the sitemap protocol's own per-file cap;
+    // past it the answer says so instead of silently stopping.
+    let truncated = false
     for (let from = 0; ; from += 1000) {
+      if (from >= MARKET_SITEMAP_MAX_URLS) {
+        truncated = true
+        break
+      }
       const { data, error } = await this.publicListings()
         .order('slug', { ascending: true })
         .range(from, from + 999)
@@ -371,6 +385,7 @@ export class MarketService {
     }))
     return {
       enabled: true,
+      truncated,
       sellers: [...new Set(listings.map((l) => l.seller))].map((slug) => ({ slug })),
       listings,
     }

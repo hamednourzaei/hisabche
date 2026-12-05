@@ -1,9 +1,9 @@
 {
-  "sqlFileCount": 367,
-  "tableCount": 422,
-  "functionCount": 314,
-  "triggerCount": 176,
-  "rlsTableCount": 351,
+  "sqlFileCount": 372,
+  "tableCount": 424,
+  "functionCount": 316,
+  "triggerCount": 178,
+  "rlsTableCount": 353,
   "tables": [
     {
       "name": "accounting_period_locks",
@@ -962,6 +962,11 @@
       "name": "cheques",
       "definedIn": "docs/cheques-01-migration.sql:11",
       "migrations": ["docs/cheques-01-migration.sql:11"]
+    },
+    {
+      "name": "appointment_participants",
+      "definedIn": "docs/class-sessions-01-migration.sql:51",
+      "migrations": ["docs/class-sessions-01-migration.sql:51"]
     },
     {
       "name": "cloud_migration_jobs",
@@ -2605,6 +2610,11 @@
       "migrations": ["docs/support-tickets-02-lifecycle-migration.sql:47"]
     },
     {
+      "name": "project_deliveries",
+      "definedIn": "docs/translation-projects-01-migration.sql:33",
+      "migrations": ["docs/translation-projects-01-migration.sql:33"]
+    },
+    {
       "name": "product_variants",
       "definedIn": "docs/universal-core-migration.sql:25",
       "migrations": ["docs/universal-core-migration.sql:25"]
@@ -3005,6 +3015,7 @@
       "definedIn": "docs/always-local-operational-pull-migration.sql:58",
       "migrations": [
         "docs/always-local-operational-pull-migration.sql:58",
+        "docs/appointments-sync-01-migration.sql:34",
         "docs/operational-pull-02-migration.sql:93",
         "docs/SETUP-COMPLETE.sql:5834",
         "docs/sync-engine-migration.sql:221",
@@ -3016,6 +3027,7 @@
       "definedIn": "docs/always-local-operational-pull-migration.sql:70",
       "migrations": [
         "docs/always-local-operational-pull-migration.sql:70",
+        "docs/appointments-sync-01-migration.sql:44",
         "docs/operational-pull-02-migration.sql:105",
         "docs/SETUP-COMPLETE.sql:5791",
         "docs/sync-engine-migration.sql:178",
@@ -3246,6 +3258,11 @@
       "name": "campaigns_keep_history",
       "definedIn": "docs/campaigns-01-migration.sql:206",
       "migrations": ["docs/campaigns-01-migration.sql:206"]
+    },
+    {
+      "name": "create_class_sessions",
+      "definedIn": "docs/class-sessions-01-migration.sql:106",
+      "migrations": ["docs/class-sessions-01-migration.sql:106"]
     },
     {
       "name": "fn_cloud_migration_jobs_status_guard",
@@ -4682,6 +4699,11 @@
       "migrations": ["docs/till-payments-01-migration.sql:137"]
     },
     {
+      "name": "claim_project_delivery_download",
+      "definedIn": "docs/translation-projects-01-migration.sql:94",
+      "migrations": ["docs/translation-projects-01-migration.sql:94"]
+    },
+    {
       "name": "halt_runtime_release_atomic",
       "definedIn": "docs/update-control-plane-01-migration.sql:102",
       "migrations": ["docs/update-control-plane-01-migration.sql:102"]
@@ -4850,6 +4872,16 @@
       "name": "warehouse_stock_change_log_trg",
       "file": "docs/always-local-operational-pull-migration.sql",
       "line": 154
+    },
+    {
+      "name": "appointments_bump_version_trg",
+      "file": "docs/appointments-sync-01-migration.sql",
+      "line": 93
+    },
+    {
+      "name": "appointments_change_log_trg",
+      "file": "docs/appointments-sync-01-migration.sql",
+      "line": 98
     },
     {
       "name": "trg_approval_policy_events_immutable",
@@ -5791,6 +5823,7 @@
     "capacity_benchmark_runs",
     "cheques",
     "invoice_item_details",
+    "appointment_participants",
     "cloud_migration_jobs",
     "cloud_migration_map",
     "cloud_migration_records",
@@ -5977,6 +6010,7 @@
     "support_tickets",
     "support_ticket_events",
     "support_ticket_comments",
+    "project_deliveries",
     "runtime_release_artifacts",
     "runtime_rollout_telemetry",
     "runtime_halt_directives",

@@ -15,6 +15,7 @@
     "backend/src/middleware/platform-admin.middleware.ts",
     "backend/src/middleware/profile-capability.middleware.ts",
     "backend/src/middleware/subscription.middleware.ts",
+    "backend/src/middleware/tenant-budget.middleware.ts",
     "backend/src/middleware/workspace.middleware.ts",
     "packages/ui-contract/src/business-types.ts",
     "packages/ui-contract/src/color-roles.ts",

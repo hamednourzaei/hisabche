@@ -1,5 +1,5 @@
 {
-  "serviceCount": 390,
+  "serviceCount": 394,
   "services": [
     {
       "file": "backend/src/services/accounting/accounting.domain.ts",
@@ -481,11 +481,11 @@
       "exports": [
         {
           "symbol": "ADMIN_MAX_PAGE_SIZE",
-          "line": 80
+          "line": 81
         },
         {
           "symbol": "AdminService",
-          "line": 152
+          "line": 172
         }
       ]
     },
@@ -1631,27 +1631,27 @@
       "exports": [
         {
           "symbol": "PLANS",
-          "line": 60
+          "line": 62
         },
         {
           "symbol": "TRIAL_DAYS",
-          "line": 126
+          "line": 128
         },
         {
           "symbol": "GRACE_PERIOD_DAYS",
-          "line": 127
+          "line": 129
         },
         {
           "symbol": "mapStripeStatus",
-          "line": 137
+          "line": 139
         },
         {
           "symbol": "isSubscriptionExpired",
-          "line": 173
+          "line": 175
         },
         {
           "symbol": "BillingService",
-          "line": 205
+          "line": 207
         }
       ]
     },
@@ -2045,11 +2045,11 @@
       "exports": [
         {
           "symbol": "cacheService",
-          "line": 537
+          "line": 634
         },
         {
           "symbol": "TTL",
-          "line": 540
+          "line": 637
         }
       ]
     },
@@ -2719,6 +2719,15 @@
       ]
     },
     {
+      "file": "backend/src/services/crm/class-session.service.ts",
+      "exports": [
+        {
+          "symbol": "ClassSessionService",
+          "line": 74
+        }
+      ]
+    },
+    {
       "file": "backend/src/services/crm/crm.domain.ts",
       "exports": [
         {
@@ -3162,24 +3171,45 @@
           "line": 24
         },
         {
+          "symbol": "setJobPollTrigger",
+          "line": 47
+        },
+        {
+          "symbol": "wakeJobPoller",
+          "line": 50
+        },
+        {
           "symbol": "claimJobs",
-          "line": 40
+          "line": 55
         },
         {
           "symbol": "completeJob",
-          "line": 52
+          "line": 67
         },
         {
           "symbol": "failJob",
-          "line": 62
+          "line": 77
         },
         {
           "symbol": "slotOf",
-          "line": 81
+          "line": 96
         },
         {
           "symbol": "runScheduledOnce",
-          "line": 92
+          "line": 107
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/effective-subscription.ts",
+      "exports": [
+        {
+          "symbol": "pickEffectiveSubscription",
+          "line": 39
+        },
+        {
+          "symbol": "effectiveBy",
+          "line": 59
         }
       ]
     },
@@ -3264,11 +3294,11 @@
       "exports": [
         {
           "symbol": "EntitlementError",
-          "line": 67
+          "line": 68
         },
         {
           "symbol": "EntitlementService",
-          "line": 77
+          "line": 78
         }
       ]
     },
@@ -4010,6 +4040,19 @@
       "exports": []
     },
     {
+      "file": "backend/src/services/invoice-after-create.ts",
+      "exports": [
+        {
+          "symbol": "INVOICE_AFTER_CREATE_JOB",
+          "line": 12
+        },
+        {
+          "symbol": "invoiceAfterCreatePayloadSchema",
+          "line": 22
+        }
+      ]
+    },
+    {
       "file": "backend/src/services/invoice-seller.ts",
       "exports": [
         {
@@ -4043,11 +4086,11 @@
       "exports": [
         {
           "symbol": "lateCostKey",
-          "line": 320
+          "line": 322
         },
         {
           "symbol": "InvoiceService",
-          "line": 339
+          "line": 341
         }
       ]
     },
@@ -4159,24 +4202,28 @@
           "line": 29
         },
         {
+          "symbol": "MARKET_SITEMAP_MAX_URLS",
+          "line": 32
+        },
+        {
           "symbol": "MarketError",
-          "line": 31
+          "line": 34
         },
         {
           "symbol": "marketFailure",
-          "line": 46
+          "line": 49
         },
         {
           "symbol": "PUBLIC_LISTING_SELECT",
-          "line": 151
+          "line": 154
         },
         {
           "symbol": "MarketService",
-          "line": 245
+          "line": 248
         },
         {
           "symbol": "marketService",
-          "line": 575
+          "line": 590
         }
       ]
     },
@@ -4746,27 +4793,27 @@
         },
         {
           "symbol": "coreById",
-          "line": 570
+          "line": 578
         },
         {
           "symbol": "coreForRoute",
-          "line": 579
-        },
-        {
-          "symbol": "operationGroupFor",
           "line": 587
         },
         {
+          "symbol": "operationGroupFor",
+          "line": 595
+        },
+        {
           "symbol": "PRESSURE_FORMULA_VERSION",
-          "line": 607
+          "line": 615
         },
         {
           "symbol": "PRESSURE_WEIGHTS",
-          "line": 609
+          "line": 617
         },
         {
           "symbol": "PRESSURE_THRESHOLDS",
-          "line": 617
+          "line": 625
         }
       ]
     },
@@ -5140,7 +5187,7 @@
         },
         {
           "symbol": "operationalCalendarService",
-          "line": 480
+          "line": 517
         }
       ]
     },
@@ -5635,51 +5682,55 @@
       "exports": [
         {
           "symbol": "cleanPatch",
-          "line": 31
+          "line": 49
         },
         {
           "symbol": "mergeLimits",
-          "line": 43
+          "line": 61
         },
         {
           "symbol": "effectiveLimits",
-          "line": 65
+          "line": 83
         },
         {
           "symbol": "listPlanSettings",
-          "line": 84
+          "line": 102
         },
         {
           "symbol": "savePlanSettings",
-          "line": 127
+          "line": 145
         },
         {
           "symbol": "getWorkspaceOverride",
-          "line": 142
+          "line": 160
         },
         {
           "symbol": "saveWorkspaceOverride",
-          "line": 158
+          "line": 176
+        },
+        {
+          "symbol": "invalidatePlanLimits",
+          "line": 197
         },
         {
           "symbol": "PlanLimitError",
-          "line": 186
+          "line": 211
         },
         {
           "symbol": "resolvePublicLinkCeiling",
-          "line": 256
+          "line": 280
         },
         {
           "symbol": "planLimitErrorFromRpc",
-          "line": 281
+          "line": 310
         },
         {
           "symbol": "assertWithinLimit",
-          "line": 298
+          "line": 327
         },
         {
           "symbol": "assertPublicExperienceAllowed",
-          "line": 380
+          "line": 409
         }
       ]
     },
@@ -5903,7 +5954,7 @@
       "exports": [
         {
           "symbol": "ProductService",
-          "line": 86
+          "line": 108
         }
       ]
     },
@@ -5913,6 +5964,43 @@
         {
           "symbol": "writeProfile",
           "line": 69
+        }
+      ]
+    },
+    {
+      "file": "backend/src/services/project-deliveries/project-delivery.service.ts",
+      "exports": [
+        {
+          "symbol": "DELIVERY_BUCKET",
+          "line": 29
+        },
+        {
+          "symbol": "DELIVERY_MAX_BYTES",
+          "line": 30
+        },
+        {
+          "symbol": "DELIVERY_LINK_DAYS",
+          "line": 31
+        },
+        {
+          "symbol": "DeliveryError",
+          "line": 34
+        },
+        {
+          "symbol": "sniffDeliveryType",
+          "line": 54
+        },
+        {
+          "symbol": "cleanFileName",
+          "line": 81
+        },
+        {
+          "symbol": "hashDeliveryToken",
+          "line": 91
+        },
+        {
+          "symbol": "ProjectDeliveryService",
+          "line": 141
         }
       ]
     },
@@ -6479,27 +6567,27 @@
       "exports": [
         {
           "symbol": "ENTITIES_WITH_VERSION",
-          "line": 115
+          "line": 116
         },
         {
           "symbol": "VERSION_GUARDED_UPDATE_SQL",
-          "line": 146
+          "line": 149
         },
         {
           "symbol": "PULL_COLUMNS",
-          "line": 263
+          "line": 268
         },
         {
           "symbol": "INVOICE_ITEM_COLUMNS",
-          "line": 580
+          "line": 601
         },
         {
           "symbol": "SyncService",
-          "line": 873
+          "line": 896
         },
         {
           "symbol": "syncService",
-          "line": 1520
+          "line": 1543
         }
       ]
     },
@@ -7293,6 +7381,7 @@
     "packages/validation/src/schemas/first-value.ts",
     "packages/validation/src/schemas/hr-org-appraisal.ts",
     "packages/validation/src/schemas/human-resources.schema.ts",
+    "packages/validation/src/schemas/industry-home.ts",
     "packages/validation/src/schemas/industry-packs.ts",
     "packages/validation/src/schemas/industry-profiles.ts",
     "packages/validation/src/schemas/infrastructure-settings.schema.ts",

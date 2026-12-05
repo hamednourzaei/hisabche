@@ -18,6 +18,8 @@ export { PLAN_PRICING, intervalOfPeriod }
 import { referralService } from './referral'
 import { PLAN_LIMIT_DEFAULTS } from './plan-limit-defaults'
 import { effectiveLimits } from './plan-limits.service'
+import { invalidatePlanLimits } from './plan-limits.service'
+import { invalidateEntitlementCache } from '../utils/entitlement-cache'
 import { countBusinesses } from './workspace-counts'
 
 /**
@@ -706,6 +708,15 @@ export class BillingService {
         period_start: baseDate.toISOString(),
         period_end: newPeriodEnd.toISOString(),
         status: 'active',
+        // A period extension is a PAID period, never a trial. The daily
+        // trial-expiration worker selects `is_trial = true AND trial_used =
+        // false AND trial_ends_at < cutoff`, so leaving these two columns
+        // untouched let it expire — the next morning — the very subscription
+        // an operator or a Stripe invoice.paid had just renewed. The trial
+        // dates stay as history; only the "this row is a live trial" flag is
+        // cleared.
+        is_trial: false,
+        trial_used: true,
         cancel_at_period_end: false,
         updated_at: new Date().toISOString(),
       })
@@ -903,8 +914,22 @@ export class BillingService {
   // this one: a legacy row with no workspace_id is resolved through its owner,
   // so the row alone cannot name every workspace whose lock it decides.
   // Renewals are rare; a missed flush would leave a paying business locked.
-  async invalidateCache(userId: string, workspaceId?: string) {
-    await memoryCache.invalidate(this.getSubscriptionCacheKey(userId))
+  // `userId` may be null: a legacy workspace-owned row can exist without an
+  // owner column, and the workspace half of this flush still has to run. A null
+  // owner skips only the owner-keyed families — it must never degrade into a
+  // prefix-wide flush of every tenant's `subscription:` entry.
+  async invalidateCache(userId: string | null | undefined, workspaceId?: string) {
+    if (userId) {
+      await memoryCache.invalidate(this.getSubscriptionCacheKey(userId))
+      await memoryCache.invalidate(this.getUsageCacheKey(userId))
+      // A plan/status change must be APPLIED, not just stored. The limit
+      // resolution is keyed by plan AND workspace, so an upgrade created a key
+      // nobody had cached yet — but the entitlement views (`limits:<uid>`,
+      // `feature_flags:<uid>`) live for 300 s and kept reporting the old plan.
+      // Both families are dropped here, inside the one function every write path
+      // (admin, portal, Stripe webhook, upgrade approval) already calls.
+      await invalidateEntitlementCache(userId)
+    }
     await memoryCache.invalidate('subscription-access:')
     if (workspaceId) {
       await memoryCache.invalidate(this.getWorkspaceSubscriptionCacheKey(workspaceId))
@@ -913,7 +938,7 @@ export class BillingService {
       await memoryCache.invalidate(`subscription:${workspaceId}:`)
       await memoryCache.invalidate(`usage:ws:${workspaceId}`)
     }
-    await memoryCache.invalidate(this.getUsageCacheKey(userId))
+    await invalidatePlanLimits(workspaceId)
   }
 
   /** Row-aware invalidation: knows both spellings from the row itself. */

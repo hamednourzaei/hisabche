@@ -67,11 +67,16 @@ export async function marketPublicRoutes(fastify: FastifyInstance) {
     }
   })
 
-  fastify.get('/api/public/market/sitemap', async (_request, reply) => {
-    try {
-      return reply.send(await marketService.sitemap())
-    } catch (err) {
-      return fail(reply, err, 'Failed to read the marketplace sitemap')
-    }
-  })
+  // Bounded and rate-limited (Part C step 4): the one public read that pages.
+  fastify.get(
+    '/api/public/market/sitemap',
+    { config: { rateLimit: { max: 10, timeWindow: '1 minute' } } },
+    async (_request, reply) => {
+      try {
+        return reply.send(await marketService.sitemap())
+      } catch (err) {
+        return fail(reply, err, 'Failed to read the marketplace sitemap')
+      }
+    },
+  )
 }

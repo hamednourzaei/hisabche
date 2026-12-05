@@ -56,7 +56,7 @@ export const ADMIN_RATE_LIMIT_WINDOW_MS = 60_000
 const ADMIN_PATH = '/api/admin'
 
 /** Redis-backed by default; `null` while Redis is not shared. */
-const redisStore: AdminRateLimitStore = {
+export const redisStore: AdminRateLimitStore = {
   hit: (key, windowMs) => cacheService.rateLimitHit(key, windowMs),
 }
 
@@ -75,7 +75,7 @@ function bucketOf(request: LimiterRequest): string {
  * One fixed window, in this process. Bounded by pruning expired buckets on
  * every hit, so a long-running instance cannot grow without limit.
  */
-class LocalWindowStore implements AdminRateLimitStore {
+export class LocalWindowStore implements AdminRateLimitStore {
   private readonly buckets = new Map<string, { count: number; expiresAt: number }>()
   private readonly now: () => number
 

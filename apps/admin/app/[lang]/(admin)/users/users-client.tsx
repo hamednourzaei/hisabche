@@ -96,7 +96,10 @@ export function UsersClient() {
   return (
     <div className="space-y-6">
       <div className="flex items-start gap-3 rounded-2xl border border-border bg-accent/50 p-4 text-sm">
-        <Info className="mt-0.5 h-5 w-5 shrink-0 text-blue-400" aria-hidden="true" />
+        <Info
+          className="mt-0.5 h-5 w-5 shrink-0 text-[hsl(var(--color-info))]"
+          aria-hidden="true"
+        />
         <p className="min-w-0 text-muted-foreground">{t('admin.users.searchScopeNotice')}</p>
       </div>
 
@@ -154,7 +157,7 @@ export function UsersClient() {
                 <span className="flex min-w-0 items-center gap-3">
                   <span
                     aria-hidden="true"
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-500/25 to-violet-500/25 text-xs font-bold text-blue-400"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[hsl(var(--color-primary)/0.25)] to-[hsl(var(--color-info)/0.25)] text-xs font-bold text-[hsl(var(--color-info))]"
                   >
                     {initialOf(user.full_name ?? user.email)}
                   </span>

@@ -98,7 +98,8 @@ export const V8_JALALI_BOUNDARIES = [
 
 /** Registry counts asserted by the Wave 0 contract test. */
 export const V8_REGISTRY_COUNTS = {
-  industries: 67,
+  // 68 since the owner added the `translation` trade (5 Dec 2026).
+  industries: 68,
   operators: 11,
   packs: 7,
 } as const

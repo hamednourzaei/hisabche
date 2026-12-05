@@ -96,7 +96,7 @@ export function WorkspaceRow({
         expired
           ? 'border-[hsl(var(--color-destructive)/0.7)] bg-[hsl(var(--color-destructive)/0.04)]'
           : expanded
-            ? 'border-blue-500/50'
+            ? 'border-[hsl(var(--color-primary)/0.5)]'
             : 'border-border hover:border-border-strong',
       )}
       data-expired={expired ? 'true' : 'false'}
@@ -107,7 +107,7 @@ export function WorkspaceRow({
           onClick={() => setExpanded((open) => !open)}
           aria-expanded={expanded}
           aria-controls={regionId}
-          className="flex min-w-0 flex-1 items-center gap-3 text-start transition-colors hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500 sm:gap-4"
+          className="flex min-w-0 flex-1 items-center gap-3 text-start transition-colors hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[hsl(var(--color-primary))] sm:gap-4"
         >
           <ChevronLeft
             aria-hidden="true"
@@ -119,7 +119,7 @@ export function WorkspaceRow({
 
           <span
             aria-hidden="true"
-            className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/25 to-violet-500/25 text-sm font-bold text-blue-400 sm:flex"
+            className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[hsl(var(--color-primary)/0.25)] to-[hsl(var(--color-info)/0.25)] text-sm font-bold text-[hsl(var(--color-info))] sm:flex"
           >
             {workspace.name.trim().charAt(0).toUpperCase() || '—'}
           </span>

@@ -4,7 +4,8 @@ import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { apiErrorMessage } from '@hisabche/api'
 
-import { Button, Card, Input } from '@/components/ui'
+import { Button, Card, EmptyState, Input, Skeleton } from '@/components/ui'
+import { ErrorState } from '@/components/admin-shell/admin-ui'
 import { StepUpDialog } from '@/components/admin-shell/step-up-dialog'
 import {
   SUBSCRIPTION_EFFECT_NOT_VERIFIED,
@@ -32,7 +33,13 @@ const FILTERS: UpgradeRequestStatusFilter[] = [
 export function UpgradeRequestsPanel() {
   const t = useTranslations()
   const [status, setStatus] = useState<UpgradeRequestStatusFilter>('pending')
-  const { data: requests = [], isLoading } = useAdminUpgradeRequests(status)
+  const {
+    data: requests = [],
+    isLoading,
+    isError,
+    error,
+    refetch,
+  } = useAdminUpgradeRequests(status)
 
   return (
     <Card className="space-y-3 p-4" data-upgrade-queue="">
@@ -58,8 +65,19 @@ export function UpgradeRequestsPanel() {
       </div>
       <p className="text-xs text-muted-foreground">{t('admin.upgrades.hint')}</p>
 
-      {isLoading ? null : requests.length === 0 ? (
-        <p className="text-sm text-muted-foreground">{t('admin.upgrades.empty')}</p>
+      {isLoading ? (
+        <div className="space-y-2" aria-busy="true">
+          {Array.from({ length: 3 }, (_, index) => (
+            <Skeleton key={index} className="h-20 w-full rounded-xl" />
+          ))}
+        </div>
+      ) : isError ? (
+        <ErrorState
+          message={apiErrorMessage(error, t('admin.error.generic'))}
+          onRetry={() => void refetch()}
+        />
+      ) : requests.length === 0 ? (
+        <EmptyState title={t('admin.upgrades.empty')} description={t('admin.upgrades.hint')} />
       ) : (
         <ul className="space-y-2">
           {requests.map((request) => (
@@ -195,7 +213,7 @@ function UpgradeRequestRow({ request }: { request: AdminUpgradeRequest }) {
           {errorText}
         </p>
       ) : decide.isSuccess ? (
-        <p role="status" className="text-xs text-emerald-500">
+        <p role="status" className="text-xs text-[hsl(var(--color-success))]">
           {t('admin.upgrades.done')}
         </p>
       ) : null}

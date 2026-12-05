@@ -34,6 +34,7 @@ import { CurrencyPicker } from './currency-picker'
 import { SearchableOptionList } from './searchable-option-list'
 import { OperatingQuestions } from './operating-questions'
 import { CompositionPlanSummary } from './composition-plan-summary'
+import { WorkspacePreview } from './workspace-preview'
 import type { OperatingAnswers, OperatingQuestion } from '@hisabche/validation'
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -609,6 +610,10 @@ const OperatingStep = memo(function OperatingStep({
       >
         <OperatingQuestions answers={answers} onAnswer={onAnswer} t={t} />
         <CompositionPlanSummary answers={answers} businessType={businessType} t={t} />
+        <WorkspacePreview
+          industry={primaryIndustryKeyOf(businessType ?? undefined) ?? undefined}
+          t={t}
+        />
       </div>
       <div className="mt-4 flex shrink-0 justify-between border-t border-[hsl(var(--border-default))] pt-4 sm:mt-6">
         <button

@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { apiErrorMessage } from '@hisabche/api'
 
-import { Button, Card, Input } from '@/components/ui'
+import { Button, Card, EmptyState, Input, Skeleton } from '@/components/ui'
 import { ErrorState } from '@/components/admin-shell/admin-ui'
 import {
   useAdminInstances,
@@ -46,7 +46,7 @@ function Meter({ label, value }: { label: string; value: number }) {
 export function ServersClient() {
   const dateLocale = useAdminLocale()
   const t = useTranslations()
-  const { data, isError, refetch } = useAdminInstances()
+  const { data, isError, isLoading, refetch } = useAdminInstances()
   const instances = data?.instances ?? []
   const [chosenId, setSelectedId] = useState<string | null>(null)
   // The admin's choice while that server still exists; otherwise the first one.
@@ -55,6 +55,15 @@ export function ServersClient() {
 
   if (isError) {
     return <ErrorState message={t('admin.error.generic')} onRetry={() => void refetch()} />
+  }
+
+  if (isLoading) {
+    return (
+      <Card className="space-y-4 p-4" aria-busy="true">
+        <Skeleton className="h-20 w-full rounded-xl" />
+        <Skeleton className="h-20 w-full rounded-xl" />
+      </Card>
+    )
   }
 
   const selected: ServerInstance | undefined = instances.find((i) => i.id === selectedId)
@@ -69,7 +78,7 @@ export function ServersClient() {
         ) : null}
 
         {instances.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{t('admin.servers.empty')}</p>
+          <EmptyState title={t('admin.servers.empty')} />
         ) : (
           <>
             <div

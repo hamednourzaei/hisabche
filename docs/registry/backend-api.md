@@ -1,8 +1,8 @@
 # Backend API Registry
 
 - **scope_paths:** `backend/src/index.ts, backend/src/routes/**`
-- **last_verified_commit:** `c9b88c9b`
-- **last_verified_date:** `2026-12-04`
+- **last_verified_commit:** `7eb5ad9a`
+- **last_verified_date:** `2026-12-05`
 - **entry_count:** `1174`
 
 | ID       | name                                                                  | kind     | platforms | path:symbol                                              | canonical owner                                                                                                                 | depends-on / used-by                                                                                                                 | tests                                                                                                             | status                   | last_verified |

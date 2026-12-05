@@ -739,6 +739,58 @@ describe('Real HTTP Server & Local Engine Parity Suite', () => {
   })
 
   // ─── 7. Trial Balance Parity ─────────────────────────────────
+  // Part C step 1 (5 Dec 2026): on the running server the after-sale side
+  // effects are ONE job row, and the poller is woken — the sale still answers 201.
+  it('After-sale side effects become one queued job when the job runtime is awake', async () => {
+    const { setJobPollTrigger } = await import('../services/distributed-work')
+    const woken = vi.fn()
+    setJobPollTrigger(woken)
+    try {
+      const product = (
+        await app.inject({
+          method: 'POST',
+          url: '/api/products',
+          headers,
+          payload: {
+            name: 'چای سبز',
+            buyPrice: 50,
+            sellPrice: 70,
+            quantity: 5,
+            warehouseId: WAREHOUSE,
+          },
+        })
+      ).json()
+      const sale = await app.inject({
+        method: 'POST',
+        url: '/api/invoices',
+        headers,
+        payload: {
+          type: 'sale',
+          currency: 'AFN',
+          warehouseId: WAREHOUSE,
+          paidAmount: 70,
+          paymentMethod: 'cash',
+          items: [{ productId: product.id, productName: 'چای سبز', quantity: 1, unitPrice: 70 }],
+        },
+      })
+      expect(sale.statusCode, sale.body).toBe(201)
+      const jobs = db
+        .rows('background_jobs')
+        .filter((row) => row.job_type === 'INVOICE_AFTER_CREATE')
+      expect(jobs).toHaveLength(1)
+      expect(jobs[0]).toMatchObject({ status: 'pending' })
+      expect(jobs[0]?.payload).toMatchObject({
+        invoiceId: sale.json().id,
+        workspaceId: SHOP,
+        shelve: false,
+      })
+      expect((jobs[0]?.payload as { negativeStock: unknown[] }).negativeStock).toHaveLength(1)
+      expect(woken).toHaveBeenCalledTimes(1)
+    } finally {
+      setJobPollTrigger(null)
+    }
+  })
+
   it('Parity 7: Trial balance debits, credits, and balance match', async () => {
     const bTbRes = await app.inject({
       method: 'GET',

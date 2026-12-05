@@ -67,11 +67,18 @@ vi.mock('../components/ui/customer-picker', () => ({
 vi.mock('../components/ui/jalali-datepicker', () => ({
   JalaliDatePicker: ({ value }: { value: string }) => <span>{value}</span>,
 }))
+vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }))
 vi.mock('../hooks/use-now', () => ({ useNow: () => Date.UTC(2026, 11, 5) }))
 
 import { TranslationJobsPanel } from '../components/ui/dashboard/translation-jobs-panel'
 
 const t = (key: string, fallback?: string) => fallback ?? key
+
+/** SelectField: open by its name, then choose the option by its text. */
+function pickLanguage(field: string, option: string) {
+  fireEvent.click(screen.getByRole('combobox', { name: field }))
+  fireEvent.click(screen.getAllByText(option).at(-1)!)
+}
 
 beforeEach(() => {
   created.length = 0
@@ -91,11 +98,11 @@ describe('TranslationJobsPanel', () => {
     render(<TranslationJobsPanel t={t} lang="en" />)
     fireEvent.click(screen.getByRole('button', { name: 'کار ترجمهٔ جدید' }))
     fireEvent.change(screen.getByLabelText('عنوان کار'), { target: { value: 'سند' } })
-    fireEvent.change(screen.getByLabelText('به زبان'), { target: { value: 'fa' } })
+    pickLanguage('به زبان', 'Persian')
     expect((screen.getByRole('button', { name: 'ثبت کار' }) as HTMLButtonElement).disabled).toBe(
       true,
     )
-    fireEvent.change(screen.getByLabelText('به زبان'), { target: { value: 'ar' } })
+    pickLanguage('به زبان', 'Arabic')
     fireEvent.click(screen.getByRole('button', { name: 'ثبت کار' }))
     expect(created[0]).toMatchObject({ name: 'سند', sourceLanguage: 'fa', targetLanguage: 'ar' })
   })
@@ -108,5 +115,16 @@ describe('TranslationJobsPanel', () => {
     fireEvent.change(input, { target: { files: [file] } })
     expect(await screen.findByText('https://api.test/api/public/deliveries/tok')).toBeTruthy()
     expect(delivered[0]).toMatchObject({ fileName: 'final.pdf' })
+  })
+
+  it('a photographer’s jobs have no languages and are sent without them', () => {
+    render(<TranslationJobsPanel t={t} lang="en" withLanguages={false} />)
+    expect(screen.getByRole('heading', { name: 'کارها و تحویل فایل' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'کار ترجمهٔ جدید' }))
+    expect(screen.queryByRole('combobox', { name: 'به زبان' })).toBeNull()
+    fireEvent.change(screen.getByLabelText('عنوان کار'), { target: { value: 'عکس عروسی' } })
+    fireEvent.click(screen.getByRole('button', { name: 'ثبت کار' }))
+    expect(created[0]).toMatchObject({ name: 'عکس عروسی' })
+    expect(created[0]).not.toHaveProperty('sourceLanguage')
   })
 })

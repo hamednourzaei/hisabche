@@ -4835,6 +4835,10 @@
     "goals": {
       "title": "What do you want to do first?",
       "hint": "Optional. These come first in your dashboard start list; nothing is hidden or added."
+    },
+    "preview": {
+      "title": "Your workspace will start like this",
+      "hint": "The main action and the places you open every day, in this order."
     }
   },
   "status": {
@@ -5924,7 +5928,8 @@
       "inherit": "Default",
       "publicLinksModeEnabled": "Enabled for plan",
       "publicLinksModeDisabled": "Disabled",
-      "publicLinksModeEnterprise": "Enterprise only"
+      "publicLinksModeEnterprise": "Enterprise only",
+      "emptyPlans": "No plan is defined to configure limits."
     },
     "servers": {
       "title": "Servers",
@@ -6118,6 +6123,7 @@
       "resetSubscription": "Reset subscription",
       "renewSamePlan": "Renew this plan",
       "renewSamePlanHint": "The same plan is extended for another period and the period end is updated.",
+      "trialConversionHint": "This subscription is a trial (ends {date}). This change converts it into a paid period.",
       "confirmResetTitle": "Reset and renew subscription",
       "confirmPlanTitle": "Change subscription plan",
       "confirmStatusTitle": "Change subscription status",
@@ -6146,6 +6152,8 @@
     },
     "shell": {
       "consoleLabel": "Admin console",
+      "buildSha": "Build",
+      "buildUnknown": "Build: unknown",
       "superAdmin": "Super Admin",
       "mainNav": "Main navigation",
       "openMenu": "Open menu",
@@ -6344,7 +6352,8 @@
       "tabs": {
         "posts": "Articles",
         "comments": "Comments",
-        "taxonomy": "Categories & tags"
+        "taxonomy": "Categories & tags",
+        "label": "Blog sections"
       },
       "filters": {
         "allLocales": "All languages",
@@ -6922,7 +6931,9 @@
       "copyFailed": "Could not copy — select the code by hand",
       "issueFailed": "The licence was not issued",
       "signingNotConfigured": "The licence signing key is not set on the server",
-      "invalidDeviceId": "The device ID is not valid"
+      "invalidDeviceId": "The device ID is not valid",
+      "signingConfigured": "Configured",
+      "signingMissing": "No key"
     },
     "operations": {
       "actions": "Actions",
@@ -7147,7 +7158,8 @@
         "eventOpen": "Open",
         "eventResolved": "Resolved",
         "noAlertEvents": "No alert events recorded",
-        "seriesError": "History could not be read."
+        "seriesError": "History could not be read.",
+        "loading": "Loading system monitor…"
       },
       "healthProbesTitle": "Infrastructure health",
       "jobId": "ID",
@@ -7732,7 +7744,13 @@
         "receivedAt": "Received",
         "empty": "No gateway webhook events recorded.",
         "emptyHint": "Signed gateway callbacks appear here.",
-        "loadError": "Could not load gateway events."
+        "loadError": "Could not load gateway events.",
+        "status": {
+          "processed": "Processed",
+          "replayed": "Replayed",
+          "failed": "Failed",
+          "rejectedSignature": "Rejected Signature"
+        }
       },
       "changeOrders": {
         "title": "Project Change Orders Control",
@@ -16398,6 +16416,29 @@
     "copy": "Copy link",
     "copied": "Copied",
     "downloads": "Downloads",
-    "newLink": "New link"
+    "newLink": "New link",
+    "titleGeneric": "Jobs and file delivery"
+  },
+  "industryHome": {
+    "title": "Your daily work",
+    "mainAction": "Main action",
+    "tile": {
+      "newSale": "New sale",
+      "invoices": "Invoices",
+      "customers": "Customers",
+      "stock": "Products and stock",
+      "reorder": "Reorder",
+      "transfers": "Warehouse transfers",
+      "calendar": "Calendar and bookings",
+      "sessions": "Sessions and packages",
+      "tables": "Tables",
+      "till": "Till",
+      "production": "Production",
+      "operations": "Current work",
+      "bookingPage": "Booking page",
+      "reports": "Reports",
+      "team": "Staff",
+      "jobs": "Jobs and delivery"
+    }
   }
 }

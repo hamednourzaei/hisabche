@@ -1,6 +1,18 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+
+  // Deployed-build identification. Read at BUILD time from the environment the
+  // build ran in — never from a runtime `git` call, which would describe the
+  // machine serving the request rather than the artefact being served. An empty
+  // SHA is meaningful: the sidebar then says «unknown» instead of inventing one.
+  env: {
+    NEXT_PUBLIC_BUILD_SHA:
+      process.env.GIT_COMMIT_SHA || process.env.VERCEL_GIT_COMMIT_SHA || '',
+    NEXT_PUBLIC_BUILD_TIME: process.env.BUILD_TIME || new Date().toISOString(),
+    NEXT_PUBLIC_BUILD_ENV: process.env.NODE_ENV || 'development',
+  },
+
   transpilePackages: [
     '@hisabche/ui',
     '@hisabche/api',

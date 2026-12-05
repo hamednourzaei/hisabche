@@ -190,6 +190,20 @@ function Preview({
     </p>
   ) : null
 
+  // A trial is ended by the daily worker unless this write clears the trial
+  // flag — which every renewal here does. Saying so is not decoration: without
+  // it an operator cannot tell «extend the trial» from «start a paid period».
+  const trialNote =
+    workspace.isTrial === true ? (
+      <p className="mt-2 text-xs text-warning" data-preview-trial="">
+        {t('admin.subscriptions.trialConversionHint', {
+          date: workspace.trialEndsAt
+            ? adminDate(workspace.trialEndsAt, dateLocale)
+            : t('admin.subscriptions.none'),
+        })}
+      </p>
+    ) : null
+
   if (intent.kind === 'plan') {
     return (
       <div>
@@ -203,6 +217,7 @@ function Preview({
         {intent.plan === currentPlan ? (
           <p className="mt-1 text-muted-foreground">{t('admin.subscriptions.renewSamePlanHint')}</p>
         ) : null}
+        {trialNote}
       </div>
     )
   }
@@ -219,6 +234,7 @@ function Preview({
           })}
         </p>
         {periodLine}
+        {trialNote}
       </div>
     )
   }
@@ -227,6 +243,7 @@ function Preview({
     <div>
       <p className="font-medium">{t('admin.subscriptions.resetEffect')}</p>
       {periodLine}
+      {trialNote}
     </div>
   )
 }

@@ -77,20 +77,14 @@ BEGIN
     GRANT SELECT, INSERT, UPDATE, DELETE ON public.appointment_participants TO service_role;
   END IF;
   IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN
-    GRANT SELECT, INSERT, UPDATE, DELETE ON public.appointment_participants TO authenticated;
+    -- Read-only for clients: every write goes through the backend (attendance
+    -- issues an invoice; a direct row write would skip it).
+    GRANT SELECT ON public.appointment_participants TO authenticated;
     DROP POLICY IF EXISTS appointment_participants_workspace_members ON public.appointment_participants;
     EXECUTE $p$
       CREATE POLICY appointment_participants_workspace_members ON public.appointment_participants
-        FOR ALL
+        FOR SELECT
         USING (
-          workspace_id IN (
-            SELECT wm.workspace_id FROM public.workspace_members wm
-             WHERE wm.user_id = (SELECT auth.uid())
-               AND wm.has_access = true
-               AND wm.suspended_at IS NULL
-          )
-        )
-        WITH CHECK (
           workspace_id IN (
             SELECT wm.workspace_id FROM public.workspace_members wm
              WHERE wm.user_id = (SELECT auth.uid())

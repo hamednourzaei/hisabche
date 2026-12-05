@@ -5,133 +5,29 @@
 // rule — and its answers land on the field they belong to.
 import { useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import Link from 'next/link'
 import { useParams, useRouter, useSearchParams } from 'next/navigation'
 import { apiErrorFields, apiErrorMessage } from '@hisabche/api'
-import {
-  BLOG_LOCALES,
-  type BlogFaqItem,
-  type BlogLocale,
-  type BlogPostStatus,
-} from '@hisabche/validation'
+import { BLOG_LOCALES, type BlogLocale, type BlogPostStatus } from '@hisabche/validation'
 
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  Button,
-  Card,
-  Input,
-  SelectField,
-  Skeleton,
-} from '@/components/ui'
+import { Card, Input, SelectField, Skeleton } from '@/components/ui'
 import { ErrorState } from '@/components/admin-shell/admin-ui'
 import {
   useAdminBlogPost,
   useBlogTaxonomy,
-  useDeleteBlogPost,
   useSaveBlogPost,
   useUploadBlogImage,
-  type AdminBlogPost,
   type BlogSaveResult,
 } from '@/hooks/use-admin-blog'
 
 import { AiArticleButton } from './ai-article-button'
 import { BlogEditor } from './blog-editor'
-import { SeoPanel, type SeoFields } from './seo-panel'
-import Image from 'next/image'
-
-interface FormState extends SeoFields {
-  locale: BlogLocale
-  title: string
-  excerpt: string
-  html: string
-  json: Record<string, unknown> | null
-  faq: BlogFaqItem[]
-  coverUrl: string
-  coverAlt: string
-  status: BlogPostStatus
-  /** `datetime-local` value (the admin's clock). */
-  publishedAt: string
-  categoryId: string
-  tagIds: string[]
-  translationGroupId: string | null
-}
-
-const EMPTY: FormState = {
-  locale: 'fa',
-  title: '',
-  excerpt: '',
-  html: '',
-  json: null,
-  faq: [],
-  coverUrl: '',
-  coverAlt: '',
-  status: 'draft',
-  publishedAt: '',
-  categoryId: '',
-  tagIds: [],
-  translationGroupId: null,
-  focusKeyword: '',
-  keywords: '',
-  metaTitle: '',
-  metaDescription: '',
-  slug: '',
-  canonicalUrl: '',
-  ogImageUrl: '',
-  noindex: false,
-}
-
-/** ISO → `YYYY-MM-DDTHH:mm` in the browser's zone, for datetime-local. */
-function toLocalInput(iso: string | null): string {
-  if (!iso) return ''
-  const d = new Date(iso)
-  if (Number.isNaN(d.getTime())) return ''
-  const pad = (n: number) => String(n).padStart(2, '0')
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`
-}
-
-function fromPost(post: AdminBlogPost): FormState {
-  return {
-    locale: post.locale,
-    title: post.title,
-    excerpt: post.excerpt,
-    html: post.contentHtml,
-    json: post.contentJson,
-    faq: post.faq,
-    coverUrl: post.coverUrl ?? '',
-    coverAlt: post.coverAlt ?? '',
-    status: post.status,
-    publishedAt: toLocalInput(post.publishedAt),
-    categoryId: post.categoryId ?? '',
-    tagIds: post.tagIds,
-    translationGroupId: post.translationGroupId,
-    focusKeyword: post.focusKeyword ?? '',
-    keywords: post.keywords.join('، '),
-    metaTitle: post.metaTitle ?? '',
-    metaDescription: post.metaDescription ?? '',
-    slug: post.slug,
-    canonicalUrl: post.canonicalUrl ?? '',
-    ogImageUrl: post.ogImageUrl ?? '',
-    noindex: post.noindex,
-  }
-}
-
-/** `blog.errors.imageAlt:2` → the translated sentence with its value. */
-function useServerText() {
-  const t = useTranslations()
-  return (message: string) => {
-    const [key, ...rest] = message.split(':')
-    const value = rest.join(':')
-    if (!key || !key.startsWith('blog.')) return message
-    return t(key, { index: value, href: value, claim: value })
-  }
-}
+import { FaqEditor } from './faq-editor'
+import { PostCoverCard } from './post-cover-card'
+import { PostOrganiseCard } from './post-organise-card'
+import { PostPublishPanel } from './post-publish-panel'
+import { PostStatsCard, PostTranslationsCard } from './post-side-cards'
+import { EMPTY, fromPost, toLocalInput, useServerText, type FormState } from './post-editor-types'
+import { SeoPanel } from './seo-panel'
 
 export function PostEditorClient({ id }: { id: string | null }) {
   const t = useTranslations()
@@ -143,8 +39,6 @@ export function PostEditorClient({ id }: { id: string | null }) {
 
   const post = useAdminBlogPost(id)
   const save = useSaveBlogPost()
-  const remove = useDeleteBlogPost()
-  const [confirmDelete, setConfirmDelete] = useState(false)
   const uploadCover = useUploadBlogImage()
 
   const [form, setForm] = useState<FormState>(() => {
@@ -348,222 +242,35 @@ export function PostEditorClient({ id }: { id: string | null }) {
 
         <FaqEditor faq={form.faq} onChange={(faq) => patch({ faq })} />
       </div>
-
       <aside className="space-y-4">
-        <Card className="space-y-3 p-4">
-          <h2 className="text-sm font-semibold">{t('admin.blog.publish.title')}</h2>
-          <p className="text-xs text-muted-foreground">
-            {t('admin.blog.publish.current')}: {t(`admin.blog.status.${form.status}`)}
-          </p>
-          <label className="block space-y-1">
-            <span className="text-xs text-muted-foreground">{t('admin.blog.publish.date')}</span>
-            <Input
-              type="datetime-local"
-              name="publishedAt"
-              dir="ltr"
-              value={form.publishedAt}
-              onChange={(e) => patch({ publishedAt: e.target.value })}
-            />
-            <span className="block text-xs text-muted-foreground">
-              {t('admin.blog.publish.dateHint')}
-            </span>
-            {errorFor('publishedAt') ? (
-              <span className="text-xs text-destructive">{errorFor('publishedAt')}</span>
-            ) : null}
-          </label>
-          <div className="flex flex-wrap gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              disabled={save.isPending}
-              onClick={() => submit('draft')}
-            >
-              {t('admin.blog.publish.saveDraft')}
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              disabled={save.isPending || !form.publishedAt}
-              onClick={() => submit('scheduled')}
-            >
-              {t('admin.blog.publish.schedule')}
-            </Button>
-            <Button type="button" disabled={save.isPending} onClick={() => submit('published')}>
-              {t('admin.blog.publish.publish')}
-            </Button>
-          </div>
-          {current && current.status !== 'draft' ? (
-            <a
-              href={`https://hisabche.com/${current.locale}/blog/${current.slug}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block text-xs text-[hsl(var(--color-primary))] hover:underline"
-            >
-              {t('admin.blog.publish.view')}
-            </a>
-          ) : null}
-          {generalError ? (
-            <p role="alert" className="text-xs text-destructive">
-              {generalError}
-            </p>
-          ) : null}
-          {result ? (
-            <div role="status" className="space-y-1 text-xs">
-              <p className="text-success">{t('admin.blog.publish.saved')}</p>
-              {result.revalidated === 'failed' ? (
-                <p className="text-warning">{t('admin.blog.publish.revalidateFailed')}</p>
-              ) : null}
-              {result.revalidated === 'disabled' ? (
-                <p className="text-muted-foreground">
-                  {t('admin.blog.publish.revalidateDisabled')}
-                </p>
-              ) : null}
-              {result.warnings.map((w, i) => (
-                <p key={`${w.message}-${i}`} className="text-warning">
-                  {text(w.message)}
-                </p>
-              ))}
-            </div>
-          ) : null}
-          {id ? (
-            <>
-              <Button
-                type="button"
-                variant="outline"
-                className="text-destructive"
-                disabled={remove.isPending}
-                onClick={() => setConfirmDelete(true)}
-              >
-                {t('admin.blog.publish.delete')}
-              </Button>
-              <AlertDialog open={confirmDelete} onOpenChange={setConfirmDelete}>
-                <AlertDialogContent>
-                  <AlertDialogHeader>
-                    <AlertDialogTitle>{t('admin.blog.publish.confirmDelete')}</AlertDialogTitle>
-                    <AlertDialogDescription>
-                      {t('admin.blog.publish.deleteDesc', {
-                        title: current?.title || form.title,
-                      })}
-                    </AlertDialogDescription>
-                  </AlertDialogHeader>
-                  <AlertDialogFooter>
-                    <AlertDialogCancel>{t('common.cancel')}</AlertDialogCancel>
-                    <AlertDialogAction
-                      variant="destructive"
-                      onClick={() => {
-                        setConfirmDelete(false)
-                        remove.mutate(id, {
-                          onSuccess: () => router.replace(`/${lang}/blog`),
-                        })
-                      }}
-                    >
-                      {t('common.delete')}
-                    </AlertDialogAction>
-                  </AlertDialogFooter>
-                </AlertDialogContent>
-              </AlertDialog>
-            </>
-          ) : null}
-        </Card>
+        <PostPublishPanel
+          id={id}
+          form={form}
+          current={current}
+          submit={submit}
+          savePending={save.isPending}
+          generalError={generalError}
+          result={result}
+          errorFor={errorFor}
+          patch={patch}
+          onDeleted={() => router.replace(`/${lang}/blog`)}
+        />
 
-        <Card className="space-y-3 p-4">
-          <h2 className="text-sm font-semibold">{t('admin.blog.fields.organise')}</h2>
-          <label className="block space-y-1">
-            <span className="text-xs text-muted-foreground">{t('admin.blog.fields.category')}</span>
-            <SelectField
-              name="categoryId"
-              data-field="categoryId"
-              className="h-9 w-full"
-              value={form.categoryId}
-              onChange={(value) => patch({ categoryId: value })}
-              options={[
-                { value: '', label: t('admin.blog.fields.none') },
-                ...(categories.data ?? []).map((c) => ({ value: c.id, label: c.name })),
-              ]}
-              aria-label={t('admin.blog.fields.category')}
-            />
-            {errorFor('categoryId') ? (
-              <span className="text-xs text-destructive">{errorFor('categoryId')}</span>
-            ) : null}
-          </label>
-          <fieldset className="space-y-1" data-field="tagIds">
-            <legend className="text-xs text-muted-foreground">{t('admin.blog.fields.tags')}</legend>
-            <div className="flex flex-wrap gap-1.5">
-              {(tags.data ?? []).map((tag) => {
-                const on = form.tagIds.includes(tag.id)
-                return (
-                  <button
-                    key={tag.id}
-                    type="button"
-                    aria-pressed={on}
-                    onClick={() =>
-                      patch({
-                        tagIds: on
-                          ? form.tagIds.filter((x) => x !== tag.id)
-                          : [...form.tagIds, tag.id],
-                      })
-                    }
-                    className={
-                      on
-                        ? 'rounded-full bg-accent px-2.5 py-1 text-xs font-medium'
-                        : 'rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground'
-                    }
-                  >
-                    {tag.name}
-                  </button>
-                )
-              })}
-              {(tags.data ?? []).length === 0 ? (
-                <span className="text-xs text-muted-foreground">
-                  {t('admin.blog.fields.noTags')}
-                </span>
-              ) : null}
-            </div>
-            {errorFor('tagIds') ? (
-              <span className="text-xs text-destructive">{errorFor('tagIds')}</span>
-            ) : null}
-          </fieldset>
-        </Card>
+        <PostOrganiseCard
+          form={form}
+          patch={patch}
+          errorFor={errorFor}
+          categories={categories.data ?? []}
+          tags={tags.data ?? []}
+        />
 
-        <Card className="space-y-3 p-4">
-          <h2 className="text-sm font-semibold">{t('admin.blog.fields.cover')}</h2>
-          {form.coverUrl ? (
-            // eslint-plugin-next prefers next/image; the admin preview is a
-            // thumbnail of an arbitrary upload, not a page's LCP.
-            <Image
-              unoptimized
-              src={form.coverUrl}
-              alt={form.coverAlt}
-              width={1200}
-              height={630}
-              className="aspect-[1200/630] w-full rounded-lg object-cover"
-            />
-          ) : null}
-          <input
-            type="file"
-            accept="image/jpeg,image/png,image/webp,image/avif"
-            aria-label={t('admin.blog.fields.coverUpload')}
-            onChange={(e) => {
-              const file = e.target.files?.[0]
-              if (file)
-                uploadCover.mutate(file, {
-                  onSuccess: (url) => patch({ coverUrl: url }),
-                  onError: (err) => setError(err),
-                })
-            }}
-          />
-          <label className="block space-y-1">
-            <span className="text-xs text-muted-foreground">{t('admin.blog.fields.coverAlt')}</span>
-            <Input
-              name="coverAlt"
-              value={form.coverAlt}
-              onChange={(e) => patch({ coverAlt: e.target.value })}
-            />
-            {errorFor('coverAlt') ? (
-              <span className="text-xs text-destructive">{errorFor('coverAlt')}</span>
-            ) : null}
-          </label>
-        </Card>
+        <PostCoverCard
+          form={form}
+          patch={patch}
+          errorFor={errorFor}
+          onUpload={(file, handlers) => uploadCover.mutate(file, handlers)}
+          onError={(error) => setError(error)}
+        />
 
         <SeoPanel
           locale={form.locale}
@@ -574,111 +281,10 @@ export function PostEditorClient({ id }: { id: string | null }) {
           errorFor={errorFor}
         />
 
-        {current ? (
-          <Card className="space-y-2 p-4 text-xs">
-            <h2 className="text-sm font-semibold">{t('admin.blog.translations.title')}</h2>
-            {BLOG_LOCALES.filter((l) => l !== current.locale).map((l) => {
-              const existing = current.translations.find((tr) => tr.locale === l)
-              return (
-                <p key={l} className="flex items-center justify-between gap-2">
-                  <span>{t(`admin.blog.locales.${l}`)}</span>
-                  {existing ? (
-                    <Link
-                      className="text-[hsl(var(--color-primary))] hover:underline"
-                      href={`/${lang}/blog/${existing.id}`}
-                    >
-                      {existing.title} ({t(`admin.blog.status.${existing.status}`)})
-                    </Link>
-                  ) : (
-                    <Link
-                      className="text-[hsl(var(--color-primary))] hover:underline"
-                      href={`/${lang}/blog/new?locale=${l}&group=${current.translationGroupId}`}
-                    >
-                      {t('admin.blog.translations.create')}
-                    </Link>
-                  )}
-                </p>
-              )
-            })}
-          </Card>
-        ) : null}
+        {current ? <PostTranslationsCard current={current} lang={lang} /> : null}
 
-        {current ? (
-          <Card className="grid grid-cols-2 gap-2 p-4 text-xs">
-            <h2 className="col-span-2 text-sm font-semibold">{t('admin.blog.stats.title')}</h2>
-            <span>{t('admin.blog.stats.views')}</span>
-            <span className="tabular-nums">{current.stats.views}</span>
-            <span>{t('admin.blog.stats.likes')}</span>
-            <span className="tabular-nums">
-              {current.stats.likes} / {current.stats.dislikes}
-            </span>
-            <span>{t('admin.blog.stats.rating')}</span>
-            <span className="tabular-nums">
-              {current.stats.ratingAvg === null
-                ? '—'
-                : `${current.stats.ratingAvg} (${current.stats.ratingCount})`}
-            </span>
-            <span>{t('admin.blog.stats.comments')}</span>
-            <span className="tabular-nums">
-              {current.stats.comments} + {current.stats.pendingComments}
-            </span>
-          </Card>
-        ) : null}
+        {current ? <PostStatsCard current={current} /> : null}
       </aside>
     </div>
-  )
-}
-
-function FaqEditor({
-  faq,
-  onChange,
-}: {
-  faq: BlogFaqItem[]
-  onChange: (faq: BlogFaqItem[]) => void
-}) {
-  const t = useTranslations()
-  return (
-    <Card className="space-y-3 p-4">
-      <h2 className="text-sm font-semibold">{t('admin.blog.faq.title')}</h2>
-      <p className="text-xs text-muted-foreground">{t('admin.blog.faq.hint')}</p>
-      {faq.map((item, index) => (
-        <div key={index} className="space-y-2 rounded-xl border border-border p-3">
-          <Input
-            value={item.q}
-            placeholder={t('admin.blog.faq.question')}
-            aria-label={t('admin.blog.faq.question')}
-            onChange={(e) =>
-              onChange(faq.map((f, i) => (i === index ? { ...f, q: e.target.value } : f)))
-            }
-          />
-          <textarea
-            rows={2}
-            value={item.a}
-            placeholder={t('admin.blog.faq.answer')}
-            aria-label={t('admin.blog.faq.answer')}
-            onChange={(e) =>
-              onChange(faq.map((f, i) => (i === index ? { ...f, a: e.target.value } : f)))
-            }
-            className="w-full rounded-lg border border-border bg-background p-2 text-sm"
-          />
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            onClick={() => onChange(faq.filter((_, i) => i !== index))}
-          >
-            {t('admin.blog.faq.remove')}
-          </Button>
-        </div>
-      ))}
-      <Button
-        type="button"
-        size="sm"
-        variant="outline"
-        onClick={() => onChange([...faq, { q: '', a: '' }])}
-      >
-        {t('admin.blog.faq.add')}
-      </Button>
-    </Card>
   )
 }

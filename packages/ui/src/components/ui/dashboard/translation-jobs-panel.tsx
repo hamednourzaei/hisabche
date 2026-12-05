@@ -24,6 +24,7 @@ import {
 import { formatDate, toIsoDay } from '@hisabche/formatting'
 
 import { CustomerPicker } from '../customer-picker'
+import { SelectField } from '../select-field'
 import { JalaliDatePicker } from '../jalali-datepicker'
 import { cn } from '../../../lib/utils'
 import { useNow } from '../../../hooks/use-now'
@@ -75,9 +76,14 @@ function readBase64(file: File): Promise<string> {
 export interface TranslationJobsPanelProps {
   t: Translate
   lang: string
+  /**
+   * A translator's jobs carry two languages; a photographer's, a printer's or a
+   * consultant's do not (industry-home.ts DELIVERABLE_JOB_INDUSTRIES). Default true.
+   */
+  withLanguages?: boolean | undefined
 }
 
-export function TranslationJobsPanel({ t, lang }: TranslationJobsPanelProps) {
+export function TranslationJobsPanel({ t, lang, withLanguages = true }: TranslationJobsPanelProps) {
   const jobs = useTranslationJobs()
   const create = useCreateTranslationJob()
   const complete = useCompleteTranslationJob()
@@ -92,7 +98,14 @@ export function TranslationJobsPanel({ t, lang }: TranslationJobsPanelProps) {
   const [error, setError] = useState<string | null>(null)
 
   const today = now === null ? null : toIsoDay(new Date(now))
-  const formValid = name.trim().length > 0 && source !== target
+  const languageOptions = TRANSLATION_LANGUAGES.map((code) => ({
+    value: code,
+    label: languageName(code, lang),
+  }))
+  const formValid = name.trim().length > 0 && (!withLanguages || source !== target)
+  const title = withLanguages
+    ? t('translationJobs.title', 'کارهای ترجمه')
+    : t('translationJobs.titleGeneric', 'کارها و تحویل فایل')
 
   const submit = () => {
     if (!formValid) return
@@ -102,8 +115,7 @@ export function TranslationJobsPanel({ t, lang }: TranslationJobsPanelProps) {
         name: name.trim(),
         clientId: client?.id ?? null,
         dueDate: due || null,
-        sourceLanguage: source,
-        targetLanguage: target,
+        ...(withLanguages ? { sourceLanguage: source, targetLanguage: target } : {}),
       },
       {
         onSuccess: () => {
@@ -123,14 +135,13 @@ export function TranslationJobsPanel({ t, lang }: TranslationJobsPanelProps) {
 
   return (
     <section
+      id="translation-jobs"
       data-guide="translation-jobs"
-      aria-label={t('translationJobs.title', 'کارهای ترجمه')}
+      aria-label={title}
       className="flex flex-col gap-3 rounded-xl border border-[hsl(var(--border-default))] p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-sm font-semibold text-[hsl(var(--fg-primary))]">
-          {t('translationJobs.title', 'کارهای ترجمه')}
-        </h2>
+        <h2 className="text-sm font-semibold text-[hsl(var(--fg-primary))]">{title}</h2>
         <button
           type="button"
           onClick={() => setAdding((value) => !value)}
@@ -170,32 +181,34 @@ export function TranslationJobsPanel({ t, lang }: TranslationJobsPanelProps) {
             {t('translationJobs.due', 'مهلت تحویل')}
             <JalaliDatePicker value={due} onChange={setDue} />
           </label>
-          <label className="flex flex-col gap-1 text-xs text-[hsl(var(--fg-secondary))]">
-            {t('translationJobs.from', 'از زبان')}
-            <select value={source} onChange={(e) => setSource(e.target.value)} className={FIELD}>
-              {TRANSLATION_LANGUAGES.map((code) => (
-                <option key={code} value={code}>
-                  {languageName(code, lang)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="flex flex-col gap-1 text-xs text-[hsl(var(--fg-secondary))]">
-            {t('translationJobs.to', 'به زبان')}
-            <select
-              value={target}
-              onChange={(e) => setTarget(e.target.value)}
-              aria-invalid={source === target}
-              className={cn(FIELD, source === target && 'border-[hsl(var(--color-destructive))]')}
-            >
-              {TRANSLATION_LANGUAGES.map((code) => (
-                <option key={code} value={code}>
-                  {languageName(code, lang)}
-                </option>
-              ))}
-            </select>
-          </label>
-          {source === target ? (
+          {withLanguages ? (
+            <>
+              <label className="flex flex-col gap-1 text-xs text-[hsl(var(--fg-secondary))]">
+                {t('translationJobs.from', 'از زبان')}
+                <SelectField
+                  value={source}
+                  onChange={setSource}
+                  options={languageOptions}
+                  aria-label={t('translationJobs.from', 'از زبان')}
+                  className={FIELD}
+                />
+              </label>
+              <label className="flex flex-col gap-1 text-xs text-[hsl(var(--fg-secondary))]">
+                {t('translationJobs.to', 'به زبان')}
+                <SelectField
+                  value={target}
+                  onChange={setTarget}
+                  options={languageOptions}
+                  aria-label={t('translationJobs.to', 'به زبان')}
+                  className={cn(
+                    FIELD,
+                    source === target && 'border-[hsl(var(--color-destructive))]',
+                  )}
+                />
+              </label>
+            </>
+          ) : null}
+          {withLanguages && source === target ? (
             <p className="text-xs text-[hsl(var(--color-destructive))] sm:col-span-2">
               {t('translationJobs.sameLanguage', 'زبان مبدأ و مقصد نباید یکی باشد.')}
             </p>

@@ -130,6 +130,11 @@ const OFFLINE_POSITION: Record<string, { syncs: boolean; because: string }> = {
     syncs: true,
     because: 'a ticket opened on another shift is work this bench has to do',
   },
+  appointments: {
+    syncs: true,
+    because:
+      'a teacher opens the calendar with no network; a class booked on the phone must be on the desktop',
+  },
 
   // ─── Sync entity coverage: the last five server-owned tables ─────────────
   // All are DOWN-ONLY (write allow-list is []): the device stores the server's

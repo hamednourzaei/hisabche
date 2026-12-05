@@ -3,80 +3,80 @@
     {
       "symbol": "accountingRoutes",
       "prefix": "/api/accounting",
-      "line": 1043
+      "line": 1050
     },
     {
       "symbol": "inventoryCostingRoutes",
       "prefix": "/api/inventory",
-      "line": 1044
+      "line": 1051
     },
     {
       "symbol": "paymentsRoutes",
       "prefix": "/api/payments",
-      "line": 1045
+      "line": 1052
     },
     {
       "symbol": "conflictRoutes",
       "prefix": "/api/conflicts",
-      "line": 1046
+      "line": 1053
     },
     {
       "symbol": "governanceRoutes",
       "prefix": "/api/governance",
-      "line": 1047
+      "line": 1054
     },
     {
       "symbol": "branchRoutes",
       "prefix": "/api/branches",
-      "line": 1048
+      "line": 1055
     },
     {
       "symbol": "supplierRoutes",
       "prefix": "/api/suppliers",
-      "line": 1049
+      "line": 1056
     },
     {
       "symbol": "personalizationRoutes",
       "prefix": "/api/personalization",
-      "line": 1050
+      "line": 1057
     },
     {
       "symbol": "rulesRoutes",
       "prefix": "/api/rules",
-      "line": 1051
+      "line": 1058
     },
     {
       "symbol": "intelligenceRoutes",
       "prefix": "/api/intelligence",
-      "line": 1052
+      "line": 1059
     },
     {
       "symbol": "taxRoutes",
       "prefix": "/api/tax",
-      "line": 1053
+      "line": 1060
     },
     {
       "symbol": "posRoutes",
       "prefix": "/api/pos",
-      "line": 1054
+      "line": 1061
     },
     {
       "symbol": "financeOpsRoutes",
       "prefix": "/api/finance",
-      "line": 1055
+      "line": 1062
     },
     {
       "symbol": "operationsRoutes",
       "prefix": "/api/operations",
-      "line": 1056
+      "line": 1063
     },
     {
       "symbol": "migrationRoutes",
       "prefix": "/api/migrations",
-      "line": 1057
+      "line": 1064
     }
   ],
-  "routeFiles": 138,
+  "routeFiles": 139,
   "routes": [
     {
       "file": "backend/src/routes/accounting.routes.ts",
@@ -441,9 +441,21 @@
     },
     {
       "file": "backend/src/routes/appointment.routes.ts",
-      "endpointCount": 0,
-      "serviceImports": ["../services/crm/appointment.service"],
-      "endpoints": []
+      "endpointCount": 1,
+      "serviceImports": [
+        "../services/crm/appointment.service",
+        "../services/crm/class-session.service"
+      ],
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/api/appointments/classes",
+          "line": 194,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        }
+      ]
     },
     {
       "file": "backend/src/routes/attendance-device.routes.ts",
@@ -1164,7 +1176,7 @@
     },
     {
       "file": "backend/src/routes/market-public.routes.ts",
-      "endpointCount": 4,
+      "endpointCount": 3,
       "serviceImports": ["../services/market/market.service"],
       "endpoints": [
         {
@@ -1187,14 +1199,6 @@
           "method": "GET",
           "path": "/api/public/market/sellers/:seller/listings/:slug",
           "line": 61,
-          "workspaceContext": false,
-          "capability": null,
-          "platformAdmin": false
-        },
-        {
-          "method": "GET",
-          "path": "/api/public/market/sitemap",
-          "line": 70,
           "workspaceContext": false,
           "capability": null,
           "platformAdmin": false
@@ -1536,6 +1540,53 @@
       "endpoints": []
     },
     {
+      "file": "backend/src/routes/project-deliveries.routes.ts",
+      "endpointCount": 5,
+      "serviceImports": ["../services/project-deliveries/project-delivery.service"],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/translation/jobs",
+          "line": 54,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/projects/:id/translation",
+          "line": 62,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "PUT",
+          "path": "/api/projects/:id/translation",
+          "line": 72,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/projects/:id/deliveries",
+          "line": 83,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/projects/:id/deliveries",
+          "line": 92,
+          "workspaceContext": false,
+          "capability": null,
+          "platformAdmin": false
+        }
+      ]
+    },
+    {
       "file": "backend/src/routes/project.routes.ts",
       "endpointCount": 0,
       "serviceImports": [
@@ -1868,7 +1919,7 @@
         {
           "method": "GET",
           "path": "/api/wallet",
-          "line": 95,
+          "line": 98,
           "workspaceContext": false,
           "capability": null,
           "platformAdmin": false
@@ -1876,7 +1927,7 @@
         {
           "method": "GET",
           "path": "/api/wallet/transactions",
-          "line": 103,
+          "line": 106,
           "workspaceContext": false,
           "capability": null,
           "platformAdmin": false
@@ -1884,7 +1935,7 @@
         {
           "method": "GET",
           "path": "/api/wallet/topups",
-          "line": 117,
+          "line": 120,
           "workspaceContext": false,
           "capability": null,
           "platformAdmin": false
@@ -1892,7 +1943,7 @@
         {
           "method": "POST",
           "path": "/api/wallet/topups",
-          "line": 125,
+          "line": 128,
           "workspaceContext": false,
           "capability": null,
           "platformAdmin": false
@@ -1900,7 +1951,7 @@
         {
           "method": "POST",
           "path": "/api/wallet/topups/:id/cancel",
-          "line": 134,
+          "line": 137,
           "workspaceContext": false,
           "capability": null,
           "platformAdmin": false
@@ -1908,7 +1959,7 @@
         {
           "method": "POST",
           "path": "/api/wallet/pay-upgrade",
-          "line": 145,
+          "line": 148,
           "workspaceContext": false,
           "capability": null,
           "platformAdmin": false
@@ -1916,7 +1967,7 @@
         {
           "method": "GET",
           "path": "/api/admin/wallet/methods",
-          "line": 170,
+          "line": 173,
           "workspaceContext": false,
           "capability": null,
           "platformAdmin": false
@@ -1924,7 +1975,7 @@
         {
           "method": "POST",
           "path": "/api/admin/wallet/methods",
-          "line": 178,
+          "line": 181,
           "workspaceContext": false,
           "capability": null,
           "platformAdmin": false
@@ -1932,7 +1983,7 @@
         {
           "method": "GET",
           "path": "/api/admin/wallet/topups",
-          "line": 200,
+          "line": 203,
           "workspaceContext": false,
           "capability": null,
           "platformAdmin": false
@@ -1940,7 +1991,7 @@
         {
           "method": "GET",
           "path": "/api/admin/wallet/workspaces",
-          "line": 257,
+          "line": 260,
           "workspaceContext": false,
           "capability": null,
           "platformAdmin": false

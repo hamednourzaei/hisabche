@@ -222,11 +222,11 @@
       "exports": [
         {
           "symbol": "LocalEngine",
-          "line": 117
+          "line": 118
         },
         {
           "symbol": "createLocalEngine",
-          "line": 123
+          "line": 124
         }
       ]
     },
@@ -279,6 +279,19 @@
         {
           "symbol": "registerAnalysisRoutes",
           "line": 147
+        }
+      ]
+    },
+    {
+      "file": "packages/local-engine/src/routes/appointments.ts",
+      "exports": [
+        {
+          "symbol": "LocalAppointmentRow",
+          "line": 36
+        },
+        {
+          "symbol": "registerAppointmentsRoutes",
+          "line": 132
         }
       ]
     },
@@ -743,15 +756,15 @@
         },
         {
           "symbol": "mapProduct",
-          "line": 46
+          "line": 48
         },
         {
           "symbol": "recordOpeningStock",
-          "line": 125
+          "line": 129
         },
         {
           "symbol": "registerProductRoutes",
-          "line": 199
+          "line": 203
         }
       ]
     },

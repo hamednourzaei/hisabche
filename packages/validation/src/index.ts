@@ -1594,3 +1594,6 @@ export * from './schemas/slot-engine'
 export * from './schemas/public-experience-industries'
 export * from './schemas/showcase-profiles'
 export * from './schemas/operational-calendar'
+
+// Each industry's home: main action and daily tiles (5 Dec 2026).
+export * from './schemas/industry-home'

@@ -2,7 +2,7 @@
 
 <!-- GENERATED from code by packages/ui/src/__tests__/industry-docs — do not edit by hand. Update: `node scripts/industry/generate-industry-docs.mjs` -->
 
-852 endpoint: 234 آفلاین در دسترس · 595 فقط آنلاین · 23 در نسخه‌ی آفلاین نیست.
+861 endpoint: 238 آفلاین در دسترس · 600 فقط آنلاین · 23 در نسخه‌ی آفلاین نیست.
 
 | قابلیت | در دسترس | فقط آنلاین | نیست |
 | --- | ---: | ---: | ---: |
@@ -144,7 +144,7 @@
 | `product.list` | 2 | 0 | 0 |
 | `product.upsert` | 3 | 0 | 0 |
 | `product.variants` | 2 | 0 | 0 |
-| `project.manage` | 0 | 20 | 0 |
+| `project.manage` | 0 | 25 | 0 |
 | `purchase.orders` | 7 | 0 | 0 |
 | `purchase.rfq` | 0 | 6 | 0 |
 | `purchase.three_way_match` | 0 | 5 | 0 |
@@ -188,6 +188,7 @@
 | `timesheet.manage` | 0 | 5 | 0 |
 | `trade.agriculture` | 0 | 4 | 0 |
 | `trade.appointments` | 0 | 17 | 0 |
+| `trade.appointments_device` | 4 | 0 | 0 |
 | `trade.courier` | 0 | 3 | 0 |
 | `trade.delivery_notes` | 0 | 3 | 0 |
 | `trade.freight` | 0 | 3 | 0 |

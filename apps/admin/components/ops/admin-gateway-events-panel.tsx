@@ -22,11 +22,14 @@ import type { AdminLocale } from '@/components/admin-shell/admin-nav'
 import { adminDateTime, adminNumber, UNKNOWN_VALUE } from '@/lib/admin-format'
 import { FRACTION_DIGITS } from '@hisabche/formatting'
 
-const GATEWAY_STATUS_LABELS: Record<string, Record<string, string>> = {
-  processed: { fa: 'پردازش‌شده', af: 'پروسس‌شدگی', en: 'Processed' },
-  replayed: { fa: 'تکراری (Replay)', af: 'تکراری (Replay)', en: 'Replayed' },
-  failed: { fa: 'ناموفق', af: 'ناموفق', en: 'Failed' },
-  rejected_signature: { fa: 'امضای نامعتبر', af: 'امضای نامعتبر', en: 'Rejected Signature' },
+// The status is a server enum; the sentence is the console's. Keeping the copy
+// in one dictionary per email locale meant it could never be RTL-correct or
+// updated by a translator, and the guard now refuses hard-coded copy.
+const GATEWAY_STATUS_KEYS: Record<string, string> = {
+  processed: 'processed',
+  replayed: 'replayed',
+  failed: 'failed',
+  rejected_signature: 'rejectedSignature',
 }
 
 function formatGatewayAmount(
@@ -82,8 +85,10 @@ export function AdminGatewayEventsPanel() {
       id: 'status',
       labelKey: 'admin.controlPlane.common.status',
       render: (ev) => {
-        const langKey = locale.startsWith('en') ? 'en' : locale.startsWith('af') ? 'af' : 'fa'
-        const label = GATEWAY_STATUS_LABELS[ev.processing_status]?.[langKey] ?? ev.processing_status
+        const key = GATEWAY_STATUS_KEYS[ev.processing_status]
+        const label = key
+          ? t(`admin.controlPlane.gatewayEvents.status.${key}`)
+          : ev.processing_status
         return (
           <Badge variant="outline" className="text-xs">
             {label}

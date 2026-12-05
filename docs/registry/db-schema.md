@@ -1,7 +1,7 @@
 # Database Schema Registry
 
 - **scope_paths:** `docs/*-migration.sql, docs/base-schema-migration.sql, docs/MIGRATIONS-REGISTRY.json`
-- **last_verified_commit:** `38f1cb1d`
+- **last_verified_commit:** `7eb5ad9a`
 - **last_verified_date:** `2026-12-05`
 - **entry_count:** `817`
 

@@ -1,5 +1,5 @@
 {
-  "fileCount": 419,
+  "fileCount": 462,
   "containers": [
     {
       "file": "packages/ui/src/components/ui/accounting/accounting-treasury-panel.tsx",
@@ -1287,56 +1287,56 @@
       ],
       "sampleActions": [
         {
-          "line": 12,
+          "line": 13,
           "kind": "tab",
           "i18n": null,
           "handler": null,
           "snippet": "import { SegmentedControl } from './segmented-control'"
         },
         {
-          "line": 129,
+          "line": 139,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "const product = await createProduct.mutateAsync({"
         },
         {
-          "line": 234,
+          "line": 249,
           "kind": "submit",
           "i18n": null,
           "handler": "e",
           "snippet": "onSubmit={(e) => {"
         },
         {
-          "line": 243,
+          "line": 258,
           "kind": "tab",
           "i18n": null,
           "handler": null,
           "snippet": "<SegmentedControl"
         },
         {
-          "line": 259,
+          "line": 295,
           "kind": "tab",
           "i18n": null,
           "handler": null,
           "snippet": "<SegmentedControl"
         },
         {
-          "line": 423,
+          "line": 459,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 427,
+          "line": 463,
           "kind": "action",
           "i18n": null,
           "handler": "handleClose",
           "snippet": "onClick={handleClose}"
         },
         {
-          "line": 432,
+          "line": 468,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -5657,25 +5657,39 @@
     },
     {
       "file": "packages/ui/src/components/ui/dashboard/booking-form.tsx",
-      "actionCount": 3,
-      "apiHooks": ["useState", "useCreateAppointment"],
+      "actionCount": 5,
+      "apiHooks": ["useState", "useCreateAppointment", "useCreateClassSessions", "useProduct"],
       "sampleActions": [
         {
-          "line": 92,
+          "line": 159,
           "kind": "submit",
           "i18n": null,
           "handler": "event",
           "snippet": "onSubmit={(event) => {"
         },
         {
-          "line": 166,
+          "line": 224,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setClassKind",
+          "snippet": "onClick={() => setClassKind(kind)}"
+        },
+        {
+          "line": 259,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setOthers",
+          "snippet": "onClick={() => setOthers((list) => list.filter((o) => o.id !== other.id))}"
+        },
+        {
+          "line": 331,
           "kind": "action",
           "i18n": null,
           "handler": "submit",
           "snippet": "onClick={() => submit(true)}"
         },
         {
-          "line": 191,
+          "line": 356,
           "kind": "action",
           "i18n": null,
           "handler": "onCancel",
@@ -5719,6 +5733,25 @@
       ]
     },
     {
+      "file": "packages/ui/src/components/ui/dashboard/class-attendance-panel.tsx",
+      "actionCount": 1,
+      "apiHooks": [
+        "useState",
+        "useAddClassParticipant",
+        "useClassParticipants",
+        "useMarkClassAttendance"
+      ],
+      "sampleActions": [
+        {
+          "line": 142,
+          "kind": "action",
+          "i18n": null,
+          "handler": "onMark",
+          "snippet": "onClick={() => onMark(participant, value)}"
+        }
+      ]
+    },
+    {
       "file": "packages/ui/src/components/ui/dashboard/containers/dashboard-container.tsx",
       "actionCount": 4,
       "apiHooks": [
@@ -5740,28 +5773,28 @@
       ],
       "sampleActions": [
         {
-          "line": 384,
+          "line": 393,
           "kind": "action",
           "i18n": null,
           "handler": "setRateOpen",
           "snippet": "onClick={() => setRateOpen('new')}"
         },
         {
-          "line": 396,
+          "line": 405,
           "kind": "action",
           "i18n": null,
           "handler": "setRateOpen",
           "snippet": "onClick={() => setRateOpen('edit')}"
         },
         {
-          "line": 438,
+          "line": 447,
           "kind": "action",
           "i18n": null,
           "handler": "handleRemoveUnit",
           "snippet": "onClick={() => handleRemoveUnit(unit.name)}"
         },
         {
-          "line": 583,
+          "line": 603,
           "kind": "action",
           "i18n": null,
           "handler": "push",
@@ -5925,91 +5958,91 @@
       ],
       "sampleActions": [
         {
-          "line": 380,
+          "line": 381,
           "kind": "action",
           "i18n": null,
           "handler": "onAction",
           "snippet": "onClick={() => onAction(insight.action!)}"
         },
         {
-          "line": 424,
+          "line": 425,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick,"
         },
         {
-          "line": 429,
+          "line": 430,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick: () => void"
         },
         {
-          "line": 434,
+          "line": 435,
           "kind": "action",
           "i18n": null,
           "handler": "onClick",
           "snippet": "onClick={onClick}"
         },
         {
-          "line": 503,
+          "line": 504,
           "kind": "action",
           "i18n": null,
           "handler": "onNavigate",
           "snippet": "onClick={() => onNavigate('/activities')}"
         },
         {
-          "line": 559,
+          "line": 560,
           "kind": "action",
           "i18n": null,
           "handler": "a",
           "snippet": "onClick={() => a.entitySummary.route && onNavigate(a.entitySummary.route)}"
         },
         {
-          "line": 705,
+          "line": 706,
           "kind": "action",
           "i18n": null,
           "handler": "onNavigate",
           "snippet": "onClick={() => onNavigate('/invoices/new')}"
         },
         {
-          "line": 717,
+          "line": 718,
           "kind": "action",
           "i18n": null,
           "handler": "onNavigate",
           "snippet": "onClick={() => onNavigate('/till')}"
         },
         {
-          "line": 729,
+          "line": 730,
           "kind": "action",
           "i18n": null,
           "handler": "onNavigate",
           "snippet": "onClick={() => onNavigate('/warehouse')}"
         },
         {
-          "line": 742,
+          "line": 743,
           "kind": "action",
           "i18n": null,
           "handler": "onNavigate",
           "snippet": "onClick={() => onNavigate('/customers')}"
         },
         {
-          "line": 905,
+          "line": 906,
           "kind": "action",
           "i18n": null,
           "handler": "setView",
           "snippet": "onClick={() => setView('chart')}"
         },
         {
-          "line": 911,
+          "line": 912,
           "kind": "action",
           "i18n": null,
           "handler": "setView",
           "snippet": "onClick={() => setView('funnel')}"
         },
         {
-          "line": 918,
+          "line": 919,
           "kind": "action",
           "i18n": null,
           "handler": "setView",
@@ -6139,6 +6172,27 @@
       ]
     },
     {
+      "file": "packages/ui/src/components/ui/dashboard/industry-home-strip.tsx",
+      "actionCount": 2,
+      "apiHooks": ["useLocalePush"],
+      "sampleActions": [
+        {
+          "line": 56,
+          "kind": "action",
+          "i18n": null,
+          "handler": "push",
+          "snippet": "onClick={() => push(home.primaryRoute)}"
+        },
+        {
+          "line": 68,
+          "kind": "action",
+          "i18n": null,
+          "handler": "push",
+          "snippet": "onClick={() => push(tile.destination)}"
+        }
+      ]
+    },
+    {
       "file": "packages/ui/src/components/ui/dashboard/low-stock-variants-card.tsx",
       "actionCount": 3,
       "apiHooks": ["useLowStockVariants"],
@@ -6207,98 +6261,98 @@
           "snippet": "import { SegmentedControl } from '../segmented-control'"
         },
         {
-          "line": 315,
+          "line": 322,
           "kind": "action",
           "i18n": null,
           "handler": "openActions",
           "snippet": "onClick={() => openActions(item)}"
         },
         {
-          "line": 339,
+          "line": 346,
           "kind": "tab",
           "i18n": null,
           "handler": null,
           "snippet": "<SegmentedControl<CalendarPanelView>"
         },
         {
-          "line": 352,
+          "line": 359,
           "kind": "action",
           "i18n": null,
           "handler": "move",
           "snippet": "onClick={() => move(-1)}"
         },
         {
-          "line": 364,
+          "line": 371,
           "kind": "action",
           "i18n": null,
           "handler": "move",
           "snippet": "onClick={() => move(1)}"
         },
         {
-          "line": 374,
+          "line": 381,
           "kind": "action",
           "i18n": null,
           "handler": "setFormOpen",
           "snippet": "onClick={() => setFormOpen((open) => !open)}"
         },
         {
-          "line": 418,
+          "line": 425,
           "kind": "action",
           "i18n": null,
           "handler": "setEventType",
           "snippet": "onClick={() => setEventType(type)}"
         },
         {
-          "line": 464,
+          "line": 471,
           "kind": "action",
           "i18n": null,
           "handler": "submit",
           "snippet": "onClick={submit}"
         },
         {
-          "line": 487,
+          "line": 494,
           "kind": "action",
           "i18n": null,
           "handler": "setEditing",
           "snippet": "onClick={() => setEditing(null)}"
         },
         {
-          "line": 557,
+          "line": 564,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 572,
+          "line": 579,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 592,
+          "line": 599,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 604,
+          "line": 611,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 621,
+          "line": 628,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 631,
+          "line": 638,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -6408,6 +6462,71 @@
           "i18n": null,
           "handler": null,
           "snippet": "<DataTable"
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/dashboard/translation-jobs-panel.tsx",
+      "actionCount": 7,
+      "apiHooks": [
+        "useState",
+        "useAddProjectDelivery",
+        "useCompleteTranslationJob",
+        "useCreateTranslationJob",
+        "useProjectDeliveries",
+        "useRenewDeliveryLink",
+        "useTranslationJobs",
+        "useNow"
+      ],
+      "sampleActions": [
+        {
+          "line": 142,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setAdding",
+          "snippet": "onClick={() => setAdding((value) => !value)}"
+        },
+        {
+          "line": 152,
+          "kind": "submit",
+          "i18n": null,
+          "handler": "event",
+          "snippet": "onSubmit={(event) => {"
+        },
+        {
+          "line": 235,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setAdding",
+          "snippet": "onClick={() => setAdding(false)}"
+        },
+        {
+          "line": 324,
+          "kind": "action",
+          "i18n": null,
+          "handler": "onToggle",
+          "snippet": "onClick={onToggle}"
+        },
+        {
+          "line": 332,
+          "kind": "action",
+          "i18n": null,
+          "handler": "onComplete",
+          "snippet": "onClick={onComplete}"
+        },
+        {
+          "line": 402,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "onClick={() => {"
+        },
+        {
+          "line": 438,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "onClick={() =>"
         }
       ]
     },
@@ -6728,21 +6847,21 @@
           "snippet": "}: DataTableCardsProps<T>) {"
         },
         {
-          "line": 181,
+          "line": 182,
           "kind": "action",
           "i18n": null,
           "handler": "onRowClick",
           "snippet": "onClick={onRowClick ? () => onRowClick(row) : undefined}"
         },
         {
-          "line": 206,
+          "line": 207,
           "kind": "action",
           "i18n": null,
           "handler": "onRowClick",
           "snippet": "onClick={onRowClick ? () => onRowClick(row) : undefined}"
         },
         {
-          "line": 238,
+          "line": 239,
           "kind": "action",
           "i18n": null,
           "handler": "toggle",
@@ -7002,21 +7121,21 @@
           "snippet": "onClick={() => setMenuOpen((current) => !current)}"
         },
         {
-          "line": 159,
+          "line": 161,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick,"
         },
         {
-          "line": 164,
+          "line": 166,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick: () => void"
         },
         {
-          "line": 170,
+          "line": 172,
           "kind": "action",
           "i18n": null,
           "handler": "onClick",
@@ -13663,21 +13782,21 @@
       ],
       "sampleActions": [
         {
-          "line": 402,
+          "line": 404,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "await saveBookCurrency.mutateAsync(defaultCurrency)"
         },
         {
-          "line": 486,
+          "line": 489,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "await createProduct.mutateAsync({"
         },
         {
-          "line": 492,
+          "line": 496,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
@@ -13817,14 +13936,14 @@
           "snippet": "onClick={onNext}"
         },
         {
-          "line": 742,
+          "line": 745,
           "kind": "action",
           "i18n": null,
           "handler": "goals",
           "snippet": "onClick={() => goals.onToggle(option.id)}"
         },
         {
-          "line": 788,
+          "line": 799,
           "kind": "action",
           "i18n": null,
           "handler": "onComplete",
@@ -14897,67 +15016,53 @@
       ],
       "sampleActions": [
         {
-          "line": 47,
+          "line": 48,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "import { DataTable } from '../data-table/data-table'"
         },
         {
-          "line": 50,
+          "line": 51,
           "kind": "tab",
           "i18n": null,
           "handler": null,
           "snippet": "import { SegmentedControl } from '../segmented-control'"
         },
         {
-          "line": 285,
+          "line": 297,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 290,
+          "line": 302,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 310,
+          "line": 322,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 315,
+          "line": 327,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() =>"
         },
         {
-          "line": 316,
+          "line": 328,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "void sendLink.mutateAsync({"
-        },
-        {
-          "line": 328,
-          "kind": "action",
-          "i18n": null,
-          "handler": null,
-          "snippet": "<Button"
-        },
-        {
-          "line": 333,
-          "kind": "mutation",
-          "i18n": null,
-          "handler": "void",
-          "snippet": "onClick={() => void revokeLink.mutateAsync(link.id)}"
         },
         {
           "line": 340,
@@ -14968,34 +15073,48 @@
         },
         {
           "line": 345,
-          "kind": "action",
-          "i18n": null,
-          "handler": "async",
-          "snippet": "onClick={async () => {"
-        },
-        {
-          "line": 347,
           "kind": "mutation",
           "i18n": null,
-          "handler": null,
-          "snippet": "await deleteLink.mutateAsync(link.id)"
+          "handler": "void",
+          "snippet": "onClick={() => void revokeLink.mutateAsync(link.id)}"
         },
         {
-          "line": 402,
-          "kind": "tab",
-          "i18n": null,
-          "handler": null,
-          "snippet": "<SegmentedControl"
-        },
-        {
-          "line": 464,
+          "line": 352,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 467,
+          "line": 357,
+          "kind": "action",
+          "i18n": null,
+          "handler": "async",
+          "snippet": "onClick={async () => {"
+        },
+        {
+          "line": 359,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "await deleteLink.mutateAsync(link.id)"
+        },
+        {
+          "line": 414,
+          "kind": "tab",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<SegmentedControl"
+        },
+        {
+          "line": 476,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 479,
           "kind": "action",
           "i18n": null,
           "handler": "async",
@@ -19629,21 +19748,21 @@
       ],
       "sampleActions": [
         {
-          "line": 180,
+          "line": 181,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "await updateProduct.mutateAsync({"
         },
         {
-          "line": 209,
+          "line": 210,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "await deleteProduct.mutateAsync(id!)"
         },
         {
-          "line": 222,
+          "line": 223,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
@@ -20095,6 +20214,27 @@
           "i18n": null,
           "handler": "setOpen",
           "snippet": "<Button size=\"sm\" variant=\"ghost\" onClick={() => setOpen(false)}>"
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/components/ui/warehouse-detail/product-session-length-panel.tsx",
+      "actionCount": 2,
+      "apiHooks": ["useState", "useUpdateProduct"],
+      "sampleActions": [
+        {
+          "line": 70,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 74,
+          "kind": "action",
+          "i18n": null,
+          "handler": "save",
+          "snippet": "onClick={save}"
         }
       ]
     },
@@ -20802,129 +20942,333 @@
     },
     {
       "file": "apps/admin/app/[lang]/(admin)/ai/ai-client.tsx",
-      "actionCount": 34,
+      "actionCount": 3,
+      "apiHooks": ["useState", "useTranslations"],
+      "sampleActions": [
+        {
+          "line": 4,
+          "kind": "tab",
+          "i18n": null,
+          "handler": null,
+          "snippet": "// The AI tab: one SegmentedControl over six sections, each in its own file."
+        },
+        {
+          "line": 24,
+          "kind": "tab",
+          "i18n": null,
+          "handler": null,
+          "snippet": "import { SegmentedControl } from '@/components/ui'"
+        },
+        {
+          "line": 44,
+          "kind": "tab",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<SegmentedControl"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/ai/sections/audit-section.tsx",
+      "actionCount": 2,
+      "apiHooks": ["useTranslations", "useAdminTableT", "useAdminLocale", "useAdminAiAudit"],
+      "sampleActions": [
+        {
+          "line": 4,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "import { Card, CardContent, CardDescription, CardHeader, CardTitle, DataTable, EmptyState, Skeleton,"
+        },
+        {
+          "line": 69,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<DataTable"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/ai/sections/budgets-section.tsx",
+      "actionCount": 8,
       "apiHooks": [
         "useState",
         "useTranslations",
         "useAdminTableT",
         "useAdminLocale",
-        "useAdminAiConfig",
-        "useSaveAdminAiConfig",
-        "useSetWorkspaceAiQuota",
-        "useTestAdminAiConfig",
-        "useAdminAiAudit",
         "useAdminAiBudgets",
-        "useAdminAiFallbacks",
-        "useAdminAiPrices",
-        "useAdminAiPrompts",
-        "useAdminAiUsage",
-        "useDeleteAdminAiBudget"
+        "useDeleteAdminAiBudget",
+        "useSaveAdminAiBudget"
       ],
       "sampleActions": [
         {
-          "line": 6,
-          "kind": "tab",
-          "i18n": null,
-          "handler": null,
-          "snippet": "// V63 · A — the AI tab, in six sections behind one SegmentedControl:"
-        },
-        {
-          "line": 35,
+          "line": 5,
           "kind": "action",
           "i18n": null,
           "handler": null,
-          "snippet": "DataTable,"
+          "snippet": "import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, DataTable, EmptyS"
         },
         {
-          "line": 38,
-          "kind": "tab",
+          "line": 109,
+          "kind": "action",
           "i18n": null,
           "handler": null,
-          "snippet": "SegmentedControl,"
+          "snippet": "<Button"
         },
         {
-          "line": 181,
+          "line": 112,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setPendingAction",
+          "snippet": "onClick={() => setPendingAction({ kind: 'delete', id: row.id })}"
+        },
+        {
+          "line": 133,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<DataTable"
+        },
+        {
+          "line": 230,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 233,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setPendingAction",
+          "snippet": "onClick={() => setPendingAction({ kind: 'save' })}"
+        },
+        {
+          "line": 267,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "await remove.mutateAsync({ id: pendingAction.id, stepUpTimestamp })"
+        },
+        {
+          "line": 269,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "await save.mutateAsync({"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/ai/sections/config-section.tsx",
+      "actionCount": 6,
+      "apiHooks": [
+        "useState",
+        "useTranslations",
+        "useAdminAiConfig",
+        "useSaveAdminAiConfig",
+        "useSetWorkspaceAiQuota",
+        "useTestAdminAiConfig"
+      ],
+      "sampleActions": [
+        {
+          "line": 68,
           "kind": "submit",
           "i18n": null,
           "handler": "event",
           "snippet": "onSubmit={(event) => {"
         },
         {
-          "line": 284,
+          "line": 171,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button type=\"submit\" disabled={save.isPending || isLoading}>"
         },
         {
-          "line": 289,
+          "line": 176,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 293,
+          "line": 180,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() =>"
         },
         {
-          "line": 357,
+          "line": 244,
           "kind": "submit",
           "i18n": null,
           "handler": "event",
           "snippet": "onSubmit={(event) => {"
         },
         {
-          "line": 401,
+          "line": 288,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button type=\"submit\" disabled={setQuota.isPending || !quotaWorkspace.trim()}>"
-        },
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/ai/sections/fallback-section.tsx",
+      "actionCount": 5,
+      "apiHooks": ["useState", "useTranslations", "useAdminAiFallbacks", "useSaveAdminAiFallbacks"],
+      "sampleActions": [
         {
-          "line": 567,
+          "line": 161,
           "kind": "action",
           "i18n": null,
           "handler": "remove",
           "snippet": "<Button variant=\"ghost\" size=\"sm\" onClick={() => remove(index)}>"
         },
         {
-          "line": 577,
+          "line": 171,
           "kind": "action",
           "i18n": null,
           "handler": "add",
           "snippet": "<Button type=\"button\" variant=\"outline\" onClick={add} disabled={drafts.length >= 9}>"
         },
         {
-          "line": 580,
+          "line": 174,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 582,
+          "line": 176,
           "kind": "action",
           "i18n": null,
           "handler": "setStepUpOpen",
           "snippet": "onClick={() => setStepUpOpen(true)}"
         },
         {
-          "line": 603,
+          "line": 197,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "await save.mutateAsync({ entries: drafts, stepUpTimestamp })"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/ai/sections/prompts-section.tsx",
+      "actionCount": 3,
+      "apiHooks": ["useTranslations", "useAdminTableT", "useAdminLocale", "useAdminAiPrompts"],
+      "sampleActions": [
+        {
+          "line": 4,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, DataTable, EmptyState, S"
         },
         {
-          "line": 778,
+          "line": 53,
+          "kind": "action",
+          "i18n": null,
+          "handler": "onUse",
+          "snippet": "<Button variant=\"ghost\" size=\"sm\" onClick={() => onUse(row.content)}>"
+        },
+        {
+          "line": 72,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<DataTable"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/ai/sections/usage-section.tsx",
+      "actionCount": 10,
+      "apiHooks": [
+        "useState",
+        "useTranslations",
+        "useAdminTableT",
+        "useAdminLocale",
+        "useAdminAiPrices",
+        "useAdminAiUsage",
+        "useDeleteAdminAiPrice",
+        "useSaveAdminAiPrice"
+      ],
+      "sampleActions": [
+        {
+          "line": 5,
+          "kind": "tab",
+          "i18n": null,
+          "handler": null,
+          "snippet": "import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, DataTable, EmptyState, I"
+        },
+        {
+          "line": 168,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
+        },
+        {
+          "line": 171,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setPendingAction",
+          "snippet": "onClick={() => setPendingAction({ kind: 'delete-price', id: row.id })}"
+        },
+        {
+          "line": 193,
+          "kind": "tab",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<SegmentedControl"
+        },
+        {
+          "line": 211,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<DataTable"
+        },
+        {
+          "line": 241,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<DataTable"
+        },
+        {
+          "line": 328,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 331,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setPendingAction",
+          "snippet": "onClick={() => setPendingAction({ kind: 'save-price' })}"
+        },
+        {
+          "line": 365,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "await deletePrice.mutateAsync({ id: pendingAction.id, stepUpTimestamp })"
+        },
+        {
+          "line": 367,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "await savePrice.mutateAsync({"
         }
       ]
     },
@@ -20963,7 +21307,7 @@
           "snippet": "import { HubTabs, useHubTab } from '@/components/ui'"
         },
         {
-          "line": 16,
+          "line": 26,
           "kind": "tab",
           "i18n": null,
           "handler": null,
@@ -21005,7 +21349,7 @@
           "snippet": "<HubTabs"
         },
         {
-          "line": 161,
+          "line": 157,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -21202,124 +21546,80 @@
     },
     {
       "file": "apps/admin/app/[lang]/(admin)/oauth-apps/oauth-apps-client.tsx",
-      "actionCount": 26,
-      "apiHooks": [
-        "useState",
-        "useTranslations",
-        "useAdminAppReports",
-        "useAdminAppReviews",
-        "useAdminAppStats",
-        "useAdminAppVersions",
-        "useAdminOAuthApps",
-        "useAdminPublishers",
-        "useDecideAppVersion",
-        "useResolveAppReport",
-        "useSetAppStatus",
-        "useSetPublisherVerified",
-        "useSetReviewHidden",
-        "useAdminLocale"
-      ],
+      "actionCount": 2,
+      "apiHooks": ["useState", "useTranslations"],
       "sampleActions": [
         {
-          "line": 52,
+          "line": 32,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 56,
+          "line": 36,
           "kind": "action",
           "i18n": null,
           "handler": "setTab",
           "snippet": "onClick={() => setTab(option)}"
-        },
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/oauth-apps/sections/apps-tab.tsx",
+      "actionCount": 7,
+      "apiHooks": [
+        "useState",
+        "useTranslations",
+        "useAdminAppStats",
+        "useAdminOAuthApps",
+        "useSetAppStatus"
+      ],
+      "sampleActions": [
         {
-          "line": 151,
+          "line": 26,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 153,
-          "kind": "action",
-          "i18n": null,
-          "handler": "decide",
-          "snippet": "onClick={() => decide.mutate({ id: v.id, decision: 'publish', note })}"
-        },
-        {
-          "line": 157,
-          "kind": "action",
-          "i18n": null,
-          "handler": null,
-          "snippet": "<Button"
-        },
-        {
-          "line": 160,
-          "kind": "action",
-          "i18n": null,
-          "handler": "decide",
-          "snippet": "onClick={() => decide.mutate({ id: v.id, decision: 'reject', note })}"
-        },
-        {
-          "line": 185,
-          "kind": "action",
-          "i18n": null,
-          "handler": null,
-          "snippet": "<Button"
-        },
-        {
-          "line": 189,
+          "line": 30,
           "kind": "action",
           "i18n": null,
           "handler": "setStatus",
           "snippet": "onClick={() => setStatus(option)}"
         },
         {
-          "line": 242,
+          "line": 83,
           "kind": "action",
           "i18n": null,
           "handler": "setShowStats",
           "snippet": "<Button variant=\"outline\" size=\"sm\" onClick={() => setShowStats(!showStats)}>"
         },
         {
-          "line": 261,
+          "line": 102,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 263,
+          "line": 104,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() =>"
         },
         {
-          "line": 284,
+          "line": 125,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 287,
-          "kind": "action",
-          "i18n": null,
-          "handler": null,
-          "snippet": "onClick={() =>"
-        },
-        {
-          "line": 351,
-          "kind": "action",
-          "i18n": null,
-          "handler": null,
-          "snippet": "<Button"
-        },
-        {
-          "line": 354,
+          "line": 128,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -21328,126 +21628,465 @@
       ]
     },
     {
-      "file": "apps/admin/app/[lang]/(admin)/offline/offline-client.tsx",
-      "actionCount": 28,
-      "apiHooks": [
-        "useState",
-        "useTranslations",
-        "useHubTab",
-        "useAdminOfflineLicences",
-        "useRevokeOfflineLicence",
-        "useIssueOfflineLicence",
-        "useAdminOfflineDevices",
-        "useReleaseOfflineDevice",
-        "useAdminOfflineLogs",
-        "useAdminOfflineBans",
-        "useLiftOfflineBan",
-        "useAdminOfflineReviews",
-        "useDecideOfflineReview",
-        "useAdminOfflineFleetHealth",
-        "useAdminTableT"
-      ],
+      "file": "apps/admin/app/[lang]/(admin)/oauth-apps/sections/publishers-tab.tsx",
+      "actionCount": 2,
+      "apiHooks": ["useTranslations", "useAdminPublishers", "useSetPublisherVerified"],
       "sampleActions": [
         {
-          "line": 13,
+          "line": 49,
           "kind": "action",
           "i18n": null,
           "handler": null,
-          "snippet": "DataTable,"
+          "snippet": "<Button"
         },
         {
-          "line": 16,
+          "line": 52,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "onClick={() =>"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/oauth-apps/sections/reports-tab.tsx",
+      "actionCount": 6,
+      "apiHooks": [
+        "useState",
+        "useTranslations",
+        "useAdminAppReports",
+        "useResolveAppReport",
+        "useAdminLocale"
+      ],
+      "sampleActions": [
+        {
+          "line": 23,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 27,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setStatus",
+          "snippet": "onClick={() => setStatus(option)}"
+        },
+        {
+          "line": 86,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 88,
+          "kind": "action",
+          "i18n": null,
+          "handler": "resolve",
+          "snippet": "onClick={() => resolve.mutate({ id: r.id, status: 'resolved', note })}"
+        },
+        {
+          "line": 92,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 95,
+          "kind": "action",
+          "i18n": null,
+          "handler": "resolve",
+          "snippet": "onClick={() => resolve.mutate({ id: r.id, status: 'dismissed', note })}"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/oauth-apps/sections/reviews-tab.tsx",
+      "actionCount": 5,
+      "apiHooks": ["useState", "useTranslations", "useAdminAppReviews", "useSetReviewHidden"],
+      "sampleActions": [
+        {
+          "line": 18,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 21,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setHidden",
+          "snippet": "onClick={() => setHidden(false)}"
+        },
+        {
+          "line": 25,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setHidden",
+          "snippet": "<Button size=\"sm\" variant={hidden ? 'default' : 'outline'} onClick={() => setHidden(true)}>"
+        },
+        {
+          "line": 76,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 79,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setHidden",
+          "snippet": "onClick={() => setHidden.mutate({ id: r.id, hidden: !r.hidden_at, reason })}"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/oauth-apps/sections/versions-tab.tsx",
+      "actionCount": 4,
+      "apiHooks": ["useState", "useTranslations", "useAdminAppVersions", "useDecideAppVersion"],
+      "sampleActions": [
+        {
+          "line": 93,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 95,
+          "kind": "action",
+          "i18n": null,
+          "handler": "decide",
+          "snippet": "onClick={() => decide.mutate({ id: v.id, decision: 'publish', note })}"
+        },
+        {
+          "line": 99,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 102,
+          "kind": "action",
+          "i18n": null,
+          "handler": "decide",
+          "snippet": "onClick={() => decide.mutate({ id: v.id, decision: 'reject', note })}"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/offline/offline-client.tsx",
+      "actionCount": 3,
+      "apiHooks": ["useTranslations", "useHubTab"],
+      "sampleActions": [
+        {
+          "line": 4,
           "kind": "tab",
           "i18n": null,
           "handler": null,
-          "snippet": "HubTabs,"
+          "snippet": "// The offline hub: one HubTabs strip over eight tab components, each in its own"
         },
         {
-          "line": 71,
+          "line": 12,
+          "kind": "tab",
+          "i18n": null,
+          "handler": null,
+          "snippet": "import { HubTabs, useHubTab } from '@/components/ui'"
+        },
+        {
+          "line": 41,
           "kind": "tab",
           "i18n": null,
           "handler": null,
           "snippet": "<HubTabs"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/offline/sections/bans-tab.tsx",
+      "actionCount": 5,
+      "apiHooks": [
+        "useState",
+        "useTranslations",
+        "useAdminOfflineBans",
+        "useLiftOfflineBan",
+        "useAdminTableT",
+        "useAdminLocale"
+      ],
+      "sampleActions": [
+        {
+          "line": 5,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "import { Button, DataTable, EmptyState, Skeleton, TableColumn } from '@/components/ui'"
         },
         {
-          "line": 109,
+          "line": 18,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
-          "snippet": "const { mutateAsync: issue } = useIssueOfflineLicence()"
+          "snippet": "const { mutateAsync: liftBan } = useLiftOfflineBan()"
         },
         {
-          "line": 178,
-          "kind": "action",
-          "i18n": null,
-          "handler": "setConfirming",
-          "snippet": "<Button disabled={!valid} onClick={() => setConfirming(true)}>"
-        },
-        {
-          "line": 225,
+          "line": 77,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 226,
+          "line": 80,
           "kind": "action",
           "i18n": null,
-          "handler": "async",
-          "snippet": "onClick={async () => {"
+          "handler": "setTargetBan",
+          "snippet": "onClick={() => setTargetBan(b)}"
         },
         {
-          "line": 245,
-          "kind": "mutation",
-          "i18n": null,
-          "handler": null,
-          "snippet": "const { mutateAsync: revokeLicence } = useRevokeOfflineLicence()"
-        },
-        {
-          "line": 329,
-          "kind": "action",
-          "i18n": null,
-          "handler": null,
-          "snippet": "<Button"
-        },
-        {
-          "line": 333,
-          "kind": "action",
-          "i18n": null,
-          "handler": "setTargetLicence",
-          "snippet": "onClick={() => setTargetLicence(lic)}"
-        },
-        {
-          "line": 370,
+          "line": 121,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<DataTable"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/offline/sections/devices-tab.tsx",
+      "actionCount": 5,
+      "apiHooks": [
+        "useState",
+        "useTranslations",
+        "useAdminOfflineDevices",
+        "useReleaseOfflineDevice",
+        "useAdminTableT",
+        "useAdminLocale"
+      ],
+      "sampleActions": [
+        {
+          "line": 5,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "import { Badge, Button, DataTable, EmptyState, Skeleton, TableColumn } from '@/components/ui'"
         },
         {
-          "line": 419,
+          "line": 18,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "const { mutateAsync: releaseDevice } = useReleaseOfflineDevice()"
         },
         {
-          "line": 504,
+          "line": 96,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 508,
+          "line": 100,
           "kind": "action",
           "i18n": null,
           "handler": "setTargetDevice",
           "snippet": "onClick={() => setTargetDevice(d)}"
         },
         {
-          "line": 543,
+          "line": 135,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<DataTable"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/offline/sections/issue-licence-card.tsx",
+      "actionCount": 4,
+      "apiHooks": ["useState", "useTranslations", "useIssueOfflineLicence"],
+      "sampleActions": [
+        {
+          "line": 20,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "const { mutateAsync: issue } = useIssueOfflineLicence()"
+        },
+        {
+          "line": 89,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setConfirming",
+          "snippet": "<Button disabled={!valid} onClick={() => setConfirming(true)}>"
+        },
+        {
+          "line": 136,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 137,
+          "kind": "action",
+          "i18n": null,
+          "handler": "async",
+          "snippet": "onClick={async () => {"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/offline/sections/licences-tab.tsx",
+      "actionCount": 5,
+      "apiHooks": [
+        "useState",
+        "useTranslations",
+        "useAdminOfflineLicences",
+        "useRevokeOfflineLicence",
+        "useAdminTableT",
+        "useAdminLocale"
+      ],
+      "sampleActions": [
+        {
+          "line": 5,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "import { Badge, Button, DataTable, EmptyState, Skeleton, TableColumn } from '@/components/ui'"
+        },
+        {
+          "line": 19,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "const { mutateAsync: revokeLicence } = useRevokeOfflineLicence()"
+        },
+        {
+          "line": 96,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 100,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setTargetLicence",
+          "snippet": "onClick={() => setTargetLicence(lic)}"
+        },
+        {
+          "line": 137,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<DataTable"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/offline/sections/log-tab.tsx",
+      "actionCount": 4,
+      "apiHooks": [
+        "useState",
+        "useTranslations",
+        "useAdminOfflineLogs",
+        "useAdminTableT",
+        "useAdminLocale"
+      ],
+      "sampleActions": [
+        {
+          "line": 5,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "import { Badge, Button, DataTable, EmptyState, Skeleton, TableColumn, Sheet, SheetContent, SheetHead"
+        },
+        {
+          "line": 78,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 82,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setSelectedLog",
+          "snippet": "onClick={() => setSelectedLog(l)}"
+        },
+        {
+          "line": 107,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<DataTable"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/offline/sections/reviews-tab.tsx",
+      "actionCount": 7,
+      "apiHooks": [
+        "useState",
+        "useTranslations",
+        "useAdminOfflineReviews",
+        "useDecideOfflineReview",
+        "useAdminTableT",
+        "useAdminLocale"
+      ],
+      "sampleActions": [
+        {
+          "line": 5,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "import { Button, DataTable, EmptyState, Skeleton, TableColumn } from '@/components/ui'"
+        },
+        {
+          "line": 18,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "const { mutateAsync: decideReview } = useDecideOfflineReview()"
+        },
+        {
+          "line": 72,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 76,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "onClick={() => {"
+        },
+        {
+          "line": 83,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 87,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "onClick={() => {"
+        },
+        {
+          "line": 135,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -21468,7 +22107,7 @@
           "snippet": "DataTable,"
         },
         {
-          "line": 142,
+          "line": 137,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -21542,7 +22181,7 @@
           "snippet": "DataTable,"
         },
         {
-          "line": 107,
+          "line": 103,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -21551,16 +22190,48 @@
       ]
     },
     {
+      "file": "apps/admin/app/[lang]/(admin)/operations/monitor/monitor-detail.tsx",
+      "actionCount": 4,
+      "apiHooks": ["useState", "useTranslations", "useAdminLocale", "useAdminCoreSeries"],
+      "sampleActions": [
+        {
+          "line": 13,
+          "kind": "tab",
+          "i18n": null,
+          "handler": null,
+          "snippet": "SegmentedControl,"
+        },
+        {
+          "line": 138,
+          "kind": "tab",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<SegmentedControl"
+        },
+        {
+          "line": 250,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 254,
+          "kind": "action",
+          "i18n": null,
+          "handler": "onEdit",
+          "snippet": "onClick={() => onEdit(rule, Number(threshold))}"
+        }
+      ]
+    },
+    {
       "file": "apps/admin/app/[lang]/(admin)/operations/monitor/monitor-panel.tsx",
-      "actionCount": 26,
+      "actionCount": 4,
       "apiHooks": [
         "useMemo",
         "useState",
         "useTranslations",
-        "useAdminTableT",
-        "useAdminLocale",
         "useAdminAlertEvents",
-        "useAdminCoreSeries",
         "useAdminMonitor",
         "useAdminMonitorCores",
         "useAdminMonitorSeries",
@@ -21572,105 +22243,259 @@
       ],
       "sampleActions": [
         {
-          "line": 19,
+          "line": 18,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "//     KpiCard, every list the shared DataTable, bytes the shared formatter;"
         },
         {
-          "line": 47,
-          "kind": "action",
-          "i18n": null,
-          "handler": null,
-          "snippet": "DataTable,"
-        },
-        {
-          "line": 53,
-          "kind": "tab",
-          "i18n": null,
-          "handler": null,
-          "snippet": "SegmentedControl,"
-        },
-        {
-          "line": 195,
+          "line": 80,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "const { mutateAsync: updateAlert } = useUpdateMonitorAlert()"
         },
         {
-          "line": 196,
+          "line": 81,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "const { mutateAsync: createToken } = useCreateWallToken()"
         },
         {
-          "line": 197,
+          "line": 82,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "const { mutateAsync: revokeToken } = useRevokeWallToken()"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/operations/monitor/sections/alert-events-section.tsx",
+      "actionCount": 2,
+      "apiHooks": ["useTranslations", "useAdminTableT", "useAdminLocale"],
+      "sampleActions": [
+        {
+          "line": 12,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "DataTable,"
         },
         {
-          "line": 649,
+          "line": 107,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<DataTable"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/operations/monitor/sections/cores-section.tsx",
+      "actionCount": 4,
+      "apiHooks": ["useMemo", "useState", "useTranslations", "useAdminTableT", "useAdminLocale"],
+      "sampleActions": [
+        {
+          "line": 15,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "DataTable,"
+        },
+        {
+          "line": 260,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 652,
-          "kind": "action",
-          "i18n": null,
-          "handler": "setPending",
-          "snippet": "onClick={() => setPending({ kind: 'revoke-token', token: row })}"
-        },
-        {
-          "line": 847,
-          "kind": "action",
-          "i18n": null,
-          "handler": "void",
-          "snippet": "<Button variant=\"outline\" size=\"sm\" onClick={() => void refetch()}>"
-        },
-        {
-          "line": 965,
-          "kind": "action",
-          "i18n": null,
-          "handler": null,
-          "snippet": "<Button"
-        },
-        {
-          "line": 970,
+          "line": 265,
           "kind": "action",
           "i18n": null,
           "handler": "void",
           "snippet": "onClick={() => void handleExport(format)}"
         },
         {
-          "line": 1027,
+          "line": 322,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<DataTable"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/operations/monitor/sections/database-section.tsx",
+      "actionCount": 2,
+      "apiHooks": ["useTranslations", "useAdminTableT", "useAdminLocale"],
+      "sampleActions": [
+        {
+          "line": 12,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "DataTable,"
         },
         {
-          "line": 1056,
+          "line": 140,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<DataTable"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/operations/monitor/sections/history-section.tsx",
+      "actionCount": 2,
+      "apiHooks": ["useMemo", "useTranslations", "useAdminLocale"],
+      "sampleActions": [
+        {
+          "line": 14,
+          "kind": "tab",
+          "i18n": null,
+          "handler": null,
+          "snippet": "SegmentedControl,"
+        },
+        {
+          "line": 68,
           "kind": "tab",
           "i18n": null,
           "handler": null,
           "snippet": "<SegmentedControl"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/operations/monitor/sections/instances-section.tsx",
+      "actionCount": 2,
+      "apiHooks": ["useTranslations", "useAdminTableT", "useAdminLocale"],
+      "sampleActions": [
+        {
+          "line": 12,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "DataTable,"
         },
         {
-          "line": 1108,
+          "line": 143,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<DataTable"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/operations/monitor/sections/overview-section.tsx",
+      "actionCount": 2,
+      "apiHooks": ["useTranslations", "useAdminLocale"],
+      "sampleActions": [
+        {
+          "line": 81,
+          "kind": "action",
+          "i18n": null,
+          "handler": "stream",
+          "snippet": "<Button variant=\"outline\" size=\"sm\" onClick={stream.reconnect}>"
+        },
+        {
+          "line": 85,
+          "kind": "action",
+          "i18n": null,
+          "handler": "void",
+          "snippet": "<Button variant=\"outline\" size=\"sm\" onClick={() => void refetch()}>"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/operations/monitor/sections/routes-section.tsx",
+      "actionCount": 3,
+      "apiHooks": ["useTranslations", "useAdminTableT", "useAdminLocale"],
+      "sampleActions": [
+        {
+          "line": 11,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "DataTable,"
+        },
+        {
+          "line": 80,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<DataTable"
         },
         {
-          "line": 1194,
+          "line": 99,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<DataTable"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/operations/monitor/sections/wall-tokens-section.tsx",
+      "actionCount": 8,
+      "apiHooks": ["useState", "useTranslations", "useAdminTableT", "useAdminLocale"],
+      "sampleActions": [
+        {
+          "line": 15,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "DataTable,"
+        },
+        {
+          "line": 104,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 107,
+          "kind": "action",
+          "i18n": null,
+          "handler": "onRequestRevoke",
+          "snippet": "onClick={() => onRequestRevoke(row)}"
+        },
+        {
+          "line": 138,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 141,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "onClick={() => {"
+        },
+        {
+          "line": 199,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 202,
+          "kind": "action",
+          "i18n": null,
+          "handler": "onRequestCreate",
+          "snippet": "onClick={() => onRequestCreate(draft)}"
+        },
+        {
+          "line": 210,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -21680,70 +22505,81 @@
     },
     {
       "file": "apps/admin/app/[lang]/(admin)/operations/operations-client.tsx",
-      "actionCount": 8,
-      "apiHooks": [
-        "useState",
-        "useTranslations",
-        "useHubTab",
-        "useAdminSystemHealth",
-        "useAdminBackgroundJobs",
-        "useRetryBackgroundJob",
-        "useAdminAnnouncements",
-        "useAdminTableT",
-        "useAdminLocale"
-      ],
+      "actionCount": 2,
+      "apiHooks": ["useTranslations", "useHubTab"],
       "sampleActions": [
         {
-          "line": 13,
-          "kind": "action",
-          "i18n": null,
-          "handler": null,
-          "snippet": "DataTable,"
-        },
-        {
-          "line": 16,
+          "line": 5,
           "kind": "tab",
           "i18n": null,
           "handler": null,
-          "snippet": "HubTabs,"
+          "snippet": "import { HubTabs, Skeleton, useHubTab } from '@/components/ui'"
         },
         {
-          "line": 58,
+          "line": 59,
           "kind": "tab",
           "i18n": null,
           "handler": null,
           "snippet": "<HubTabs"
-        },
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/operations/sections/health-tab.tsx",
+      "actionCount": 1,
+      "apiHooks": ["useTranslations", "useAdminSystemHealth"],
+      "sampleActions": [
         {
-          "line": 168,
+          "line": 28,
           "kind": "action",
           "i18n": null,
           "handler": "void",
           "snippet": "<Button variant=\"outline\" size=\"sm\" onClick={() => void refetch()}>"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/operations/sections/jobs-tab.tsx",
+      "actionCount": 5,
+      "apiHooks": [
+        "useState",
+        "useTranslations",
+        "useAdminTableT",
+        "useAdminBackgroundJobs",
+        "useRetryBackgroundJob",
+        "useAdminLocale"
+      ],
+      "sampleActions": [
+        {
+          "line": 10,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "import { Badge, Button, DataTable, EmptyState, Skeleton, type TableColumn } from '@/components/ui'"
         },
         {
-          "line": 230,
+          "line": 22,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "const { mutateAsync: retryJob } = useRetryBackgroundJob()"
         },
         {
-          "line": 297,
+          "line": 83,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 301,
+          "line": 87,
           "kind": "action",
           "i18n": null,
           "handler": "setTargetJob",
           "snippet": "onClick={() => setTargetJob(j)}"
         },
         {
-          "line": 336,
+          "line": 122,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -21770,7 +22606,7 @@
           "snippet": "DataTable,"
         },
         {
-          "line": 148,
+          "line": 142,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -21820,7 +22656,7 @@
           "snippet": "const { mutateAsync: upsertFlag } = useUpsertFeatureFlag()"
         },
         {
-          "line": 200,
+          "line": 195,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -21847,7 +22683,7 @@
           "snippet": "DataTable,"
         },
         {
-          "line": 145,
+          "line": 142,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -21953,63 +22789,63 @@
           "snippet": "const { mutateAsync: testGateway } = useTestGateway()"
         },
         {
-          "line": 142,
+          "line": 137,
           "kind": "action",
           "i18n": null,
           "handler": "setConfiguringId",
           "snippet": "<Button variant=\"outline\" size=\"sm\" onClick={() => setConfiguringId(gateway.id)}>"
         },
         {
-          "line": 145,
+          "line": 140,
           "kind": "action",
           "i18n": null,
           "handler": "setPending",
           "snippet": "<Button variant=\"outline\" size=\"sm\" onClick={() => setPending({ kind: 'test', gateway })}>"
         },
         {
-          "line": 149,
+          "line": 144,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 152,
+          "line": 147,
           "kind": "action",
           "i18n": null,
           "handler": "setPending",
           "snippet": "onClick={() => setPending({ kind: 'disable', gateway })}"
         },
         {
-          "line": 157,
+          "line": 152,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 160,
+          "line": 155,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 226,
+          "line": 221,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<DataTable"
         },
         {
-          "line": 248,
+          "line": 243,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 251,
+          "line": 246,
           "kind": "action",
           "i18n": null,
           "handler": "void",
@@ -22019,13 +22855,59 @@
     },
     {
       "file": "apps/admin/app/[lang]/(admin)/revenue/revenue-client.tsx",
-      "actionCount": 11,
+      "actionCount": 3,
+      "apiHooks": ["useTranslations", "useHubTab"],
+      "sampleActions": [
+        {
+          "line": 4,
+          "kind": "tab",
+          "i18n": null,
+          "handler": null,
+          "snippet": "// The revenue hub: one HubTabs strip over five tabs. The three table tabs live"
+        },
+        {
+          "line": 12,
+          "kind": "tab",
+          "i18n": null,
+          "handler": null,
+          "snippet": "import { HubTabs, useHubTab } from '@/components/ui'"
+        },
+        {
+          "line": 33,
+          "kind": "tab",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<HubTabs"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/revenue/sections/ledger-tab.tsx",
+      "actionCount": 2,
+      "apiHooks": ["useTranslations", "useAdminBillingLedger", "useAdminTableT", "useAdminLocale"],
+      "sampleActions": [
+        {
+          "line": 4,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "import { Badge, DataTable, EmptyState, Skeleton, TableColumn } from '@/components/ui'"
+        },
+        {
+          "line": 111,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<DataTable"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/revenue/sections/maker-checker-tab.tsx",
+      "actionCount": 7,
       "apiHooks": [
         "useState",
         "useTranslations",
-        "useHubTab",
-        "useAdminPlanPrices",
-        "useAdminBillingLedger",
         "useAdminActionRequests",
         "useDecideActionRequest",
         "useAdminTableT",
@@ -22033,77 +22915,70 @@
       ],
       "sampleActions": [
         {
-          "line": 13,
+          "line": 5,
           "kind": "action",
           "i18n": null,
           "handler": null,
-          "snippet": "DataTable,"
+          "snippet": "import { Badge, Button, DataTable, EmptyState, Skeleton, TableColumn } from '@/components/ui'"
         },
         {
-          "line": 16,
-          "kind": "tab",
-          "i18n": null,
-          "handler": null,
-          "snippet": "HubTabs,"
-        },
-        {
-          "line": 49,
-          "kind": "tab",
-          "i18n": null,
-          "handler": null,
-          "snippet": "<HubTabs"
-        },
-        {
-          "line": 207,
-          "kind": "action",
-          "i18n": null,
-          "handler": null,
-          "snippet": "<DataTable"
-        },
-        {
-          "line": 334,
-          "kind": "action",
-          "i18n": null,
-          "handler": null,
-          "snippet": "<DataTable"
-        },
-        {
-          "line": 371,
+          "line": 18,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "const { mutateAsync: decideRequest } = useDecideActionRequest()"
         },
         {
-          "line": 444,
+          "line": 85,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 448,
+          "line": 89,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 455,
+          "line": 96,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 460,
+          "line": 101,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 508,
+          "line": 149,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<DataTable"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/revenue/sections/plans-tab.tsx",
+      "actionCount": 2,
+      "apiHooks": ["useTranslations", "useAdminPlanPrices", "useAdminTableT", "useAdminLocale"],
+      "sampleActions": [
+        {
+          "line": 4,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "import { Card, CardHeader, CardTitle, CardDescription, CardContent, DataTable, EmptyState, Skeleton,"
+        },
+        {
+          "line": 100,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -22130,14 +23005,14 @@
           "snippet": "DataTable,"
         },
         {
-          "line": 118,
+          "line": 113,
           "kind": "action",
           "i18n": null,
           "handler": "recheck",
           "snippet": "<Button variant=\"outline\" size=\"sm\" disabled={isPending} onClick={() => recheck()}>"
         },
         {
-          "line": 135,
+          "line": 130,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -22164,7 +23039,7 @@
           "snippet": "DataTable,"
         },
         {
-          "line": 145,
+          "line": 140,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -22192,7 +23067,203 @@
           "snippet": "DataTable,"
         },
         {
-          "line": 133,
+          "line": 131,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<DataTable"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/security/sections/audit-tab.tsx",
+      "actionCount": 3,
+      "apiHooks": [
+        "useState",
+        "useTranslations",
+        "useAdminAuditLogs",
+        "useAdminLocale",
+        "useAdminTableT"
+      ],
+      "sampleActions": [
+        {
+          "line": 5,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "import { Badge, Button, DataTable, EmptyState, Sheet, SheetContent, SheetHeader, SheetTitle, Skeleto"
+        },
+        {
+          "line": 84,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setSelectedLog",
+          "snippet": "<Button variant=\"ghost\" size=\"sm\" onClick={() => setSelectedLog(log)}>"
+        },
+        {
+          "line": 110,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<DataTable"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/security/sections/events-tab.tsx",
+      "actionCount": 2,
+      "apiHooks": ["useTranslations", "useAdminSecurityEvents", "useAdminLocale", "useAdminTableT"],
+      "sampleActions": [
+        {
+          "line": 4,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "import { Badge, DataTable, EmptyState, Skeleton, TableColumn } from '@/components/ui'"
+        },
+        {
+          "line": 83,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<DataTable"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/security/sections/network-tab.tsx",
+      "actionCount": 8,
+      "apiHooks": [
+        "useState",
+        "useTranslations",
+        "useAdminIpAllowlist",
+        "useAddAdminIpAllowlistEntry",
+        "useRemoveAdminIpAllowlistEntry",
+        "useAdminLocale",
+        "useAdminTableT"
+      ],
+      "sampleActions": [
+        {
+          "line": 5,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, DataTable, EmptyState, I"
+        },
+        {
+          "line": 20,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "const { mutateAsync: addEntry } = useAddAdminIpAllowlistEntry()"
+        },
+        {
+          "line": 21,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "const { mutateAsync: removeEntry } = useRemoveAdminIpAllowlistEntry()"
+        },
+        {
+          "line": 66,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 70,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setPending",
+          "snippet": "onClick={() => setPending({ kind: 'remove', entry })}"
+        },
+        {
+          "line": 139,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 142,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setPending",
+          "snippet": "onClick={() => setPending({ kind: 'add' })}"
+        },
+        {
+          "line": 164,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<DataTable"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/security/sections/roles-tab.tsx",
+      "actionCount": 2,
+      "apiHooks": ["useTranslations", "useAdminAccounts", "useAdminLocale", "useAdminTableT"],
+      "sampleActions": [
+        {
+          "line": 4,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle, DataTable, EmptyState, Sk"
+        },
+        {
+          "line": 91,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<DataTable"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/security/sections/sessions-tab.tsx",
+      "actionCount": 5,
+      "apiHooks": [
+        "useState",
+        "useTranslations",
+        "useAdminSessions",
+        "useRevokeAdminSession",
+        "useAdminLocale",
+        "useAdminTableT"
+      ],
+      "sampleActions": [
+        {
+          "line": 5,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "import { Button, DataTable, EmptyState, Skeleton, TableColumn } from '@/components/ui'"
+        },
+        {
+          "line": 18,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "const { mutateAsync: revokeSession } = useRevokeAdminSession()"
+        },
+        {
+          "line": 65,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 69,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setTargetSession",
+          "snippet": "onClick={() => setTargetSession(sess)}"
+        },
+        {
+          "line": 106,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -22202,128 +23273,29 @@
     },
     {
       "file": "apps/admin/app/[lang]/(admin)/security/security-client.tsx",
-      "actionCount": 18,
-      "apiHooks": [
-        "useState",
-        "useTranslations",
-        "useHubTab",
-        "useAdminAccounts",
-        "useAdminAuditLogs",
-        "useAdminIpAllowlist",
-        "useAdminPosture",
-        "useAdminSecurityEvents",
-        "useAdminSessions",
-        "useAddAdminIpAllowlistEntry",
-        "useRemoveAdminIpAllowlistEntry",
-        "useRevokeAdminSession",
-        "useAdminLocale",
-        "useAdminTableT"
-      ],
+      "actionCount": 3,
+      "apiHooks": ["useTranslations", "useHubTab"],
       "sampleActions": [
         {
-          "line": 13,
-          "kind": "action",
-          "i18n": null,
-          "handler": null,
-          "snippet": "DataTable,"
-        },
-        {
-          "line": 15,
+          "line": 4,
           "kind": "tab",
           "i18n": null,
           "handler": null,
-          "snippet": "HubTabs,"
+          "snippet": "// The security hub: one HubTabs strip over six tab components, each in its own"
         },
         {
-          "line": 61,
+          "line": 12,
+          "kind": "tab",
+          "i18n": null,
+          "handler": null,
+          "snippet": "import { HubTabs, useHubTab } from '@/components/ui'"
+        },
+        {
+          "line": 33,
           "kind": "tab",
           "i18n": null,
           "handler": null,
           "snippet": "<HubTabs"
-        },
-        {
-          "line": 195,
-          "kind": "action",
-          "i18n": null,
-          "handler": "setSelectedLog",
-          "snippet": "<Button variant=\"ghost\" size=\"sm\" onClick={() => setSelectedLog(log)}>"
-        },
-        {
-          "line": 221,
-          "kind": "action",
-          "i18n": null,
-          "handler": null,
-          "snippet": "<DataTable"
-        },
-        {
-          "line": 414,
-          "kind": "action",
-          "i18n": null,
-          "handler": null,
-          "snippet": "<DataTable"
-        },
-        {
-          "line": 441,
-          "kind": "mutation",
-          "i18n": null,
-          "handler": null,
-          "snippet": "const { mutateAsync: revokeSession } = useRevokeAdminSession()"
-        },
-        {
-          "line": 493,
-          "kind": "action",
-          "i18n": null,
-          "handler": null,
-          "snippet": "<Button"
-        },
-        {
-          "line": 497,
-          "kind": "action",
-          "i18n": null,
-          "handler": "setTargetSession",
-          "snippet": "onClick={() => setTargetSession(sess)}"
-        },
-        {
-          "line": 534,
-          "kind": "action",
-          "i18n": null,
-          "handler": null,
-          "snippet": "<DataTable"
-        },
-        {
-          "line": 646,
-          "kind": "action",
-          "i18n": null,
-          "handler": null,
-          "snippet": "<DataTable"
-        },
-        {
-          "line": 688,
-          "kind": "mutation",
-          "i18n": null,
-          "handler": null,
-          "snippet": "const { mutateAsync: addEntry } = useAddAdminIpAllowlistEntry()"
-        },
-        {
-          "line": 689,
-          "kind": "mutation",
-          "i18n": null,
-          "handler": null,
-          "snippet": "const { mutateAsync: removeEntry } = useRemoveAdminIpAllowlistEntry()"
-        },
-        {
-          "line": 738,
-          "kind": "action",
-          "i18n": null,
-          "handler": null,
-          "snippet": "<Button"
-        },
-        {
-          "line": 742,
-          "kind": "action",
-          "i18n": null,
-          "handler": "setPending",
-          "snippet": "onClick={() => setPending({ kind: 'remove', entry })}"
         }
       ]
     },
@@ -22340,21 +23312,21 @@
       ],
       "sampleActions": [
         {
-          "line": 86,
+          "line": 95,
           "kind": "action",
           "i18n": null,
           "handler": "setSelectedId",
           "snippet": "onClick={() => setSelectedId(instance.id)}"
         },
         {
-          "line": 158,
+          "line": 167,
           "kind": "submit",
           "i18n": null,
           "handler": "event",
           "snippet": "onSubmit={(event) => {"
         },
         {
-          "line": 180,
+          "line": 189,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -22375,63 +23347,63 @@
           "snippet": "import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'"
         },
         {
-          "line": 148,
+          "line": 166,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "const save = useMutation({"
         },
         {
-          "line": 157,
+          "line": 175,
           "kind": "submit",
           "i18n": null,
           "handler": "event",
           "snippet": "onSubmit={(event) => {"
         },
         {
-          "line": 165,
+          "line": 183,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button type=\"submit\" disabled={save.isPending}>"
         },
         {
-          "line": 215,
+          "line": 253,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "const load = useMutation({"
         },
         {
-          "line": 226,
+          "line": 264,
           "kind": "mutation",
           "i18n": null,
           "handler": null,
           "snippet": "const save = useMutation({"
         },
         {
-          "line": 244,
+          "line": 282,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 248,
+          "line": 286,
           "kind": "action",
           "i18n": null,
           "handler": "load",
           "snippet": "onClick={() => load.mutate(workspaceId.trim())}"
         },
         {
-          "line": 256,
+          "line": 294,
           "kind": "submit",
           "i18n": null,
           "handler": "event",
           "snippet": "onSubmit={(event) => {"
         },
         {
-          "line": 267,
+          "line": 305,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -22441,7 +23413,7 @@
     },
     {
       "file": "apps/admin/app/[lang]/(admin)/subscriptions/upgrade-requests-panel.tsx",
-      "actionCount": 5,
+      "actionCount": 6,
       "apiHooks": [
         "useState",
         "useTranslations",
@@ -22451,39 +23423,46 @@
       ],
       "sampleActions": [
         {
-          "line": 44,
+          "line": 47,
           "kind": "action",
           "i18n": null,
           "handler": "setStatus",
           "snippet": "onClick={() => setStatus(option)}"
         },
         {
-          "line": 151,
+          "line": 110,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "await decide.mutateAsync({"
+        },
+        {
+          "line": 187,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 153,
+          "line": 189,
           "kind": "action",
           "i18n": null,
-          "handler": null,
-          "snippet": "onClick={() =>"
+          "handler": "setDecision",
+          "snippet": "onClick={() => setDecision('approve')}"
         },
         {
-          "line": 164,
+          "line": 193,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 167,
+          "line": 196,
           "kind": "action",
           "i18n": null,
-          "handler": "decide",
-          "snippet": "onClick={() => decide.mutate({ id: request.id, decision: 'reject', note })}"
+          "handler": "setDecision",
+          "snippet": "onClick={() => setDecision('reject')}"
         }
       ]
     },
@@ -22506,35 +23485,35 @@
           "snippet": "DataTable,"
         },
         {
-          "line": 119,
+          "line": 115,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<DataTable"
         },
         {
-          "line": 135,
+          "line": 131,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 139,
+          "line": 135,
           "kind": "action",
           "i18n": null,
           "handler": "setPages",
           "snippet": "onClick={() => setPages((current) => current.slice(0, -1))}"
         },
         {
-          "line": 143,
+          "line": 139,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 147,
+          "line": 143,
           "kind": "action",
           "i18n": null,
           "handler": null,
@@ -22630,126 +23609,221 @@
       ]
     },
     {
-      "file": "apps/admin/app/[lang]/(admin)/wallet/wallet-client.tsx",
-      "actionCount": 21,
+      "file": "apps/admin/app/[lang]/(admin)/wallet/sections/businesses-tab.tsx",
+      "actionCount": 7,
       "apiHooks": [
         "useState",
         "useLocale",
         "useTranslations",
         "useAdjustWallet",
-        "useAdminTopups",
         "useAdminWalletLedger",
-        "useAdminWalletMethods",
         "useAdminWalletSearch",
-        "useDecideTopup",
-        "useSaveWalletMethod",
         "useAdminLocale"
       ],
       "sampleActions": [
         {
-          "line": 39,
+          "line": 27,
+          "kind": "submit",
+          "i18n": null,
+          "handler": "event",
+          "snippet": "onSubmit={(event) => {"
+        },
+        {
+          "line": 40,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button type=\"submit\" disabled={!q.trim()}>"
+        },
+        {
+          "line": 72,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 43,
+          "line": 76,
           "kind": "action",
           "i18n": null,
-          "handler": "setTab",
-          "snippet": "onClick={() => setTab(option)}"
+          "handler": "setSelected",
+          "snippet": "onClick={() => setSelected(w)}"
         },
         {
-          "line": 67,
-          "kind": "action",
-          "i18n": null,
-          "handler": null,
-          "snippet": "<Button"
-        },
-        {
-          "line": 71,
-          "kind": "action",
-          "i18n": null,
-          "handler": "setStatus",
-          "snippet": "onClick={() => setStatus(option)}"
-        },
-        {
-          "line": 167,
-          "kind": "action",
-          "i18n": null,
-          "handler": "void",
-          "snippet": "<Button size=\"sm\" variant=\"outline\" onClick={() => void openReceipt()}>"
-        },
-        {
-          "line": 200,
+          "line": 140,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 202,
+          "line": 142,
           "kind": "action",
           "i18n": null,
-          "handler": "decide",
-          "snippet": "onClick={() => decide.mutate({ id: row.id, decision: 'approve', creditedMinor, note })}"
+          "handler": "setConfirmOpen",
+          "snippet": "onClick={() => setConfirmOpen(true)}"
         },
         {
-          "line": 206,
-          "kind": "action",
+          "line": 176,
+          "kind": "mutation",
           "i18n": null,
           "handler": null,
-          "snippet": "<Button"
-        },
+          "snippet": "await adjust.mutateAsync({"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/wallet/sections/methods-tab.tsx",
+      "actionCount": 7,
+      "apiHooks": ["useState", "useTranslations", "useAdminWalletMethods", "useSaveWalletMethod"],
+      "sampleActions": [
         {
-          "line": 209,
-          "kind": "action",
-          "i18n": null,
-          "handler": "decide",
-          "snippet": "onClick={() => decide.mutate({ id: row.id, decision: 'reject', note })}"
-        },
-        {
-          "line": 257,
+          "line": 35,
           "kind": "action",
           "i18n": null,
           "handler": "setEditing",
           "snippet": "<Button size=\"sm\" onClick={() => setEditing({ id: null, input: EMPTY_METHOD })}>"
         },
         {
-          "line": 298,
+          "line": 76,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 302,
+          "line": 80,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "onClick={() => {"
         },
         {
-          "line": 393,
+          "line": 172,
           "kind": "action",
           "i18n": null,
           "handler": null,
           "snippet": "<Button"
         },
         {
-          "line": 395,
+          "line": 174,
           "kind": "action",
           "i18n": null,
-          "handler": "save",
-          "snippet": "onClick={() => save.mutate({ id, input }, { onSuccess: onDone })}"
+          "handler": "setConfirmOpen",
+          "snippet": "onClick={() => setConfirmOpen(true)}"
         },
         {
-          "line": 399,
+          "line": 178,
           "kind": "action",
           "i18n": null,
           "handler": "onDone",
           "snippet": "<Button variant=\"outline\" onClick={onDone}>"
+        },
+        {
+          "line": 203,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "await save.mutateAsync({ id, input, stepUpTimestamp })"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/wallet/sections/queue-tab.tsx",
+      "actionCount": 9,
+      "apiHooks": [
+        "useState",
+        "useLocale",
+        "useTranslations",
+        "useAdminTopups",
+        "useAdminWalletMethods",
+        "useDecideTopup",
+        "useAdminLocale"
+      ],
+      "sampleActions": [
+        {
+          "line": 28,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 32,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setStatus",
+          "snippet": "onClick={() => setStatus(option)}"
+        },
+        {
+          "line": 129,
+          "kind": "action",
+          "i18n": null,
+          "handler": "void",
+          "snippet": "<Button size=\"sm\" variant=\"outline\" onClick={() => void openReceipt()}>"
+        },
+        {
+          "line": 162,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 164,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setPendingDecision",
+          "snippet": "onClick={() => setPendingDecision('approve')}"
+        },
+        {
+          "line": 168,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 171,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setPendingDecision",
+          "snippet": "onClick={() => setPendingDecision('reject')}"
+        },
+        {
+          "line": 226,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "await decide.mutateAsync({"
+        },
+        {
+          "line": 234,
+          "kind": "mutation",
+          "i18n": null,
+          "handler": null,
+          "snippet": "await decide.mutateAsync({"
+        }
+      ]
+    },
+    {
+      "file": "apps/admin/app/[lang]/(admin)/wallet/wallet-client.tsx",
+      "actionCount": 2,
+      "apiHooks": ["useState", "useTranslations"],
+      "sampleActions": [
+        {
+          "line": 29,
+          "kind": "action",
+          "i18n": null,
+          "handler": null,
+          "snippet": "<Button"
+        },
+        {
+          "line": 33,
+          "kind": "action",
+          "i18n": null,
+          "handler": "setTab",
+          "snippet": "onClick={() => setTab(option)}"
         }
       ]
     },

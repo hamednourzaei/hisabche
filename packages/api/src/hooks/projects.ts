@@ -451,8 +451,9 @@ export function useCreateTranslationJob() {
       name: string
       clientId: string | null
       dueDate: string | null
-      sourceLanguage: string
-      targetLanguage: string
+      /** A translator's two languages; absent for photography, printing, consulting. */
+      sourceLanguage?: string | undefined
+      targetLanguage?: string | undefined
     }) => {
       const { data: project } = await apiClient.post<{ id?: string; data?: { id: string } }>(
         '/projects',
@@ -465,10 +466,11 @@ export function useCreateTranslationJob() {
       )
       const id = project.id ?? project.data?.id
       if (!id) throw new Error('PROJECT_NOT_CREATED')
-      await apiClient.put(`/projects/${id}/translation`, {
-        sourceLanguage: input.sourceLanguage,
-        targetLanguage: input.targetLanguage,
-      })
+      if (input.sourceLanguage && input.targetLanguage)
+        await apiClient.put(`/projects/${id}/translation`, {
+          sourceLanguage: input.sourceLanguage,
+          targetLanguage: input.targetLanguage,
+        })
       return { id }
     },
     onSettled: () => {

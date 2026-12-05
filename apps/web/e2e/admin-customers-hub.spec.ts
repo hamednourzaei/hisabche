@@ -76,4 +76,34 @@ test.describe('signed-in operator', () => {
     await page.goto('/fa/customers')
     await expect(page.getByRole('button', { name: /اشتراک‌ها|Subscriptions/ })).toHaveCount(0)
   })
+
+  test('reset opens the governed dialog — preview, reason, step-up — not a direct write', async ({
+    page,
+  }) => {
+    await page.goto('/fa/customers?tab=workspaces')
+    const card = page.locator('li[data-expired]').first()
+    await card.locator('button').first().click()
+
+    await card.getByRole('button', { name: /ریست اشتراک|Reset subscription/i }).click()
+
+    const dialog = page.getByRole('alertdialog')
+    await expect(dialog).toBeVisible()
+    // The operator sees the effect before writing it.
+    await expect(dialog.locator('[data-preview-period]')).toBeVisible()
+    await expect(dialog.locator('#step-up-totp')).toBeVisible()
+
+    const confirm = dialog.getByRole('button', { name: /تأیید|Confirm/i })
+    const reason = dialog.locator('#step-up-reason')
+
+    // The server refuses a reason under 3 characters; the dialog must not send one.
+    await expect(confirm).toBeDisabled()
+    await reason.fill('ab')
+    await expect(confirm).toBeDisabled()
+    await reason.fill('تمدید اشتراک')
+    await expect(confirm).toBeEnabled()
+
+    // Nothing is written by opening the dialog.
+    await dialog.getByRole('button', { name: /انصراف|Cancel/i }).click()
+    await expect(dialog).toBeHidden()
+  })
 })

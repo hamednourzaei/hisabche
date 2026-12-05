@@ -22,6 +22,23 @@ function read(relative: string): string {
   return fs.readFileSync(path.join(adminRoot, relative), 'utf-8')
 }
 
+/**
+ * A hub screen AND its extracted sections. Decomposition must not weaken a
+ * guard: a table that moved into `sections/audit-tab.tsx` is still one of the
+ * screen's tables, so these assertions read the screen's whole source tree.
+ */
+function readScreen(relative: string): string {
+  const file = path.join(adminRoot, relative)
+  const dir = path.join(path.dirname(file), 'sections')
+  const parts = [fs.readFileSync(file, 'utf-8')]
+  if (fs.existsSync(dir)) {
+    for (const name of fs.readdirSync(dir).sort()) {
+      if (name.endsWith('.tsx')) parts.push(fs.readFileSync(path.join(dir, name), 'utf-8'))
+    }
+  }
+  return parts.join('\n')
+}
+
 /** Comments mention the old patterns, so they must not count as usage. */
 function stripComments(source: string): string {
   return source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
@@ -121,7 +138,7 @@ describe('admin redesign guards', () => {
     ]
 
     for (const [file, expected] of screens) {
-      const source = stripComments(read(file))
+      const source = stripComments(readScreen(file))
       expect(source.split('<DataTable').length - 1, file).toBe(expected)
       expect(source, file).not.toContain('<table className="w-full')
       expect(source, file).toContain("from '@/components/ui'")
@@ -136,7 +153,7 @@ describe('admin redesign guards', () => {
     ]
 
     for (const file of screens) {
-      const source = stripComments(read(file))
+      const source = stripComments(readScreen(file))
       expect(source, file).toContain("from '@/lib/admin-format'")
       expect(source, file).not.toContain('toLocaleString(')
       expect(source, file).not.toContain('toLocaleDateString(')
@@ -146,7 +163,7 @@ describe('admin redesign guards', () => {
   })
 
   it('the revenue screen derives each currency from the field that names it', () => {
-    const source = stripComments(read('app/[lang]/(admin)/revenue/revenue-client.tsx'))
+    const source = stripComments(readScreen('app/[lang]/(admin)/revenue/revenue-client.tsx'))
 
     // amount_irr is rial; the toman cell is the same field in IRT (1 toman = 10 rial).
     expect(source).toContain("adminMoney(p.amount_irr, 'IRR', locale)")
@@ -162,7 +179,7 @@ describe('admin redesign guards', () => {
       'app/[lang]/(admin)/revenue/revenue-client.tsx',
       'app/[lang]/(admin)/dashboard/dashboard-client.tsx',
     ]) {
-      const source = stripComments(read(file))
+      const source = stripComments(readScreen(file))
       expect(source, file).toContain('<ErrorState')
       expect(source, file).toContain('onRetry={() => void refetch')
     }

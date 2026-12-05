@@ -412,7 +412,15 @@ export const CORES: readonly CoreDefinition[] = [
     id: 'projects',
     group: 'operations',
     owner: 'services/project.service.ts',
-    prefixes: ['/api/projects', '/api/tasks', '/api/time-entries', '/api/public/tasks'],
+    prefixes: [
+      '/api/projects',
+      '/api/tasks',
+      '/api/time-entries',
+      '/api/public/tasks',
+      // A translator's jobs and delivered files (5 Dec 2026).
+      '/api/translation',
+      '/api/public/deliveries',
+    ],
     slo: DEFAULT_SLO,
   },
   {

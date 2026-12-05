@@ -17,6 +17,21 @@ import * as path from 'path'
 const adminRoot = path.resolve(__dirname, '..', '..')
 const repoRoot = path.resolve(adminRoot, '..', '..')
 const read = (relative: string) => fs.readFileSync(path.join(adminRoot, relative), 'utf-8')
+// A screen that has been decomposed lives in its file plus its `sections/`
+// folder; guards read the whole surface, never just the shell.
+const readScreen = (relative: string) => {
+  const full = path.join(adminRoot, relative)
+  const source = fs.readFileSync(full, 'utf-8')
+  const dir = path.join(path.dirname(full), 'sections')
+  if (!fs.existsSync(dir)) return source
+  return (
+    source +
+    fs
+      .readdirSync(dir)
+      .map((file) => fs.readFileSync(path.join(dir, file), 'utf-8'))
+      .join('')
+  )
+}
 const strip = (source: string) =>
   source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
 
@@ -93,7 +108,11 @@ describe('V63 admin insights — wiring', () => {
   })
 
   it('the role cards were replaced by the matrix, which reads the enforced catalogue', () => {
-    const security = strip(read('app/[lang]/(admin)/security/security-client.tsx'))
+    // The security hub is one file per tab; the roles tab owns the matrix.
+    const security = strip(
+      read('app/[lang]/(admin)/security/security-client.tsx') +
+        read('app/[lang]/(admin)/security/sections/roles-tab.tsx'),
+    )
     expect(security).toContain('<PermissionMatrix />')
     expect(security).not.toContain("t('admin.security.fixedRolesTitle')")
     const matrix = strip(read('app/[lang]/(admin)/security/permission-matrix.tsx'))
@@ -108,7 +127,9 @@ describe('V63 admin insights — wiring', () => {
     expect(read('app/[lang]/(admin)/dashboard/dashboard-client.tsx')).toContain(
       '<RevenueForecastPanel />',
     )
-    expect(read('components/customers/workspace-360-sheet.tsx')).toContain('<WorkspaceUsageSection')
+    expect(readScreen('components/customers/workspace-360-sheet.tsx')).toContain(
+      '<WorkspaceUsageSection',
+    )
     expect(read('app/[lang]/(admin)/users/users-client.tsx')).toContain('<UserActivitySheet')
   })
 

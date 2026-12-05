@@ -2279,8 +2279,57 @@ export const CONCURRENCY_SAFETY_MAP: readonly RouteSafety[] = [
     evidence: [
       {
         file: `${SVC}/crm/appointment.service.ts`,
-        text: 'Check conflicts directly in SQL for the assigned staff member and time window',
+        // The exclusion constraint is the last word on a concurrent clash.
+        text: "code === '23P01'",
       },
+    ],
+  },
+  {
+    routeFile: 'appointment.routes.ts',
+    route: 'PATCH /api/appointments/:id/status',
+    mechanisms: ['conditional-update'],
+    evidence: [
+      {
+        file: `${SVC}/crm/appointment.service.ts`,
+        text: ".in('status', appointmentStatesLeadingTo(status))",
+      },
+    ],
+  },
+  {
+    routeFile: 'appointment.routes.ts',
+    route: 'PATCH /api/appointments/:id/reschedule',
+    mechanisms: ['conditional-update'],
+    evidence: [
+      {
+        file: `${SVC}/crm/appointment.service.ts`,
+        text: ".in('status', ['scheduled', 'confirmed'])",
+      },
+    ],
+  },
+  {
+    routeFile: 'appointment.routes.ts',
+    route: 'POST /api/appointments/classes',
+    mechanisms: ['db-function'],
+    evidence: [
+      { file: `${SVC}/crm/class-session.service.ts`, text: "rpc('create_class_sessions'" },
+    ],
+  },
+  {
+    routeFile: 'appointment.routes.ts',
+    route: 'POST /api/appointments/:id/participants',
+    mechanisms: ['unique-constraint'],
+    evidence: [{ file: `${SVC}/crm/class-session.service.ts`, text: "'23505'" }],
+  },
+  {
+    routeFile: 'appointment.routes.ts',
+    route: 'PUT /api/appointments/:id/participants/:customerId/attendance',
+    mechanisms: ['unique-constraint', 'idempotency-key'],
+    evidence: [
+      {
+        file: `${SVC}/crm/class-session.service.ts`,
+        text: "onConflict: 'appointment_id,customer_id'",
+      },
+      { file: `${SVC}/crm/class-session.service.ts`, text: 'class-attendance-' },
     ],
   },
   {
